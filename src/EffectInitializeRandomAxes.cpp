@@ -4,7 +4,7 @@
 #include "RngRuntimeLeaves.hpp"
 
 extern RngRuntimeView g_ReplayRng;
-extern AsciiGameManagerView g_GameManager;
+extern GameManager g_GameManager;
 
 int __fastcall EffectInitializeCallbackType1Type2(Effect *effect)
 {

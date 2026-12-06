@@ -26,22 +26,22 @@ typedef char FrontSideNativeVmMemberPositions[
 // The HUD reads its live counters and timers from the genuine Player.
 // There is no independently allocated, padding-filled HUD Player view.
 typedef char FrontSideNativePlayerFields[
-    (offsetof(PlayerLifecycleView, header) +
-        offsetof(PlayerHeaderStateView, state80) == 0xA4 &&
-     offsetof(PlayerLifecycleView, header) +
-        offsetof(PlayerHeaderStateView, state84) == 0xA8 &&
-     offsetof(PlayerLifecycleView, scalar30384) == 0x30384 &&
-     offsetof(PlayerLifecycleView, scalar30388) == 0x30388 &&
-     offsetof(PlayerLifecycleView, ownerState) +
-        offsetof(PlayerOwnerStateView, state) == 0x30414 &&
-     offsetof(PlayerLifecycleView, ownerState) +
-        offsetof(PlayerOwnerStateView, maxValue) == 0x30420 &&
-     offsetof(PlayerLifecycleView, ownerState) +
-        offsetof(PlayerOwnerStateView, timer14) == 0x30424 &&
-     offsetof(PlayerLifecycleView, ownerState) +
-        offsetof(PlayerOwnerStateView, timer20) == 0x30430) ? 1 : -1];
+    (offsetof(Player, header) +
+        offsetof(PlayerHeaderState, state80) == 0xA4 &&
+     offsetof(Player, header) +
+        offsetof(PlayerHeaderState, state84) == 0xA8 &&
+     offsetof(Player, scalar30384) == 0x30384 &&
+     offsetof(Player, scalar30388) == 0x30388 &&
+     offsetof(Player, ownerState) +
+        offsetof(PlayerOwnerState, state) == 0x30414 &&
+     offsetof(Player, ownerState) +
+        offsetof(PlayerOwnerState, maxValue) == 0x30420 &&
+     offsetof(Player, ownerState) +
+        offsetof(PlayerOwnerState, timer14) == 0x30424 &&
+     offsetof(Player, ownerState) +
+        offsetof(PlayerOwnerState, timer20) == 0x30430) ? 1 : -1];
 
-typedef AsciiGameManagerSideView FrontSideSideStateView;
+typedef GameManagerSide FrontSideSideStateView;
 
 typedef char FrontSideSideStateSizeIs38[
     (sizeof(FrontSideSideStateView) == 0x38) ? 1 : -1];
@@ -49,28 +49,28 @@ typedef char FrontSideSideStateSizeIs38[
 // GameManager per-side 0xA0 record; do not retain a smaller second view.
 typedef char FrontSideNativeRuntimeLayout[
     (offsetof(FrontSideSideStateView, runtime) == 0x1C &&
-     sizeof(AsciiGameSideRuntimeView) == 0xA0 &&
-     offsetof(AsciiGameSideRuntimeView, value04) == 0x04 &&
-     offsetof(AsciiGameSideRuntimeView, counter14) == 0x14) ? 1 : -1];
+     sizeof(GameSideRuntime) == 0xA0 &&
+     offsetof(GameSideRuntime, value04) == 0x04 &&
+     offsetof(GameSideRuntime, counter14) == 0x14) ? 1 : -1];
 
 // The HUD and the rest of gameplay share the one 0x390-byte GameManager.
 typedef char FrontSideNativeGameManagerFields[
-    (sizeof(AsciiGameManagerView) == 0x390 &&
-     offsetof(AsciiGameManagerView, sides) == 0 &&
-     offsetof(AsciiGameManagerView, stageNumber) == 0xFC &&
-     offsetof(AsciiGameManagerView, side0WinCount) == 0x108 &&
-     offsetof(AsciiGameManagerView, side1WinCount) == 0x10C &&
-     offsetof(AsciiGameManagerView, gameMode) == 0x118) ? 1 : -1];
+    (sizeof(GameManager) == 0x390 &&
+     offsetof(GameManager, sides) == 0 &&
+     offsetof(GameManager, stageNumber) == 0xFC &&
+     offsetof(GameManager, side0WinCount) == 0x108 &&
+     offsetof(GameManager, side1WinCount) == 0x10C &&
+     offsetof(GameManager, gameMode) == 0x118) ? 1 : -1];
 
 // The periodic HUD indicators use the genuine 12-byte ZunTimer object;
 // its integer getter and modulo operator have independent original owners.
 typedef char FrontSideNativeTimerRoles[
     (sizeof(ZunTimer) == 0x0C &&
      offsetof(FrontSide, updateTimer) == 0xABDC &&
-     (offsetof(PlayerLifecycleView, ownerState) + offsetof(PlayerOwnerStateView, timer20)) == 0x30430) ? 1 : -1];
+     (offsetof(Player, ownerState) + offsetof(PlayerOwnerState, timer20)) == 0x30430) ? 1 : -1];
 
 extern Chain g_Chain;
-extern AsciiGameManagerView g_GameManager;
+extern GameManager g_GameManager;
 
 const char *g_FrontSideAuxPaths[3] = {
     "pl06_fc_s.anm",
@@ -309,7 +309,7 @@ int FrontSide::OnUpdate(FrontSide *frontSide)
     }
     frontSide->frontAnm->SetSprite(&frontSide->statusVms[4], value % 10 + 8);
 
-    PlayerLifecycleView *pulsePlayer = frontSide->sideState->playerLifecycle;
+    Player *pulsePlayer = frontSide->sideState->playerLifecycle;
     if (pulsePlayer->ownerState.timer20 > 0 && pulsePlayer->ownerState.timer20 < 20)
     {
         if (static_cast<int>(pulsePlayer->ownerState.timer20) & 1)

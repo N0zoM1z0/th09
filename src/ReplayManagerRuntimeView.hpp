@@ -62,9 +62,9 @@ typedef char ReplayRecordingCapacityPhysicalSizes[
      sizeof(ReplayDataView) == 0x1EC) ? 1 : -1];
 
 
-struct ReplayManagerView
+struct ReplayManager
 {
-    ReplayManagerView();
+    ReplayManager();
     i32 frameCounter;
     i32 inputDelay;
     ReplayDataView *replayData;
@@ -86,31 +86,31 @@ struct ReplayManagerView
     u16 frameRngSeed;
     u16 frameEventFlags;
 
-    static ReplayManagerView *Create(i32 replayMode, const char *replayPath);
-    static int SaveReplay(ReplayManagerView *replayManager, const char *replayPath, const char *replayName);
+    static ReplayManager *Create(i32 replayMode, const char *replayPath);
+    static int SaveReplay(ReplayManager *replayManager, const char *replayPath, const char *replayName);
     void Release();
     static ReplayDataView *LoadReplayData(ReplayDataView *data, i32 fileSize);
-    static int RecordInputAndFps(ReplayManagerView *replayManager);
-    static int PlaybackInputAndFps(ReplayManagerView *replayManager);
-    static int BeginPlaybackStage(ReplayManagerView *replayManager);
-    static int BeginRecordingStage(ReplayManagerView *replayManager);
-    static int CaptureFrameSyncState(ReplayManagerView *replayManager);
-    static int ControlPlaybackFrameAdvance(ReplayManagerView *replayManager);
+    static int RecordInputAndFps(ReplayManager *replayManager);
+    static int PlaybackInputAndFps(ReplayManager *replayManager);
+    static int BeginPlaybackStage(ReplayManager *replayManager);
+    static int BeginRecordingStage(ReplayManager *replayManager);
+    static int CaptureFrameSyncState(ReplayManager *replayManager);
+    static int ControlPlaybackFrameAdvance(ReplayManager *replayManager);
 };
 
 typedef char ReplayManagerInputCursorsAt0C[
-    (offsetof(ReplayManagerView, inputCursors) == 0x0C &&
-     sizeof(((ReplayManagerView *)0)->inputCursors) == 0x0C &&
-     sizeof(((ReplayManagerView *)0)->inputCursors[0]) == sizeof(u16 *) &&
+    (offsetof(ReplayManager, inputCursors) == 0x0C &&
+     sizeof(((ReplayManager *)0)->inputCursors) == 0x0C &&
+     sizeof(((ReplayManager *)0)->inputCursors[0]) == sizeof(u16 *) &&
      ReplayRecordingCapacity::InputStreamCount == 3 &&
-     offsetof(ReplayManagerView, fpsCursor) ==
-         offsetof(ReplayManagerView, inputCursors) +
-         sizeof(((ReplayManagerView *)0)->inputCursors)) ? 1 : -1];
-typedef char ReplayManagerFpsAt18[(offsetof(ReplayManagerView, fpsCursor) == 0x18) ? 1 : -1];
-typedef char ReplayManagerStageBuffersAt1C[(offsetof(ReplayManagerView, stageBuffers) == 0x1C) ? 1 : -1];
+     offsetof(ReplayManager, fpsCursor) ==
+         offsetof(ReplayManager, inputCursors) +
+         sizeof(((ReplayManager *)0)->inputCursors)) ? 1 : -1];
+typedef char ReplayManagerFpsAt18[(offsetof(ReplayManager, fpsCursor) == 0x18) ? 1 : -1];
+typedef char ReplayManagerStageBuffersAt1C[(offsetof(ReplayManager, stageBuffers) == 0x1C) ? 1 : -1];
 typedef char ReplayRecordingStageArrayMatchesWire[
-    (sizeof(((ReplayManagerView *)0)->stageBuffers) /
-     sizeof(((ReplayManagerView *)0)->stageBuffers[0]) ==
+    (sizeof(((ReplayManager *)0)->stageBuffers) /
+     sizeof(((ReplayManager *)0)->stageBuffers[0]) ==
      ReplayRecordingCapacity::StageCount &&
      sizeof(((ReplayDataView *)0)->frameStart[0]) /
      sizeof(((ReplayDataView *)0)->frameStart[0][0]) ==
@@ -118,13 +118,13 @@ typedef char ReplayRecordingStageArrayMatchesWire[
      sizeof(((ReplayDataView *)0)->frameStart) /
      sizeof(((ReplayDataView *)0)->frameStart[0]) ==
      ReplayRecordingCapacity::InputStreamCount) ? 1 : -1];
-typedef char ReplayManagerCurrentBufferAt10C[(offsetof(ReplayManagerView, currentBuffer) == 0x10C) ? 1 : -1];
-typedef char ReplayManagerUnknown110At110[(offsetof(ReplayManagerView, unknown110) == 0x110) ? 1 : -1];
-typedef char ReplayManagerModeAt114[(offsetof(ReplayManagerView, replayMode) == 0x114) ? 1 : -1];
-typedef char ReplayManagerPathAt118[(offsetof(ReplayManagerView, replayPath) == 0x118) ? 1 : -1];
-typedef char ReplayManagerMainChainAt150[(offsetof(ReplayManagerView, mainChain) == 0x150) ? 1 : -1];
-typedef char ReplayManagerPlaybackControlAt158[(offsetof(ReplayManagerView, playbackControlChain) == 0x158) ? 1 : -1];
-typedef char ReplayManagerFrameSyncAt15C[(offsetof(ReplayManagerView, frameSyncChain) == 0x15C) ? 1 : -1];
-typedef char ReplayManagerFrameSeedAt160[(offsetof(ReplayManagerView, frameRngSeed) == 0x160) ? 1 : -1];
-typedef char ReplayManagerFrameEventsAt162[(offsetof(ReplayManagerView, frameEventFlags) == 0x162) ? 1 : -1];
-typedef char ReplayManagerSizeIs164[(sizeof(ReplayManagerView) == 0x164) ? 1 : -1];
+typedef char ReplayManagerCurrentBufferAt10C[(offsetof(ReplayManager, currentBuffer) == 0x10C) ? 1 : -1];
+typedef char ReplayManagerUnknown110At110[(offsetof(ReplayManager, unknown110) == 0x110) ? 1 : -1];
+typedef char ReplayManagerModeAt114[(offsetof(ReplayManager, replayMode) == 0x114) ? 1 : -1];
+typedef char ReplayManagerPathAt118[(offsetof(ReplayManager, replayPath) == 0x118) ? 1 : -1];
+typedef char ReplayManagerMainChainAt150[(offsetof(ReplayManager, mainChain) == 0x150) ? 1 : -1];
+typedef char ReplayManagerPlaybackControlAt158[(offsetof(ReplayManager, playbackControlChain) == 0x158) ? 1 : -1];
+typedef char ReplayManagerFrameSyncAt15C[(offsetof(ReplayManager, frameSyncChain) == 0x15C) ? 1 : -1];
+typedef char ReplayManagerFrameSeedAt160[(offsetof(ReplayManager, frameRngSeed) == 0x160) ? 1 : -1];
+typedef char ReplayManagerFrameEventsAt162[(offsetof(ReplayManager, frameEventFlags) == 0x162) ? 1 : -1];
+typedef char ReplayManagerSizeIs164[(sizeof(ReplayManager) == 0x164) ? 1 : -1];

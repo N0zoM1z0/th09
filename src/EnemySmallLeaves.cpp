@@ -1,18 +1,18 @@
 #include "EnemyManager.hpp"
 
-int EnemyEclManagerView::GetSubroutineCount()
+int EclManager::GetSubroutineCount()
 {
     return rawFile->subroutineCount;
 }
 
 // The decoded ECL file owns a real, contiguous table of subroutine pointers.
 // VC7.1 scales the signed native index by the pointer stride directly.
-void *EnemyEclManagerView::GetSubroutine(int index)
+void *EclManager::GetSubroutine(int index)
 {
     return rawFile->resolvedSubroutines[index];
 }
 
-void EnemyView::ResetBulletRankInfluence()
+void Enemy::ResetBulletRankInfluence()
 {
     bulletRankSpeedLow = -0.5f;
     bulletRankSpeedHigh = 0.5f;

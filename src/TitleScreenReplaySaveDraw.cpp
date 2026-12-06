@@ -25,24 +25,24 @@ typedef char ReplaySdkVectorZAt8[(offsetof(D3DXVECTOR3, z) == offsetof(Float3, z
 
 
 typedef char ReplaySaveStateAt28[
-    (offsetof(TitleScreenView, replaySaveState) == 0x28) ? 1 : -1];
+    (offsetof(TitleScreen, replaySaveState) == 0x28) ? 1 : -1];
 typedef char ReplaySaveTimerAt2C[
-    (offsetof(TitleScreenView, stateTimer) == 0x2C) ? 1 : -1];
+    (offsetof(TitleScreen, stateTimer) == 0x2C) ? 1 : -1];
 typedef char ReplaySaveNameAt8C[
-    (offsetof(TitleScreenView, replayName) == 0x8C) ? 1 : -1];
+    (offsetof(TitleScreen, replayName) == 0x8C) ? 1 : -1];
 typedef char ReplaySaveReplaysAt68E4[
-    (offsetof(TitleScreenView, replays) == 0x68E4) ? 1 : -1];
+    (offsetof(TitleScreen, replays) == 0x68E4) ? 1 : -1];
 typedef char ReplaySaveSelectedAtC908[
-    (offsetof(TitleScreenView, selectedReplay) == 0xC908) ? 1 : -1];
+    (offsetof(TitleScreen, selectedReplay) == 0xC908) ? 1 : -1];
 typedef char ReplaySaveTimer2At1B230[
-    (offsetof(TitleScreenView, stateTimer2) == 0x1B230) ? 1 : -1];
+    (offsetof(TitleScreen, stateTimer2) == 0x1B230) ? 1 : -1];
 
 #include "TitleScoreRecordView.hpp"
 
 extern AsciiManager g_AsciiManager;
 extern char *g_TitleAlphabet;
 
-int TitleScreenView::DrawReplaySave()
+int TitleScreen::DrawReplaySave()
 {
     D3DXVECTOR3 pos(32.0f, 64.0f, 0.0f);
     int i;

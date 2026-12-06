@@ -8,34 +8,34 @@
 
 extern Chain g_Chain;
 
-EnemyManagerView *__fastcall EnemyManagerView::Create(int sideIndex)
+EnemyManager *__fastcall EnemyManager::Create(int sideIndex)
 {
-    EnemyManagerView *enemyManager = static_cast<EnemyManagerView *>(
-        g_ZunMemory.AddToRegistry(new EnemyManagerView, sizeof(EnemyManagerView),
+    EnemyManager *enemyManager = static_cast<EnemyManager *>(
+        g_ZunMemory.AddToRegistry(new EnemyManager, sizeof(EnemyManager),
                                   const_cast<char *>("EnemyCtrlInf")));
 
     enemyManager->Initialize();
-    enemyManager->sideState = reinterpret_cast<EnemySideStateView *>(
+    enemyManager->sideState = reinterpret_cast<GameManagerSide *>(
         &g_GameManager.sides[sideIndex]);
     enemyManager->sideIndex = sideIndex;
-    enemyManager->opposingSideState = reinterpret_cast<EnemySideStateView *>(
+    enemyManager->opposingSideState = reinterpret_cast<GameManagerSide *>(
         &g_GameManager.sides[1 - sideIndex]);
 
     enemyManager->calcChain =
-        g_Chain.CreateElem(reinterpret_cast<ChainCallback>(EnemyManagerView::OnUpdate));
+        g_Chain.CreateElem(reinterpret_cast<ChainCallback>(EnemyManager::OnUpdate));
     enemyManager->calcChain->arg = enemyManager;
     enemyManager->calcChain->addedCallback =
-        reinterpret_cast<ChainLifetimeCallback>(EnemyManagerView::AddedCallback);
+        reinterpret_cast<ChainLifetimeCallback>(EnemyManager::AddedCallback);
     if (g_Chain.AddToCalcChain(enemyManager->calcChain, sideIndex + 10) != 0)
         return NULL;
 
     enemyManager->drawHighChain =
-        g_Chain.CreateElem(reinterpret_cast<ChainCallback>(EnemyManagerView::OnDrawHighPrio));
+        g_Chain.CreateElem(reinterpret_cast<ChainCallback>(EnemyManager::OnDrawHighPrio));
     enemyManager->drawHighChain->arg = enemyManager;
     g_Chain.AddToDrawChain(enemyManager->drawHighChain, sideIndex + 10);
 
     enemyManager->drawLowChain =
-        g_Chain.CreateElem(reinterpret_cast<ChainCallback>(EnemyManagerView::OnDrawLowPrio));
+        g_Chain.CreateElem(reinterpret_cast<ChainCallback>(EnemyManager::OnDrawLowPrio));
     enemyManager->drawLowChain->arg = enemyManager;
     g_Chain.AddToDrawChain(enemyManager->drawLowChain, sideIndex + 17);
 
@@ -52,42 +52,42 @@ extern const char *g_PlayerResourcePaths[][6];
 extern RngRuntimeView g_ReplayRng;
 extern unsigned char g_EnemySubroutineSchedule[256];
 
-Th09EclInterpolationSlotView::Th09EclInterpolationSlotView()
+EclInterpolationSlot::EclInterpolationSlot()
 {
 }
 
-Th09EclContextView::Th09EclContextView()
+EclContext::EclContext()
 {
 }
 
-EnemyBulletDescriptorView::EnemyBulletDescriptorView()
+EnemyBulletDescriptor::EnemyBulletDescriptor()
 {
     memset(this, 0, sizeof(*this));
     transformSound = -1;
 }
 
-EnemyView::EnemyView()
+Enemy::Enemy()
 {
 }
 
-EnemyEclTimelineStateView::EnemyEclTimelineStateView()
+EclTimelineState::EclTimelineState()
 {
 }
 
-EnemyEclManagerView::EnemyEclManagerView()
+EclManager::EclManager()
 {
 }
 
-EnemyScheduleRuntimeView::EnemyScheduleRuntimeView()
+EnemyScheduleRuntime::EnemyScheduleRuntime()
 {
 }
 
-EnemyManagerView::EnemyManagerView()
+EnemyManager::EnemyManager()
 {
     Initialize();
 }
 
-void EnemyManagerView::Initialize()
+void EnemyManager::Initialize()
 {
     int i;
 
@@ -95,7 +95,7 @@ void EnemyManagerView::Initialize()
     for (i = 0; i < 4; ++i)
         this->timelineEventSlots[i] = -1;
 
-    EnemyView *enemy = &this->spawnTemplate;
+    Enemy *enemy = &this->spawnTemplate;
     memset(enemy, 0, sizeof(*enemy));
     enemy->manager = this;
     for (i = 0; i < 2; ++i)
@@ -152,7 +152,7 @@ void EnemyManagerView::Initialize()
     enemy->minimumPlayerDistanceSquared = 1024.0f;
 }
 
-int __fastcall EnemyManagerView::AddedCallback(EnemyManagerView *enemyManager)
+int __fastcall EnemyManager::AddedCallback(EnemyManager *enemyManager)
 {
     {
         AnmManager *manager = g_AnmManager;
@@ -192,7 +192,7 @@ int __fastcall EnemyManagerView::AddedCallback(EnemyManagerView *enemyManager)
     enemyManager->opposingEnemyAnm =
         g_AnmManager->GetAnm(6 - enemyManager->sideIndex);
 
-    EnemyEclManagerView *primary = &enemyManager->primaryEclManager;
+    EclManager *primary = &enemyManager->primaryEclManager;
     memset(primary, 0, sizeof(*primary));
     if (primary->Load(const_cast<char *>("enemy.ecl")) != 0)
         return -1;

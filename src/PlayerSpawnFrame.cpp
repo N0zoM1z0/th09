@@ -6,13 +6,13 @@ int __fastcall PlayerSpawnFrameView::SpawnShotWhenFrameMatches(
     int value,
     PlayerShotInitDescriptorView *entry)
 {
-    PlayerShotCtorView *nativeShot =
-        reinterpret_cast<PlayerShotCtorView *>(shot);
-    PlayerShtDescriptorView *nativeEntry =
-        reinterpret_cast<PlayerShtDescriptorView *>(entry);
+    PlayerShot *nativeShot =
+        reinterpret_cast<PlayerShot *>(shot);
+    PlayerShtDescriptor *nativeEntry =
+        reinterpret_cast<PlayerShtDescriptor *>(entry);
     if (value == nativeEntry->fireInterval)
     {
-        reinterpret_cast<PlayerLifecycleView *>(this)->InitializeShot(
+        reinterpret_cast<Player *>(this)->InitializeShot(
             nativeShot, nativeEntry);
         return 1;
     }

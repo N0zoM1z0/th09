@@ -1,6 +1,6 @@
 #include "AsciiGameManagerView.hpp"
 
-int AsciiGameManagerView::IsWithinPlayfield(
+int GameManager::IsWithinPlayfield(
     float x, float y, float width, float height)
 {
     if (width / 2.0f + x < -144.0f)

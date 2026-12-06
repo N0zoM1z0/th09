@@ -2,20 +2,20 @@
 
 #include <stddef.h>
 
-PlayerCollisionQueryRecordView *PlayerCollisionQueryStateView::FindCollision(
-    const PlayerPositionView &center,
-    const PlayerPositionView &halfSize,
+PlayerCollisionQueryRecord *PlayerCollisionQueryState::FindCollision(
+    const PlayerPosition &center,
+    const PlayerPosition &halfSize,
     float extraRadius)
 {
-    PlayerLifecycleView *player = ownerPlayer;
+    Player *player = ownerPlayer;
     if (player->GetUpdateState() != 0)
         return NULL;
     if (player->stateTimer > 0)
         return NULL;
 
-    PlayerCollisionQueryRecordView *record = records;
-    PlayerPositionView *position = &player->position;
-    PlayerPositionView previousPosition = *position;
+    PlayerCollisionQueryRecord *record = records;
+    PlayerPosition *position = &player->position;
+    PlayerPosition previousPosition = *position;
     PlayerHalfSizeView previousHalfSize = player->hurtboxHalfSize;
 
     *position = center;
@@ -62,12 +62,12 @@ PlayerCollisionQueryRecordView *PlayerCollisionQueryStateView::FindCollision(
     return NULL;
 }
 
-int PlayerLifecycleView::CalcItemBoxCollision(
-    PlayerPositionView *position,
-    PlayerPositionView *halfSize)
+int Player::CalcItemBoxCollision(
+    PlayerPosition *position,
+    PlayerPosition *halfSize)
 {
-    PlayerPositionView incomingMin;
-    PlayerPositionView incomingMax;
+    PlayerPosition incomingMin;
+    PlayerPosition incomingMax;
 
     incomingMin.x = position->x - halfSize->x;
     incomingMin.y = position->y - halfSize->y;

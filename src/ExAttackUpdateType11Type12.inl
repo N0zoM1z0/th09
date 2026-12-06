@@ -101,9 +101,9 @@ int __fastcall ExAttackUpdateCallbackType11(ExAttackRecord *base)
 
             if (g_GameManager.sides[record->opponentSide]
                     .playerLifecycle->CheckBulletCollision(
-                    reinterpret_cast<PlayerPositionView *>(
+                    reinterpret_cast<PlayerPosition *>(
                         &record->position20),
-                    reinterpret_cast<PlayerPositionView *>(
+                    reinterpret_cast<PlayerPosition *>(
                         &collisionSize),
                     0) == 2)
             {
@@ -210,9 +210,9 @@ int __fastcall ExAttackUpdateCallbackType12(ExAttackRecord *base)
 
             if (g_GameManager.sides[record->opponentSide]
                     .playerLifecycle->CheckBulletCollision(
-                    reinterpret_cast<PlayerPositionView *>(
+                    reinterpret_cast<PlayerPosition *>(
                         &record->position20),
-                    reinterpret_cast<PlayerPositionView *>(
+                    reinterpret_cast<PlayerPosition *>(
                         &collisionSize),
                     0) == 2)
             {

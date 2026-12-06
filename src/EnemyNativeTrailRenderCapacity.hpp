@@ -11,14 +11,14 @@ struct EnemyNativeTrailRenderCapacity
 {
     enum
     {
-        DrawGroupCount = sizeof(((EnemyManagerView *)0)->drawGroupHeads) /
-                         sizeof(((EnemyManagerView *)0)->drawGroupHeads[0]),
-        SecondaryVmCount = sizeof(((EnemyView *)0)->secondaryVms) /
-                           sizeof(((EnemyView *)0)->secondaryVms[0]),
-        TrailSampleCount = sizeof(((EnemyView *)0)->trailSamples) /
-                           sizeof(((EnemyView *)0)->trailSamples[0]),
-        ConstructedTrailVertexCount = sizeof(((EnemyView *)0)->trailVertices) /
-                                      sizeof(((EnemyView *)0)->trailVertices[0]),
+        DrawGroupCount = sizeof(((EnemyManager *)0)->drawGroupHeads) /
+                         sizeof(((EnemyManager *)0)->drawGroupHeads[0]),
+        SecondaryVmCount = sizeof(((Enemy *)0)->secondaryVms) /
+                           sizeof(((Enemy *)0)->secondaryVms[0]),
+        TrailSampleCount = sizeof(((Enemy *)0)->trailSamples) /
+                           sizeof(((Enemy *)0)->trailSamples[0]),
+        ConstructedTrailVertexCount = sizeof(((Enemy *)0)->trailVertices) /
+                                      sizeof(((Enemy *)0)->trailVertices[0]),
         TrailVertexCount = TrailSampleCount * 2,
         VerticesPerSample = TrailVertexCount / TrailSampleCount
     };
@@ -30,8 +30,8 @@ typedef char EnemyNativeTrailRenderCapacityLayout[
      EnemyNativeTrailRenderCapacity::TrailVertexCount == 192 &&
      EnemyNativeTrailRenderCapacity::ConstructedTrailVertexCount == 194 &&
      EnemyNativeTrailRenderCapacity::VerticesPerSample == 2 &&
-     sizeof(EnemyTrailSampleView) == 0x1C &&
-     sizeof(EnemyTrailVertexView) == 0x1C &&
-     offsetof(EnemyView, trailVertices) ==
-         offsetof(EnemyView, trailSamples) +
-         sizeof(((EnemyView *)0)->trailSamples)) ? 1 : -1];
+     sizeof(EnemyTrailSample) == 0x1C &&
+     sizeof(EnemyTrailVertex) == 0x1C &&
+     offsetof(Enemy, trailVertices) ==
+         offsetof(Enemy, trailSamples) +
+         sizeof(((Enemy *)0)->trailSamples)) ? 1 : -1];

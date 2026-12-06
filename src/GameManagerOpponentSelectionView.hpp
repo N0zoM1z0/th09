@@ -5,7 +5,7 @@
 // Target-facing fields used by the original opponent-selection routine.
 // This prefix does not establish the complete original GameManager class.
 // One exact 0x10-byte stage/opponent-table record. All mutable manager
-// and side fields belong to the native AsciiGameManagerView instead.
+// and side fields belong to the native GameManager instead.
 struct OpponentSelectionEntry
 {
     short key00;

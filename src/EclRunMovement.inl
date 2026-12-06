@@ -2,7 +2,7 @@
 //
 // This is a lexical switch fragment, not a callable subowner.  The target
 // keeps these handlers inside the shared EclManager::RunEcl physical owner and
-// stack frame. The Enemy movement window now uses the same native EnemyView
+// stack frame. The Enemy movement window now uses the same native Enemy
 // storage as the exact operands and EnemyManager update; ANM managers remain
 // separately observed pointer owners.
 //
@@ -29,7 +29,7 @@
 namespace Th09EclRunMovement
 {
 
-// The exact TH09 XY bounds are owned by native EnemyView, not a private
+// The exact TH09 XY bounds are owned by native Enemy, not a private
 // movement-only float-pair projection.
 typedef ::EnemyFloat2 EnemyFloat2;
 
@@ -43,8 +43,8 @@ typedef char Th09EclEnemySecondaryFlagBitsSizeIs04[
     (sizeof(EnemySecondaryFlagBits) == 0x04) ? 1 : -1];
 
 // Movement/ANM, the exact operand leaves and the large Enemy update all
-// traverse one TH09 EnemyView allocation with the same typed field offsets.
-typedef ::EnemyView EnemyMovementView;
+// traverse one TH09 Enemy allocation with the same typed field offsets.
+typedef ::Enemy EnemyMovementView;
 
 typedef char Th09EclEnemyMovementAngleAt2DE0[
     (offsetof(EnemyMovementView, movementAngle) == 0x2DE0) ? 1 : -1];
@@ -80,37 +80,37 @@ enum EclInteractionFlag
     ECL_INTERACTION_NO_DEATH = 0x20
 };
 
-inline EnemyMovementView *View(EnemyView *enemy)
+inline EnemyMovementView *View(Enemy *enemy)
 {
     return enemy;
 }
 
-inline AnmLoaded *PrimaryAnm(EnemyView *enemy)
+inline AnmLoaded *PrimaryAnm(Enemy *enemy)
 {
     return enemy->manager->enemyAnm;
 }
 
-inline AnmLoaded *AlternateAnm(EnemyView *enemy)
+inline AnmLoaded *AlternateAnm(Enemy *enemy)
 {
     return enemy->manager->opposingEnemyAnm;
 }
 
-inline void *PrimaryAnmVm(EnemyView *enemy)
+inline void *PrimaryAnmVm(Enemy *enemy)
 {
     return &enemy->primaryAnmVm;
 }
 
-inline EnemyRewardPlayerView *Player(EnemyView *enemy)
+inline EnemyRewardPlayerView *Player(Enemy *enemy)
 {
     return enemy->manager->sideState->rewardPlayer;
 }
 
-inline EnemyPrimaryFlagBits *PrimaryFlagBits(EnemyView *enemy)
+inline EnemyPrimaryFlagBits *PrimaryFlagBits(Enemy *enemy)
 {
     return &enemy->primaryFlagBits;
 }
 
-inline EnemySecondaryFlagBits *SecondaryFlagBits(EnemyView *enemy)
+inline EnemySecondaryFlagBits *SecondaryFlagBits(Enemy *enemy)
 {
     return &enemy->secondaryFlagBits;
 }
@@ -125,8 +125,8 @@ __forceinline void SetAndExecuteAnmScript(
         reinterpret_cast<AnmVm *>(vm), scriptIndex);
 }
 static void SetPrimaryAnmScripts(
-    EnemyView *enemy,
-    Th09EclRawInstructionHeaderView *instruction,
+    Enemy *enemy,
+    EclInstruction *instruction,
     int script0,
     int script1,
     int script2,
@@ -134,17 +134,17 @@ static void SetPrimaryAnmScripts(
     int script4,
     int specialScript);
 static void SetExtraAnmScript(
-    EnemyView *enemy,
-    Th09EclRawInstructionHeaderView *instruction);
+    Enemy *enemy,
+    EclInstruction *instruction);
 static void ConfigurePolarMotion(
-    EnemyView *enemy,
-    Th09EclRawInstructionHeaderView *instruction);
+    Enemy *enemy,
+    EclInstruction *instruction);
 static void ConfigureRelativeMotion(
-    EnemyView *enemy,
-    Th09EclRawInstructionHeaderView *instruction);
+    Enemy *enemy,
+    EclInstruction *instruction);
 static void BeginBoundaryAwareMove(
-    EnemyView *enemy,
-    Th09EclRawInstructionHeaderView *instruction);
+    Enemy *enemy,
+    EclInstruction *instruction);
 
 } // namespace Th09EclRunMovement
 

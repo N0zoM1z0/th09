@@ -15,10 +15,10 @@
 #include <stddef.h>
 
 // The original side allocation at +0x0C/+0x10/+0x14/+0x18 is the
-// constructed 0x38-byte AsciiGameManagerSideView, not a second side.
+// constructed 0x38-byte GameManagerSide, not a second side.
 extern RngRuntimeView g_ReplayRng;
 
-void PlayerLifecycleView::EnterDeathState()
+void Player::EnterDeathState()
 {
     if (g_GameManager.frontFactory->GetTransitionBlockFlag())
         return;

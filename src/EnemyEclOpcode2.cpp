@@ -6,11 +6,11 @@
 #include "RngRuntimeLeaves.hpp"
 
 typedef char EnemyEclOpcode2NativeContextAndSideAt3C[
-    (offsetof(EnemyView, activeContext) == 0x2CE0 &&
-     offsetof(Th09EclContextView, floatVariables3C) == 0x3C &&
-     offsetof(EnemyManagerView, sideState) == 0x320 &&
-     offsetof(EnemyManagerView, opposingSideState) == 0x324 &&
-     offsetof(EnemySideStateView, etama) == 0x08) ? 1 : -1];
+    (offsetof(Enemy, activeContext) == 0x2CE0 &&
+     offsetof(EclContext, floatVariables3C) == 0x3C &&
+     offsetof(EnemyManager, sideState) == 0x320 &&
+     offsetof(EnemyManager, opposingSideState) == 0x324 &&
+     offsetof(GameManagerSide, etama) == 0x08) ? 1 : -1];
 
 struct BulletTransformResetView
 {
@@ -20,9 +20,9 @@ struct BulletTransformResetView
 extern RngRuntimeView g_ReplayRng;
 
 void __fastcall EnemyEclExInstruction2(
-    EnemyView *enemy, EnemyEclExInstructionView *)
+    Enemy *enemy, EnemyEclExInstructionView *)
 {
-    EnemySideStateView *side = enemy->manager->sideState;
+    GameManagerSide *side = enemy->manager->sideState;
 
     Bullet *bullet = side->etama->primaryBullets;
     int remaining = 536;
@@ -62,7 +62,7 @@ void __fastcall EnemyEclExInstruction2(
     }
     while (--remaining != 0);
 
-    EnemySideStateView *opposing = enemy->manager->opposingSideState;
+    GameManagerSide *opposing = enemy->manager->opposingSideState;
 
     bullet = opposing->etama->primaryBullets;
     for (int i = 0; i < 536; ++i, ++bullet)

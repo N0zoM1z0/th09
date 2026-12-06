@@ -4,12 +4,12 @@
 // The original 29-byte reset is a member of the actual Player+0x30410
 // owner state, not an additional independently allocated 0x44-byte view.
 typedef char PlayerOwnerPrepareResetNativeLayout[
-    (sizeof(PlayerOwnerStateView) == 0x44 &&
-     offsetof(PlayerOwnerStateView, timer20) == 0x20 &&
-     offsetof(PlayerOwnerStateView, state) == 0x04 &&
-     offsetof(PlayerOwnerStateView, state38) == 0x38) ? 1 : -1];
+    (sizeof(PlayerOwnerState) == 0x44 &&
+     offsetof(PlayerOwnerState, timer20) == 0x20 &&
+     offsetof(PlayerOwnerState, state) == 0x04 &&
+     offsetof(PlayerOwnerState, state38) == 0x38) ? 1 : -1];
 
-void PlayerOwnerStateView::PrepareReset()
+void PlayerOwnerState::PrepareReset()
 {
     this->timer20 = 0;
     this->state = 0;

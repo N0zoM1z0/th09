@@ -11,21 +11,21 @@ namespace
 {
 
 typedef char EclHelperActiveContextAt2CE0[
-    (offsetof(EnemyView, activeContext) == 0x2CE0) ? 1 : -1];
+    (offsetof(Enemy, activeContext) == 0x2CE0) ? 1 : -1];
 typedef char EclHelperPositionAt2D74[
-    (offsetof(EnemyView, position) == 0x2D74) ? 1 : -1];
+    (offsetof(Enemy, position) == 0x2D74) ? 1 : -1];
 typedef char EclHelperMovementAt2DE0[
-    (offsetof(EnemyView, movementAngle) == 0x2DE0) ? 1 : -1];
+    (offsetof(Enemy, movementAngle) == 0x2DE0) ? 1 : -1];
 typedef char EclHelperBulletAt2E74[
-    (offsetof(EnemyView, bulletDescriptor) == 0x2E74) ? 1 : -1];
+    (offsetof(Enemy, bulletDescriptor) == 0x2E74) ? 1 : -1];
 typedef char EclHelperFlagsAt337C[
-    (offsetof(EnemyView, primaryFlags) == 0x337C) ? 1 : -1];
+    (offsetof(Enemy, primaryFlags) == 0x337C) ? 1 : -1];
 typedef char EclHelperChildrenAt33D8[
-    (offsetof(EnemyView, childEclBlocks) == 0x33D8) ? 1 : -1];
+    (offsetof(Enemy, childEclBlocks) == 0x33D8) ? 1 : -1];
 
 
 void __fastcall InterpolateLinear(
-    EnemyView *enemy, Th09EclInterpolationSlotView *slot, float progress)
+    Enemy *enemy, EclInterpolationSlot *slot, float progress)
 {
     float start = enemy->ResolveFloat(slot->parameters[0]);
     float end = enemy->ResolveFloat(slot->parameters[1]);
@@ -35,7 +35,7 @@ void __fastcall InterpolateLinear(
 }
 
 void __fastcall InterpolateHermite(
-    EnemyView *enemy, Th09EclInterpolationSlotView *slot, float progress)
+    Enemy *enemy, EclInterpolationSlot *slot, float progress)
 {
     float parameter0 = enemy->ResolveFloat(slot->parameters[0]);
     float parameter1 = enemy->ResolveFloat(slot->parameters[1]);

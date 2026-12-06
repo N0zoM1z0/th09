@@ -17,13 +17,13 @@ struct TitleFactoryView
 typedef char TitleFactorySizeIs1B388[
     (sizeof(TitleFactoryView) == 0x1B388) ? 1 : -1];
 
-struct TitleScreenView
+struct TitleScreen
 {
-    static int __fastcall AddedCallback(TitleScreenView *titleScreen);
-    static int __fastcall DeletedCallback(TitleScreenView *titleScreen);
+    static int __fastcall AddedCallback(TitleScreen *titleScreen);
+    static int __fastcall DeletedCallback(TitleScreen *titleScreen);
 };
 
-TitleScreenView *g_TitleScreen;
+TitleScreen *g_TitleScreen;
 extern Chain g_Chain;
 
 char *g_TitleAlphabet =
@@ -74,7 +74,7 @@ int __fastcall RegisterTitleScreen(int registrationContext)
     TitleFactoryView *title =
         reinterpret_cast<TitleFactoryView *>(constructed);
 
-    g_TitleScreen = reinterpret_cast<TitleScreenView *>(title);
+    g_TitleScreen = reinterpret_cast<TitleScreen *>(title);
     memset(title, 0, sizeof(TitleFactoryView));
     g_GameManager.inGameMenu = 0;
     title->registrationContext1B22C = registrationContext;
@@ -83,9 +83,9 @@ int __fastcall RegisterTitleScreen(int registrationContext)
         g_Chain.CreateElem(reinterpret_cast<ChainCallback>(TitleCalcCallback));
     title->calcChain1B248->arg = title;
     title->calcChain1B248->addedCallback =
-        reinterpret_cast<ChainLifetimeCallback>(TitleScreenView::AddedCallback);
+        reinterpret_cast<ChainLifetimeCallback>(TitleScreen::AddedCallback);
     title->calcChain1B248->deletedCallback =
-        reinterpret_cast<ChainLifetimeCallback>(TitleScreenView::DeletedCallback);
+        reinterpret_cast<ChainLifetimeCallback>(TitleScreen::DeletedCallback);
     if (g_Chain.AddToCalcChain(title->calcChain1B248, 4) != 0)
         return -1;
 

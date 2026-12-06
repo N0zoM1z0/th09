@@ -37,7 +37,7 @@ typedef char ExAttackType2PositionAt20[
 typedef char ExAttackType2ExtraAt34[
     (offsetof(ExAttackType2RecordView, extra34) == 0x34) ? 1 : -1];
 
-extern AsciiGameManagerView g_GameManager;
+extern GameManager g_GameManager;
 
 int __fastcall ExAttackUpdateCallbackType2(ExAttackRecord *base)
 {

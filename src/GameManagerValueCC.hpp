@@ -18,5 +18,5 @@ struct GameManagerValueCCView
 typedef char GameManagerValueCCNativeOffsets[
     (sizeof(GameManagerValueCCView) == 0x20 &&
      offsetof(GameManagerValueCCView, value1C) == 0x1C &&
-     offsetof(AsciiGameManagerView, rankElapsedFrames) == 0xB0 &&
-     offsetof(AsciiGameManagerView, exGaugeBonus) == 0xCC) ? 1 : -1];
+     offsetof(GameManager, rankElapsedFrames) == 0xB0 &&
+     offsetof(GameManager, exGaugeBonus) == 0xCC) ? 1 : -1];

@@ -81,7 +81,7 @@ extern void __cdecl DrawTitleHelpText(
     i32 width,
     const char *text);
 
-struct TitleScreenView
+struct TitleScreen
 {
     i32 keyboardSelection;
     u8 unknown004[0x20];
@@ -126,16 +126,16 @@ struct TitleScreenView
 };
 
 typedef char KeyConfigSideAtC920[
-    (offsetof(TitleScreenView, keyConfigSide) == 0xC920) ? 1 : -1];
+    (offsetof(TitleScreen, keyConfigSide) == 0xC920) ? 1 : -1];
 typedef char KeyConfigVmsAt11B98[
-    (offsetof(TitleScreenView, vms) == 0x11B98) ? 1 : -1];
+    (offsetof(TitleScreen, vms) == 0x11B98) ? 1 : -1];
 typedef char KeyConfigHelpAt11BA0[
-    (offsetof(TitleScreenView, helpTextVms) == 0x11BA0) ? 1 : -1];
+    (offsetof(TitleScreen, helpTextVms) == 0x11BA0) ? 1 : -1];
 typedef char KeyConfigMappingAt1B250[
-    (offsetof(TitleScreenView, keyMapping) == 0x1B250) ? 1 : -1];
+    (offsetof(TitleScreen, keyMapping) == 0x1B250) ? 1 : -1];
 
 
-short *TitleScreenView::SwapDuplicateCharacterIndex(
+short *TitleScreen::SwapDuplicateCharacterIndex(
     short *slots, short incoming, short replacement, int unusedMode)
 {
     if (slots[0] == incoming)
@@ -171,7 +171,7 @@ short *TitleScreenView::SwapDuplicateCharacterIndex(
 // Native help-text VMs, controller state bytes, help strings, and
 // the two serialized input-mapping rows are real C++ arrays.
 
-i32 TitleScreenView::OnUpdateKeyConfig()
+i32 TitleScreen::OnUpdateKeyConfig()
 {
     AnmVmView *vmPair;
     i32 i;

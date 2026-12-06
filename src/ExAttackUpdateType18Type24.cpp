@@ -38,7 +38,7 @@ struct ExAttackType1824RecordView
     int side;
     int active0C;
     ZunTimer timer10;
-    PlayerAnmVmView *dynamicData;
+    PlayerAnmVm *dynamicData;
     Float3 position20;
     int vmCount;
     int unknown30;
@@ -52,26 +52,26 @@ struct ExAttackType1824RecordView
 // The original +0xBC ANM resource and +0x36C collision query are members
 // of the same native Player allocation as the other ExAttack receivers.
 typedef char ExAttackType1824NativePlayerFields[
-    (offsetof(PlayerLifecycleView, collisionQuery) == 0x36C &&
-     offsetof(PlayerLifecycleView, header) +
-         offsetof(PlayerHeaderStateView, anmFile) == 0xBC) ? 1 : -1];
+    (offsetof(Player, collisionQuery) == 0x36C &&
+     offsetof(Player, header) +
+         offsetof(PlayerHeaderState, anmFile) == 0xBC) ? 1 : -1];
 // The older 101-byte angle helper's receiver/operand projections share
 // the same X/Y coordinates as the genuine Player and 12-byte Float3.
 typedef char ExAttackType1824NativeAngleStorage[
-    (offsetof(PlayerLifecycleView, position) ==
+    (offsetof(Player, position) ==
          offsetof(PlayerAngleView, position) &&
-     sizeof(PlayerAngleFloat3View) == sizeof(PlayerPositionView) &&
-     offsetof(PlayerAngleFloat3View, x) == offsetof(PlayerPositionView, x) &&
-     offsetof(PlayerAngleFloat3View, y) == offsetof(PlayerPositionView, y)) ? 1 : -1];
+     sizeof(PlayerAngleFloat3View) == sizeof(PlayerPosition) &&
+     offsetof(PlayerAngleFloat3View, x) == offsetof(PlayerPosition, x) &&
+     offsetof(PlayerAngleFloat3View, y) == offsetof(PlayerPosition, y)) ? 1 : -1];
 
-// Both native attack variants own four contiguous 0x2A4-byte PlayerAnmVmView
+// Both native attack variants own four contiguous 0x2A4-byte PlayerAnmVm
 // records through dynamicData, not an independent byte/void allocation.
 typedef char ExAttackType1824NativeVmLayout[
-    (sizeof(PlayerAnmVmView) == 0x2A4 &&
-     sizeof(AnmVm) == sizeof(PlayerAnmVmView) &&
+    (sizeof(PlayerAnmVm) == 0x2A4 &&
+     sizeof(AnmVm) == sizeof(PlayerAnmVm) &&
      offsetof(AnmVm, pos2) == 0x288) ? 1 : -1];
 
-extern AsciiGameManagerView g_GameManager;
+extern GameManager g_GameManager;
 float __stdcall AddNormalizeAngle(float angle, float delta);
 
 // Both ExAttack sides are the existing native GameManager 0x38-byte
@@ -81,7 +81,7 @@ float __stdcall AddNormalizeAngle(float angle, float delta);
 
 
 // The extra record owns the sixteen trail positions/angles; the
-// dynamically allocated VMs are real PlayerAnmVmView elements.
+// dynamically allocated VMs are real PlayerAnmVm elements.
 
 int __fastcall ExAttackUpdateCallbackType18_24(ExAttackRecord *base)
 {
@@ -179,8 +179,8 @@ int __fastcall ExAttackUpdateCallbackType18_24(ExAttackRecord *base)
 
         if (g_GameManager.sides[record->opponentSide]
                 .playerLifecycle->CheckBulletCollision(
-                    reinterpret_cast<PlayerPositionView *>(&record->position20),
-                    reinterpret_cast<PlayerPositionView *>(&collisionSize),
+                    reinterpret_cast<PlayerPosition *>(&record->position20),
+                    reinterpret_cast<PlayerPosition *>(&collisionSize),
                     0) == 2)
         {
             extra->state00 = 2;
@@ -218,7 +218,7 @@ int __fastcall ExAttackUpdateCallbackType18_24(ExAttackRecord *base)
         collisionPoint += record->position20;
         g_GameManager.sides[record->opponentSide]
             .playerLifecycle->collisionQuery.AppendCircleRecord(
-                reinterpret_cast<PlayerPositionView *>(&collisionPoint),
+                reinterpret_cast<PlayerPosition *>(&collisionPoint),
                 12.0f,
                 0);
 

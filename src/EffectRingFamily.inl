@@ -9,7 +9,7 @@
 #include <math.h>
 
 extern void __fastcall RotatePlayerCollisionVector(
-    PlayerPositionView *outVector, PlayerPositionView *point, float angle);
+    PlayerPosition *outVector, PlayerPosition *point, float angle);
 
 int __fastcall EffectInitializeCallbackRing(Effect *effect)
 {
@@ -90,17 +90,17 @@ int __fastcall EffectDrawCallbackRing(Effect *effect)
             halfWidth += state->radius;
             for (i = state->segments + 1; i > 0; --i)
             {
-                PlayerPositionView point;
+                PlayerPosition point;
                 EffectPolarScaleView &polar = *reinterpret_cast<EffectPolarScaleView *>(&point);
                 polar.SetFromAngleAxes(angle, halfWidth, outerY);
-                RotatePlayerCollisionVector(reinterpret_cast<PlayerPositionView *>(&vertex->pos), reinterpret_cast<PlayerPositionView *>(&polar), state->rotation);
+                RotatePlayerCollisionVector(reinterpret_cast<PlayerPosition *>(&vertex->pos), reinterpret_cast<PlayerPosition *>(&polar), state->rotation);
                 vertex->pos += state->origin;
                 vertex->pos.x = g_GameManager.TransformPopupX(vertex->pos.x);
                 vertex->pos.y = g_GameManager.TransformPopupY(vertex->pos.y);
                 vertex->pos.z = 0.0f;
                 ++vertex;
                 polar.SetFromAngleAxes(angle, innerRadius, innerY);
-                RotatePlayerCollisionVector(reinterpret_cast<PlayerPositionView *>(&vertex->pos), reinterpret_cast<PlayerPositionView *>(&polar), state->rotation);
+                RotatePlayerCollisionVector(reinterpret_cast<PlayerPosition *>(&vertex->pos), reinterpret_cast<PlayerPosition *>(&polar), state->rotation);
                 vertex->pos += state->origin;
                 vertex->pos.x = g_GameManager.TransformPopupX(vertex->pos.x);
                 vertex->pos.y = g_GameManager.TransformPopupY(vertex->pos.y);

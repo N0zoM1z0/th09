@@ -27,7 +27,7 @@ typedef char MusicRoomAnmVmFlagsAt1F8[(offsetof(AnmVm, flagsWord) == 0x1F8) ? 1 
 typedef char MusicRoomAnmVmInterruptAt1FE[(offsetof(AnmVm, pendingInterrupt) == 0x1FE) ? 1 : -1];
 typedef char MusicRoomAnmVmPosAt208[(offsetof(AnmVm, pos) == 0x208) ? 1 : -1];
 
-// Music-room track records are fields of the full TitleScreenView.
+// Music-room track records are fields of the full TitleScreen.
 // Their 0x292-byte POD shape is checked in TitleScreenReplayView.hpp.
 
 
@@ -45,22 +45,22 @@ const char *g_TitleBgmNotUnlockedWarning[8] = {
 };
 
 
-typedef char MusicRoomTracksAtC934[(offsetof(TitleScreenView, musicTracks) == 0xC934) ? 1 : -1];
-typedef char MusicRoomSelectedAt11B74[(offsetof(TitleScreenView, musicSelectedSongIndex) == 0x11B74) ? 1 : -1];
-typedef char MusicRoomCountAt11B78[(offsetof(TitleScreenView, musicTrackCount) == 0x11B78) ? 1 : -1];
-typedef char MusicRoomListingAt11B7C[(offsetof(TitleScreenView, musicListingOffset) == 0x11B7C) ? 1 : -1];
-typedef char MusicRoomPausedAt11B80[(offsetof(TitleScreenView, musicPaused) == 0x11B80) ? 1 : -1];
-typedef char MusicRoomAnmAt11B90[(offsetof(TitleScreenView, titleAnm) == 0x11B90) ? 1 : -1];
-typedef char MusicRoomVmsAt11B98[(offsetof(TitleScreenView, vms) == 0x11B98) ? 1 : -1];
-typedef char MusicRoomEmbeddedAt11BA0[(offsetof(TitleScreenView, embeddedVms) == 0x11BA0) ? 1 : -1];
-typedef char MusicRoomVmCountAt1B224[(offsetof(TitleScreenView, vmCount) == 0x1B224) ? 1 : -1];
-typedef char MusicRoomTimerAt1B230[(offsetof(TitleScreenView, stateTimer2) == 0x1B230) ? 1 : -1];
+typedef char MusicRoomTracksAtC934[(offsetof(TitleScreen, musicTracks) == 0xC934) ? 1 : -1];
+typedef char MusicRoomSelectedAt11B74[(offsetof(TitleScreen, musicSelectedSongIndex) == 0x11B74) ? 1 : -1];
+typedef char MusicRoomCountAt11B78[(offsetof(TitleScreen, musicTrackCount) == 0x11B78) ? 1 : -1];
+typedef char MusicRoomListingAt11B7C[(offsetof(TitleScreen, musicListingOffset) == 0x11B7C) ? 1 : -1];
+typedef char MusicRoomPausedAt11B80[(offsetof(TitleScreen, musicPaused) == 0x11B80) ? 1 : -1];
+typedef char MusicRoomAnmAt11B90[(offsetof(TitleScreen, titleAnm) == 0x11B90) ? 1 : -1];
+typedef char MusicRoomVmsAt11B98[(offsetof(TitleScreen, vms) == 0x11B98) ? 1 : -1];
+typedef char MusicRoomEmbeddedAt11BA0[(offsetof(TitleScreen, embeddedVms) == 0x11BA0) ? 1 : -1];
+typedef char MusicRoomVmCountAt1B224[(offsetof(TitleScreen, vmCount) == 0x1B224) ? 1 : -1];
+typedef char MusicRoomTimerAt1B230[(offsetof(TitleScreen, stateTimer2) == 0x1B230) ? 1 : -1];
 
 // Each music descriptor is a real 0x292-byte Title member;
 // the wire script's signed index is widened to the native DWORD first.
 // Unlock flags are the 32-byte original global table.
 
-int TitleScreenView::OnUpdateMusicRoom()
+int TitleScreen::OnUpdateMusicRoom()
 {
     i32 i;
 
@@ -407,7 +407,7 @@ common_tail:
 
 // The selected-song VM is a real native AnmVm in the Title's array.
 
-int TitleScreenView::DrawMusicRoom()
+int TitleScreen::DrawMusicRoom()
 {
     if (currentScreenState == 1)
     {

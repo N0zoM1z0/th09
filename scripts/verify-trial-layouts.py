@@ -330,7 +330,7 @@ def verify_ecl_tables(target, image, units, resolve):
     code_symbols = {unit['target_address']: unit['symbol'] for unit in units.values()}
     tables = (
         ('ECL interpolation', coff.ECL_INTERPOLATION_TABLE, 0x004A0AF4, 8),
-        ('ECL extra instruction', '?g_EnemyEclExInstructions@@3PAP6IXPAUEnemyView@@PAUEnemyEclExInstructionView@@@ZA',
+        ('ECL extra instruction', '?g_EnemyEclExInstructions@@3PAP6IXPAUEnemy@@PAUEnemyEclExInstructionView@@@ZA',
          0x004A0B14, 12),
     )
     total = 0

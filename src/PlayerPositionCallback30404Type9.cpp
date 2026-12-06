@@ -16,7 +16,7 @@ struct PlayerPositionCallbackType9View
     unsigned char unknown00000[0x368];
     PlayerType9RangeSourceView *rangeSource368;
     unsigned char unknown0036C[0x1B88 - 0x36C];
-    PlayerPositionView position;
+    PlayerPosition position;
 };
 
 typedef char PlayerType9RangeSourceAt368[
@@ -24,19 +24,19 @@ typedef char PlayerType9RangeSourceAt368[
 typedef char PlayerType9PositionAt1B88[
     (offsetof(PlayerPositionCallbackType9View, position) == 0x1B88) ? 1 : -1];
 // The polar helper writes only the first two coordinates of the real
-// twelve-byte PlayerPositionView. They share Float2's x/y word layout.
+// twelve-byte PlayerPosition. They share Float2's x/y word layout.
 typedef char PlayerType9NativePolarCoordinates[
-    (sizeof(PlayerPositionView) == sizeof(Float3) &&
-     offsetof(PlayerPositionView, x) == offsetof(Float3, x) &&
-     offsetof(PlayerPositionView, y) == offsetof(Float3, y)) ? 1 : -1];
+    (sizeof(PlayerPosition) == sizeof(Float3) &&
+     offsetof(PlayerPosition, x) == offsetof(Float3, x) &&
+     offsetof(PlayerPosition, y) == offsetof(Float3, y)) ? 1 : -1];
 
 float AddNormalizeAngle(float angle, float delta);
 
 int __fastcall PlayerPositionCallback30404Type9(
     PlayerPositionCallbackType9View *player,
-    const PlayerPositionView *other)
+    const PlayerPosition *other)
 {
-    PlayerPositionView delta = player->position - *other;
+    PlayerPosition delta = player->position - *other;
     float distanceSquared =
         delta.x * delta.x + delta.y * delta.y;
 

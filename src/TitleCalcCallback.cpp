@@ -10,17 +10,17 @@
 // The original 0x1B388-byte Title owner is now shared by its calc/draw
 // callbacks and all TitleScreen state-machine methods.
 typedef char TitleCalcFullOwnerFields[
-    (sizeof(TitleScreenView) == 0x1B388 &&
-     offsetof(TitleScreenView, vms) == 0x11B98 &&
-     offsetof(TitleScreenView, currentHelpTextVm) == 0x11B9C &&
-     offsetof(TitleScreenView, vmCount) == 0x1B224 &&
-     offsetof(TitleScreenView, currentScreen) == 0x1B228 &&
-     offsetof(TitleScreenView, chainState) == 0x1B238) ? 1 : -1];
+    (sizeof(TitleScreen) == 0x1B388 &&
+     offsetof(TitleScreen, vms) == 0x11B98 &&
+     offsetof(TitleScreen, currentHelpTextVm) == 0x11B9C &&
+     offsetof(TitleScreen, vmCount) == 0x1B224 &&
+     offsetof(TitleScreen, currentScreen) == 0x1B228 &&
+     offsetof(TitleScreen, chainState) == 0x1B238) ? 1 : -1];
 
 
 int __fastcall TitleCalcCallback(void *object)
 {
-    TitleScreenView *title = static_cast<TitleScreenView *>(object);
+    TitleScreen *title = static_cast<TitleScreen *>(object);
     int result = 1;
     if (title->chainState != 0)
         return title->chainState == 2 ? 4 : 1;

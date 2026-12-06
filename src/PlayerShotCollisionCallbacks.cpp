@@ -1,7 +1,7 @@
 #include "PlayerLifecycleView.hpp"
 
 // Preserve the original callback ABI tags; the player is the full native
-// PlayerLifecycleView and the position argument remains opaque here.
+// Player and the position argument remains opaque here.
 struct PlayerShotCallbackPlayerView;
 struct PlayerShotCallbackPositionView;
 int __fastcall PlayerShotCollisionCallbackType1(
@@ -9,8 +9,8 @@ int __fastcall PlayerShotCollisionCallbackType1(
     void *,
     PlayerShotCallbackPositionView *)
 {
-    PlayerLifecycleView *nativePlayer =
-        reinterpret_cast<PlayerLifecycleView *>(player);
+    Player *nativePlayer =
+        reinterpret_cast<Player *>(player);
     ++nativePlayer->shotCollisionCount;
     return 0;
 }

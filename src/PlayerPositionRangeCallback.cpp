@@ -13,7 +13,7 @@ struct PlayerPositionRangeCallbackView
     unsigned char unknown00000[0x368];
     PlayerRangeSourceView *rangeSource368;
     unsigned char unknown0036C[0x1B88 - 0x36C];
-    PlayerPositionView position;
+    PlayerPosition position;
 };
 
 typedef char PlayerPositionRangeSourceAt368[
@@ -23,9 +23,9 @@ typedef char PlayerPositionRangePositionAt1B88[
 
 int __fastcall PlayerPositionCallbackWithinRange(
     PlayerPositionRangeCallbackView *player,
-    const PlayerPositionView *other)
+    const PlayerPosition *other)
 {
-    PlayerPositionView delta = player->position - *other;
+    PlayerPosition delta = player->position - *other;
     float radius = player->rangeSource368->radius;
     return delta.x * delta.x + delta.y * delta.y < radius * radius;
 }

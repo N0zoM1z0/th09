@@ -3,12 +3,12 @@
 #include "PlayerCollisionRegionCreate.hpp"
 #include "PlayerLifecycleView.hpp"
 
-void PlayerAnmVmView::SetBlendModeAdditive()
+void PlayerAnmVm::SetBlendModeAdditive()
 {
     flagsWord = (flagsWord & ~0x20u) | 0x10u;
 }
 
-void PlayerAnmVmView::SetBlendModeNormal()
+void PlayerAnmVm::SetBlendModeNormal()
 {
     flagsWord &= ~0x30u;
 }

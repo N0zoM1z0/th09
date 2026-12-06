@@ -4,7 +4,7 @@
 #include "ZunTimer.hpp"
 #include "EclInterpolationCallbacks.hpp"
 
-struct EnemyEclManagerView;
+struct EclManager;
 
 // TH09 v1.50a ECL wire protocol recovered from EclManager::RunEcl at
 // 0x004086C0.  Identifiers are maintained role names, not claimed original
@@ -243,7 +243,7 @@ typedef char Th09EclWireHalfWordsAreTwoPerWord[
 // Fixed portion of every variable-length ECL instruction. VC7.1's zero-length
 // trailing array names the operands without increasing the 0x0C-byte prefix.
 // nextOffset advances to the next instruction, not sizeof(this prefix).
-struct Th09EclRawInstructionHeaderView
+struct EclInstruction
 {
     int time;
     short opcode;
@@ -255,17 +255,17 @@ struct Th09EclRawInstructionHeaderView
 };
 
 typedef char Th09EclRawInstructionHeaderSizeIs0C[
-    (sizeof(Th09EclRawInstructionHeaderView) == 0x0C) ? 1 : -1];
+    (sizeof(EclInstruction) == 0x0C) ? 1 : -1];
 typedef char Th09EclWireArgumentsAt0C[
-    (offsetof(Th09EclRawInstructionHeaderView, arguments) == 0x0C) ? 1 : -1];
+    (offsetof(EclInstruction, arguments) == 0x0C) ? 1 : -1];
 typedef char Th09EclOpcodeAt04[
-    (offsetof(Th09EclRawInstructionHeaderView, opcode) == 0x04) ? 1 : -1];
+    (offsetof(EclInstruction, opcode) == 0x04) ? 1 : -1];
 typedef char Th09EclNextOffsetAt06[
-    (offsetof(Th09EclRawInstructionHeaderView, nextOffset) == 0x06) ? 1 : -1];
+    (offsetof(EclInstruction, nextOffset) == 0x06) ? 1 : -1];
 typedef char Th09EclDifficultyMaskAt09[
-    (offsetof(Th09EclRawInstructionHeaderView, difficultyMask) == 0x09) ? 1 : -1];
+    (offsetof(EclInstruction, difficultyMask) == 0x09) ? 1 : -1];
 typedef char Th09EclParameterMaskAt0A[
-    (offsetof(Th09EclRawInstructionHeaderView, parameterMask) == 0x0A) ? 1 : -1];
+    (offsetof(EclInstruction, parameterMask) == 0x0A) ? 1 : -1];
 
 // Reuse the separately canonical exact ZunTimer member ABI and genuine C++
 // decorated symbol identities. This alias preserves the source-facing ECL
@@ -285,9 +285,9 @@ typedef char Th09EclTimerSubFrameAt04[
 typedef char Th09EclTimerCurrentAt08[
     (offsetof(Th09EclTimerStorageView, current) == 0x08) ? 1 : -1];
 
-struct Th09EclInterpolationSlotView
+struct EclInterpolationSlot
 {
-    Th09EclInterpolationSlotView();
+    EclInterpolationSlot();
     Th09EclInterpolationCallback callback;
     Th09EclTimerStorageView timer;
     int duration;
@@ -297,23 +297,23 @@ struct Th09EclInterpolationSlotView
     float affectedVariable;
 };
 typedef char Th09EclInterpolationSlotSizeIs30[
-    (sizeof(Th09EclInterpolationSlotView) == 0x30) ? 1 : -1];
+    (sizeof(EclInterpolationSlot) == 0x30) ? 1 : -1];
 typedef char Th09EclInterpolationCallbackIndexAt14[
-    (offsetof(Th09EclInterpolationSlotView, callbackIndex) == 0x14) ? 1 : -1];
+    (offsetof(EclInterpolationSlot, callbackIndex) == 0x14) ? 1 : -1];
 typedef char Th09EclInterpolationParametersAt1C[
-    (offsetof(Th09EclInterpolationSlotView, parameters) == 0x1C) ? 1 : -1];
+    (offsetof(EclInterpolationSlot, parameters) == 0x1C) ? 1 : -1];
 typedef char Th09EclInterpolationEasingAt18[
-    (offsetof(Th09EclInterpolationSlotView, easing) == 0x18) ? 1 : -1];
+    (offsetof(EclInterpolationSlot, easing) == 0x18) ? 1 : -1];
 typedef char Th09EclInterpolationVariableAt2C[
-    (offsetof(Th09EclInterpolationSlotView, affectedVariable) == 0x2C) ? 1 : -1];
+    (offsetof(EclInterpolationSlot, affectedVariable) == 0x2C) ? 1 : -1];
 
 // RunEcl copies this complete 0x22C context into a 16-entry main call stack.
 // The callback and interpolation role names describe target-observed use.
-struct Th09EclContextView
+struct EclContext
 {
-    Th09EclContextView();
-    EnemyEclManagerView *selectedManager;
-    Th09EclRawInstructionHeaderView *currentInstruction;
+    EclContext();
+    EclManager *selectedManager;
+    EclInstruction *currentInstruction;
     Th09EclTimerStorageView time;
     void *perFrameCallback;
     void *perFrameInstruction;
@@ -324,31 +324,31 @@ struct Th09EclContextView
     int intVariables74[4];
     float floatVariables84[4];
     Th09EclTimerStorageView secondaryTime;
-    Th09EclInterpolationSlotView interpolationSlots[8];
+    EclInterpolationSlot interpolationSlots[8];
     unsigned char unknown220[0x04];
     int contextOrdinal;
     short subroutineId;
     unsigned char unknown22A[0x02];
 };
 typedef char Th09EclContextSizeIs22C[
-    (sizeof(Th09EclContextView) == 0x22C) ? 1 : -1];
+    (sizeof(EclContext) == 0x22C) ? 1 : -1];
 typedef char Th09EclContextCurrentInstructionAt004[
-    (offsetof(Th09EclContextView, currentInstruction) == 0x04) ? 1 : -1];
+    (offsetof(EclContext, currentInstruction) == 0x04) ? 1 : -1];
 typedef char Th09EclContextNativeVariableFields[
-    (offsetof(Th09EclContextView, intVariables1C) == 0x1C &&
-     offsetof(Th09EclContextView, floatVariables3C) == 0x3C &&
-     offsetof(Th09EclContextView, intVariables5C) == 0x5C &&
-     offsetof(Th09EclContextView, floatVariables6C) == 0x6C &&
-     offsetof(Th09EclContextView, intVariables74) == 0x74 &&
-     offsetof(Th09EclContextView, floatVariables84) == 0x84) ? 1 : -1];
+    (offsetof(EclContext, intVariables1C) == 0x1C &&
+     offsetof(EclContext, floatVariables3C) == 0x3C &&
+     offsetof(EclContext, intVariables5C) == 0x5C &&
+     offsetof(EclContext, floatVariables6C) == 0x6C &&
+     offsetof(EclContext, intVariables74) == 0x74 &&
+     offsetof(EclContext, floatVariables84) == 0x84) ? 1 : -1];
 typedef char Th09EclContextSecondaryTimeAt094[
-    (offsetof(Th09EclContextView, secondaryTime) == 0x94) ? 1 : -1];
+    (offsetof(EclContext, secondaryTime) == 0x94) ? 1 : -1];
 typedef char Th09EclContextInterpolationsAt0A0[
-    (offsetof(Th09EclContextView, interpolationSlots) == 0xA0) ? 1 : -1];
+    (offsetof(EclContext, interpolationSlots) == 0xA0) ? 1 : -1];
 typedef char Th09EclContextOrdinalAt224[
-    (offsetof(Th09EclContextView, contextOrdinal) == 0x224) ? 1 : -1];
+    (offsetof(EclContext, contextOrdinal) == 0x224) ? 1 : -1];
 typedef char Th09EclContextSubroutineAt228[
-    (offsetof(Th09EclContextView, subroutineId) == 0x228) ? 1 : -1];
+    (offsetof(EclContext, subroutineId) == 0x228) ? 1 : -1];
 
 enum Th09EclEnemyRuntimeOffset
 {
@@ -368,8 +368,8 @@ enum Th09EclEnemyRuntimeOffset
 
 typedef char Th09EclMainStackEndsAtActiveContext[
     (TH09_ECL_ENEMY_MAIN_CALL_STACK +
-         sizeof(Th09EclContextView) * TH09_ECL_MAIN_CALL_STACK_CAPACITY ==
+         sizeof(EclContext) * TH09_ECL_MAIN_CALL_STACK_CAPACITY ==
      TH09_ECL_ENEMY_ACTIVE_CONTEXT) ? 1 : -1];
 
 typedef char Th09EclSelectedManagerAt000[
-    offsetof(Th09EclContextView, selectedManager) == 0 ? 1 : -1];
+    offsetof(EclContext, selectedManager) == 0 ? 1 : -1];

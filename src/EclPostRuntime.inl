@@ -22,7 +22,7 @@
 struct EnemyEclPlayerView;
 typedef void (__fastcall *EnemySpecialInteractionCallback)(
     EnemyEclPlayerView *player,
-    EnemyView *enemy);
+    Enemy *enemy);
 
 #include "PlayerPositionCallbackView.hpp"
 
@@ -43,7 +43,7 @@ typedef char EnemyEclPlayerCallbackAt30408[
 // Enemy OnUpdate and the two exact post-ECL callbacks walk the same
 // native 0x5430-byte Enemy allocation. Keep one field layout; Float3
 // arithmetic below bridges the established POD coordinate fields.
-typedef EnemyView EnemyPostEclRuntimeView;
+typedef Enemy EnemyPostEclRuntimeView;
 
 typedef char EnemyPostEclPrimaryVmAt0008[
     (offsetof(EnemyPostEclRuntimeView, primaryAnmVm) == 0x0008)
@@ -90,7 +90,7 @@ enum EnemyPostEclFlag
     ENEMY_INTERACTION_TRIGGERED = 0x00001000
 };
 
-static __forceinline EnemyPostEclRuntimeView *PostEclView(EnemyView *enemy)
+static __forceinline EnemyPostEclRuntimeView *PostEclView(Enemy *enemy)
 {
     return enemy;
 }
@@ -128,7 +128,7 @@ enum EnemyHorizontalFacing
     ENEMY_FACING_RIGHT = 2,
 };
 
-static void EnemyPostEclUpdateMovement(EnemyView *thisEnemy)
+static void EnemyPostEclUpdateMovement(Enemy *thisEnemy)
 {
     EnemyPostEclRuntimeView *enemy = PostEclView(thisEnemy);
 
@@ -261,7 +261,7 @@ static void EnemyPostEclUpdateMovement(EnemyView *thisEnemy)
             if (player->interactionState364 != 0 &&
                 reinterpret_cast<PlayerPositionCallbackView *>(player)
                     ->InvokePositionCallback(
-                        reinterpret_cast<PlayerPositionView *>(&enemy->position)))
+                        reinterpret_cast<PlayerPosition *>(&enemy->position)))
             {
                 enemy->secondaryFlags |= ENEMY_INTERACTION_TRIGGERED;
                 enemy->manager->enemyAnm->SetAndExecuteScriptIdx(
@@ -282,7 +282,7 @@ static void EnemyPostEclUpdateMovement(EnemyView *thisEnemy)
     }
 }
 
-static void EnemyPostEclUpdateShotAndAnm(EnemyView *thisEnemy)
+static void EnemyPostEclUpdateShotAndAnm(Enemy *thisEnemy)
 {
     EnemyPostEclRuntimeView *enemy = PostEclView(thisEnemy);
     int direction;
@@ -300,7 +300,7 @@ static void EnemyPostEclUpdateShotAndAnm(EnemyView *thisEnemy)
         {
             Th09EclRunBullet::DispatchShotInstruction(
                 thisEnemy,
-                reinterpret_cast<Th09EclRawInstructionHeaderView *>(
+                reinterpret_cast<EclInstruction *>(
                     enemy->pendingShotInstruction));
             enemy->shootIntervalTimer = 0;
         }
@@ -379,8 +379,8 @@ struct ShotInstructionArgs
 };
 
 static void DispatchShotInstruction(
-    EnemyView *enemy,
-    Th09EclRawInstructionHeaderView *instruction)
+    Enemy *enemy,
+    EclInstruction *instruction)
 {
     EnemyBulletView *view = View(enemy);
     // The shot packet occupies the original variable-length ECL tail.

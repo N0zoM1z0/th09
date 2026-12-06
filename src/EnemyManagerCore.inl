@@ -36,9 +36,9 @@ Float3 Float3::operator/(float scalar) const
     return Float3(this->x * inverse, this->y * inverse, this->z * inverse);
 }
 
-void PlayerCollisionQueryStateView::AppendBoxRecord(
-    const PlayerPositionView *position,
-    const PlayerPositionView *size,
+void PlayerCollisionQueryState::AppendBoxRecord(
+    const PlayerPosition *position,
+    const PlayerPosition *size,
     int unknown)
 {
     if (count >= PlayerCollisionQueryCapacity::RecordCount)
@@ -48,32 +48,32 @@ void PlayerCollisionQueryStateView::AppendBoxRecord(
     // 0x30-byte records through native modulo-32 byte arithmetic. A negative
     // native count must not become a C++ out-of-bounds array subscript.
 
-    (*reinterpret_cast<PlayerCollisionQueryRecordView *>(
+    (*reinterpret_cast<PlayerCollisionQueryRecord *>(
         reinterpret_cast<unsigned int>(&records[0]) +
         static_cast<unsigned int>(count) * sizeof(records[0]))).position00 = *position;
-    (*reinterpret_cast<PlayerCollisionQueryRecordView *>(
+    (*reinterpret_cast<PlayerCollisionQueryRecord *>(
         reinterpret_cast<unsigned int>(&records[0]) +
         static_cast<unsigned int>(count) * sizeof(records[0]))).halfSize = *size;
-    (*reinterpret_cast<PlayerCollisionQueryRecordView *>(
+    (*reinterpret_cast<PlayerCollisionQueryRecord *>(
         reinterpret_cast<unsigned int>(&records[0]) +
         static_cast<unsigned int>(count) * sizeof(records[0]))).halfSize.x *= 0.5f;
-    (*reinterpret_cast<PlayerCollisionQueryRecordView *>(
+    (*reinterpret_cast<PlayerCollisionQueryRecord *>(
         reinterpret_cast<unsigned int>(&records[0]) +
         static_cast<unsigned int>(count) * sizeof(records[0]))).halfSize.y *= 0.5f;
-    (*reinterpret_cast<PlayerCollisionQueryRecordView *>(
+    (*reinterpret_cast<PlayerCollisionQueryRecord *>(
         reinterpret_cast<unsigned int>(&records[0]) +
         static_cast<unsigned int>(count) * sizeof(records[0]))).radius = 0.0f;
-    (*reinterpret_cast<PlayerCollisionQueryRecordView *>(
+    (*reinterpret_cast<PlayerCollisionQueryRecord *>(
         reinterpret_cast<unsigned int>(&records[0]) +
         static_cast<unsigned int>(count) * sizeof(records[0]))).angle = 0.0f;
-    (*reinterpret_cast<PlayerCollisionQueryRecordView *>(
+    (*reinterpret_cast<PlayerCollisionQueryRecord *>(
         reinterpret_cast<unsigned int>(&records[0]) +
         static_cast<unsigned int>(count) * sizeof(records[0]))).unknown2C = unknown;
     // The final INC DWORD wraps before the next append's signed bound test.
     count = static_cast<int>(static_cast<unsigned int>(count) + 1u);
 }
 
-void EnemyView::AppendPlayerCollisionBox(
+void Enemy::AppendPlayerCollisionBox(
     const Float3 *position,
     const Float3 *size)
 {
@@ -81,8 +81,8 @@ void EnemyView::AppendPlayerCollisionBox(
     scaledSize = *size / 1.5f;
 
     manager->sideState->playerLifecycle->collisionQuery.AppendBoxRecord(
-            reinterpret_cast<const PlayerPositionView *>(position),
-            reinterpret_cast<const PlayerPositionView *>(&scaledSize),
+            reinterpret_cast<const PlayerPosition *>(position),
+            reinterpret_cast<const PlayerPosition *>(&scaledSize),
             0);
 }
 
@@ -137,13 +137,13 @@ struct EnemyCoreView;
 // addresses the same 0x38-byte GameManager side as ECL/Etama. Its +0x08
 // Etama and +0x20 character value are not a separate Enemy side copy.
 typedef char EnemyCoreRealGameManagerSpawnSide[
-    (sizeof(AsciiGameManagerSideView) == 0x38 &&
-     sizeof(EnemySideStateView) == 0x38 &&
-     offsetof(AsciiGameManagerSideView, etama) == 0x08 &&
-     offsetof(AsciiGameManagerSideView, characterId) == 0x20 &&
-     offsetof(EnemySideStateView, etama) == 0x08 &&
-     offsetof(EnemySideStateView, characterId) == 0x20 &&
-     offsetof(EnemyManagerView, sideState) == 0x320) ? 1 : -1];
+    (sizeof(GameManagerSide) == 0x38 &&
+     sizeof(GameManagerSide) == 0x38 &&
+     offsetof(GameManagerSide, etama) == 0x08 &&
+     offsetof(GameManagerSide, characterId) == 0x20 &&
+     offsetof(GameManagerSide, etama) == 0x08 &&
+     offsetof(GameManagerSide, characterId) == 0x20 &&
+     offsetof(EnemyManager, sideState) == 0x320) ? 1 : -1];
 
 typedef char EnemyCoreSideStateSizeIs38[
     (sizeof(EnemyCoreSideStateView) == 0x38 &&
@@ -154,8 +154,8 @@ typedef char EnemyCoreSideStateSizeIs38[
 // The reset copy and the native Etama call use the same 0x214-byte payload.
 // Keep the independently reviewed offsets without a second descriptor class.
 typedef char EnemyCoreNativeDescriptorResetAt2E74[
-    (offsetof(EnemyView, bulletDescriptor) == 0x2E74 &&
-     sizeof(((EnemyView *)0)->bulletDescriptor) == 0x214) ? 1 : -1];
+    (offsetof(Enemy, bulletDescriptor) == 0x2E74 &&
+     sizeof(((Enemy *)0)->bulletDescriptor) == 0x214) ? 1 : -1];
 typedef char EnemyCoreBulletDescriptorMatchesEtamaFields[
     (sizeof(BulletSpawnDescriptor) == 0x214 &&
      offsetof(BulletSpawnDescriptor, bulletType) == 0x00 &&
@@ -174,31 +174,31 @@ typedef char EnemyCoreBulletDescriptorMatchesEtamaFields[
 
 
 typedef char EnemyCoreViewSizeIs5430[
-    (sizeof(EnemyView) == 0x5430) ? 1 : -1];
+    (sizeof(Enemy) == 0x5430) ? 1 : -1];
 typedef char EnemyCoreWorldAt2DD4[
-    (offsetof(EnemyView, worldPosition) == 0x2DD4) ? 1 : -1];
+    (offsetof(Enemy, worldPosition) == 0x2DD4) ? 1 : -1];
 typedef char EnemyCoreFlagsAt337C[
-    (offsetof(EnemyView, primaryFlags) == 0x337C) ? 1 : -1];
+    (offsetof(Enemy, primaryFlags) == 0x337C) ? 1 : -1];
 typedef char EnemyCoreTrailAt33E8[
-    (offsetof(EnemyView, trailSamples) == 0x33E8) ? 1 : -1];
+    (offsetof(Enemy, trailSamples) == 0x33E8) ? 1 : -1];
 typedef char EnemyCoreTrailVerticesAt3E68[
-    (offsetof(EnemyView, trailVertices) == 0x3E68) ? 1 : -1];
+    (offsetof(Enemy, trailVertices) == 0x3E68) ? 1 : -1];
 typedef char EnemyCoreTrailHistoryEndsAtVertices[
-    (offsetof(EnemyView, trailSamples) +
-     sizeof(((EnemyView *)0)->trailSamples) ==
-     offsetof(EnemyView, trailVertices)) ? 1 : -1];
+    (offsetof(Enemy, trailSamples) +
+     sizeof(((Enemy *)0)->trailSamples) ==
+     offsetof(Enemy, trailVertices)) ? 1 : -1];
 typedef char EnemyCoreTrailVerticesEndAt53A0[
-    (offsetof(EnemyView, trailVertices) +
-     sizeof(((EnemyView *)0)->trailVertices) ==
-     offsetof(EnemyView, trailFlags)) ? 1 : -1];
+    (offsetof(Enemy, trailVertices) +
+     sizeof(((Enemy *)0)->trailVertices) ==
+     offsetof(Enemy, trailFlags)) ? 1 : -1];
 typedef char EnemyCoreTrailFlagsAt53A0[
-    (offsetof(EnemyView, trailFlags) == 0x53A0) ? 1 : -1];
+    (offsetof(Enemy, trailFlags) == 0x53A0) ? 1 : -1];
 typedef char EnemyCoreAttachedEffectStateAt53B4[
-    (offsetof(EnemyView, attachedEffectState) == 0x53B4) ? 1 : -1];
+    (offsetof(Enemy, attachedEffectState) == 0x53B4) ? 1 : -1];
 typedef char EnemyCorePhaseEndSecondsAt5420[
-    (offsetof(EnemyView, phaseEndSeconds) == 0x5420) ? 1 : -1];
+    (offsetof(Enemy, phaseEndSeconds) == 0x5420) ? 1 : -1];
 typedef char EnemyCoreDamageTimerAt53A8[
-    (offsetof(EnemyView, damageReductionTimer) == 0x53A8) ? 1 : -1];
+    (offsetof(Enemy, damageReductionTimer) == 0x53A8) ? 1 : -1];
 
 
 typedef char EnemyManagerCoreSizeIs2AC450[
@@ -227,17 +227,17 @@ unsigned char g_EnemySubroutineSchedule[256];
 // Reconstruction aliases for the shared physical leaf at 0x0044AB20.
 // Its complete body is xor eax,eax;ret, not an unreconstructed callback stub.
 // The ignored receiver and original source ownership remain unresolved.
-int EnemyCoreRunLifeCallback(EnemyView *enemy)
+int EnemyCoreRunLifeCallback(Enemy *enemy)
 {
     return 0;
 }
 
-int EnemyCoreRunTimerCallback(EnemyView *enemy)
+int EnemyCoreRunTimerCallback(Enemy *enemy)
 {
     return 0;
 }
 // Use the actual Th09EclRunState release API declared by EclRunState.inl.
-static void EnemyCoreUpdateAttachedEffects(EnemyView *enemy);
+static void EnemyCoreUpdateAttachedEffects(Enemy *enemy);
 
 // This exact Enemy effect updater and the Effect ring/fan callbacks touch
 // the same physical per-effect origin, radius and phase. Keep one shared
@@ -250,7 +250,7 @@ typedef char EnemyCoreAttachedEffectNativeOffsets[
      offsetof(EnemyFloat3, x) == offsetof(Float3, x) &&
      offsetof(EnemyFloat3, y) == offsetof(Float3, y) &&
      offsetof(EnemyFloat3, z) == offsetof(Float3, z) &&
-     offsetof(EnemyView, position) == 0x2D74 &&
+     offsetof(Enemy, position) == 0x2D74 &&
      offsetof(EffectRingRuntimeView, radius) == 0x7C &&
      offsetof(EffectRingRuntimeView, angle) == 0x80) ? 1 : -1];
 
@@ -259,12 +259,12 @@ extern long double __stdcall AnmProjectionAbs(float value);
 
 // Attached effects occupy the real 24-element Enemy pool at +0x53B4.
 // The runtime's live index selects the native pointer slot directly.
-static inline Effect *& NativeEnemyAttachedEffectSlot(EnemyView *enemy, int index)
+static inline Effect *& NativeEnemyAttachedEffectSlot(Enemy *enemy, int index)
 {
     return enemy->attachedEffectState.effects[index];
 }
 
-static void EnemyCoreUpdateAttachedEffects(EnemyView *nativeEnemy)
+static void EnemyCoreUpdateAttachedEffects(Enemy *nativeEnemy)
 {
     // The exact effect updater shares the constructed Enemy with RunEcl,
     // EnemyManager::OnUpdate and native Enemy cleanup.
@@ -296,21 +296,21 @@ static void EnemyCoreUpdateAttachedEffects(EnemyView *nativeEnemy)
 // The third hitbox component at +0x2DC4 is still opaque to the shared Enemy
 // layout, but is accessed as a vector component in this original calc path.
 typedef char EnemyCoreCalcNativePoolAndFields[
-    (sizeof(EnemyView) == 0x5430 &&
-     offsetof(EnemyManagerView, enemies) == 0x5758 &&
-     offsetof(EnemyView, primaryAnmVm) == 0x08 &&
-     offsetof(EnemyView, hitboxDimensions) == 0x2DBC &&
-     offsetof(EnemyView, secondaryHitboxDimensions) == 0x2DC8 &&
-     offsetof(EnemyView, worldPosition) == 0x2DD4 &&
-     offsetof(EnemyView, deathEffectVariant0) == 0x3368 &&
-     offsetof(EnemyView, shootIntervalFrames) == 0x30B4 &&
-     offsetof(EnemyView, trailSamples) == 0x33E8) ? 1 : -1];
+    (sizeof(Enemy) == 0x5430 &&
+     offsetof(EnemyManager, enemies) == 0x5758 &&
+     offsetof(Enemy, primaryAnmVm) == 0x08 &&
+     offsetof(Enemy, hitboxDimensions) == 0x2DBC &&
+     offsetof(Enemy, secondaryHitboxDimensions) == 0x2DC8 &&
+     offsetof(Enemy, worldPosition) == 0x2DD4 &&
+     offsetof(Enemy, deathEffectVariant0) == 0x3368 &&
+     offsetof(Enemy, shootIntervalFrames) == 0x30B4 &&
+     offsetof(Enemy, trailSamples) == 0x33E8) ? 1 : -1];
 
-// Script-controlled trail positions belong to the native EnemyView
+// Script-controlled trail positions belong to the native Enemy
 // trailSamples array. Keep original live signed script indices and
 // avoid adding a new bounds gate or a separate scratch allocation.
-static __forceinline EnemyTrailSampleView &NativeEnemyTrailSample(
-    EnemyView *enemy, int index)
+static __forceinline EnemyTrailSample &NativeEnemyTrailSample(
+    Enemy *enemy, int index)
 {
     return enemy->trailSamples[index];
 }
@@ -326,7 +326,7 @@ typedef char EnemyHitFlashNativeVmColors[
 
 // Both append paths address the real four-element EnemyManager draw-head
 // array. Keep the native byte index unguarded and use its typed pointer stride.
-int __fastcall EnemyManagerView::OnUpdate(EnemyManagerView *manager)
+int __fastcall EnemyManager::OnUpdate(EnemyManager *manager)
 {
     int bombHit = 0;
     int damageOccurred;
@@ -373,15 +373,15 @@ int __fastcall EnemyManagerView::OnUpdate(EnemyManagerView *manager)
     manager->specialEnemyCount = 0;
     manager->rewardEnemyCount = 0;
 
-    EnemyView *enemy = manager->enemies;
+    Enemy *enemy = manager->enemies;
     if (manager->sideState->playerLifecycle->focusEffect != NULL)
         manager->sideTimer = 0;
     else
         manager->sideTimer++;
 
-    // The native EnemyView pool has 128 active records and a sentinel.
+    // The native Enemy pool has 128 active records and a sentinel.
     // Keep its original signed loop comparison and native ++enemy pointer
-    // advancement across each complete EnemyView, without a new bound.
+    // advancement across each complete Enemy, without a new bound.
     for (enemyIndex = 0;
          enemyIndex < EnemyNativePoolCapacity::ActiveSlots;
          ++enemyIndex,
@@ -406,7 +406,7 @@ int __fastcall EnemyManagerView::OnUpdate(EnemyManagerView *manager)
             {
                 if (primaryFlags.noSprite04 != 0)
                     continue;
-                EnemyView **drawHead = &manager->drawGroupHeads[enemy->drawGroup];
+                Enemy **drawHead = &manager->drawGroupHeads[enemy->drawGroup];
                 enemy->nextInDrawGroup = *drawHead;
                 *drawHead = enemy;
                 continue;
@@ -459,7 +459,7 @@ int __fastcall EnemyManagerView::OnUpdate(EnemyManagerView *manager)
                     // use the same three-float vector storage.
                     descriptor.position =
                         reinterpret_cast<const Float3 &>(enemy->position);
-                    EnemySideStateView &spawnSide = *manager->sideState;
+                    GameManagerSide &spawnSide = *manager->sideState;
                     descriptor.aimMode = 0;
                     descriptor.bulletType = 1;
                     descriptor.count1 =
@@ -648,7 +648,7 @@ int __fastcall EnemyManagerView::OnUpdate(EnemyManagerView *manager)
                                     // native 0x1C-byte sample stride with i386
                                     // modulo-32 address arithmetic, not a
                                     // bounded C++ subscript.
-                                    &reinterpret_cast<EnemyTrailSampleView *>(
+                                    &reinterpret_cast<EnemyTrailSample *>(
                                         reinterpret_cast<unsigned int>(
                                             &enemy->trailSamples[0]) +
                                         static_cast<unsigned int>(trailIndex) *
@@ -729,7 +729,7 @@ int __fastcall EnemyManagerView::OnUpdate(EnemyManagerView *manager)
                             side->playerLifecycle->tracking.trackedX) -
                         reinterpret_cast<const Float3 &>(
                             side->playerLifecycle->position);
-                    PlayerLifecycleView *player = side->playerLifecycle;
+                    Player *player = side->playerLifecycle;
                     Float3 newTargetDelta =
                         reinterpret_cast<const Float3 &>(enemy->worldPosition) -
                         reinterpret_cast<const Float3 &>(player->position);
@@ -748,7 +748,7 @@ int __fastcall EnemyManagerView::OnUpdate(EnemyManagerView *manager)
                             enemy->worldPosition.x -
                             player->position.x)) < 64.0f)
                     {
-                        EnemyView *homing = player->tracking.homingTarget;
+                        Enemy *homing = player->tracking.homingTarget;
                         if (homing == 0 ||
                             homing->position.y > enemy->worldPosition.y)
                         {
@@ -822,7 +822,7 @@ int __fastcall EnemyManagerView::OnUpdate(EnemyManagerView *manager)
                         1,
                         static_cast<unsigned int>(-1));
                 }
-                PlayerLifecycleView *player = manager->sideState->playerLifecycle;
+                Player *player = manager->sideState->playerLifecycle;
                 if (player->GetUpdateState() == 0)
                 {
                     player->timer303C8 = 90;
@@ -834,7 +834,7 @@ int __fastcall EnemyManagerView::OnUpdate(EnemyManagerView *manager)
             }
 
             case 1:
-                reinterpret_cast<AsciiGameManagerSideView *>(
+                reinterpret_cast<GameManagerSide *>(
                     manager->sideState)->AddScore(enemy->score);
                 enemy->primaryFlagBits.collision02 = 0;
                 enemy->primaryFlagBits.damageable03 = 0;
@@ -843,7 +843,7 @@ int __fastcall EnemyManagerView::OnUpdate(EnemyManagerView *manager)
                 goto release_death_effects;
 
             case 0:
-                reinterpret_cast<AsciiGameManagerSideView *>(
+                reinterpret_cast<GameManagerSide *>(
                     manager->sideState)->AddScore(enemy->score);
                 enemy->primaryFlagBits.active00 = 0;
             release_death_effects:
@@ -879,8 +879,8 @@ int __fastcall EnemyManagerView::OnUpdate(EnemyManagerView *manager)
                 // The death callback resets exactly the native 0x214-byte
                 // bullet descriptor from the manager's spawn template, not
                 // the neighboring pending-shot/timer fields.
-                EnemyView *nativeEnemy = enemy;
-                EnemyManagerView *nativeManager = nativeEnemy->manager;
+                Enemy *nativeEnemy = enemy;
+                EnemyManager *nativeManager = nativeEnemy->manager;
                 nativeEnemy->bulletDescriptor =
                     nativeManager->spawnTemplate.bulletDescriptor;
                 enemy->shootIntervalFrames = 0;
@@ -968,7 +968,7 @@ int __fastcall EnemyManagerView::OnUpdate(EnemyManagerView *manager)
         if (enemy->primaryFlagBits.noSprite04 == 0 &&
             enemy->primaryFlagBits.active00 != 0)
         {
-            EnemyView **drawHead = &manager->drawGroupHeads[enemy->drawGroup];
+            Enemy **drawHead = &manager->drawGroupHeads[enemy->drawGroup];
             enemy->nextInDrawGroup = *drawHead;
             *drawHead = enemy;
         }

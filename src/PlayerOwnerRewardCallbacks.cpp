@@ -8,16 +8,16 @@
 // Its +0x30 spawn counter and +0x34 accumulated reward are shared with
 // exact ApplyReward; there is no separate callback state allocation.
 typedef char PlayerRewardCallbackNativeStateAt34[
-    (sizeof(PlayerOwnerStateView) == 0x44 &&
-     offsetof(PlayerOwnerStateView, playerOwner) == 0x00 &&
-     offsetof(PlayerOwnerStateView, spawnCounter) == 0x30 &&
-     offsetof(PlayerOwnerStateView, value34) == 0x34) ? 1 : -1];
+    (sizeof(PlayerOwnerState) == 0x44 &&
+     offsetof(PlayerOwnerState, playerOwner) == 0x00 &&
+     offsetof(PlayerOwnerState, spawnCounter) == 0x30 &&
+     offsetof(PlayerOwnerState, value34) == 0x34) ? 1 : -1];
 
 
 int __fastcall PlayerOwnerRewardCallbackType1(
-    PlayerOwnerStateView *base, PlayerPositionView *position)
+    PlayerOwnerState *base, PlayerPosition *position)
 {
-    PlayerOwnerStateView *state = base;
+    PlayerOwnerState *state = base;
 
     while (state->value34 >= 3 * (40 - g_GameManager.rankLevel))
     {
@@ -32,9 +32,9 @@ int __fastcall PlayerOwnerRewardCallbackType1(
 }
 
 int __fastcall PlayerOwnerRewardCallbackType2(
-    PlayerOwnerStateView *base, PlayerPositionView *position)
+    PlayerOwnerState *base, PlayerPosition *position)
 {
-    PlayerOwnerStateView *state = base;
+    PlayerOwnerState *state = base;
 
     while (state->value34 >= 2 * (45 - g_GameManager.rankLevel))
     {
@@ -49,9 +49,9 @@ int __fastcall PlayerOwnerRewardCallbackType2(
 }
 
 int __fastcall PlayerOwnerRewardCallbackType3(
-    PlayerOwnerStateView *base, PlayerPositionView *position)
+    PlayerOwnerState *base, PlayerPosition *position)
 {
-    PlayerOwnerStateView *state = base;
+    PlayerOwnerState *state = base;
 
     while (state->value34 >= 70 - 3 * g_GameManager.rankLevel)
     {
@@ -66,9 +66,9 @@ int __fastcall PlayerOwnerRewardCallbackType3(
 }
 
 int __fastcall PlayerOwnerRewardCallbackType4(
-    PlayerOwnerStateView *base, PlayerPositionView *position)
+    PlayerOwnerState *base, PlayerPosition *position)
 {
-    PlayerOwnerStateView *state = base;
+    PlayerOwnerState *state = base;
 
     while (state->value34 >= 5 * (28 - g_GameManager.rankLevel))
     {
@@ -83,9 +83,9 @@ int __fastcall PlayerOwnerRewardCallbackType4(
 }
 
 int __fastcall PlayerOwnerRewardCallbackType5(
-    PlayerOwnerStateView *base, PlayerPositionView *position)
+    PlayerOwnerState *base, PlayerPosition *position)
 {
-    PlayerOwnerStateView *state = base;
+    PlayerOwnerState *state = base;
 
     while (state->value34 >= 25 - g_GameManager.rankLevel / 2)
     {
@@ -100,9 +100,9 @@ int __fastcall PlayerOwnerRewardCallbackType5(
 }
 
 int __fastcall PlayerOwnerRewardCallbackType6(
-    PlayerOwnerStateView *base, PlayerPositionView *position)
+    PlayerOwnerState *base, PlayerPosition *position)
 {
-    PlayerOwnerStateView *state = base;
+    PlayerOwnerState *state = base;
 
     while (state->value34 >= 100 - 3 * g_GameManager.rankLevel)
     {
@@ -117,9 +117,9 @@ int __fastcall PlayerOwnerRewardCallbackType6(
 }
 
 int __fastcall PlayerOwnerRewardCallbackType7(
-    PlayerOwnerStateView *base, PlayerPositionView *position)
+    PlayerOwnerState *base, PlayerPosition *position)
 {
-    PlayerOwnerStateView *state = base;
+    PlayerOwnerState *state = base;
 
     while (state->value34 >= 200 - 3 * g_GameManager.rankLevel)
     {
@@ -138,9 +138,9 @@ int __fastcall PlayerOwnerRewardCallbackType7(
 }
 
 int __fastcall PlayerOwnerRewardCallbackType8(
-    PlayerOwnerStateView *base, PlayerPositionView *position)
+    PlayerOwnerState *base, PlayerPosition *position)
 {
-    PlayerOwnerStateView *state = base;
+    PlayerOwnerState *state = base;
 
     while (state->value34 >= 100 - 3 * g_GameManager.rankLevel)
     {
@@ -155,9 +155,9 @@ int __fastcall PlayerOwnerRewardCallbackType8(
 }
 
 int __fastcall PlayerOwnerRewardCallbackType9(
-    PlayerOwnerStateView *base, PlayerPositionView *position)
+    PlayerOwnerState *base, PlayerPosition *position)
 {
-    PlayerOwnerStateView *state = base;
+    PlayerOwnerState *state = base;
 
     while (state->value34 >= 2 * (30 - g_GameManager.rankLevel))
     {
@@ -172,9 +172,9 @@ int __fastcall PlayerOwnerRewardCallbackType9(
 }
 
 int __fastcall PlayerOwnerRewardCallbackType10(
-    PlayerOwnerStateView *base, PlayerPositionView *position)
+    PlayerOwnerState *base, PlayerPosition *position)
 {
-    PlayerOwnerStateView *state = base;
+    PlayerOwnerState *state = base;
 
     while (state->value34 >= 4 * (25 - g_GameManager.rankLevel))
     {
@@ -189,9 +189,9 @@ int __fastcall PlayerOwnerRewardCallbackType10(
 }
 
 int __fastcall PlayerOwnerRewardCallbackType11(
-    PlayerOwnerStateView *base, PlayerPositionView *position)
+    PlayerOwnerState *base, PlayerPosition *position)
 {
-    PlayerOwnerStateView *state = base;
+    PlayerOwnerState *state = base;
 
     while (state->value34 >= 5 * (28 - g_GameManager.rankLevel))
     {
@@ -206,9 +206,9 @@ int __fastcall PlayerOwnerRewardCallbackType11(
 }
 
 int __fastcall PlayerOwnerRewardCallbackType12(
-    PlayerOwnerStateView *base, PlayerPositionView *position)
+    PlayerOwnerState *base, PlayerPosition *position)
 {
-    PlayerOwnerStateView *state = base;
+    PlayerOwnerState *state = base;
 
     while (state->value34 >= 4 * (40 - g_GameManager.rankLevel))
     {
@@ -223,9 +223,9 @@ int __fastcall PlayerOwnerRewardCallbackType12(
 }
 
 int __fastcall PlayerOwnerRewardCallbackType13(
-    PlayerOwnerStateView *base, PlayerPositionView *position)
+    PlayerOwnerState *base, PlayerPosition *position)
 {
-    PlayerOwnerStateView *state = base;
+    PlayerOwnerState *state = base;
 
     while (state->value34 >= 5 * (28 - g_GameManager.rankLevel))
     {
@@ -240,9 +240,9 @@ int __fastcall PlayerOwnerRewardCallbackType13(
 }
 
 int __fastcall PlayerOwnerRewardCallbackType14(
-    PlayerOwnerStateView *base, PlayerPositionView *position)
+    PlayerOwnerState *base, PlayerPosition *position)
 {
-    PlayerOwnerStateView *state = base;
+    PlayerOwnerState *state = base;
 
     while (state->value34 >= 100 - 3 * g_GameManager.rankLevel)
     {
@@ -257,9 +257,9 @@ int __fastcall PlayerOwnerRewardCallbackType14(
 }
 
 int __fastcall PlayerOwnerRewardCallbackType15(
-    PlayerOwnerStateView *base, PlayerPositionView *position)
+    PlayerOwnerState *base, PlayerPosition *position)
 {
-    PlayerOwnerStateView *state = base;
+    PlayerOwnerState *state = base;
 
     while (state->value34 >= 80 - 3 * g_GameManager.rankLevel)
     {
@@ -274,9 +274,9 @@ int __fastcall PlayerOwnerRewardCallbackType15(
 }
 
 int __fastcall PlayerOwnerRewardCallbackType0(
-    PlayerOwnerStateView *base, PlayerPositionView *position)
+    PlayerOwnerState *base, PlayerPosition *position)
 {
-    PlayerOwnerStateView *state = base;
+    PlayerOwnerState *state = base;
 
     while (state->value34 >= 5 * (28 - g_GameManager.rankLevel))
     {

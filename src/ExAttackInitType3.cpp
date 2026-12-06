@@ -39,7 +39,7 @@ int __fastcall ExAttackInitializeCallbackType3(ExAttackRecord *base)
             record->vms1C + 4, 13);
 
     g_Supervisor.SelectSide(record->opponentSide);
-    PlayerLifecycleView *opponent =
+    Player *opponent =
         g_GameManager.sides[record->opponentSide].playerLifecycle;
     ExAttackVec3 opponentPosition;
     opponentPosition.x =

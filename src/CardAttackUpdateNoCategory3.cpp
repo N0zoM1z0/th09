@@ -1,7 +1,7 @@
 #include "CardAttack.hpp"
 #include "EnemyManager.hpp"
 
-extern AsciiGameManagerView g_GameManager;
+extern GameManager g_GameManager;
 
 int CardAttackUpdateNoCategory3(CardAttack *cardAttack)
 {

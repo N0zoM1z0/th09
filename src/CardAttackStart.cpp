@@ -13,13 +13,13 @@
 // state8C/state90/state94 are exactly the HUD/attack values at
 // +0xA0/+0xA4 and +0xB0/+0xB4/+0xB8, respectively.
 typedef char CardAttackStartNativePlayerHeader[
-    (offsetof(PlayerLifecycleView, header) == 0x24 &&
-     offsetof(PlayerHeaderStateView, state7C) + 0x24 == 0xA0 &&
-     offsetof(PlayerHeaderStateView, state80) + 0x24 == 0xA4 &&
-     offsetof(PlayerHeaderStateView, state8C) + 0x24 == 0xB0 &&
-     offsetof(PlayerHeaderStateView, state90) + 0x24 == 0xB4 &&
-     offsetof(PlayerHeaderStateView, state94) + 0x24 == 0xB8 &&
-     offsetof(PlayerLifecycleView, tableValue303F0) == 0x303F0) ? 1 : -1];
+    (offsetof(Player, header) == 0x24 &&
+     offsetof(PlayerHeaderState, state7C) + 0x24 == 0xA0 &&
+     offsetof(PlayerHeaderState, state80) + 0x24 == 0xA4 &&
+     offsetof(PlayerHeaderState, state8C) + 0x24 == 0xB0 &&
+     offsetof(PlayerHeaderState, state90) + 0x24 == 0xB4 &&
+     offsetof(PlayerHeaderState, state94) + 0x24 == 0xB8 &&
+     offsetof(Player, tableValue303F0) == 0x303F0) ? 1 : -1];
 
 // The side's +0x00 Background owns both +0x1C/+0x20 transition words.
 typedef char CardAttackStartNativeBackgroundTransition[
@@ -30,9 +30,9 @@ typedef char CardAttackStartNativeBackgroundTransition[
 // OnUpdate own, including the 0x558-byte auxiliary VM region at +0xA678.
 typedef char CardAttackStartNativeFrontAux[
     (offsetof(FrontSide, aux) == 0xA678 &&
-     sizeof(FrontSideAuxView) == 0x558 &&
-     offsetof(FrontSideAuxView, sideAnm) == 0 &&
-     offsetof(FrontSideAuxView, vms) == 0x0C) ? 1 : -1];
+     sizeof(FrontSideAux) == 0x558 &&
+     offsetof(FrontSideAux, sideAnm) == 0 &&
+     offsetof(FrontSideAux, vms) == 0x0C) ? 1 : -1];
 
 // The exact StartAttack uses the GameManager side record itself; only the
 // Player pointer needs the view that exposes the +0xA0/+0x303F0 counters.
@@ -47,10 +47,10 @@ typedef char CardAttackStartNativeSideRecord[
 // rankElapsedFrames, whose +0x1C member is precisely canonical GameManager.exGaugeBonus.
 // Its original method name/ABI are retained without a second GameManager.
 typedef char CardAttackStartNativeManagerFields[
-    (offsetof(AsciiGameManagerView, rankElapsedFrames) == 0xB0 &&
-     offsetof(AsciiGameManagerView, exGaugeBonus) == 0xCC &&
-     offsetof(AsciiGameManagerView, flags) == 0x134 &&
-     sizeof(AsciiGameManagerView) == 0x390 &&
+    (offsetof(GameManager, rankElapsedFrames) == 0xB0 &&
+     offsetof(GameManager, exGaugeBonus) == 0xCC &&
+     offsetof(GameManager, flags) == 0x134 &&
+     sizeof(GameManager) == 0x390 &&
      offsetof(GameManagerValueCCView, value1C) == 0x1C) ? 1 : -1];
 
 typedef int (*CardAttackBeginCallback)(CardAttack *cardAttack);
@@ -131,7 +131,7 @@ void CardAttack::StartAttack(
 
         if (startOtherSideState08->enemyManager->FindActiveEnemyBySideCategory(3) != 0)
         {
-            EnemyView *enemy =
+            Enemy *enemy =
                 startOtherSideState08->enemyManager->FindActiveEnemyBySideCategory(3);
             enemy->primaryFlagBits.forceDeath08 = 1;
             // Retail increments live signed Player header counters as native

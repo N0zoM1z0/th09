@@ -87,19 +87,19 @@ extern void __cdecl DrawTitleHelpText(TitleAnmManagerView *manager, AnmVmView *v
 
 
 
-typedef char OptionsPreviousCursorAt24[(offsetof(TitleScreenView, previousCursor) == 0x24) ? 1 : -1];
-typedef char OptionsStateAt28[(offsetof(TitleScreenView, currentScreenState) == 0x28) ? 1 : -1];
-typedef char OptionsFrameAtC910[(offsetof(TitleScreenView, optionsFrameCounter) == 0xC910) ? 1 : -1];
-typedef char OptionsUiReadyAtC918[(offsetof(TitleScreenView, optionsUiReady) == 0xC918) ? 1 : -1];
-typedef char OptionsAnmAt11B90[(offsetof(TitleScreenView, titleAnm) == 0x11B90) ? 1 : -1];
-typedef char OptionsVmsAt11B98[(offsetof(TitleScreenView, vms) == 0x11B98) ? 1 : -1];
-typedef char OptionsHelpAt11BA0[(offsetof(TitleScreenView, embeddedVms) == 0x11BA0) ? 1 : -1];
-typedef char OptionsVmCountAt1B224[(offsetof(TitleScreenView, vmCount) == 0x1B224) ? 1 : -1];
-typedef char OptionsTimerAt1B230[(offsetof(TitleScreenView, stateTimer2) == 0x1B230) ? 1 : -1];
-typedef char OptionsMenuStartAt1B240[(offsetof(TitleScreenView, menuVmStart) == 0x1B240) ? 1 : -1];
-typedef char OptionsMenuCountAt1B244[(offsetof(TitleScreenView, menuItemCount) == 0x1B244) ? 1 : -1];
-typedef char OptionsConfigAt1B2BC[(offsetof(TitleScreenView, configSnapshot) == 0x1B2BC) ? 1 : -1];
-typedef char OptionsTitleScreenSizeIs1B388[(sizeof(TitleScreenView) == 0x1B388) ? 1 : -1];
+typedef char OptionsPreviousCursorAt24[(offsetof(TitleScreen, previousCursor) == 0x24) ? 1 : -1];
+typedef char OptionsStateAt28[(offsetof(TitleScreen, currentScreenState) == 0x28) ? 1 : -1];
+typedef char OptionsFrameAtC910[(offsetof(TitleScreen, optionsFrameCounter) == 0xC910) ? 1 : -1];
+typedef char OptionsUiReadyAtC918[(offsetof(TitleScreen, optionsUiReady) == 0xC918) ? 1 : -1];
+typedef char OptionsAnmAt11B90[(offsetof(TitleScreen, titleAnm) == 0x11B90) ? 1 : -1];
+typedef char OptionsVmsAt11B98[(offsetof(TitleScreen, vms) == 0x11B98) ? 1 : -1];
+typedef char OptionsHelpAt11BA0[(offsetof(TitleScreen, embeddedVms) == 0x11BA0) ? 1 : -1];
+typedef char OptionsVmCountAt1B224[(offsetof(TitleScreen, vmCount) == 0x1B224) ? 1 : -1];
+typedef char OptionsTimerAt1B230[(offsetof(TitleScreen, stateTimer2) == 0x1B230) ? 1 : -1];
+typedef char OptionsMenuStartAt1B240[(offsetof(TitleScreen, menuVmStart) == 0x1B240) ? 1 : -1];
+typedef char OptionsMenuCountAt1B244[(offsetof(TitleScreen, menuItemCount) == 0x1B244) ? 1 : -1];
+typedef char OptionsConfigAt1B2BC[(offsetof(TitleScreen, configSnapshot) == 0x1B2BC) ? 1 : -1];
+typedef char OptionsTitleScreenSizeIs1B388[(sizeof(TitleScreen) == 0x1B388) ? 1 : -1];
 
 // Music and SFX volumes are genuine GameConfiguration byte members.
 // Read them with signed-char semantics for display and bounds checks;
@@ -110,7 +110,7 @@ typedef char OptionsTitleScreenSizeIs1B388[(sizeof(TitleScreenView) == 0x1B388) 
 // The original Title object owns native help VMs and script VMs,
 // and the help-text pointers belong to a real four-byte global table.
 
-int TitleScreenView::OnUpdateOptions()
+int TitleScreen::OnUpdateOptions()
 {
     int i;
 
@@ -463,7 +463,7 @@ int TitleScreenView::OnUpdateOptions()
     return 1;
 }
 
-int TitleScreenView::PlayMenuSound(i32 soundId, i32 unused)
+int TitleScreen::PlayMenuSound(i32 soundId, i32 unused)
 {
     g_SoundPlayer.PlaySoundByIdx(soundId, unused);
     return g_SoundPlayer.ProcessQueues();

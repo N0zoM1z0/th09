@@ -2,7 +2,7 @@
 #include "PlayerLifecycleView.hpp"
 
 PlayerCollisionRegionCreateRegionView *
-PlayerLifecycleView::AllocateCollisionRegion(
+Player::AllocateCollisionRegion(
     const PlayerRegionPointView *center, int lifetime, int delay)
 {
     PlayerCollisionRegionCreateRegionView *region;
@@ -31,7 +31,7 @@ PlayerLifecycleView::AllocateCollisionRegion(
 }
 
 PlayerCollisionRegionCreateRegionView *
-PlayerLifecycleView::CreateRectType1(
+Player::CreateRectType1(
     const PlayerRegionPointView *center, float width, float height,
     int lifetime, int delay)
 {
@@ -44,7 +44,7 @@ PlayerLifecycleView::CreateRectType1(
 }
 
 PlayerCollisionRegionCreateRegionView *
-PlayerLifecycleView::CreateCircleType1(
+Player::CreateCircleType1(
     const PlayerRegionPointView *center, float radius, float radiusGrowth,
     int lifetime, int delay)
 {
@@ -57,7 +57,7 @@ PlayerLifecycleView::CreateCircleType1(
 }
 
 PlayerCollisionRegionCreateRegionView *
-PlayerLifecycleView::CreateRectType0(
+Player::CreateRectType0(
     const PlayerRegionPointView *center, float width, float height,
     int value, int lifetime, int delay)
 {
@@ -71,7 +71,7 @@ PlayerLifecycleView::CreateRectType0(
 }
 
 PlayerCollisionRegionCreateRegionView *
-PlayerLifecycleView::CreateCircleType0(
+Player::CreateCircleType0(
     const PlayerRegionPointView *center, float radius, float radiusGrowth,
     int value, int lifetime, int delay)
 {
@@ -85,7 +85,7 @@ PlayerLifecycleView::CreateCircleType0(
 }
 
 PlayerCollisionRegionCreateRegionView *
-PlayerLifecycleView::CreateRectType4(
+Player::CreateRectType4(
     const PlayerRegionPointView *center, float width, float height,
     int value, int lifetime, int delay)
 {
@@ -99,7 +99,7 @@ PlayerLifecycleView::CreateRectType4(
 }
 
 PlayerCollisionRegionCreateRegionView *
-PlayerLifecycleView::CreateCircleType4(
+Player::CreateCircleType4(
     const PlayerRegionPointView *center, float radius, float radiusGrowth,
     int value, int lifetime, int delay)
 {
@@ -113,7 +113,7 @@ PlayerLifecycleView::CreateCircleType4(
 }
 
 PlayerCollisionRegionCreateRegionView *
-PlayerLifecycleView::CreateCircleType2(
+Player::CreateCircleType2(
     const PlayerRegionPointView *center, float radius, float radiusGrowth,
     int value, int lifetime, int delay)
 {

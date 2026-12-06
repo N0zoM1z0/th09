@@ -12,8 +12,8 @@ int __fastcall PlayerShotDrawCallbackType2(
     // This callback shares the same constructed 0x484-byte shot allocation
     // as the Type1 draw path. Its four samples are the first four native
     // trail vectors, and its scale/color members are embedded in the ANM VM.
-    PlayerShotCtorView *nativeShot =
-        reinterpret_cast<PlayerShotCtorView *>(shot);
+    PlayerShot *nativeShot =
+        reinterpret_cast<PlayerShot *>(shot);
     unsigned int savedRed = nativeShot->vm.color1Bytes[2];
     unsigned int savedGreen = nativeShot->vm.color1Bytes[1];
     unsigned int savedBlue = nativeShot->vm.color1Bytes[0];
@@ -23,7 +23,7 @@ int __fastcall PlayerShotDrawCallbackType2(
     int alphaAccumulator = 0;
     int greenAccumulator = 0;
     int redAccumulator = 0;
-    PlayerConstructedVector3View *point = nativeShot->trailVectors;
+    PlayerVector3 *point = nativeShot->trailVectors;
 
     do
     {
@@ -50,7 +50,7 @@ int __fastcall PlayerShotDrawCallbackType2(
         // The original drawn trail advances through genuine contiguous
         // 0x0C-byte shot history records using an i386 DWORD address,
         // not a guessed independent C++ pointer/array bound.
-        point = reinterpret_cast<PlayerConstructedVector3View *>(
+        point = reinterpret_cast<PlayerVector3 *>(
             reinterpret_cast<unsigned int>(point) + sizeof(*point));
         redAccumulator += savedRed;
         greenAccumulator += savedGreen;

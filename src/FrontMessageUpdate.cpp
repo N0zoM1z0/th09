@@ -61,22 +61,22 @@ typedef char FrontMessageNativeReplayInputSlot[
      ReplayNativeInputGateCapacity::SharedInputStateIndex * sizeof(ReplayInputState) == 0x11C) ? 1 : -1];
 
 typedef char FrontMessageNativeGameManagerOwners[
-    (sizeof(AsciiGameManagerView) == 0x390 &&
-     sizeof(FrontSideAuxView) == 0x558 &&
-     sizeof(AsciiGameManagerSideView) == 0x38 &&
-     sizeof(((AsciiGameManagerView *)0)->sides) == 0x70 &&
-     offsetof(AsciiGameManagerSideView, background) == 0x00 &&
-     offsetof(AsciiGameManagerSideView, playerLifecycle) == 0x04 &&
-     offsetof(AsciiGameManagerSideView, frontSide) == 0x18 &&
-     offsetof(AsciiGameManagerSideView, characterId) == 0x20 &&
-     offsetof(AsciiGameManagerView, gameMode) == 0x118 &&
+    (sizeof(GameManager) == 0x390 &&
+     sizeof(FrontSideAux) == 0x558 &&
+     sizeof(GameManagerSide) == 0x38 &&
+     sizeof(((GameManager *)0)->sides) == 0x70 &&
+     offsetof(GameManagerSide, background) == 0x00 &&
+     offsetof(GameManagerSide, playerLifecycle) == 0x04 &&
+     offsetof(GameManagerSide, frontSide) == 0x18 &&
+     offsetof(GameManagerSide, characterId) == 0x20 &&
+     offsetof(GameManager, gameMode) == 0x118 &&
      offsetof(Background, pendingStageLabel18) == 0x18 &&
-     sizeof(PlayerLifecycleView) == 0x30F70 &&
-     offsetof(PlayerLifecycleView, updateState) == 0x00 &&
-     offsetof(PlayerLifecycleView, timer303C8) == 0x303C8 &&
-     offsetof(PlayerLifecycleView, tableValue303F0) == 0x303F0 &&
-     offsetof(PlayerLifecycleView, tableValue303F8) == 0x303F8 &&
-     offsetof(PlayerLifecycleView, tableValue303FC) == 0x303FC &&
+     sizeof(Player) == 0x30F70 &&
+     offsetof(Player, updateState) == 0x00 &&
+     offsetof(Player, timer303C8) == 0x303C8 &&
+     offsetof(Player, tableValue303F0) == 0x303F0 &&
+     offsetof(Player, tableValue303F8) == 0x303F8 &&
+     offsetof(Player, tableValue303FC) == 0x303FC &&
      offsetof(FrontSide, aux) == 0xA678) ? 1 : -1];
 
 
@@ -91,7 +91,7 @@ struct FrontMessageNeutralSourceView
 
 
 
-extern AsciiGameManagerView g_GameManager;
+extern GameManager g_GameManager;
 extern Supervisor g_Supervisor;
 extern AnmManager *g_AnmManager;
 extern ScreenEffect *g_TitleFadeReleaseEffect;
@@ -116,7 +116,7 @@ static void DecodeFrontMessageString(
 
 // The shared GameManager side records use their original 0x38-byte
 // stride, including when a wire index is outside the playable pair.
-static inline AsciiGameManagerSideView &NativeFrontMessageSide(int index)
+static inline GameManagerSide &NativeFrontMessageSide(int index)
 {
     // The wire index selects a real 0x38-byte GameManager side. Retain
     // its original unsigned i386 scaling and do not add a bounds gate.
@@ -521,7 +521,7 @@ int FrontMessageRuntimeView::Update()
 
         case FRONT_MESSAGE_OPCODE_SHOW_INTRO_GRAPHIC:
         {
-            AsciiGameManagerSideView *side = &g_GameManager.sides[1];
+            GameManagerSide *side = &g_GameManager.sides[1];
             // This signed Player table word is combined with the opcode-8
             // script offset as a native modulo-32 i386 DWORD before the
             // original ANM call, without any new script bounds gate.

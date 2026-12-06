@@ -20,7 +20,7 @@ struct EnemyTimelineInstructionView
 };
 
 // TH09 v1.50a enemy stage-timeline opcodes recovered from
-// EnemyScheduleRuntimeView::Run.
+// EnemyScheduleRuntime::Run.
 enum EnemyTimelineOpcode
 {
     ENEMY_TIMELINE_OPCODE_SPAWN_0 = 0,
@@ -45,14 +45,14 @@ enum EnemyTimelineOpcode
 // slots are shared with the exact Enemy spawn and ECL owners, not a second
 // padded 0x2AC430-byte allocation.
 typedef char EnemyTimelineNativePoolAndEvents[
-    (sizeof(EnemyView) == 0x5430 &&
-     offsetof(EnemyView, pendingSubroutineId) == 0x2D70 &&
-     offsetof(EnemyView, itemDropCount) == 0x3360 &&
-     offsetof(EnemyView, itemDropExtraCount) == 0x3364 &&
-     offsetof(EnemyView, secondaryFlags) == 0x3380 &&
-     offsetof(EnemyManagerView, remoteSlots) == 0x2AC388 &&
-     offsetof(EnemyManagerView, timelineEventSlots) == 0x2AC430 &&
-     sizeof(EnemyManagerView) == 0x2AC450) ? 1 : -1];
+    (sizeof(Enemy) == 0x5430 &&
+     offsetof(Enemy, pendingSubroutineId) == 0x2D70 &&
+     offsetof(Enemy, itemDropCount) == 0x3360 &&
+     offsetof(Enemy, itemDropExtraCount) == 0x3364 &&
+     offsetof(Enemy, secondaryFlags) == 0x3380 &&
+     offsetof(EnemyManager, remoteSlots) == 0x2AC388 &&
+     offsetof(EnemyManager, timelineEventSlots) == 0x2AC430 &&
+     sizeof(EnemyManager) == 0x2AC450) ? 1 : -1];
 
 struct EnemyTimelineSpawnManagerView
 {
@@ -71,7 +71,7 @@ struct EnemyScheduleRuntimeAdvanceOverlay
     ZunTimer timer00;
     ZunTimer delayTimer0C;
     int mirrorMovementX18;
-    EnemyManagerView *manager1C;
+    EnemyManager *manager1C;
     EnemyTimelineInstructionView *instruction20;
 };
 
@@ -92,7 +92,7 @@ extern RngRuntimeView g_ReplayRng;
 // Address the payload through the instruction's byte representation,
 // then read its original 32-bit argument words using int *.
 
-int EnemyScheduleRuntimeView::Run()
+int EnemyScheduleRuntime::Run()
 {
     EnemyScheduleRuntimeAdvanceOverlay *runtime =
         reinterpret_cast<EnemyScheduleRuntimeAdvanceOverlay *>(this);
@@ -147,8 +147,8 @@ int EnemyScheduleRuntimeView::Run()
                     position17.x = *reinterpret_cast<float *>(&args17[1]);
                     position17.y = *reinterpret_cast<float *>(&args17[2]);
                     position17.z = 0.0f;
-                    EnemyView *enemy17 =
-                        reinterpret_cast<EnemyView *>(
+                    Enemy *enemy17 =
+                        reinterpret_cast<Enemy *>(
                             reinterpret_cast<EnemyTimelineSpawnManagerView *>(
                                 runtime->manager1C)->SpawnEnemyRecord(
                                     args17[0],
@@ -182,7 +182,7 @@ int EnemyScheduleRuntimeView::Run()
                 {
                     struct SpecialSpawnLocals
                     {
-                        EnemyView *enemy;
+                        Enemy *enemy;
                         int *args;
                     } locals;
                     locals.args = reinterpret_cast<int *>(
@@ -194,7 +194,7 @@ int EnemyScheduleRuntimeView::Run()
                     position11.y =
                         *reinterpret_cast<float *>(&locals.args[2]);
                     position11.z = 0.0f;
-                    locals.enemy = reinterpret_cast<EnemyView *>(
+                    locals.enemy = reinterpret_cast<Enemy *>(
                         reinterpret_cast<EnemyTimelineSpawnManagerView *>(
                             runtime->manager1C)->SpawnEnemyRecord(
                                 locals.args[0],

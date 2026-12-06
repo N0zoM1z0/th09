@@ -11,17 +11,17 @@ int __fastcall PlayerShotSpawnCallbackType6(
     int value,
     PlayerShotSpawn6DescriptorView *entry)
 {
-    PlayerShtDescriptorView *nativeEntry =
-        reinterpret_cast<PlayerShtDescriptorView *>(entry);
+    PlayerShtDescriptor *nativeEntry =
+        reinterpret_cast<PlayerShtDescriptor *>(entry);
     if (value == nativeEntry->fireInterval)
     {
-        PlayerShotCtorView *nativeShot =
-            reinterpret_cast<PlayerShotCtorView *>(shot);
-        reinterpret_cast<PlayerLifecycleView *>(player)->InitializeShot(
+        PlayerShot *nativeShot =
+            reinterpret_cast<PlayerShot *>(shot);
+        reinterpret_cast<Player *>(player)->InitializeShot(
             nativeShot, nativeEntry);
         EffectFixedSlotManagerView *effectManager =
             reinterpret_cast<EffectFixedSlotManagerView *>(
-                reinterpret_cast<PlayerLifecycleView *>(player)
+                reinterpret_cast<Player *>(player)
                     ->sideState->effectManager);
         reinterpret_cast<EffectFloat3 &>(nativeShot->position) =
             reinterpret_cast<Effect *>(

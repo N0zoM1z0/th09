@@ -2,17 +2,17 @@
 #include "PlayerLifecycleView.hpp"
 
 typedef char EffectFollowPlayerPositionOffset[
-    (offsetof(PlayerLifecycleView, position) == 0x1B88 &&
-     sizeof(PlayerPositionView) == sizeof(EffectFloat3)) ? 1 : -1];
+    (offsetof(Player, position) == 0x1B88 &&
+     sizeof(PlayerPosition) == sizeof(EffectFloat3)) ? 1 : -1];
 
 typedef char EffectFollowPlayerSideOwnerOffset[
-    (offsetof(PlayerSideStateView, playerLifecycle) == 0x04) ? 1 : -1];
+    (offsetof(GameManagerSide, playerLifecycle) == 0x04) ? 1 : -1];
 
 int __fastcall EffectFollowPlayerUpdate(Effect *effect)
 {
-    PlayerSideStateView *side =
-        reinterpret_cast<PlayerSideStateView *>(effect->manager->sideState);
-    PlayerLifecycleView *player = side->playerLifecycle;
+    GameManagerSide *side =
+        reinterpret_cast<GameManagerSide *>(effect->manager->sideState);
+    Player *player = side->playerLifecycle;
     effect->position = reinterpret_cast<const EffectFloat3 &>(
         player->position);
     return 1;

@@ -33,7 +33,7 @@ NATIVE_CRT_DESTINATIONS = {
     "___CxxFrameHandler": 0x0047B2E5,
 }
 ECL_INTERPOLATION_UNITS = ("ecl-interpolate-linear", "ecl-interpolate-hermite")
-ECL_INTERPOLATION_TABLE = "?g_EclInterpolationCallbacks@Th09EclRunControl@@3PAP6IXPAUEnemyView@@PAUTh09EclInterpolationSlotView@@M@ZA"
+ECL_INTERPOLATION_TABLE = "?g_EclInterpolationCallbacks@Th09EclRunControl@@3PAP6IXPAUEnemy@@PAUEclInterpolationSlot@@M@ZA"
 
 
 def read_c_string(data: bytes) -> str:

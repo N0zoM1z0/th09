@@ -44,9 +44,9 @@ typedef char DeletedDevicesAt0C[
      offsetof(Supervisor, controller1) == 0x18) ? 1 : -1];
 
 typedef char DeletedGameManagerNativeSideAllocationOffsets[
-    (offsetof(AsciiGameManagerSideView, runtime) == 0x1C &&
-     offsetof(AsciiGameManagerView, sides) == 0 &&
-     sizeof(AsciiGameManagerSideView) == 0x38) ? 1 : -1];
+    (offsetof(GameManagerSide, runtime) == 0x1C &&
+     offsetof(GameManager, sides) == 0 &&
+     sizeof(GameManagerSide) == 0x38) ? 1 : -1];
 }
 
 

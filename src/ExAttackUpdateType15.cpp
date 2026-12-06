@@ -34,7 +34,7 @@ struct ExAttackType15Record
     ExAttackType15Extra *extra34;
 };
 
-extern AsciiGameManagerView g_GameManager;
+extern GameManager g_GameManager;
 extern RngRuntimeView g_ReplayRng;
 
 int __fastcall ExAttackUpdateCallbackType15(ExAttackRecord *base)

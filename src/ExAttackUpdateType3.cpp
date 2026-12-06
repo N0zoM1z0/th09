@@ -24,9 +24,9 @@ int __fastcall ExAttackUpdateCallbackType3(ExAttackRecord *base)
 {
     ExAttackType3UpdateRecord *attack = reinterpret_cast<ExAttackType3UpdateRecord *>(base);
     ExAttackType3UpdateExtra *data = (ExAttackType3UpdateExtra *)attack->extra34;
-    PlayerPositionView pos0;
-    PlayerPositionView pos1;
-    PlayerPositionView pos2;
+    PlayerPosition pos0;
+    PlayerPosition pos1;
+    PlayerPosition pos2;
     int i;
 
     switch (data->state00)
@@ -42,7 +42,7 @@ int __fastcall ExAttackUpdateCallbackType3(ExAttackRecord *base)
         attack->vms1C[2].pos2 = data->history10[12] - attack->position20;
         attack->vms1C[3].pos2 = data->history10[18] - attack->position20;
         attack->vms1C[4].pos2 = data->history10[24] - attack->position20;
-        PlayerPositionView size;
+        PlayerPosition size;
         float *s = size;
         s[0] = 12.0f;
         s[1] = 12.0f;
@@ -57,9 +57,9 @@ int __fastcall ExAttackUpdateCallbackType3(ExAttackRecord *base)
         pos2.x = g_GameManager.InverseTransformPopupX(data->history10[24].x);
         pos2.y = g_GameManager.InverseTransformPopupY(data->history10[24].y);
         pos2.z = 0.0f;
-        if (reinterpret_cast<PlayerLifecycleView *>(g_GameManager.sides[attack->opponentSide].player)->CheckBulletCollision(&pos0, &size, NULL) == 2 ||
-            reinterpret_cast<PlayerLifecycleView *>(g_GameManager.sides[attack->opponentSide].player)->CheckBulletCollision(&pos1, &size, NULL) == 2 ||
-            reinterpret_cast<PlayerLifecycleView *>(g_GameManager.sides[attack->opponentSide].player)->CheckBulletCollision(&pos2, &size, NULL) == 2)
+        if (reinterpret_cast<Player *>(g_GameManager.sides[attack->opponentSide].player)->CheckBulletCollision(&pos0, &size, NULL) == 2 ||
+            reinterpret_cast<Player *>(g_GameManager.sides[attack->opponentSide].player)->CheckBulletCollision(&pos1, &size, NULL) == 2 ||
+            reinterpret_cast<Player *>(g_GameManager.sides[attack->opponentSide].player)->CheckBulletCollision(&pos2, &size, NULL) == 2)
         {
             attack->timer10 = 0;
             data->state00 = 1;

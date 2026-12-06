@@ -14,7 +14,7 @@
 struct AnmVm;
 // The shared view has two typed sides; other context addresses remain opaque.
 typedef char EffectSharedSideFlagsAt34[
-    (offsetof(AsciiGameManagerSideView, flags) == 0x34) ? 1 : -1];
+    (offsetof(GameManagerSide, flags) == 0x34) ? 1 : -1];
 
 struct EffectTemplate
 {
@@ -522,19 +522,19 @@ EffectManager *EffectManager::Create(int sideIndex, int primaryCount, int second
         // Retail forms both native side addresses from the GameManager base
         // using a 0x38-byte stride, with modulo-32 arithmetic. Do not form
         // 1 - sideIndex as a potentially overflowing signed C++ expression.
-        effectManager->sideState = reinterpret_cast<AsciiGameManagerSideView *>(
+        effectManager->sideState = reinterpret_cast<GameManagerSide *>(
             reinterpret_cast<unsigned int>(&g_GameManager.sides[0]) +
-            static_cast<unsigned int>(sideIndex) * sizeof(AsciiGameManagerSideView));
-        effectManager->opposingSideState = reinterpret_cast<AsciiGameManagerSideView *>(
+            static_cast<unsigned int>(sideIndex) * sizeof(GameManagerSide));
+        effectManager->opposingSideState = reinterpret_cast<GameManagerSide *>(
             reinterpret_cast<unsigned int>(&g_GameManager.sides[1]) -
-            static_cast<unsigned int>(sideIndex) * sizeof(AsciiGameManagerSideView));
+            static_cast<unsigned int>(sideIndex) * sizeof(GameManagerSide));
     }
     else
     {
         // Address setup's shared record as bytes: subscripting a third
         // element in g_GameManager.sides[2] would leave its true bounds.
         effectManager->sideState = reinterpret_cast<unsigned char *>(&g_GameManager) +
-            sideIndex * sizeof(AsciiGameManagerSideView);
+            sideIndex * sizeof(GameManagerSide);
         effectManager->opposingSideState = effectManager->sideState;
     }
     effectManager->primaryCount = primaryCount;

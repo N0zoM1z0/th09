@@ -56,7 +56,7 @@ static const unsigned int COLOR_MENU_ITEM_NORMAL = 0xFF505050u;
 
 
 
-int AsciiGameManagerView::HasFlagBit0()
+int GameManager::HasFlagBit0()
 {
     return this->flags & 1;
 }
@@ -456,7 +456,7 @@ int AsciiManager::OnUpdate(AsciiManager *ascii)
                  reinterpret_cast<int>(sideFlags) <
                      reinterpret_cast<int>(&g_GameManager.sides[2].flags);
                  popupBank += sizeof(ascii->scorePopups[0]) / sizeof(*popupBank),
-                 sideFlags += sizeof(AsciiGameManagerSideView)) {
+                 sideFlags += sizeof(GameManagerSide)) {
                 if ((*reinterpret_cast<unsigned int *>(sideFlags) & 1u) != 0) {
                     continue;
                 }

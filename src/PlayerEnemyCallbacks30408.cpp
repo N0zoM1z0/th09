@@ -22,7 +22,7 @@ typedef char PlayerEnemy30408TimerAt5424[
 extern RngRuntimeView g_ReplayRng;
 
 int __fastcall PlayerEnemyCallback30408Default(
-    PlayerLifecycleView *,
+    Player *,
     PlayerEnemyCallback30408EnemyView *enemy)
 {
     enemy->value2D98 = g_ReplayRng.GetRandomF32SignedInRange(0.1f);
@@ -39,7 +39,7 @@ int __fastcall PlayerEnemyCallback30408Default(
 }
 
 int __fastcall PlayerEnemyCallback30408Type2(
-    PlayerLifecycleView *,
+    Player *,
     PlayerEnemyCallback30408EnemyView *enemy)
 {
     enemy->value2D98 = 0.0f;
@@ -50,7 +50,7 @@ int __fastcall PlayerEnemyCallback30408Type2(
 }
 
 int __fastcall PlayerEnemyCallback30408Type4(
-    PlayerLifecycleView *,
+    Player *,
     PlayerEnemyCallback30408EnemyView *enemy)
 {
     enemy->value2D98 = g_ReplayRng.GetRandomF32SignedInRange(0.1f);

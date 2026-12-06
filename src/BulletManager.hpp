@@ -271,10 +271,9 @@ struct BulletPlayerView;
 // The EtamaController side points into the genuine GameManager.sides[2]
 // allocation (0x38 bytes per side); do not carry a second private shape.
 // BulletPlayerView is a lexical method receiver, not a separate allocation.
-typedef AsciiGameManagerSideView BulletSideStateView;
 typedef char BulletSideEffectManagerAt0C[
-    (offsetof(BulletSideStateView, effectManager) == 0x0C) ? 1 : -1];
-typedef char BulletSideStateSizeIs38[(sizeof(BulletSideStateView) == 0x38) ? 1 : -1];
+    (offsetof(GameManagerSide, effectManager) == 0x0C) ? 1 : -1];
+typedef char BulletSideStateSizeIs38[(sizeof(GameManagerSide) == 0x38) ? 1 : -1];
 
 struct EtamaController
 {
@@ -291,8 +290,8 @@ struct EtamaController
     ChainElem *calcChain;
     ChainElem *drawChain;
     int sideIndex;
-    BulletSideStateView *sideState;
-    BulletSideStateView *opponentSideState;
+    GameManagerSide *sideState;
+    GameManagerSide *opponentSideState;
     Bullet *drawBuckets[6];
     Bullet *primaryPoolStart;
     Bullet *secondaryPoolStart;

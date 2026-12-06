@@ -7,10 +7,10 @@
 // Setup resets three physical 0x38-byte records but creates player-side
 // controllers only for records 0/1. Record 2 carries the shared EffectManager.
 // The unused third-record members have no asserted gameplay role.
-struct ReplayManagerView;
+struct ReplayManager;
 struct PlayerSharedRuntimeView;
 struct FrontFactoryConstructView;
-typedef AsciiGameManagerSideView SetupSideState;
+typedef GameManagerSide SetupSideState;
 typedef char SetupSideStateSizeCheck[(sizeof(SetupSideState) == 0x38) ? 1 : -1];
 
 struct GameManagerSetupLayout
@@ -19,8 +19,8 @@ struct GameManagerSetupLayout
     // includes one additional physical record for the shared EffectManager.
     enum
     {
-        SideRecordCount = sizeof(((AsciiGameManagerView *)0)->sides) /
-                          sizeof(((AsciiGameManagerView *)0)->sides[0]) + 1
+        SideRecordCount = sizeof(((GameManager *)0)->sides) /
+                          sizeof(((GameManager *)0)->sides[0]) + 1
     };
     SetupSideState sides[SideRecordCount];
     // The +0xA8 gameplay subsystem is the exact native Front allocation
@@ -37,7 +37,7 @@ struct GameManagerSetupLayout
     int rankMax;
     int exGaugeBonus;
     int activeFrames;
-    union { void *stageObject; ReplayManagerView *replayManager; };
+    union { void *stageObject; ReplayManager *replayManager; };
     unsigned char usedCharacters[0x10];
     GameConfiguration *configuration;
     float speed;
@@ -110,5 +110,5 @@ typedef char SetupResetNativeWords[
 typedef char SetupNativeConfigurationAtE8[
     (offsetof(GameManagerSetupLayout, configuration) == 0xE8 &&
      offsetof(GameManagerSetupLayout, configuration) ==
-         offsetof(AsciiGameManagerView, configuration) &&
+         offsetof(GameManager, configuration) &&
      sizeof(((GameManagerSetupLayout *)0)->configuration) == 4) ? 1 : -1];

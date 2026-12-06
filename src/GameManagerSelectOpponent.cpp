@@ -468,7 +468,7 @@ int g_OpponentModeValues[80] = {
 // together with the two native gameplay-side records. Original signed
 // indices and live evaluation order remain unchanged, without new guards.
 
-void AsciiGameManagerView::SelectOpponentConfiguration()
+void GameManager::SelectOpponentConfiguration()
 {
     if (IsGameMode0() || IsGameMode1())
     {
@@ -549,7 +549,7 @@ void AsciiGameManagerView::SelectOpponentConfiguration()
         (usedCharacters[sides[1].characterId]) = 1;
         selectedEntry = selected;
 
-        AsciiGameSideRuntimeView *state = sides[0].state;
+        GameSideRuntime *state = sides[0].state;
         // The target also takes this arm for an unordered float comparison.
         if (state->value14 != 0 || !(state->value00 > 0.0f))
         {

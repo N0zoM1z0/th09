@@ -2,13 +2,13 @@
 #include "PlayerLifecycleView.hpp"
 
 // Preserve the canonical callback's parameter type in its mangled ABI.
-// The actual shot record used by this callback is PlayerShotCtorView.
+// The actual shot record used by this callback is PlayerShot.
 struct PlayerShotUpdate4ShotView;
 typedef char PlayerShotUpdate4NativeShotOffsets[
-    (offsetof(PlayerShotCtorView, position) == 0x2A4 &&
-     offsetof(PlayerShotCtorView, velocity) == 0x43C &&
-     offsetof(PlayerShotCtorView, timer) == 0x454 &&
-     offsetof(PlayerShotCtorView, state) == 0x462) ? 1 : -1];
+    (offsetof(PlayerShot, position) == 0x2A4 &&
+     offsetof(PlayerShot, velocity) == 0x43C &&
+     offsetof(PlayerShot, timer) == 0x454 &&
+     offsetof(PlayerShot, state) == 0x462) ? 1 : -1];
 
 // Preserve only the original callback parameter type; the Player and shot
 // data are the constructed native allocations, including position/center.
@@ -18,15 +18,15 @@ int __fastcall PlayerShotUpdateCallbackType4(
     PlayerShotUpdate4PlayerView *player,
     PlayerShotUpdate4ShotView *shot)
 {
-    PlayerLifecycleView *lifecycle =
-        reinterpret_cast<PlayerLifecycleView *>(player);
-    PlayerShotCtorView *nativeShot =
-        reinterpret_cast<PlayerShotCtorView *>(shot);
-    PlayerPositionView *position = &nativeShot->position;
+    Player *lifecycle =
+        reinterpret_cast<Player *>(player);
+    PlayerShot *nativeShot =
+        reinterpret_cast<PlayerShot *>(shot);
+    PlayerPosition *position = &nativeShot->position;
     *position = lifecycle->position;
     // Retain the target's FLD position.y / FADD velocity.y order on VC7.1.
     // The temporary also keeps this 249-byte callback's exact x87 schedule
-    // while the shot storage belongs to the native PlayerShotCtorView.
+    // while the shot storage belongs to the native PlayerShot.
     float velocityY = nativeShot->velocity.y;
     nativeShot->position.y += velocityY;
     nativeShot->velocity.y -= 1.0f;
@@ -41,7 +41,7 @@ int __fastcall PlayerShotUpdateCallbackType4(
     if (nativeShot->state == 1)
     {
         float width = static_cast<float>(timer) + 80.0f;
-        PlayerPositionView center = *position;
+        PlayerPosition center = *position;
         center.y -= 16.0f;
         center.x -= (width - 96.0f) * 0.5f;
 

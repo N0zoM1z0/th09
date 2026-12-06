@@ -11,9 +11,9 @@
 
 extern Chain g_Chain;
 
-static int EnemyManagerReleaseCore(EnemyManagerView *manager)
+static int EnemyManagerReleaseCore(EnemyManager *manager)
 {
-    EnemyView *enemy = &manager->enemies[0];
+    Enemy *enemy = &manager->enemies[0];
     int remaining = EnemyNativePoolCapacity::ActiveSlots;
     do
     {
@@ -32,7 +32,7 @@ static int EnemyManagerReleaseCore(EnemyManagerView *manager)
 
 void __fastcall ReleaseSubsystem4(void *object)
 {
-    EnemyManagerView *manager = static_cast<EnemyManagerView *>(object);
+    EnemyManager *manager = static_cast<EnemyManager *>(object);
     if (manager != 0)
     {
         EnemyManagerReleaseCore(manager);
@@ -46,9 +46,9 @@ void __fastcall ReleaseSubsystem4(void *object)
 extern RngRuntimeView g_ReplayRng;
 extern unsigned char g_EnemySubroutineSchedule[256];
 
-void EnemyManagerView::ResetForGameplayCleanup()
+void EnemyManager::ResetForGameplayCleanup()
 {
-    EnemyView *enemy = &enemies[0];
+    Enemy *enemy = &enemies[0];
     int remaining = EnemyNativePoolCapacity::ActiveSlots;
     do
     {

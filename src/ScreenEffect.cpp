@@ -28,8 +28,8 @@ int g_ScreenEffectCounter;
 // Original low-byte side flag is the low bit of the genuine shared
 // GameManager.sides[contextIndex].flags word; not a second byte-only slot.
 typedef char ScreenEffectNativeSideFlagsAt34[
-    (sizeof(AsciiGameManagerSideView) == 0x38 &&
-     offsetof(AsciiGameManagerSideView, flags) == 0x34) ? 1 : -1];
+    (sizeof(GameManagerSide) == 0x38 &&
+     offsetof(GameManagerSide, flags) == 0x34) ? 1 : -1];
 
 typedef char ScreenEffectNativeSupervisorShakeOffsets[
     (offsetof(Supervisor, cameras) +

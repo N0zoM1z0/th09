@@ -10,13 +10,13 @@
 
 extern RngRuntimeView g_ReplayRng;
 
-void EnemyView::HandleDeathRewards(int hitKind)
+void Enemy::HandleDeathRewards(int hitKind)
 {
     // Circle scale and the later defeat increment use the same scalar workspace.
     float rewardScalar;
 
     if (hitKind != 0)
-        reinterpret_cast<PlayerOwnerStateView *>(
+        reinterpret_cast<PlayerOwnerState *>(
             &this->manager->sideState->rewardPlayer->rewardAttack)
             ->PrepareReset();
 
@@ -24,26 +24,26 @@ void EnemyView::HandleDeathRewards(int hitKind)
     {
         EnemyFloat3 *worldPosition = &this->worldPosition;
         g_SoundPlayer.PlaySoundPositionedByIdx(SOUND_BOSS_DEATH, worldPosition->x);
-        reinterpret_cast<PlayerOwnerStateView *>(
+        reinterpret_cast<PlayerOwnerState *>(
             &this->manager->sideState->rewardPlayer->rewardAttack)
             ->ApplyRewardWithStateAdvance(
-                reinterpret_cast<PlayerPositionView *>(worldPosition), 400, 0, 300, 1000);
-        reinterpret_cast<PlayerLifecycleView *>(
+                reinterpret_cast<PlayerPosition *>(worldPosition), 400, 0, 300, 1000);
+        reinterpret_cast<Player *>(
             this->manager->sideState->rewardPlayer)
             ->SpawnRewardTailState(
                 static_cast<int>(this->defeatTokenType),
-                reinterpret_cast<PlayerPositionView *>(&this->position));
+                reinterpret_cast<PlayerPosition *>(&this->position));
         return;
     }
 
     if ((this->secondaryFlags & 0x0C00) != 0)
     {
         g_SoundPlayer.PlaySoundPositionedByIdx(SOUND_BOSS_DEATH, this->worldPosition.x);
-        reinterpret_cast<PlayerLifecycleView *>(
+        reinterpret_cast<Player *>(
             this->manager->sideState->rewardPlayer)
             ->SpawnRewardTailState(
                 g_ReplayRng.GetRandomU16InRange(4),
-                reinterpret_cast<PlayerPositionView *>(&this->position));
+                reinterpret_cast<PlayerPosition *>(&this->position));
     }
 
     EnemyFloat3 *worldPosition = &this->worldPosition;
@@ -153,9 +153,9 @@ void EnemyView::HandleDeathRewards(int hitKind)
     if (hitKind != 0)
         value = static_cast<int>(static_cast<unsigned int>(value) * 2u);
 
-    reinterpret_cast<PlayerOwnerStateView *>(&player->rewardAttack)
+    reinterpret_cast<PlayerOwnerState *>(&player->rewardAttack)
         ->ApplyRewardWithStateAdvance(
-            reinterpret_cast<PlayerPositionView *>(worldPosition),
+            reinterpret_cast<PlayerPosition *>(worldPosition),
             interval, spread, count, value);
     // The reward wrapper advances state38. Reacquire both the Player and level.
     player = this->manager->sideState->rewardPlayer;
@@ -164,13 +164,13 @@ void EnemyView::HandleDeathRewards(int hitKind)
     rewardScalar = rewardLevel > 128
         ? 2.0f
         : static_cast<float>(rewardLevel) * 0.0078125f + 1.0f;
-    reinterpret_cast<PlayerLifecycleView *>(player)->AddRespawnResource(rewardScalar);
+    reinterpret_cast<Player *>(player)->AddRespawnResource(rewardScalar);
 
     rewardTier = (this->secondaryFlags >> 6) & 7;
     if (rewardTier == 0 || rewardTier >= 3 || hitKind >= 2)
         return;
     // Retain this owner across popup-coordinate conversion, as the target does.
-    EnemyManagerView *manager = this->manager;
+    EnemyManager *manager = this->manager;
     if (manager->opposingSideState->enemyManager
             ->rewardEnemyCount >= 25)
         return;

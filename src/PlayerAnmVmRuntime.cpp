@@ -7,9 +7,9 @@
 typedef char PlayerNativeAnmRotationAndFlags[
     (offsetof(AnmVm, rotation) + offsetof(Float3, z) == 0x08 &&
      offsetof(AnmVm, flagsWord) == 0x1F8 &&
-     sizeof(PlayerAnmVmView) == sizeof(AnmVm)) ? 1 : -1];
+     sizeof(PlayerAnmVm) == sizeof(AnmVm)) ? 1 : -1];
 
-void PlayerAnmVmView::SetZRotation(float angle)
+void PlayerAnmVm::SetZRotation(float angle)
 {
     rotation.z = angle;
     flagsWord |= 4;

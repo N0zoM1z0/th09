@@ -1,6 +1,6 @@
 #include "EnemyManager.hpp"
 
-EnemyView *EnemyManagerView::SpawnEnemyUsingOpposingEcl(
+Enemy *EnemyManager::SpawnEnemyUsingOpposingEcl(
     int eclSubroutineId,
     EnemyFloat3 *position,
     int life,

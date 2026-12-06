@@ -6,22 +6,22 @@
 struct PlayerShotUpdate2PlayerView;
 struct PlayerShotUpdate2ShotView;
 typedef char PlayerShot2NativeShapes[
-    (offsetof(PlayerLifecycleView, transitionState) == 0x3031C &&
-     offsetof(PlayerState3031CView, timer00) == 0 &&
-     offsetof(PlayerState3031CView, shot) == 0x0C &&
-     offsetof(PlayerShotCtorView, position) == 0x2A4 &&
-     offsetof(PlayerShotCtorView, trailVectors) == 0x2B0 &&
-     offsetof(PlayerShotCtorView, hitbox) == 0x430 &&
-     offsetof(PlayerShotCtorView, velocity) == 0x43C &&
-     offsetof(PlayerShotCtorView, trailSegmentCount) == 0x46A &&
-     sizeof(PlayerShotCtorView) == 0x484) ? 1 : -1];
+    (offsetof(Player, transitionState) == 0x3031C &&
+     offsetof(PlayerTransitionState, timer00) == 0 &&
+     offsetof(PlayerTransitionState, shot) == 0x0C &&
+     offsetof(PlayerShot, position) == 0x2A4 &&
+     offsetof(PlayerShot, trailVectors) == 0x2B0 &&
+     offsetof(PlayerShot, hitbox) == 0x430 &&
+     offsetof(PlayerShot, velocity) == 0x43C &&
+     offsetof(PlayerShot, trailSegmentCount) == 0x46A &&
+     sizeof(PlayerShot) == 0x484) ? 1 : -1];
 
 int __fastcall PlayerShotUpdateCallbackType2(
     PlayerShotUpdate2PlayerView *player,
     PlayerShotUpdate2ShotView *shot)
 {
-    PlayerLifecycleView *lifecycle = reinterpret_cast<PlayerLifecycleView *>(player);
-    PlayerShotCtorView *nativeShot = reinterpret_cast<PlayerShotCtorView *>(shot);
+    Player *lifecycle = reinterpret_cast<Player *>(player);
+    PlayerShot *nativeShot = reinterpret_cast<PlayerShot *>(shot);
     ZunTimer *stateTimer = &lifecycle->transitionState.timer00;
 
     if (*stateTimer <= 0)
@@ -54,7 +54,7 @@ int __fastcall PlayerShotUpdateCallbackType2(
     {
         // The live even-indexed trail samples reside in the original 0x0C-byte
         // Float3 records at shot +0x2B0; use native i386 byte-address math.
-        PlayerConstructedVector3View *point = reinterpret_cast<PlayerConstructedVector3View *>(
+        PlayerVector3 *point = reinterpret_cast<PlayerVector3 *>(
             reinterpret_cast<unsigned int>(&nativeShot->trailVectors[0]) +
             // Each paired sample index is multiplied in one real DWORD.
             (static_cast<unsigned int>(i) * 2u) * sizeof(nativeShot->trailVectors[0]));
@@ -65,7 +65,7 @@ int __fastcall PlayerShotUpdateCallbackType2(
     }
 
     nativeShot->trailVectors[0] =
-        *reinterpret_cast<const PlayerConstructedVector3View *>(&nativeShot->position);
+        *reinterpret_cast<const PlayerVector3 *>(&nativeShot->position);
     (*stateTimer)--;
     return 0;
 }

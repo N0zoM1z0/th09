@@ -25,7 +25,7 @@ int __fastcall EffectInitializeCallbackType17(Effect *effect)
     state->axis1.z = 0.0f;
     state->angle = AddNormalizeAngle(
         reinterpret_cast<const EffectFanPlayerMovementAngleView *>(
-            static_cast<const AsciiGameManagerSideView *>(effect->manager->sideState)->playerLifecycle)->movementAngle,
+            static_cast<const GameManagerSide *>(effect->manager->sideState)->playerLifecycle)->movementAngle,
         3.1415927f);
     state->thickness = effect->velocity.z;
     state->ellipseY = 0.0f;
@@ -75,8 +75,8 @@ int __fastcall EffectInitializeCallbackType30(Effect *effect)
     state->axis1.x = 0.0f;
     state->axis1.y = -1.0f;
     state->axis1.z = 0.0f;
-    const AsciiGameManagerSideView *side =
-        static_cast<const AsciiGameManagerSideView *>(effect->manager->sideState);
+    const GameManagerSide *side =
+        static_cast<const GameManagerSide *>(effect->manager->sideState);
     AddNormalizeAngle(reinterpret_cast<const EffectFanPlayerMovementAngleView *>(side->playerLifecycle)->movementAngle, 3.1415927f);
     state->thickness = effect->velocity.z;
     state->ellipseY = 0.0f;

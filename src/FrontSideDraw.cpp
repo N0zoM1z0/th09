@@ -25,8 +25,8 @@ typedef char FrontSideDrawNativePositionCursor[
 // whose native Player points to the original position at +1B88.
 typedef char FrontSideDrawNativeSideAndPlayer[
     (offsetof(FrontSide, sideState) == 0xA670 &&
-     offsetof(PlayerSideStateView, playerLifecycle) == 0x04 &&
-     offsetof(PlayerLifecycleView, position) == 0x1B88) ? 1 : -1];
+     offsetof(GameManagerSide, playerLifecycle) == 0x04 &&
+     offsetof(Player, position) == 0x1B88) ? 1 : -1];
 
 
 typedef char FrontSideDrawSupervisorDeviceAt08[
@@ -169,7 +169,7 @@ int FrontSide::OnDraw(FrontSide *frontSide)
     }
 
     cursor = &frontSide->vm7430.pos;
-    PlayerSideStateView *singleSide = frontSide->sideState;
+    GameManagerSide *singleSide = frontSide->sideState;
     cursor->x = g_GameManager.TransformPopupX(
         singleSide->playerLifecycle->position.x +
         frontSide->vm7430.pos2.x);

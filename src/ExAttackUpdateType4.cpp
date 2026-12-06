@@ -36,10 +36,10 @@ struct ExAttackType4UpdateRecord
 // Player's real collision query is embedded at +0x36C; the query's own
 // exact append method is shared with the other ExAttack callbacks.
 typedef char ExAttackType4NativePlayerQueryLayout[
-    (offsetof(PlayerLifecycleView, collisionQuery) == 0x36C &&
-     sizeof(PlayerCollisionQueryStateView) == 0x1808) ? 1 : -1];
+    (offsetof(Player, collisionQuery) == 0x36C &&
+     sizeof(PlayerCollisionQueryState) == 0x1808) ? 1 : -1];
 
-extern AsciiGameManagerView g_GameManager;
+extern GameManager g_GameManager;
 
 // Type4 walks the original 32-element trail history and five genuine
 // 0x2A4-byte VMs. Its two playable opponent sides use the same native
@@ -90,10 +90,10 @@ int __fastcall ExAttackUpdateCallbackType4(ExAttackRecord *base)
         ExAttackType4SourceExtra *sourceExtra =
             reinterpret_cast<ExAttackType4UpdateRecord *>(sourceRecord)->extra34;
 
-        PlayerPositionView collisionSize;
+        PlayerPosition collisionSize;
         // Retain the exact conversion's call and write through the actual
-        // three-float PlayerPositionView, not its x-float subobject.
-        PlayerPositionView *collision = reinterpret_cast<PlayerPositionView *>(
+        // three-float PlayerPosition, not its x-float subobject.
+        PlayerPosition *collision = reinterpret_cast<PlayerPosition *>(
             collisionSize.operator float *());
         collision->x = 12.0f;
         collision->y = 12.0f;
@@ -115,27 +115,27 @@ int __fastcall ExAttackUpdateCallbackType4(ExAttackRecord *base)
 
             (g_GameManager.sides[record->opponentSide])
                 .playerLifecycle->collisionQuery.AppendCircleRecord(
-                    reinterpret_cast<const PlayerPositionView *>(position),
+                    reinterpret_cast<const PlayerPosition *>(position),
                     12.0f,
                     0);
             (g_GameManager.sides[record->opponentSide])
                 .playerLifecycle->collisionQuery.AppendCircleRecord(
-                    reinterpret_cast<const PlayerPositionView *>(history6),
+                    reinterpret_cast<const PlayerPosition *>(history6),
                     12.0f,
                     0);
             (g_GameManager.sides[record->opponentSide])
                 .playerLifecycle->collisionQuery.AppendCircleRecord(
-                    reinterpret_cast<const PlayerPositionView *>(history12),
+                    reinterpret_cast<const PlayerPosition *>(history12),
                     12.0f,
                     0);
             (g_GameManager.sides[record->opponentSide])
                 .playerLifecycle->collisionQuery.AppendCircleRecord(
-                    reinterpret_cast<const PlayerPositionView *>(history18),
+                    reinterpret_cast<const PlayerPosition *>(history18),
                     12.0f,
                     0);
             (g_GameManager.sides[record->opponentSide])
                 .playerLifecycle->collisionQuery.AppendCircleRecord(
-                    reinterpret_cast<const PlayerPositionView *>(history24),
+                    reinterpret_cast<const PlayerPosition *>(history24),
                     12.0f,
                     0);
 

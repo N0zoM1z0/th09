@@ -4,7 +4,7 @@
 #include "FrontFactoryConstructView.hpp"
 
 
-int __fastcall ReplayManagerView::ControlPlaybackFrameAdvance(ReplayManagerView *replayManager)
+int __fastcall ReplayManager::ControlPlaybackFrameAdvance(ReplayManager *replayManager)
 {
     if ((g_GameManager.flags & 4) != 0 &&
         (g_GameManager.flags & 0x200) == 0 &&

@@ -2,13 +2,13 @@
 #include <stddef.h>
 #include "EffectManager.hpp"
 
-struct PlayerLifecycleView;
+struct Player;
 
 // Reviewed TH09 0x38-byte side with the real Player (+0x04) and EffectManager (+0x0C).
 struct ExAttackGameManagerSideView
 {
     unsigned char unknown00[0x04];
-    PlayerLifecycleView *playerLifecycle;
+    Player *playerLifecycle;
     unsigned char unknown08[0x04];
     EffectManager *effectManager;
     unsigned char unknown10[0x28];

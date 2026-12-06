@@ -6,16 +6,16 @@
 // The original +0x10 per-side Enemy manager is the same native 0x38-byte
 // GameManager side slot shared by setup, ECL, and exact Enemy spawn owners.
 typedef char CardAttackBeginNativeEnemySideOwner[
-    (offsetof(AsciiGameManagerSideView, enemyManager) == 0x10 &&
-     sizeof(AsciiGameManagerSideView) == 0x38 &&
-     offsetof(AsciiGameManagerView, sides) == 0) ? 1 : -1];
+    (offsetof(GameManagerSide, enemyManager) == 0x10 &&
+     sizeof(GameManagerSide) == 0x38 &&
+     offsetof(GameManager, sides) == 0) ? 1 : -1];
 
 extern ZunMemory g_ZunMemory;
 
 // The attack source uses the actual GameManager 0x38-byte side records.
-static __forceinline AsciiGameManagerSideView &NativeCardAttackSide(int index)
+static __forceinline GameManagerSide &NativeCardAttackSide(int index)
 {
-    return *reinterpret_cast<AsciiGameManagerSideView *>(
+    return *reinterpret_cast<GameManagerSide *>(
         reinterpret_cast<unsigned char *>(&g_GameManager.sides[0]) +
         static_cast<unsigned int>(index) * sizeof(g_GameManager.sides[0]));
 }

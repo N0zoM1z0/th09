@@ -7,15 +7,15 @@
 #include "GameManagerRuntimeView.hpp"
 
 typedef char EnemyExAttackMoreNativeContextFields[
-    (offsetof(EnemyView, activeContext) == 0x2CE0 &&
-     offsetof(Th09EclContextView, floatVariables3C) == 0x3C &&
-     offsetof(Th09EclContextView, floatVariables6C) == 0x6C &&
-     offsetof(EnemyView, position) == 0x2D74 &&
-     offsetof(EnemyView, manager) == 0x00) ? 1 : -1];
+    (offsetof(Enemy, activeContext) == 0x2CE0 &&
+     offsetof(EclContext, floatVariables3C) == 0x3C &&
+     offsetof(EclContext, floatVariables6C) == 0x6C &&
+     offsetof(Enemy, position) == 0x2D74 &&
+     offsetof(Enemy, manager) == 0x00) ? 1 : -1];
 
 
 void __fastcall EnemyEclExInstruction6(
-    EnemyView *enemy, EnemyEclExInstructionView *)
+    Enemy *enemy, EnemyEclExInstructionView *)
 {
 
     Float3 position;
@@ -28,7 +28,7 @@ void __fastcall EnemyEclExInstruction6(
 }
 
 void __fastcall EnemyEclExInstruction7(
-    EnemyView *enemy, EnemyEclExInstructionView *)
+    Enemy *enemy, EnemyEclExInstructionView *)
 {
 
     Float3 position;
@@ -41,7 +41,7 @@ void __fastcall EnemyEclExInstruction7(
 }
 
 void __fastcall EnemyEclExInstruction8(
-    EnemyView *enemy, EnemyEclExInstructionView *)
+    Enemy *enemy, EnemyEclExInstructionView *)
 {
 
     Float3 position;
@@ -54,7 +54,7 @@ void __fastcall EnemyEclExInstruction8(
 }
 
 void __fastcall EnemyEclExInstruction9(
-    EnemyView *enemy, EnemyEclExInstructionView *)
+    Enemy *enemy, EnemyEclExInstructionView *)
 {
 
     Float3 parameter;

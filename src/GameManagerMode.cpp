@@ -1,21 +1,21 @@
 #include "GameManagerRuntimeView.hpp"
 
-int AsciiGameManagerView::IsGameMode0()
+int GameManager::IsGameMode0()
 {
     return gameMode == 0;
 }
 
-int AsciiGameManagerView::IsGameMode1()
+int GameManager::IsGameMode1()
 {
     return gameMode == 1;
 }
 
-int AsciiGameManagerView::IsGameMode2()
+int GameManager::IsGameMode2()
 {
     return gameMode == 2;
 }
 
-int AsciiGameManagerView::IsReplayNeutral()
+int GameManager::IsReplayNeutral()
 {
     return (flags >> 3) & 1;
 }

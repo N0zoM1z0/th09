@@ -13,7 +13,7 @@
 
 #include <stddef.h>
 
-extern AsciiGameManagerView g_GameManager;
+extern GameManager g_GameManager;
 extern int g_SoundPlayerBgmValue;
 extern int g_OpponentParameterTable[];
 
@@ -165,7 +165,7 @@ int __fastcall FrontCalcCallback(void *frontArg)
             g_GameManager.sides[static_cast<int>(1u - static_cast<unsigned int>(front->transitionSide10964))]
                 .cardAttack->timer98 = 0;
 
-            PlayerPositionView point;
+            PlayerPosition point;
             point.x = 0.0f;
             point.y = 224.0f;
             point.z = 0.0f;

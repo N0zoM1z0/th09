@@ -3,16 +3,16 @@
 #include "EffectIds.hpp"
 #include "ZunTimer.hpp"
 
-// PlayerLifecycleView now includes the genuine collision-region producer
+// Player now includes the genuine collision-region producer
 // declaration. Reuse its exact source-facing methods and 0xB0BC/+0xB100
 // layout rather than redefining the same C++ classes in this source file.
 typedef char PlayerState3NativeRegionProducer[
-    (offsetof(PlayerLifecycleView, collisionRegionSentinel) ==
+    (offsetof(Player, collisionRegionSentinel) ==
          offsetof(PlayerCollisionRegionCreateView, embeddedB0BC) &&
-     offsetof(PlayerLifecycleView, activeB100) ==
+     offsetof(Player, activeB100) ==
          offsetof(PlayerCollisionRegionCreateView, activeB100)) ? 1 : -1];
 
-Effect *PlayerLifecycleView::ConfigureState3Effect13()
+Effect *Player::ConfigureState3Effect13()
 {
     CreateCircleType1(
         reinterpret_cast<PlayerRegionPointView *>(&position),
@@ -26,7 +26,7 @@ Effect *PlayerLifecycleView::ConfigureState3Effect13()
         TH09_EFFECT_PLAYER_STATE3_TIER1, reinterpret_cast<EffectFloat3 *>(&position), 1, 0xFFFFFFFF);
 }
 
-Effect *PlayerLifecycleView::ConfigureState3Effect14()
+Effect *Player::ConfigureState3Effect14()
 {
     CreateCircleType1(
         reinterpret_cast<PlayerRegionPointView *>(&position),
@@ -40,7 +40,7 @@ Effect *PlayerLifecycleView::ConfigureState3Effect14()
         TH09_EFFECT_PLAYER_STATE3_TIER2, reinterpret_cast<EffectFloat3 *>(&position), 1, 0xFFFFFFFF);
 }
 
-Effect *PlayerLifecycleView::ConfigureState3Effect15()
+Effect *Player::ConfigureState3Effect15()
 {
     CreateCircleType1(
         reinterpret_cast<PlayerRegionPointView *>(&position),

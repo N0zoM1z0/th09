@@ -64,15 +64,15 @@ typedef char Th09EclLateSideOwnerAt14[
 // object used by the native EnemyManager and all other ECL families.  The
 // private Core view is kept only where its wider Player semantics are needed.
 typedef char Th09EclLateSharedNativeSideLayout[
-    (offsetof(EnemySideStateView, background) ==
+    (offsetof(GameManagerSide, background) ==
          offsetof(SideStateView, background) &&
-     offsetof(EnemySideStateView, rewardPlayer) ==
+     offsetof(GameManagerSide, rewardPlayer) ==
          offsetof(SideStateView, rewardPlayer) &&
-     offsetof(EnemySideStateView, etama) ==
+     offsetof(GameManagerSide, etama) ==
          offsetof(SideStateView, etama) &&
-     offsetof(EnemySideStateView, cardAttack) ==
+     offsetof(GameManagerSide, cardAttack) ==
          offsetof(SideStateView, cardAttack) &&
-     offsetof(EnemySideStateView, flags) ==
+     offsetof(GameManagerSide, flags) ==
          offsetof(SideStateView, flags)) ? 1 : -1];
 typedef char Th09EclLateSharedPlayerWindow[
     (offsetof(EnemyRewardPlayerView, position) ==
@@ -83,7 +83,7 @@ typedef char Th09EclLateSharedPlayerWindow[
 // The late opcode family runs against the same actual Enemy manager record as
 // EnemyManager::OnUpdate. Its two side protocol fields now live in that
 // shared record rather than in a second almost-empty 2.8 MiB overlay.
-typedef ::EnemyManagerView ManagerLateView;
+typedef ::EnemyManager ManagerLateView;
 typedef char Th09EclLateManagerProtocolAt2AC3DC[
     (offsetof(ManagerLateView, protocolValue) == 0x2AC3DC) ? 1 : -1];
 typedef char Th09EclLateManagerTimelineAt2AC440[
@@ -97,28 +97,28 @@ typedef char Th09EclLateSharedNativeManagerFields[
      offsetof(ManagerLateView, timelineSpawnsSuppressed) == 0x2AC440)
         ? 1 : -1];
 
-inline ManagerLateView *Manager(EnemyView *enemy)
+inline ManagerLateView *Manager(Enemy *enemy)
 {
     return enemy->manager;
 }
 
-inline EtamaController *BulletController(EnemyView *enemy)
+inline EtamaController *BulletController(Enemy *enemy)
 {
     return Manager(enemy)->sideState->etama;
 }
 
 typedef char Th09EclLateMainVmRotationAt10[
-    (offsetof(EnemyView, primaryAnmVm) +
+    (offsetof(Enemy, primaryAnmVm) +
      offsetof(AnmVm, rotation) + offsetof(Float3, z) == 0x0010) ? 1 : -1];
 
-inline float &MainAnmRotation(EnemyView *enemy)
+inline float &MainAnmRotation(Enemy *enemy)
 {
     return enemy->primaryAnmVm.rotation.z;
 }
 
 static void MoveRandomBiased(
-    EnemyView *enemy,
-    Th09EclRawInstructionHeaderView *instruction);
+    Enemy *enemy,
+    EclInstruction *instruction);
 
 } // namespace Th09EclRunLate
 

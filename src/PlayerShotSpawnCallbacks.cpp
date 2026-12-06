@@ -10,13 +10,13 @@ int __fastcall PlayerShotSpawnCallbackType2(
     int value,
     PlayerShotSpawnDescriptorView *entry)
 {
-    PlayerShtDescriptorView *nativeEntry =
-        reinterpret_cast<PlayerShtDescriptorView *>(entry);
+    PlayerShtDescriptor *nativeEntry =
+        reinterpret_cast<PlayerShtDescriptor *>(entry);
     if (value == nativeEntry->fireInterval)
     {
-        PlayerShotCtorView *nativeShot =
-            reinterpret_cast<PlayerShotCtorView *>(shot);
-        reinterpret_cast<PlayerLifecycleView *>(player)->InitializeShot(
+        PlayerShot *nativeShot =
+            reinterpret_cast<PlayerShot *>(shot);
+        reinterpret_cast<Player *>(player)->InitializeShot(
             nativeShot, nativeEntry);
         nativeShot->velocity.x = 0.0f;
         nativeShot->velocity.y = 0.0f;
@@ -33,9 +33,9 @@ int __fastcall PlayerShotSpawnCallbackType4(
     int value,
     PlayerShotSpawnDescriptorView *entry)
 {
-    PlayerLifecycleView *nativePlayer =
-        reinterpret_cast<PlayerLifecycleView *>(player);
-    if (value == reinterpret_cast<PlayerShtDescriptorView *>(entry)->fireInterval)
+    Player *nativePlayer =
+        reinterpret_cast<Player *>(player);
+    if (value == reinterpret_cast<PlayerShtDescriptor *>(entry)->fireInterval)
     {
         nativePlayer->sideState->effectManager->SpawnEffectInFixedSlot(
             TH09_EFFECT_PLAYER_SHOT_SPAWN,
@@ -52,8 +52,8 @@ int __fastcall PlayerShotSpawnCallbackType5(
     int value,
     PlayerShotSpawnDescriptorView *entry)
 {
-    PlayerLifecycleView *nativePlayer =
-        reinterpret_cast<PlayerLifecycleView *>(player);
+    Player *nativePlayer =
+        reinterpret_cast<Player *>(player);
     EffectFixedSlotManagerView *effectManager =
         reinterpret_cast<EffectFixedSlotManagerView *>(
             nativePlayer->sideState->effectManager);
@@ -61,11 +61,11 @@ int __fastcall PlayerShotSpawnCallbackType5(
         effectManager->GetFixedSlotEffect(5));
 
     if (effect->active == 0 &&
-        value == reinterpret_cast<PlayerShtDescriptorView *>(entry)->fireInterval)
+        value == reinterpret_cast<PlayerShtDescriptor *>(entry)->fireInterval)
     {
         nativePlayer->InitializeShot(
-            reinterpret_cast<PlayerShotCtorView *>(shot),
-            reinterpret_cast<PlayerShtDescriptorView *>(entry));
+            reinterpret_cast<PlayerShot *>(shot),
+            reinterpret_cast<PlayerShtDescriptor *>(entry));
         return 1;
     }
 

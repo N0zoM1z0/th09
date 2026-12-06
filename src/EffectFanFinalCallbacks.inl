@@ -15,7 +15,7 @@ int __fastcall EffectUpdateCallbackType17(Effect *effect)
         &g_GameManager.sides[manager->sideIndex].playerLifecycle->position);
     float targetAngle = AddNormalizeAngle(
         reinterpret_cast<const EffectFanPlayerMovementAngleView *>(
-            static_cast<const AsciiGameManagerSideView *>(manager->sideState)->playerLifecycle)->movementAngle,
+            static_cast<const GameManagerSide *>(manager->sideState)->playerLifecycle)->movementAngle,
         3.1415927f);
     float difference = targetAngle - state->angle;
     if (targetAngle > state->angle)

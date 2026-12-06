@@ -20,17 +20,17 @@ typedef char PlayerDamageFloat3ZAt08[
 
 // The original 0x41FCD0 API retains its observed three-float argument ABI.
 // The constructed Player, Shot and collision-region objects now come from
-// PlayerLifecycleView.hpp, never independently allocated here.
-struct PlayerLifecycleView;
-struct PlayerShotCtorView;
+// Player.hpp, never independently allocated here.
+struct Player;
+struct PlayerShot;
 typedef int (__fastcall *PlayerDamageShotCollisionCallback)(
-    PlayerLifecycleView *player,
-    PlayerShotCtorView *shot,
+    Player *player,
+    PlayerShot *shot,
     PlayerDamageFloat3 *targetPosition);
 
-struct PlayerPositionView;
+struct PlayerPosition;
 
 void __fastcall RotatePlayerCollisionVector(
-    PlayerPositionView *out,
-    PlayerPositionView *point,
+    PlayerPosition *out,
+    PlayerPosition *point,
     float angle);

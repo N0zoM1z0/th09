@@ -10,11 +10,11 @@ namespace Th09EclRunState
 // Release operates on the same concrete Enemy allocation as Enemy update.
 // The effect's +0xC6 byte is the native two-byte field's first lane.
 typedef char EnemyReleaseAttachedEffectsNativeLayout[
-    (offsetof(EnemyView, attachedEffectState) == 0x53B4 &&
-     offsetof(EnemyAttachedEffectStateView, count) == 0x60 &&
+    (offsetof(Enemy, attachedEffectState) == 0x53B4 &&
+     offsetof(EnemyAttachedEffectState, count) == 0x60 &&
      offsetof(Effect, unknown0C6) == 0xC6) ? 1 : -1];
 
-void __fastcall ReleaseAttachedEffects(EnemyView *enemy)
+void __fastcall ReleaseAttachedEffects(Enemy *enemy)
 {
     for (int i = 0; i < enemy->attachedEffectState.count; ++i)
     {

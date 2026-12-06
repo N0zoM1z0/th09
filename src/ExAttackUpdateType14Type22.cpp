@@ -17,7 +17,7 @@ typedef char Type1422VmNativeLayout[
      offsetof(AnmVm, flagsWord) == 0x1F8 &&
      offsetof(AnmVm, currentInstruction) == 0x220) ? 1 : -1];
 
-extern AsciiGameManagerView g_GameManager;
+extern GameManager g_GameManager;
 extern RngRuntimeView g_ReplayRng;
 
 // The Type14/22 extra owns four native 33-vertex fan rows and
@@ -58,17 +58,17 @@ int __fastcall ExAttackUpdateCallbackType14_22(ExAttackRecord *base)
 
     case 1:
     {
-        PlayerPositionView delta;
+        PlayerPosition delta;
         delta = g_GameManager.sides[static_cast<unsigned int>(record->opponentSide)]
                     .playerLifecycle->position -
-                *reinterpret_cast<PlayerPositionView *>(&record->position20);
+                *reinterpret_cast<PlayerPosition *>(&record->position20);
 
         record->position20 += extra->motion04;
 
         if (g_GameManager.sides[static_cast<unsigned int>(record->opponentSide)]
                 .playerLifecycle->CheckBulletCollision(
-                    reinterpret_cast<PlayerPositionView *>(&record->position20),
-                    reinterpret_cast<PlayerPositionView *>(&collisionSize),
+                    reinterpret_cast<PlayerPosition *>(&record->position20),
+                    reinterpret_cast<PlayerPosition *>(&collisionSize),
                     0) == 2 ||
             record->position20.y > 480.0f)
         {
@@ -102,8 +102,8 @@ int __fastcall ExAttackUpdateCallbackType14_22(ExAttackRecord *base)
         {
             if (g_GameManager.sides[static_cast<unsigned int>(record->opponentSide)]
                     .playerLifecycle->CheckBulletCollision(
-                        reinterpret_cast<PlayerPositionView *>(&record->position20),
-                        reinterpret_cast<PlayerPositionView *>(&collisionSize),
+                        reinterpret_cast<PlayerPosition *>(&record->position20),
+                        reinterpret_cast<PlayerPosition *>(&collisionSize),
                         0) == 2)
             {
                 ++extra->state00;
@@ -113,7 +113,7 @@ int __fastcall ExAttackUpdateCallbackType14_22(ExAttackRecord *base)
             {
                 g_GameManager.sides[static_cast<unsigned int>(record->opponentSide)]
                     .playerLifecycle->collisionQuery.AppendCircleRecord(
-                        reinterpret_cast<PlayerPositionView *>(&record->position20),
+                        reinterpret_cast<PlayerPosition *>(&record->position20),
                         extra->value50 * 0.80000001f,
                         0);
             }

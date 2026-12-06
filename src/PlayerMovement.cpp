@@ -18,32 +18,32 @@ typedef unsigned short u16;
 // The Player side-state +0x0C effect owner is the same 0x38-byte
 // GameManager side slot used by the lifecycle and death controllers.
 typedef char PlayerMovementSideEffectAt0C[
-    (offsetof(PlayerSideStateView, effectManager) == 0x0C) ? 1 : -1];
+    (offsetof(GameManagerSide, effectManager) == 0x0C) ? 1 : -1];
 typedef char PlayerMovementSideShotAt20[
-    (offsetof(PlayerSideStateView, characterId) == 0x20) ? 1 : -1];
+    (offsetof(GameManagerSide, characterId) == 0x20) ? 1 : -1];
 
 // Consume the actual Player option record at +0x1CEC; do not maintain a
 // second unrelated 0x2F4-byte view for the movement interpreter.
 typedef char PlayerMovementOptionSizeIs2F4[
-    (sizeof(PlayerOptionStateCtorView) == 0x2F4) ? 1 : -1];
+    (sizeof(PlayerOption) == 0x2F4) ? 1 : -1];
 // Movement speed/velocity comes from the native Player object, not an
 // independent scratch buffer or second layout projection.
 typedef char PlayerMovementNativeFieldsAt1CCC[
-    (offsetof(PlayerLifecycleView, movement) == 0x1CCC &&
+    (offsetof(Player, movement) == 0x1CCC &&
      sizeof(PlayerMovementFields) == 0x20) ? 1 : -1];
 
 typedef char PlayerMovementOptionTimerAt2E0[
-    (offsetof(PlayerOptionStateCtorView, timer) == 0x2E0) ? 1 : -1];
+    (offsetof(PlayerOption, timer) == 0x2E0) ? 1 : -1];
 typedef char PlayerMovementOptionCallbackAt2EC[
-    (offsetof(PlayerOptionStateCtorView, updateCallback) == 0x2EC) ? 1 : -1];
+    (offsetof(PlayerOption, updateCallback) == 0x2EC) ? 1 : -1];
 
 // These existing Player vectors are three consecutive floats. Arithmetic
 // uses the implemented Float3 providers without changing Player construction.
 typedef char PlayerMovementNativeVectorStorage[
-    (sizeof(PlayerPositionView) == sizeof(Float3) &&
-     offsetof(PlayerPositionView, x) == offsetof(Float3, x) &&
-     offsetof(PlayerPositionView, y) == offsetof(Float3, y) &&
-     offsetof(PlayerPositionView, z) == offsetof(Float3, z)) ? 1 : -1];
+    (sizeof(PlayerPosition) == sizeof(Float3) &&
+     offsetof(PlayerPosition, x) == offsetof(Float3, x) &&
+     offsetof(PlayerPosition, y) == offsetof(Float3, y) &&
+     offsetof(PlayerPosition, z) == offsetof(Float3, z)) ? 1 : -1];
 
 // Native input bits are shared with the exact keyboard/controller pollers.
 // Diagonal masks combine the same cardinal bits, not separate virtual keys.
@@ -63,22 +63,22 @@ enum PlayerMovementInputMask
 // Actual playfield bounds are four fields within the exact GameManager
 // coordinate initializer owner, not four independent retail globals.
 typedef char PlayerMovementPlayfieldMinXAt360[
-    (offsetof(AsciiGameManagerView, playfieldMinX) == 0x360) ? 1 : -1];
+    (offsetof(GameManager, playfieldMinX) == 0x360) ? 1 : -1];
 typedef char PlayerMovementPlayfieldMinYAt364[
-    (offsetof(AsciiGameManagerView, playfieldMinY) == 0x364) ? 1 : -1];
+    (offsetof(GameManager, playfieldMinY) == 0x364) ? 1 : -1];
 typedef char PlayerMovementPlayfieldWidthAt368[
-    (offsetof(AsciiGameManagerView, playfieldClampWidth) == 0x368) ? 1 : -1];
+    (offsetof(GameManager, playfieldClampWidth) == 0x368) ? 1 : -1];
 typedef char PlayerMovementPlayfieldHeightAt36C[
-    (offsetof(AsciiGameManagerView, playfieldClampHeight) == 0x36C) ? 1 : -1];
+    (offsetof(GameManager, playfieldClampHeight) == 0x36C) ? 1 : -1];
 int g_PlayerFocusEffectIds[16] = {
     10, 16, 17, 18, 26, 24, 27, 25,
     28, 29, 30, 31, 32, 33, 36, 37
 };
 extern AnmManager *g_AnmManager;
 
-int PlayerLifecycleView::UpdateMovementAndOptions()
+int Player::UpdateMovementAndOptions()
 {
-    PlayerLifecycleView *player = this;
+    Player *player = this;
     // Keep the native reference for the vertical X87 add only: VC7.1's
     // operand schedule there changes if this is rewritten as a direct member.
     PlayerMovementFields &runtime = player->movement;
@@ -155,35 +155,35 @@ int PlayerLifecycleView::UpdateMovementAndOptions()
         {
         case PLAYER_DIR_RIGHT:
         {
-            PlayerShtFileView *sht = player->primaryShtFile;
+            PlayerShtFile *sht = player->primaryShtFile;
             player->movement.movementAngle = 0.0f;
             horizontalSpeed = sht->focusedAxisSpeed;
             break;
         }
         case PLAYER_DIR_LEFT:
         {
-            PlayerShtFileView *sht = player->primaryShtFile;
+            PlayerShtFile *sht = player->primaryShtFile;
             player->movement.movementAngle = 3.1415927f;
             horizontalSpeed = -sht->focusedAxisSpeed;
             break;
         }
         case PLAYER_DIR_UP:
         {
-            PlayerShtFileView *sht = player->primaryShtFile;
+            PlayerShtFile *sht = player->primaryShtFile;
             player->movement.movementAngle = -1.5707964f;
             verticalSpeed = -sht->focusedAxisSpeed;
             break;
         }
         case PLAYER_DIR_DOWN:
         {
-            PlayerShtFileView *sht = player->primaryShtFile;
+            PlayerShtFile *sht = player->primaryShtFile;
             player->movement.movementAngle = 1.5707964f;
             verticalSpeed = sht->focusedAxisSpeed;
             break;
         }
         case PLAYER_DIR_UP_LEFT:
         {
-            PlayerShtFileView *sht = player->primaryShtFile;
+            PlayerShtFile *sht = player->primaryShtFile;
             player->movement.movementAngle = -2.3561945f;
             horizontalSpeed = -sht->focusedDiagonalSpeed;
             verticalSpeed = horizontalSpeed;
@@ -191,7 +191,7 @@ int PlayerLifecycleView::UpdateMovementAndOptions()
         }
         case PLAYER_DIR_DOWN_LEFT:
         {
-            PlayerShtFileView *sht = player->primaryShtFile;
+            PlayerShtFile *sht = player->primaryShtFile;
             player->movement.movementAngle = 2.3561945f;
             verticalSpeed = sht->focusedDiagonalSpeed;
             horizontalSpeed = -verticalSpeed;
@@ -199,7 +199,7 @@ int PlayerLifecycleView::UpdateMovementAndOptions()
         }
         case PLAYER_DIR_UP_RIGHT:
         {
-            PlayerShtFileView *sht = player->primaryShtFile;
+            PlayerShtFile *sht = player->primaryShtFile;
             player->movement.movementAngle = -0.7853982f;
             horizontalSpeed = sht->focusedDiagonalSpeed;
             verticalSpeed = -horizontalSpeed;
@@ -207,7 +207,7 @@ int PlayerLifecycleView::UpdateMovementAndOptions()
         }
         case PLAYER_DIR_DOWN_RIGHT:
         {
-            PlayerShtFileView *sht = player->primaryShtFile;
+            PlayerShtFile *sht = player->primaryShtFile;
             player->movement.movementAngle = 0.7853982f;
             horizontalSpeed = sht->focusedDiagonalSpeed;
             verticalSpeed = horizontalSpeed;
@@ -231,35 +231,35 @@ int PlayerLifecycleView::UpdateMovementAndOptions()
         {
         case PLAYER_DIR_RIGHT:
         {
-            PlayerShtFileView *sht = player->primaryShtFile;
+            PlayerShtFile *sht = player->primaryShtFile;
             player->movement.movementAngle = 0.0f;
             horizontalSpeed = sht->normalAxisSpeed;
             break;
         }
         case PLAYER_DIR_LEFT:
         {
-            PlayerShtFileView *sht = player->primaryShtFile;
+            PlayerShtFile *sht = player->primaryShtFile;
             player->movement.movementAngle = 3.1415927f;
             horizontalSpeed = -sht->normalAxisSpeed;
             break;
         }
         case PLAYER_DIR_UP:
         {
-            PlayerShtFileView *sht = player->primaryShtFile;
+            PlayerShtFile *sht = player->primaryShtFile;
             player->movement.movementAngle = -1.5707964f;
             verticalSpeed = -sht->normalAxisSpeed;
             break;
         }
         case PLAYER_DIR_DOWN:
         {
-            PlayerShtFileView *sht = player->primaryShtFile;
+            PlayerShtFile *sht = player->primaryShtFile;
             player->movement.movementAngle = 1.5707964f;
             verticalSpeed = sht->normalAxisSpeed;
             break;
         }
         case PLAYER_DIR_UP_LEFT:
         {
-            PlayerShtFileView *sht = player->primaryShtFile;
+            PlayerShtFile *sht = player->primaryShtFile;
             player->movement.movementAngle = -2.3561945f;
             horizontalSpeed = -sht->normalDiagonalSpeed;
             verticalSpeed = horizontalSpeed;
@@ -267,7 +267,7 @@ int PlayerLifecycleView::UpdateMovementAndOptions()
         }
         case PLAYER_DIR_DOWN_LEFT:
         {
-            PlayerShtFileView *sht = player->primaryShtFile;
+            PlayerShtFile *sht = player->primaryShtFile;
             player->movement.movementAngle = 2.3561945f;
             verticalSpeed = sht->normalDiagonalSpeed;
             horizontalSpeed = -verticalSpeed;
@@ -275,7 +275,7 @@ int PlayerLifecycleView::UpdateMovementAndOptions()
         }
         case PLAYER_DIR_UP_RIGHT:
         {
-            PlayerShtFileView *sht = player->primaryShtFile;
+            PlayerShtFile *sht = player->primaryShtFile;
             player->movement.movementAngle = -0.7853982f;
             horizontalSpeed = sht->normalDiagonalSpeed;
             verticalSpeed = -horizontalSpeed;
@@ -283,7 +283,7 @@ int PlayerLifecycleView::UpdateMovementAndOptions()
         }
         case PLAYER_DIR_DOWN_RIGHT:
         {
-            PlayerShtFileView *sht = player->primaryShtFile;
+            PlayerShtFile *sht = player->primaryShtFile;
             player->movement.movementAngle = 0.7853982f;
             horizontalSpeed = sht->normalDiagonalSpeed;
             verticalSpeed = horizontalSpeed;
@@ -330,7 +330,7 @@ int PlayerLifecycleView::UpdateMovementAndOptions()
     // but name the genuine Player position's x/y members instead of
     // indexing past the first float subobject through that returned pointer.
     float *positionWords = player->position;
-    PlayerPositionView &position = *reinterpret_cast<PlayerPositionView *>(positionWords);
+    PlayerPosition &position = *reinterpret_cast<PlayerPosition *>(positionWords);
     position.x += player->movement.velocity.x;
     position.y += runtime.velocity.y;
 
@@ -366,7 +366,7 @@ int PlayerLifecycleView::UpdateMovementAndOptions()
         PositionHistoryLast = sizeof(player->positionHistory) /
                               sizeof(player->positionHistory[0]) - 1
     };
-    PlayerOptionStateCtorView *option = player->optionStates;
+    PlayerOption *option = player->optionStates;
     // Advance through the true 0x2F4-byte native option records.
     for (int optionCount = OptionCount; optionCount != 0; --optionCount,
          ++option)
@@ -385,7 +385,7 @@ int PlayerLifecycleView::UpdateMovementAndOptions()
         for (int historyIndex = PositionHistoryLast; historyIndex > 0; --historyIndex)
             player->positionHistory[historyIndex] = player->positionHistory[historyIndex - 1];
         player->positionHistory[0] =
-            *reinterpret_cast<PlayerConstructedVector3View *>(&player->position);
+            *reinterpret_cast<PlayerVector3 *>(&player->position);
     }
 
     return 0;

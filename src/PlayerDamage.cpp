@@ -17,7 +17,7 @@ static void PlayerBuildAabb(
     bottomRight->y = center->y + size->y * 0.5f;
 }
 
-int PlayerLifecycleView::CalcDamageToEnemy(
+int Player::CalcDamageToEnemy(
     PlayerDamageFloat3 *position,
     PlayerDamageFloat3 *hitbox,
     int *primaryAccumulator,
@@ -30,7 +30,7 @@ int PlayerLifecycleView::CalcDamageToEnemy(
     PlayerDamageFloat3 shotBottomRight;
     float savedRotation;
     int damage = 0;
-    PlayerShotCtorView *shot;
+    PlayerShot *shot;
 
     if (!timer303C8.HasTicked())
         return 0;
@@ -41,7 +41,7 @@ int PlayerLifecycleView::CalcDamageToEnemy(
     if (bombHit != NULL)
         *bombHit = 0;
     // The original shot pool is an array of 128 genuine 0x484-byte
-    // PlayerShotCtorView objects, advanced with a typed pointer.
+    // PlayerShot objects, advanced with a typed pointer.
     for (int i = 0; i < 128;
          ++i, ++shot)
     {
@@ -94,7 +94,7 @@ int PlayerLifecycleView::CalcDamageToEnemy(
 
             if (shot->shotType == 4)
             {
-                PlayerPositionView *effectPosition = &shots[0].position;
+                PlayerPosition *effectPosition = &shots[0].position;
                 sideState->effectManager->SpawnEffectInFixedSlot(
                     TH09_EFFECT_PLAYER_DAMAGE_RING, reinterpret_cast<const EffectFloat3 *>(effectPosition), 6,
                     static_cast<unsigned int>(-1));
@@ -143,8 +143,8 @@ int PlayerLifecycleView::CalcDamageToEnemy(
                 shotTopLeft.x = position->x - (*slot)->centerX00;
                 shotTopLeft.y = position->y - (*slot)->centerY04;
                 RotatePlayerCollisionVector(
-                    reinterpret_cast<PlayerPositionView *>(&shotBottomRight),
-                    reinterpret_cast<PlayerPositionView *>(&shotTopLeft),
+                    reinterpret_cast<PlayerPosition *>(&shotBottomRight),
+                    reinterpret_cast<PlayerPosition *>(&shotTopLeft),
                     -(*slot)->angle20);
 
                 float halfWidth = hitbox->x * 0.5f;

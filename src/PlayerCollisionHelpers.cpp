@@ -10,8 +10,8 @@
 #include "GameplaySetupNativeSides.hpp"
 
 void __fastcall RotatePlayerCollisionVector(
-    PlayerPositionView *outVector,
-    PlayerPositionView *point,
+    PlayerPosition *outVector,
+    PlayerPosition *point,
     float angle);
 
 
@@ -26,11 +26,11 @@ typedef char PlayerCancelNativeEffectPayload[
      offsetof(EffectCancelPayloadA0, extraAttribute) == 0x0A) ? 1 : -1];
 
 typedef char PlayerCancelGameManagerCoordinateAt358[
-    (offsetof(AsciiGameManagerView, playfieldWidth) == 0x358) ? 1 : -1];
+    (offsetof(GameManager, playfieldWidth) == 0x358) ? 1 : -1];
 
 typedef char PlayerCollisionActiveRegionCursorCountIs514[
-    (sizeof(((PlayerLifecycleView *)0)->activeB100) /
-         sizeof(((PlayerLifecycleView *)0)->activeB100[0]) == 514) ? 1 : -1];
+    (sizeof(((Player *)0)->activeB100) /
+         sizeof(((Player *)0)->activeB100[0]) == 514) ? 1 : -1];
 
 extern RngRuntimeView g_ReplayRng;
 
@@ -45,9 +45,9 @@ enum PlayerCollisionRegionKind
 };
 
 
-int PlayerLifecycleView::CheckBulletCollision(
-    PlayerPositionView *position,
-    PlayerPositionView *collisionSize,
+int Player::CheckBulletCollision(
+    PlayerPosition *position,
+    PlayerPosition *collisionSize,
     Bullet *bullet)
 {
     // The cancellation reward reuses the two rotation vectors.
@@ -55,17 +55,17 @@ int PlayerLifecycleView::CheckBulletCollision(
     {
         struct CollisionVectors
         {
-            PlayerPositionView boundsMax;
-            PlayerPositionView halfSize;
-            PlayerPositionView delta;
-            PlayerPositionView rotated;
+            PlayerPosition boundsMax;
+            PlayerPosition halfSize;
+            PlayerPosition delta;
+            PlayerPosition rotated;
         } collision;
         // Geometry's first two vectors share the native 24-byte prefix
         // with reward coordinates; these are the same stack storage.
         struct RewardVectors
         {
-            PlayerPositionView boundsMax;
-            PlayerPositionView halfSize;
+            PlayerPosition boundsMax;
+            PlayerPosition halfSize;
             EffectFloat3 effectPosition;
             EffectFloat3 velocity;
         } reward;
@@ -213,16 +213,16 @@ int PlayerLifecycleView::CheckBulletCollision(
     return 2;
 }
 
-int PlayerLifecycleView::CheckGrazeCollision(
-    PlayerPositionView *position,
-    PlayerPositionView *collisionSize,
+int Player::CheckGrazeCollision(
+    PlayerPosition *position,
+    PlayerPosition *collisionSize,
     Bullet *bullet)
 {
     if (CheckBulletCollision(position, collisionSize, bullet))
         return 2;
 
-    PlayerPositionView incomingMin;
-    PlayerPositionView incomingMax;
+    PlayerPosition incomingMin;
+    PlayerPosition incomingMax;
     incomingMin.x = position->x - collisionSize->x * 0.5f - 60.0f;
     incomingMin.y = position->y - collisionSize->y * 0.5f - 60.0f;
     incomingMax.x = collisionSize->x * 0.5f + position->x + 60.0f;
@@ -242,11 +242,11 @@ int PlayerLifecycleView::CheckGrazeCollision(
     return 0;
 }
 
-int PlayerLifecycleView::CalcCircleCollision(
-    PlayerPositionView *position,
+int Player::CalcCircleCollision(
+    PlayerPosition *position,
     float radius)
 {
-    PlayerPositionView delta;
+    PlayerPosition delta;
     delta = this->position - *position;
     float collisionRadius = radius + primaryShtFile->hurtboxSize;
     if (delta.x * delta.x + delta.y * delta.y >=
@@ -255,17 +255,17 @@ int PlayerLifecycleView::CalcCircleCollision(
     return 1;
 }
 
-int PlayerLifecycleView::CalcLaserHitbox(
-    PlayerPositionView *position,
-    PlayerPositionView *halfSize,
-    PlayerPositionView *origin,
+int Player::CalcLaserHitbox(
+    PlayerPosition *position,
+    PlayerPosition *halfSize,
+    PlayerPosition *origin,
     float angle,
     int expandForGraze)
 {
-    PlayerPositionView incomingMin;
-    PlayerPositionView incomingMax;
-    PlayerPositionView playerMin;
-    PlayerPositionView playerMax;
+    PlayerPosition incomingMin;
+    PlayerPosition incomingMax;
+    PlayerPosition playerMin;
+    PlayerPosition playerMax;
 
     incomingMin = this->position - *origin;
     RotatePlayerCollisionVector(&incomingMax, &incomingMin, -angle);
@@ -303,15 +303,15 @@ int PlayerLifecycleView::CalcLaserHitbox(
     return 2;
 }
 
-PlayerCollisionQueryRecordView *PlayerCollisionQueryStateView::FindCollisionAtPlayer()
+PlayerCollisionQueryRecord *PlayerCollisionQueryState::FindCollisionAtPlayer()
 {
-    PlayerLifecycleView *player = ownerPlayer;
+    Player *player = ownerPlayer;
     if (player->GetUpdateState() != 0)
         return NULL;
     if (player->stateTimer > 0)
         return NULL;
 
-    PlayerCollisionQueryRecordView *record = records;
+    PlayerCollisionQueryRecord *record = records;
     player->collisionBoundsMin = player->position - player->hurtboxHalfSize;
     player = ownerPlayer;
     player->collisionBoundsMax = player->position + player->hurtboxHalfSize;
@@ -343,15 +343,15 @@ PlayerCollisionQueryRecordView *PlayerCollisionQueryStateView::FindCollisionAtPl
 }
 
 
-int PlayerLifecycleView::CalcItemCollectionCollision(
-    PlayerPositionView *position,
-    PlayerPositionView *size)
+int Player::CalcItemCollectionCollision(
+    PlayerPosition *position,
+    PlayerPosition *size)
 {
     if (updateState != 0 && updateState != 3)
         return 0;
 
-    PlayerPositionView itemMin;
-    PlayerPositionView itemMax;
+    PlayerPosition itemMin;
+    PlayerPosition itemMax;
     itemMin = *position - *size / 2.0f;
     itemMax = *position + *size / 2.0f;
 

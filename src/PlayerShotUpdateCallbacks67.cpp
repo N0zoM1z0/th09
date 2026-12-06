@@ -12,8 +12,8 @@ int __fastcall PlayerShotUpdateCallbackType6(
     PlayerShotUpdate67PlayerView *,
     PlayerShotUpdate67ShotView *shot)
 {
-    PlayerShotCtorView *nativeShot =
-        reinterpret_cast<PlayerShotCtorView *>(shot);
+    PlayerShot *nativeShot =
+        reinterpret_cast<PlayerShot *>(shot);
     float angle =
         AddNormalizeAngle(nativeShot->angle, 0.07853981852531433f);
     nativeShot->angle = angle;
@@ -29,8 +29,8 @@ int __fastcall PlayerShotUpdateCallbackType7(
     PlayerShotUpdate67PlayerView *,
     PlayerShotUpdate67ShotView *shot)
 {
-    PlayerShotCtorView *nativeShot =
-        reinterpret_cast<PlayerShotCtorView *>(shot);
+    PlayerShot *nativeShot =
+        reinterpret_cast<PlayerShot *>(shot);
     float angle =
         AddNormalizeAngle(nativeShot->angle, -0.07853981852531433f);
     nativeShot->angle = angle;

@@ -4,7 +4,7 @@
 
 #include <stddef.h>
 
-void __fastcall EnemyCoreReleaseChildEclBlocks(EnemyView *enemyObject)
+void __fastcall EnemyCoreReleaseChildEclBlocks(Enemy *enemyObject)
 {
 
     for (int childIndex = 0; childIndex < 4; childIndex++)

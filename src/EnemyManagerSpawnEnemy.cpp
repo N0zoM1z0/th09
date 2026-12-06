@@ -3,7 +3,7 @@
 
 #include <string.h>
 
-EnemyView *EnemyManagerView::SpawnEnemy(
+Enemy *EnemyManager::SpawnEnemy(
     short eclSubroutineId,
     EnemyFloat3 *position,
     int life,
@@ -12,8 +12,8 @@ EnemyView *EnemyManagerView::SpawnEnemy(
     int *initialVariables,
     int useOpposingEclManager)
 {
-    EnemyManagerView *manager = this;
-    EnemyView *enemy = &manager->enemies[0];
+    EnemyManager *manager = this;
+    Enemy *enemy = &manager->enemies[0];
     int enemyIndex;
 
     // This original 128-slot scan walks the real contiguous Enemy pool.

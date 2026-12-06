@@ -36,7 +36,7 @@ struct ExAttackType20Record
     ExAttackType20Extra *extra34;
 };
 
-extern AsciiGameManagerView g_GameManager;
+extern GameManager g_GameManager;
 
 int __fastcall ExAttackUpdateCallbackType20(ExAttackRecord *base)
 {

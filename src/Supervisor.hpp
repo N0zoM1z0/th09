@@ -63,7 +63,7 @@ typedef char SupervisorCtorArrayElementSizeCheck[
 
 // Original network service code reads this contiguous eight-dword interval
 // from the shared Supervisor, directly before the native frame queues.
-struct SupervisorNetworkFrameTimingView
+struct SupervisorNetworkFrameTiming
 {
     int frameCounter;
     int confirmedFrame;
@@ -75,7 +75,7 @@ struct SupervisorNetworkFrameTimingView
     unsigned int connectionTime;
 };
 typedef char SupervisorNetworkFrameTimingSizeIs20[
-    (sizeof(SupervisorNetworkFrameTimingView) == 0x20) ? 1 : -1];
+    (sizeof(SupervisorNetworkFrameTiming) == 0x20) ? 1 : -1];
 
 class Supervisor
 {
@@ -166,11 +166,11 @@ class Supervisor
     int calcCount;
     union {
         unsigned char unknown458[0x478 - 0x458];
-        SupervisorNetworkFrameTimingView networkTiming;
+        SupervisorNetworkFrameTiming networkTiming;
     };
     int networkBusy;
-    SupervisorFrameEntryStorageView frameEntries[20];
-    SupervisorFrameEntryStorageView lastReceivedFrames[2];
+    SupervisorFrameEntry frameEntries[20];
+    SupervisorFrameEntry lastReceivedFrames[2];
     AnmVm *networkMessageVm;
     union { unsigned char unknown588[0x58C - 0x588]; unsigned int networkConnectStartTime; };
     int wantedState;
@@ -308,9 +308,9 @@ typedef char SupervisorNativeStartupAndAddedFields[
 typedef char SupervisorNativeNetworkServiceFields[
     (offsetof(Supervisor, networkTiming) == 0x458 &&
      offsetof(Supervisor, networkTiming) +
-         offsetof(SupervisorNetworkFrameTimingView, frameMode) == 0x460 &&
+         offsetof(SupervisorNetworkFrameTiming, frameMode) == 0x460 &&
      offsetof(Supervisor, networkTiming) +
-         offsetof(SupervisorNetworkFrameTimingView, connectionTime) == 0x474 &&
+         offsetof(SupervisorNetworkFrameTiming, connectionTime) == 0x474 &&
      offsetof(Supervisor, networkBusy) == 0x478 &&
      offsetof(Supervisor, frameEntries) == 0x47C &&
      sizeof(((Supervisor *)0)->frameEntries) == 0xF0 &&

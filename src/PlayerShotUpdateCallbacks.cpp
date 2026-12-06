@@ -9,8 +9,8 @@ int __fastcall PlayerShotUpdateCallbackType5(
     PlayerShotUpdate5PlayerView *,
     PlayerShotUpdate5ShotView *shot)
 {
-    PlayerShotCtorView *nativeShot =
-        reinterpret_cast<PlayerShotCtorView *>(shot);
+    PlayerShot *nativeShot =
+        reinterpret_cast<PlayerShot *>(shot);
     if (nativeShot->mode == 1)
     {
         nativeShot->velocity.x = 0.0f;

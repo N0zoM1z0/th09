@@ -33,9 +33,9 @@ enum EnemyBulletFlag
 };
 
 // The target's two 0x214-byte descriptor records and shot state are the
-// same EnemyView allocation used by Movement, Enemy update and the exact
+// same Enemy allocation used by Movement, Enemy update and the exact
 // operand leaves, not a second private 0x337C-byte Enemy projection.
-typedef ::EnemyView EnemyBulletView;
+typedef ::Enemy EnemyBulletView;
 
 typedef char Th09EclBulletDescriptorAt2E74[
     (offsetof(EnemyBulletView, bulletDescriptor) == 0x2E74) ? 1 : -1];
@@ -52,9 +52,9 @@ typedef char Th09EclSelectedLaserAt3358[
 // Same original +0x3368..+0x336A three-byte ANM/death-mode window
 // initialized by the 554-byte exact EnemyManager template owner.
 typedef char Th09EclBulletNativeDeathAnmScriptsAt3368[
-    (offsetof(EnemyView, deathEffectVariant0) == 0x3368 &&
-     offsetof(EnemyView, deathEffectVariant1) == 0x3369 &&
-     offsetof(EnemyView, deathEffectVariant2) == 0x336A) ? 1 : -1];
+    (offsetof(Enemy, deathEffectVariant0) == 0x3368 &&
+     offsetof(Enemy, deathEffectVariant1) == 0x3369 &&
+     offsetof(Enemy, deathEffectVariant2) == 0x336A) ? 1 : -1];
 typedef char Th09EclBulletFlagsAt337C[
     (offsetof(EnemyBulletView, primaryFlags) == 0x337C) ? 1 : -1];
 
@@ -81,29 +81,29 @@ typedef char Th09EclLaserArgsSizeIs34[
 typedef char Th09EclLaserColorAt02[
     (offsetof(LaserInstructionArgs, color02) == 0x02) ? 1 : -1];
 
-inline EnemyBulletView *View(EnemyView *enemy)
+inline EnemyBulletView *View(Enemy *enemy)
 {
     return enemy;
 }
 
-inline EtamaController *Controller(EnemyView *enemy)
+inline EtamaController *Controller(Enemy *enemy)
 {
     return enemy->manager->sideState->etama;
 }
 
 // Laser opcodes index the real 32-entry pointer array in the native Enemy.
 // Keep the wire-selected slot without adding a new capacity guard.
-inline Laser *&LaserSlot(EnemyView *enemy, int slot)
+inline Laser *&LaserSlot(Enemy *enemy, int slot)
 {
     return enemy->laserSlots[slot];
 }
 
-inline Th09EclContextView *ActiveContext(EnemyView *enemy)
+inline EclContext *ActiveContext(Enemy *enemy)
 {
     return enemy->activeContext;
 }
 
-inline int &ConditionResult(EnemyView *enemy)
+inline int &ConditionResult(Enemy *enemy)
 {
     // Original context +0x64 is the third integer in the +0x5C family.
     return ActiveContext(enemy)->intVariables5C[2];
@@ -112,8 +112,8 @@ inline int &ConditionResult(EnemyView *enemy)
 // Read mixed-width operands from the native instruction-tail union, with
 // the original byte offsets, mask tests and scalar resolver calls intact.
 __forceinline float ReadLaserFloat(
-    EnemyView *enemy,
-    Th09EclRawInstructionHeaderView *instruction,
+    Enemy *enemy,
+    EclInstruction *instruction,
     int byteOffset,
     int flagIndex)
 {
@@ -125,8 +125,8 @@ __forceinline float ReadLaserFloat(
 }
 
 __forceinline int ReadLaserInt(
-    EnemyView *enemy,
-    Th09EclRawInstructionHeaderView *instruction,
+    Enemy *enemy,
+    EclInstruction *instruction,
     int byteOffset,
     int flagIndex)
 {
@@ -138,8 +138,8 @@ __forceinline int ReadLaserInt(
 }
 
 __forceinline short ReadLaserColor(
-    EnemyView *enemy,
-    Th09EclRawInstructionHeaderView *instruction)
+    Enemy *enemy,
+    EclInstruction *instruction)
 {
     const LaserInstructionArgs *const args =
         reinterpret_cast<const LaserInstructionArgs *>(
@@ -163,8 +163,8 @@ inline void SetLaserPosition(
 // a TU-private maintained owner in EclPostRuntime.inl; its own exactness remains
 // independent of the exact post-ECL caller that invokes it.
 static void DispatchShotInstruction(
-    EnemyView *enemy,
-    Th09EclRawInstructionHeaderView *instruction);
+    Enemy *enemy,
+    EclInstruction *instruction);
 
 } // namespace Th09EclRunBullet
 

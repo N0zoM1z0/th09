@@ -1,9 +1,9 @@
 #include "EnemyManager.hpp"
 #include "EnemyNativePoolCapacity.hpp"
 
-EnemyView *EnemyManagerView::FindActiveEnemyBySideCategory(int sideCategory)
+Enemy *EnemyManager::FindActiveEnemyBySideCategory(int sideCategory)
 {
-    EnemyView *enemy = enemies;
+    Enemy *enemy = enemies;
     for (int i = 0; i < EnemyNativePoolCapacity::ActiveSlots; ++i, ++enemy)
     {
         int enemySideCategory = enemy->secondaryFlagBits.category.sideCategory10_11;

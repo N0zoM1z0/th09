@@ -6,7 +6,7 @@
 // The exact original reset and coordinate-initializer methods retain their
 // decorated GameManagerResetView C++ receiver identity. Their 0x390 bytes of
 // state are the same native GameManager allocation, never a second layout.
-struct GameManagerResetView : AsciiGameManagerView
+struct GameManagerResetView : GameManager
 {
     void InitializeCoordinateBounds();
     void ResetForSupervisorAdded();
@@ -23,5 +23,5 @@ typedef char GameManagerResetValue378[
     (offsetof(GameManagerResetView, side0LifeSetting) == 0x378 &&
      offsetof(GameManagerResetView, side1LifeSetting) == 0x37C) ? 1 : -1];
 typedef char GameManagerResetSize390[
-    (sizeof(GameManagerResetView) == sizeof(AsciiGameManagerView) &&
+    (sizeof(GameManagerResetView) == sizeof(GameManager) &&
      sizeof(GameManagerResetView) == 0x390) ? 1 : -1];

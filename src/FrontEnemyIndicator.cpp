@@ -12,7 +12,7 @@ typedef char FrontEnemyIndicatorNativeVmFields[
      offsetof(AnmVmBase, pos) == 0x208 &&
      offsetof(FrontFactoryConstructView, markerVms123F4) == 0x123F4) ? 1 : -1];
 
-extern AsciiGameManagerView g_GameManager;
+extern GameManager g_GameManager;
 extern Supervisor g_Supervisor;
 
 // Directly index the shared native VM and GameManager side arrays. The

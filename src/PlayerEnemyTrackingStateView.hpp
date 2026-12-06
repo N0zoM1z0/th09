@@ -3,7 +3,7 @@
 #include "Float3.hpp"
 #include <stddef.h>
 
-struct EnemyView;
+struct Enemy;
 
 // Observed Player storage at +0x30364. Enemy calc publishes the nearest
 // position and a separate homing pointer; Player stage D resets the position.
@@ -13,7 +13,7 @@ struct PlayerEnemyTrackingStateView
 {
     Float3 trackedEnemyPosition00;
     unsigned char unknown0C[0x0C];
-    EnemyView *homingTarget;
+    Enemy *homingTarget;
 };
 
 typedef char PlayerEnemyTrackingStateSizeIs1C[

@@ -13,12 +13,12 @@ struct PlayerPositionCallbackType1View
     unsigned char unknown00000[0x368];
     PlayerType1RangeSourceView *rangeSource368;
     unsigned char unknown0036C[0x1B88 - 0x36C];
-    PlayerPositionView position;
+    PlayerPosition position;
 };
 
 int __fastcall PlayerPositionCallback30404Type1(
     PlayerPositionCallbackType1View *player,
-    const PlayerPositionView *other)
+    const PlayerPosition *other)
 {
     float playerY = player->position.y + 32.0f;
     if (playerY <= other->y)

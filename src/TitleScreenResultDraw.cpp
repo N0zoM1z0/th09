@@ -20,21 +20,21 @@ typedef int i32;
 #include "TitleNativeNameKeyboard.hpp"
 
 typedef char ResultDrawKeyboardAt0[
-    (offsetof(TitleScreenView, keyboardSelection) == 0) ? 1 : -1];
+    (offsetof(TitleScreen, keyboardSelection) == 0) ? 1 : -1];
 typedef char ResultDrawNameCursorAt4[
-    (offsetof(TitleScreenView, replayNameCursor) == 4) ? 1 : -1];
+    (offsetof(TitleScreen, replayNameCursor) == 4) ? 1 : -1];
 typedef char ResultDrawBankAt8[
-    (offsetof(TitleScreenView, nameBankIndex) == 8) ? 1 : -1];
+    (offsetof(TitleScreen, nameBankIndex) == 8) ? 1 : -1];
 typedef char ResultDrawSlotAtC[
-    (offsetof(TitleScreenView, nameSlotIndex) == 0x0C) ? 1 : -1];
+    (offsetof(TitleScreen, nameSlotIndex) == 0x0C) ? 1 : -1];
 typedef char ResultDrawStateAt28[
-    (offsetof(TitleScreenView, currentScreenState) == 0x28) ? 1 : -1];
+    (offsetof(TitleScreen, currentScreenState) == 0x28) ? 1 : -1];
 typedef char ResultDrawTimerAt2C[
-    (offsetof(TitleScreenView, stateTimer) == 0x2C) ? 1 : -1];
+    (offsetof(TitleScreen, stateTimer) == 0x2C) ? 1 : -1];
 typedef char ResultDrawScreenAt1B228[
-    (offsetof(TitleScreenView, currentScreen) == 0x1B228) ? 1 : -1];
+    (offsetof(TitleScreen, currentScreen) == 0x1B228) ? 1 : -1];
 typedef char ResultDrawTimer2At1B230[
-    (offsetof(TitleScreenView, stateTimer2) == 0x1B230) ? 1 : -1];
+    (offsetof(TitleScreen, stateTimer2) == 0x1B230) ? 1 : -1];
 
 extern AsciiManager g_AsciiManager;
 const char *g_TitleRankLabels[5] = {
@@ -50,7 +50,7 @@ extern char *g_TitleAlphabet;
 // records; labels and character names are real native pointer/byte arrays.
 // Scores advance by one physical five-rank row for each difficulty.
 
-int TitleScreenView::DrawResult()
+int TitleScreen::DrawResult()
 {
     Float3 pos;
     int row;

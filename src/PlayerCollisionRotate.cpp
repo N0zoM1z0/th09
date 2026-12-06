@@ -8,13 +8,13 @@ extern "C" float __fastcall cosf(float angle);
 
 // Original callers pass output in ECX, input in EDX and angle on the stack.
 void __fastcall RotatePlayerCollisionVector(
-    PlayerPositionView *outVector,
-    PlayerPositionView *point,
+    PlayerPosition *outVector,
+    PlayerPosition *point,
     float angle)
 {
     float sinOut = sinf(angle);
     float cosOut = cosf(angle);
-    PlayerPositionView &nativePoint = *point;
+    PlayerPosition &nativePoint = *point;
 
     outVector->x = cosOut * nativePoint.x - sinOut * nativePoint.y;
     float rotatedY = cosOut * nativePoint.y;

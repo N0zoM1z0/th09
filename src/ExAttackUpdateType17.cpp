@@ -35,7 +35,7 @@ struct ExAttackType17UpdateRecord
     ExAttackType17UpdateExtra *extra34;
 };
 
-extern AsciiGameManagerView g_GameManager;
+extern GameManager g_GameManager;
 extern RngRuntimeView g_ReplayRng;
 
 int __fastcall ExAttackUpdateCallbackType17(ExAttackRecord *base)
@@ -57,8 +57,8 @@ int __fastcall ExAttackUpdateCallbackType17(ExAttackRecord *base)
         {
             if (g_GameManager.sides[record->opponentSide]
                     .playerLifecycle->CheckBulletCollision(
-                    reinterpret_cast<PlayerPositionView *>(&record->position20),
-                    reinterpret_cast<PlayerPositionView *>(&collisionSize),
+                    reinterpret_cast<PlayerPosition *>(&record->position20),
+                    reinterpret_cast<PlayerPosition *>(&collisionSize),
                     0) == 2)
             {
                 extra->state00 = 2;
@@ -74,7 +74,7 @@ int __fastcall ExAttackUpdateCallbackType17(ExAttackRecord *base)
             {
                 g_GameManager.sides[record->opponentSide]
                     .playerLifecycle->collisionQuery.AppendCircleRecord(
-                        reinterpret_cast<PlayerPositionView *>(&record->position20),
+                        reinterpret_cast<PlayerPosition *>(&record->position20),
                         28.0f,
                         0);
             }
@@ -82,7 +82,7 @@ int __fastcall ExAttackUpdateCallbackType17(ExAttackRecord *base)
             {
                 g_GameManager.sides[record->opponentSide]
                     .playerLifecycle->collisionQuery.AppendCircleRecord(
-                        reinterpret_cast<PlayerPositionView *>(&record->position20),
+                        reinterpret_cast<PlayerPosition *>(&record->position20),
                         18.0f,
                         0);
             }

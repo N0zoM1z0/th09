@@ -74,25 +74,25 @@ typedef char EnemyCoreSideOwnerAlternateAtA8[
 
 // The ECL interpreter and Enemy calc traverse the same native side object.
 // Keep one source layout and one field authority rather than a copy of 0x38.
-typedef EnemySideStateView EnemyCoreSideStateView;
+typedef GameManagerSide EnemyCoreSideStateView;
 // Both lexical ECL and Enemy update use native Enemy's actual samples and
 // vertices, rather than private lookalikes at the same constant offsets.
-typedef EnemyTrailSampleView EnemyCoreTrailSampleView;
-typedef EnemyTrailVertexView EnemyCoreTrailVertexView;
-// The ECL state family uses the native EnemyView fields directly. The opaque
+typedef EnemyTrailSample EnemyCoreTrailSampleView;
+typedef EnemyTrailVertex EnemyCoreTrailVertexView;
+// The ECL state family uses the native Enemy fields directly. The opaque
 // EnemyCoreView tag above survives only in independently bound helper APIs;
 // it does not describe a second allocation or duplicate the Enemy layout.
 
 // The exact mass-clear leaf owns this distinct C++ receiver name.  Its
-// physical state, however, is the same native EnemyManagerView allocation
+// physical state, however, is the same native EnemyManager allocation
 // used by the ECL interpreter and 3,900-byte Enemy calc.  Preserve the
 // original target-linked member name without duplicating 0x2AC450 bytes.
-struct EnemyManagerCoreView : EnemyManagerView
+struct EnemyManagerCoreView : EnemyManager
 {
     int KillAllNonBossEnemies(int transitionValue, int startingValue);
 };
 typedef char EnemyCoreNativeManagerIdentity[
-    (sizeof(EnemyManagerCoreView) == sizeof(EnemyManagerView) &&
+    (sizeof(EnemyManagerCoreView) == sizeof(EnemyManager) &&
      offsetof(EnemyManagerCoreView, primaryEclManager) == 0 &&
      offsetof(EnemyManagerCoreView, sideState) == 0x320 &&
      offsetof(EnemyManagerCoreView, spawnTemplate) == 0x328 &&
@@ -108,7 +108,7 @@ typedef ::EnemyCoreSideStateView SideStateView;
 typedef ::EnemyManagerCoreView ManagerStateView;
 typedef ::EnemyCoreTrailSampleView TrailSampleView;
 typedef ::EnemyCoreTrailVertexView TrailVertexView;
-typedef ::EnemyView EnemyStateView;
+typedef ::Enemy EnemyStateView;
 
 // Retail ECL opcode dispatch uses the twelve original 32-bit callback
 // pointer words at the authentic EX instruction table base. The signed
@@ -122,38 +122,38 @@ inline EnemyEclExInstruction &ExInstruction(int index)
 }
 
 // These five indices are signed native ECL wire words into the one genuine
-// EnemyView allocation. Retail i386 calculates base + index * element-size
+// Enemy allocation. Retail i386 calculates base + index * element-size
 // modulo 2^32, without a C++ array-bound guard. Keep every original lookup
 // at its execution point; the child block source deliberately rereads it.
-inline short &SubroutineSlot(EnemyView *enemy, int index)
+inline short &SubroutineSlot(Enemy *enemy, int index)
 {
     return *reinterpret_cast<short *>(
         reinterpret_cast<unsigned int>(&enemy->subroutineSlots[0]) +
         static_cast<unsigned int>(index) * sizeof(enemy->subroutineSlots[0]));
 }
 
-inline int &LifeCallbackThreshold(EnemyView *enemy, int index)
+inline int &LifeCallbackThreshold(Enemy *enemy, int index)
 {
     return *reinterpret_cast<int *>(
         reinterpret_cast<unsigned int>(&enemy->lifeCallbackThresholds[0]) +
         static_cast<unsigned int>(index) * sizeof(enemy->lifeCallbackThresholds[0]));
 }
 
-inline int &LifeCallbackSubId(EnemyView *enemy, int index)
+inline int &LifeCallbackSubId(Enemy *enemy, int index)
 {
     return *reinterpret_cast<int *>(
         reinterpret_cast<unsigned int>(&enemy->lifeCallbackSubIds[0]) +
         static_cast<unsigned int>(index) * sizeof(enemy->lifeCallbackSubIds[0]));
 }
 
-inline void * &ChildSlotRef(EnemyView *enemy, int index)
+inline void * &ChildSlotRef(Enemy *enemy, int index)
 {
     return *reinterpret_cast<void * *>(
         reinterpret_cast<unsigned int>(&enemy->childEclBlocks[0]) +
         static_cast<unsigned int>(index) * sizeof(enemy->childEclBlocks[0]));
 }
 
-inline AnmVm &SecondaryVm(EnemyView *enemy, int index)
+inline AnmVm &SecondaryVm(Enemy *enemy, int index)
 {
     return *reinterpret_cast<AnmVm *>(
         reinterpret_cast<unsigned int>(&enemy->secondaryVms[0]) +
@@ -228,27 +228,27 @@ struct ChildEclBlock
     int subroutineId00;
     short unknown04;
     short callStackDepth06;
-    Th09EclContextView context08;
-    Th09EclContextView callStack0234[TH09_ECL_MAIN_CALL_STACK_CAPACITY];
+    EclContext context08;
+    EclContext callStack0234[TH09_ECL_MAIN_CALL_STACK_CAPACITY];
 };
 typedef char Th09EclStateChildBlockSizeIs24F4[
     (sizeof(ChildEclBlock) == 0x24F4) ? 1 : -1];
 typedef char Th09EclStateChildVariablesAt24[
     (offsetof(ChildEclBlock, context08) +
-         offsetof(Th09EclContextView, intVariables1C) == 0x24) ? 1 : -1];
+         offsetof(EclContext, intVariables1C) == 0x24) ? 1 : -1];
 typedef char Th09EclStateChildDepthAt06[
     (offsetof(ChildEclBlock, callStackDepth06) == 0x06) ? 1 : -1];
 typedef char Th09EclStateChildCallStackAt234[
     (offsetof(ChildEclBlock, callStack0234) == 0x0234) ? 1 : -1];
 
-void __fastcall ReleaseAttachedEffects(EnemyView *enemy);
+void __fastcall ReleaseAttachedEffects(Enemy *enemy);
 
-inline EnemyStateView *View(EnemyView *enemy)
+inline EnemyStateView *View(Enemy *enemy)
 {
     return enemy;
 }
 
-inline int &BackgroundScriptLabel(EnemyView *enemy)
+inline int &BackgroundScriptLabel(Enemy *enemy)
 {
     return enemy->manager->sideState->background->pendingStageLabel18;
 }
@@ -257,14 +257,14 @@ inline int &BackgroundScriptLabel(EnemyView *enemy)
 // Retain original byte offsets, including aligned short operands spanning
 // adjacent four-byte words; do not create a separate payload allocation.
 inline unsigned char &RawByte(
-    Th09EclRawInstructionHeaderView *instruction,
+    EclInstruction *instruction,
     int byteOffset)
 {
     return reinterpret_cast<unsigned char *>(instruction->arguments)[byteOffset];
 }
 
 inline short &RawShort(
-    Th09EclRawInstructionHeaderView *instruction,
+    EclInstruction *instruction,
     int byteOffset)
 {
     return *reinterpret_cast<short *>(
@@ -439,8 +439,8 @@ __forceinline void AssignFlagField(
                 Th09EclRunState::ChildSlotRef(enemy, stateIndex))->
                     context08.intVariables1C[0],
             &enemy->activeContext->intVariables1C[0],
-            offsetof(Th09EclContextView, secondaryTime) -
-                offsetof(Th09EclContextView, intVariables1C));
+            offsetof(EclContext, secondaryTime) -
+                offsetof(EclContext, intVariables1C));
         break;
 
     case TH09_ECL_OPCODE_SPAWN_EFFECT:

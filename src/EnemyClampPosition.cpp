@@ -3,7 +3,7 @@
 
 #include <stddef.h>
 
-void EnemyView::ClampPositionToMovementBounds()
+void Enemy::ClampPositionToMovementBounds()
 {
     // The original +0x337E bit zero is native Enemy flag bit 16.
     if (!this->primaryFlagBits.clampPosition16)

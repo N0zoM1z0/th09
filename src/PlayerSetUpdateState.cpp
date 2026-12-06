@@ -1,7 +1,7 @@
 #include "PlayerLifecycleView.hpp"
 
 
-void PlayerLifecycleView::SetUpdateState(int state)
+void Player::SetUpdateState(int state)
 {
     updateState = state;
 }

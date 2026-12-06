@@ -43,29 +43,29 @@ typedef char Th09EclSpawnPacketPositionAt04[
 // TH09 indexes the real nine remote slots using the signed ECL wire word
 // as a native modulo-32 byte offset. The original does not first clamp the
 // index to the C++ nine-element array's bounds.
-inline EnemyView *&RemoteEnemy(EnemyView *enemy, int slot)
+inline Enemy *&RemoteEnemy(Enemy *enemy, int slot)
 {
-    return *reinterpret_cast<EnemyView **>(
+    return *reinterpret_cast<Enemy **>(
         reinterpret_cast<unsigned int>(&enemy->manager->remoteSlots[0]) +
         static_cast<unsigned int>(slot) * sizeof(enemy->manager->remoteSlots[0]));
 }
 
-inline Th09EclContextView *ActiveContext(EnemyView *enemy)
+inline EclContext *ActiveContext(Enemy *enemy)
 {
     return enemy->activeContext;
 }
 
-inline short &PendingSubroutine(EnemyView *enemy)
+inline short &PendingSubroutine(Enemy *enemy)
 {
     return enemy->pendingSubroutineId;
 }
 
-inline int Life(EnemyView *enemy)
+inline int Life(Enemy *enemy)
 {
     return enemy->life;
 }
 
-inline int *ActiveIntVariables(EnemyView *enemy)
+inline int *ActiveIntVariables(Enemy *enemy)
 {
     return ActiveContext(enemy)->intVariables1C;
 }
@@ -74,8 +74,8 @@ inline int *ActiveIntVariables(EnemyView *enemy)
 // resolver calls out of line in the target owner.
 __forceinline void ResolveSpawnPosition(
     EnemyFloat3 *position,
-    EnemyView *enemy,
-    Th09EclRawInstructionHeaderView *instruction,
+    Enemy *enemy,
+    EclInstruction *instruction,
     const SpawnPacket &packet)
 {
     position->x = (instruction->parameterMask & (1U << 1))
@@ -112,7 +112,7 @@ __forceinline void ResolveSpawnPosition(
     int remoteIndex;
     int remoteValue;
     float remoteFloat;
-    EnemyView *remoteEnemy;
+    Enemy *remoteEnemy;
 
     case TH09_ECL_OPCODE_SET_REMOTE_INT:
         if ((instruction->parameterMask & (1U << 1)) != 0)
@@ -122,7 +122,7 @@ __forceinline void ResolveSpawnPosition(
             // actual remote-slot lvalue. Keep the volatile field read and
             // original ResolveInt parameter evaluation chronology.
             lhsInt = Th09EclRunControl::ResolveInt(
-                static_cast<EnemyView *const volatile &>(
+                static_cast<Enemy *const volatile &>(
                     Th09EclRunRemote::RemoteEnemy(enemy, remoteIndex)),
                 static_cast<const volatile int &>(
                     Th09EclRunControl::RawInt(instruction, 1)));

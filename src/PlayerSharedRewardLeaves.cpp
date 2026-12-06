@@ -6,8 +6,8 @@ int FrontFactoryConstructView::GetTransitionBlockFlag()
     return transitionState11EA8;
 }
 
-void PlayerOwnerStateView::ApplyRewardWithStateAdvance(
-    PlayerPositionView *position,
+void PlayerOwnerState::ApplyRewardWithStateAdvance(
+    PlayerPosition *position,
     int value0, int value1, int value2, int value3)
 {
     ++state38;

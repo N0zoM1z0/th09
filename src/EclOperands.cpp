@@ -14,7 +14,7 @@ namespace
 
 // The four exact ECL operand resolvers read the very same 0x22C
 // interpreter context copied by RunEcl, not an invented context prefix.
-typedef Th09EclContextView EclOperandContextView;
+typedef EclContext EclOperandContextView;
 typedef char EclOperandContextInt1C[
     (offsetof(EclOperandContextView, intVariables1C) == 0x1C) ? 1 : -1];
 typedef char EclOperandContextFloat3C[
@@ -43,21 +43,21 @@ typedef char EclOperandPlayerPositionAt1B88[
 // The exact operand resolver's +0x168/+0x178 values are the actual ECL
 // timeline subobject of its native 0x2AC450 EnemyManager, not a second
 // 0x328-byte manager prefix copied into this source translation unit.
-typedef EnemyManagerView EclOperandManagerView;
+typedef EnemyManager EclOperandManagerView;
 typedef char EclOperandManagerSharedIntsAt168[
     (offsetof(EclOperandManagerView, primaryEclManager) +
-     offsetof(EnemyEclManagerView, timelineState) +
-     offsetof(EnemyEclTimelineStateView, sharedInts) == 0x0168) ? 1 : -1];
+     offsetof(EclManager, timelineState) +
+     offsetof(EclTimelineState, sharedInts) == 0x0168) ? 1 : -1];
 typedef char EclOperandManagerSharedFloatsAt178[
     (offsetof(EclOperandManagerView, primaryEclManager) +
-     offsetof(EnemyEclManagerView, timelineState) +
-     offsetof(EnemyEclTimelineStateView, sharedFloats) == 0x0178) ? 1 : -1];
+     offsetof(EclManager, timelineState) +
+     offsetof(EclTimelineState, sharedFloats) == 0x0178) ? 1 : -1];
 typedef char EclOperandManagerSideAt320[
     (offsetof(EclOperandManagerView, sideState) == 0x0320) ? 1 : -1];
 
-// All known operands in this source map to the actual EnemyView object.
+// All known operands in this source map to the actual Enemy object.
 // Do not maintain a competing +0x33C0 Enemy view in the resolver TU.
-typedef EnemyView EclOperandEnemyView;
+typedef Enemy EclOperandEnemyView;
 typedef char EclOperandEnemyActiveContextAt2CE0[
     (offsetof(EclOperandEnemyView, activeContext) == 0x2CE0) ? 1 : -1];
 typedef char EclOperandEnemyIntsAt2CE8[
@@ -90,14 +90,14 @@ typedef char EclOperandEnemyLifeThresholdsAt33B0[
 
 // Opcode 0x2739 reads the native GameManager's +0xB4 signed word.
 typedef char EclOperandNativeGameManagerB4[
-    (offsetof(AsciiGameManagerView, rankLevel) == 0x00B4) ? 1 : -1];
+    (offsetof(GameManager, rankLevel) == 0x00B4) ? 1 : -1];
 
 } // namespace
 
 namespace Th09EclRunControl
 {
 
-int __fastcall ResolveInt(EnemyView *enemy, int rawValue)
+int __fastcall ResolveInt(Enemy *enemy, int rawValue)
 {
     switch (rawValue)
     {
@@ -228,7 +228,7 @@ int __fastcall ResolveInt(EnemyView *enemy, int rawValue)
 }
 
 int *__fastcall ResolveIntLValue(
-    EnemyView *enemy,
+    Enemy *enemy,
     int *rawValue,
     unsigned short parameterMask,
     int operandIndex)
@@ -283,7 +283,7 @@ int *__fastcall ResolveIntLValue(
 }
 
 float *__fastcall ResolveFloatLValue(
-    EnemyView *enemy,
+    Enemy *enemy,
     float *rawValue,
     unsigned short parameterMask,
     int operandIndex)
@@ -354,7 +354,7 @@ float *__fastcall ResolveFloatLValue(
 
 } // namespace Th09EclRunControl
 
-float EnemyView::ResolveFloat(float rawValue)
+float Enemy::ResolveFloat(float rawValue)
 {
     switch (static_cast<int>(rawValue))
     {

@@ -5,14 +5,14 @@
 
 
 int __fastcall PlayerShotSpawnCallbackType7(
-    PlayerLifecycleView *player,
-    PlayerShotCtorView *shot,
+    Player *player,
+    PlayerShot *shot,
     int value,
-    PlayerShtDescriptorView *entry)
+    PlayerShtDescriptor *entry)
 {
     if (value == entry->fireInterval)
     {
-        PlayerEnemyTrackingNativeView &tracking = player->tracking;
+        PlayerEnemyTracking &tracking = player->tracking;
         float angle =
             reinterpret_cast<PlayerForwardAngleView *>(player)->AngleFromPlayerToPoint(
                 reinterpret_cast<PlayerForwardAngleFloat3View *>(
@@ -22,9 +22,9 @@ int __fastcall PlayerShotSpawnCallbackType7(
         if (tracking.trackedX < -144.0f)
             angle = -1.5707964f;
 
-        reinterpret_cast<PlayerLifecycleView *>(player)->InitializeShot(
-            reinterpret_cast<PlayerShotCtorView *>(shot),
-            reinterpret_cast<PlayerShtDescriptorView *>(entry));
+        reinterpret_cast<Player *>(player)->InitializeShot(
+            reinterpret_cast<PlayerShot *>(shot),
+            reinterpret_cast<PlayerShtDescriptor *>(entry));
 
         shot->velocity.x = cosf(angle) * entry->speed;
         shot->velocity.y = sinf(angle) * entry->speed;

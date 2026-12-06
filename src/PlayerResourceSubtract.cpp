@@ -1,6 +1,6 @@
 #include "PlayerLifecycleView.hpp"
 
-void PlayerLifecycleView::SubtractResourceClamped(float amount)
+void Player::SubtractResourceClamped(float amount)
 {
     float value = scalar30388 - amount;
     if (value < 1.0f)

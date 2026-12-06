@@ -23,10 +23,10 @@ char g_BackgroundStageMissingMessage[] = "\x83\x58\x83\x65\x81\x5B\x83\x57\x83\x
 
 // Runtime reads the authentic game manager and its two 0x38-byte side records.
 typedef char BackgroundNativeGameManagerLayout[
-    (offsetof(AsciiGameManagerView, valueF4) == 0xF4 &&
-     offsetof(AsciiGameManagerView, flags) == 0x134 &&
-     sizeof(AsciiGameManagerSideView) == 0x38) ? 1 : -1];
-extern AsciiGameManagerView g_GameManager;
+    (offsetof(GameManager, valueF4) == 0xF4 &&
+     offsetof(GameManager, flags) == 0x134 &&
+     sizeof(GameManagerSide) == 0x38) ? 1 : -1];
+extern GameManager g_GameManager;
 
 struct BackgroundStageFiles
 {
@@ -299,8 +299,8 @@ int Background::OnUpdate(Background *background)
     if ((g_GameManager.flags & 0x1800) != 0)
         return CHAIN_CALLBACK_RESULT_CONTINUE;
 
-    AsciiGameManagerSideView *side =
-        static_cast<AsciiGameManagerSideView *>(background->sideState);
+    GameManagerSide *side =
+        static_cast<GameManagerSide *>(background->sideState);
     if ((side->flags & 1) != 0)
     {
         background->tintColor = 0x40303030;
@@ -415,8 +415,8 @@ int Background::OnDrawHighPrio(Background *background)
     {
         if (background->stageVm0.activeSpriteIndex > 0)
         {
-            AsciiGameManagerView *gameManager =
-                reinterpret_cast<AsciiGameManagerView *>(&g_GameManager);
+            GameManager *gameManager =
+                reinterpret_cast<GameManager *>(&g_GameManager);
             background->stageVm0.pos.x =
                 gameManager->TransformPopupX(-144.0f);
             background->stageVm0.pos.z = 0.99f;
@@ -497,8 +497,8 @@ int Background::OnDrawLowPrio(Background *background)
         for (int i = 0; i < background->spellVmCount; i++)
         {
             AnmVm *vm = &background->spellVms[i];
-            AsciiGameManagerView *gameManager =
-                reinterpret_cast<AsciiGameManagerView *>(&g_GameManager);
+            GameManager *gameManager =
+                reinterpret_cast<GameManager *>(&g_GameManager);
             vm->pos.x =
                 gameManager->TransformPopupX(vm->pos2.x);
             vm->pos.y =

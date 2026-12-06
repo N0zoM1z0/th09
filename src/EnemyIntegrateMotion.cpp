@@ -4,10 +4,10 @@
 
 #include <stddef.h>
 
-void EnemyView::IntegrateMotion()
+void Enemy::IntegrateMotion()
 {
     // Float3's exact original operator- takes typed vector operands; both
-    // source buffers and the destination now belong to the real EnemyView.
+    // source buffers and the destination now belong to the real Enemy.
 
     reinterpret_cast<Float3 &>(this->displacement) =
         reinterpret_cast<const Float3 &>(this->position) -

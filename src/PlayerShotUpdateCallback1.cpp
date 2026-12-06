@@ -9,8 +9,8 @@ float __stdcall VectorAngle(float y, float x);
 
 
 int __fastcall PlayerShotUpdateCallbackType1(
-    PlayerLifecycleView *player,
-    PlayerShotCtorView *shot)
+    Player *player,
+    PlayerShot *shot)
 {
     float xDelta;
     float yDelta;
@@ -20,15 +20,15 @@ int __fastcall PlayerShotUpdateCallbackType1(
         static_cast<int>(shot->timer) >= 40 &&
         shot->timer.HasTicked())
     {
-        const PlayerEnemyTrackingNativeView &tracking = player->tracking;
+        const PlayerEnemyTracking &tracking = player->tracking;
         if (tracking.trackedX > -900.0f)
         {
             // Preserve the independently original-bound operator float*()
-            // call, but access the actual PlayerPositionView x/y subobject
+            // call, but access the actual PlayerPosition x/y subobject
             // rather than indexing past a pointer to its first float member.
             float *positionBytes = shot->position.operator float *();
-            const PlayerPositionView &position =
-                *reinterpret_cast<const PlayerPositionView *>(positionBytes);
+            const PlayerPosition &position =
+                *reinterpret_cast<const PlayerPosition *>(positionBytes);
             xDelta = tracking.trackedX - position.x;
             yDelta = tracking.trackedY - position.y;
 

@@ -11,8 +11,8 @@ struct GameplaySetupNativeSides
 {
     enum
     {
-        PlayableCount = sizeof(((AsciiGameManagerView *)0)->sides) /
-                        sizeof(((AsciiGameManagerView *)0)->sides[0]),
+        PlayableCount = sizeof(((GameManager *)0)->sides) /
+                        sizeof(((GameManager *)0)->sides[0]),
         PhysicalCount = sizeof(((GameManagerSetupLayout *)0)->sides) /
                         sizeof(((GameManagerSetupLayout *)0)->sides[0]),
         SharedEffectIndex = PlayableCount,
@@ -29,8 +29,8 @@ typedef char GameplaySetupNativeSidesLayout[
      GameplaySetupNativeSides::SharedEffectIndex + 1 ==
          GameplaySetupNativeSides::PhysicalCount &&
      offsetof(GameManagerSetupLayout, sides) ==
-         offsetof(AsciiGameManagerView, sides) &&
-     sizeof(SetupSideState) == sizeof(AsciiGameManagerSideView) &&
+         offsetof(GameManager, sides) &&
+     sizeof(SetupSideState) == sizeof(GameManagerSide) &&
      offsetof(GameManagerSetupLayout, sides) +
          GameplaySetupNativeSides::SharedEffectIndex * sizeof(SetupSideState) == 0x70 &&
      offsetof(GameManagerSetupLayout, sides) +

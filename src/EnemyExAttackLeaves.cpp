@@ -5,13 +5,13 @@
 #include "GameManagerRuntimeView.hpp"
 
 typedef char EnemyExAttackNativePositionAt2D74[
-    (offsetof(EnemyView, position) == 0x2D74 &&
-     offsetof(EnemyView, manager) == 0x00 &&
-     sizeof(((EnemyView *)0)->position) == sizeof(Float3)) ? 1 : -1];
+    (offsetof(Enemy, position) == 0x2D74 &&
+     offsetof(Enemy, manager) == 0x00 &&
+     sizeof(((Enemy *)0)->position) == sizeof(Float3)) ? 1 : -1];
 
 
 #define DEFINE_EXATTACK_WRAPPER(name, typeValue) \
-void __fastcall name(EnemyView *enemy, EnemyEclExInstructionView *) \
+void __fastcall name(Enemy *enemy, EnemyEclExInstructionView *) \
 { \
     g_GameManager.exAttackController->Spawn( \
         typeValue, reinterpret_cast<const Float3 *>(&enemy->position), \

@@ -19,11 +19,11 @@
 extern RngRuntimeView g_ReplayRng;
 extern AsciiManager g_AsciiManager;
 
-void PlayerOwnerStateView::ApplyReward(
-    PlayerPositionView *position,
+void PlayerOwnerState::ApplyReward(
+    PlayerPosition *position,
     int value0, int value1, int value2, int value3)
 {
-    PlayerOwnerStateView *state = this;
+    PlayerOwnerState *state = this;
     int oldValue = state->value0C;
     int blocked = g_GameManager.frontFactory->GetTransitionBlockFlag();
     if (blocked)

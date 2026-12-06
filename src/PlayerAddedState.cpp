@@ -9,26 +9,26 @@
 
 struct PlayerAddedAnmLoadedView
 {
-    void SetAndExecuteScriptIdx(PlayerAnmVmView *vm, int scriptIndex);
+    void SetAndExecuteScriptIdx(PlayerAnmVm *vm, int scriptIndex);
 };
 
 // The independently exact Player registration and this update share the
 // header subobject at Player +0x24, not another byte-offset allocation.
 typedef char PlayerAddedNativeHeaderAt24[
-    (offsetof(PlayerLifecycleView, header) == 0x24) ? 1 : -1];
+    (offsetof(Player, header) == 0x24) ? 1 : -1];
 
 // The original 0x41D7E0 reset receiver is already the genuine native
-// 0x44-byte PlayerOwnerStateView, not an extra owner/handle allocation.
+// 0x44-byte PlayerOwnerState, not an extra owner/handle allocation.
 // The old ReleaseHandle label at 0x40F860 actually names the exact
-// AsciiGameManagerSideView::AddScore method on Player+0x0C sideState.
+// GameManagerSide::AddScore method on Player+0x0C sideState.
 typedef char PlayerAddedRealNativeOwnerAt30410[
-    (sizeof(PlayerOwnerStateView) == 0x44 &&
-     offsetof(PlayerLifecycleView, ownerState) == 0x30410 &&
-     offsetof(PlayerOwnerStateView, playerOwner) == 0x00 &&
-     offsetof(PlayerOwnerStateView, value0C) == 0x0C &&
-     offsetof(PlayerOwnerStateView, maxValue) == 0x10 &&
-     offsetof(PlayerOwnerStateView, timer14) == 0x14 &&
-     offsetof(PlayerLifecycleView, sideState) == 0x0C) ? 1 : -1];
+    (sizeof(PlayerOwnerState) == 0x44 &&
+     offsetof(Player, ownerState) == 0x30410 &&
+     offsetof(PlayerOwnerState, playerOwner) == 0x00 &&
+     offsetof(PlayerOwnerState, value0C) == 0x0C &&
+     offsetof(PlayerOwnerState, maxValue) == 0x10 &&
+     offsetof(PlayerOwnerState, timer14) == 0x14 &&
+     offsetof(Player, sideState) == 0x0C) ? 1 : -1];
 
 struct PlayerAddedStateLayout
 {
@@ -42,19 +42,19 @@ struct PlayerAddedStateLayout
     int sideStateA8;
     unsigned char unknown0AC[0xBC - 0xAC];
     PlayerAddedAnmLoadedView *anmFileBC;
-    PlayerAnmVmView mainVmC0;
+    PlayerAnmVm mainVmC0;
     int field364;
     unsigned char unknown368[0x1B74 - 0x368];
     ZunTimer stateTimer;
     union
     {
         unsigned int flags;
-        PlayerFlagBits1B80View flagBits;
+        PlayerFlagBits flagBits;
     };
     int addedMarker1B84;
-    PlayerPositionView position;
+    PlayerPosition position;
     unsigned char unknown1B94[0x1BA0 - 0x1B94];
-    PlayerPositionView positionHistory1BA0[16];
+    PlayerPosition positionHistory1BA0[16];
     unsigned char unknown1C60[0x1CD8 - 0x1C60];
     unsigned char unknown1CD8[0x1CEC - 0x1CD8];
     unsigned char unknown1CEC[0x28BC - 0x1CEC];
@@ -81,7 +81,7 @@ struct PlayerAddedStateLayout
     unsigned char unknown303E0[0x08];
     int field303E8;
     unsigned char unknown303EC[0x30410 - 0x303EC];
-    PlayerOwnerStateView ownerState;
+    PlayerOwnerState ownerState;
     unsigned char tailStates[0xB10];
     unsigned char unknown30F64[0x0C];
 };
@@ -102,13 +102,13 @@ typedef char PlayerAddedActiveAtB100[
 typedef char PlayerAddedReleasedAtB908[
     (offsetof(PlayerAddedStateLayout, releasedRegionsB908) == 0xB908) ? 1 : -1];
 typedef char PlayerAddedShotsAtC11C[
-    (offsetof(PlayerLifecycleView, shots) == 0xC11C) ? 1 : -1];
+    (offsetof(Player, shots) == 0xC11C) ? 1 : -1];
 typedef char PlayerAddedOwnerAt30410[
     (offsetof(PlayerAddedStateLayout, ownerState) == 0x30410) ? 1 : -1];
 typedef char PlayerAddedTailAt30454[
     (offsetof(PlayerAddedStateLayout, tailStates) == 0x30454) ? 1 : -1];
 
-typedef char PlayerAddedStartYAt35C[(offsetof(AsciiGameManagerView, playfieldHeight)==0x35C)?1:-1];
+typedef char PlayerAddedStartYAt35C[(offsetof(GameManager, playfieldHeight)==0x35C)?1:-1];
 extern RngRuntimeView g_ReplayRng;
 
 int PlayerCollisionRegionCreateRegionView::Reset()
@@ -118,14 +118,14 @@ int PlayerCollisionRegionCreateRegionView::Reset()
     return 0;
 }
 
-void PlayerHeaderStateView::Reset()
+void PlayerHeaderState::Reset()
 {
     this->timer5C = 0;
     this->timer68 = 0;
     this->flags &= ~3u;
 }
 
-void PlayerOwnerStateView::Reset()
+void PlayerOwnerState::Reset()
 {
     PrepareReset();
     playerOwner->sideState->AddScore(maxValue);
@@ -134,14 +134,14 @@ void PlayerOwnerStateView::Reset()
     timer14 = 0;
 }
 
-void PlayerLifecycleView::InitializeAddedState()
+void Player::InitializeAddedState()
 {
     PlayerAddedStateLayout *player = reinterpret_cast<PlayerAddedStateLayout *>(this);
     int i;
 
     player->anmFileBC->SetAndExecuteScriptIdx(&player->mainVmC0, 0);
 
-    PlayerPositionView *position = reinterpret_cast<PlayerPositionView *>(
+    PlayerPosition *position = reinterpret_cast<PlayerPosition *>(
         this->position.operator float *());
     position->x = -160.0f;
     // Preserve the two original scalar publications in this preheader.
@@ -176,7 +176,7 @@ void PlayerLifecycleView::InitializeAddedState()
     for (i = 0; i < 16; ++i)
         player->positionHistory1BA0[i] = player->position;
 
-    PlayerFlagBits1B80View addedFlags = this->flagBits;
+    PlayerFlagBits addedFlags = this->flagBits;
     addedFlags.focusState = 2;
     player->field303E8 = 0;
     this->flagBits = addedFlags;

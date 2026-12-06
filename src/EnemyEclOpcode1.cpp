@@ -3,7 +3,7 @@
 #include "EnemyManager.hpp"
 
 void __fastcall EnemyEclExInstruction1(
-    EnemyView *enemy, EnemyEclExInstructionView *instruction)
+    Enemy *enemy, EnemyEclExInstructionView *instruction)
 {
     enemy->manager->sideState->flagBits.bit0 =
             instruction->value10;

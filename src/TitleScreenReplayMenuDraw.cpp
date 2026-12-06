@@ -23,15 +23,15 @@ typedef char ReplayMenuVectorLayoutMatchesFloat3[
      offsetof(D3DXVECTOR3, z) == offsetof(Float3, z)) ? 1 : -1];
 
 typedef char ReplayMenuStateAt28[
-    (offsetof(TitleScreenView, currentScreenState) == 0x28) ? 1 : -1];
+    (offsetof(TitleScreen, currentScreenState) == 0x28) ? 1 : -1];
 typedef char ReplayMenuPathsAt28C[
-    (offsetof(TitleScreenView, replayPaths) == 0x28C) ? 1 : -1];
+    (offsetof(TitleScreen, replayPaths) == 0x28C) ? 1 : -1];
 typedef char ReplayMenuReplaysAt68E4[
-    (offsetof(TitleScreenView, replays) == 0x68E4) ? 1 : -1];
+    (offsetof(TitleScreen, replays) == 0x68E4) ? 1 : -1];
 typedef char ReplayMenuSelectedAtC908[
-    (offsetof(TitleScreenView, selectedReplay) == 0xC908) ? 1 : -1];
+    (offsetof(TitleScreen, selectedReplay) == 0xC908) ? 1 : -1];
 typedef char ReplayMenuTimerAt1B230[
-    (offsetof(TitleScreenView, stateTimer2) == 0x1B230) ? 1 : -1];
+    (offsetof(TitleScreen, stateTimer2) == 0x1B230) ? 1 : -1];
 
 extern AsciiManager g_AsciiManager;
 // The title menu has its own display tables at 0x004A1CF8.
@@ -84,7 +84,7 @@ const char *g_TitleReplayMatchNames[4] =
 // Each replay keeps the original three by ten frame-header pointer grid.
 // The path is the actual 50 by 0x200 character row owned by TitleScreen.
 
-int TitleScreenView::DrawReplayMenu()
+int TitleScreen::DrawReplayMenu()
 {
     D3DXVECTOR3 position;
     char buffer[256];

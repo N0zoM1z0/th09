@@ -245,7 +245,7 @@ def main():
     version = units['supervisor-check-version']
     update = units['supervisor-on-update']
     periodic_call, = [field for field in update['relocations'] if field['symbol'] == version['symbol']]
-    game_manager = '?g_GameManager@@3UAsciiGameManagerView@@A'
+    game_manager = '?g_GameManager@@3UGameManager@@A'
     inputs = '?g_ReplayInputStates@@3PAUReplayInputState@@A'
     rng = '?g_ReplayRng@@3URngRuntimeView@@A'
     supervisor = '?g_Supervisor@@3VSupervisor@@A'

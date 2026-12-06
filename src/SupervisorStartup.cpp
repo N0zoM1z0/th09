@@ -38,12 +38,12 @@ typedef char SupervisorDirectInputNativeCapsArray[
      2 * sizeof(DIDEVCAPS)) ? 1 : -1];
 
 // The startup owner uses the actual two 0x38-byte GameManager sides.
-// Its source-facing manager type is the shared native AsciiGameManagerView.
+// Its source-facing manager type is the shared native GameManager.
 
 typedef char StartupNativeGameSideAt20[
-    (sizeof(AsciiGameManagerSideView) == 0x38 &&
-     offsetof(AsciiGameManagerSideView, characterId) == 0x20 &&
-     offsetof(AsciiGameManagerView, sides) == 0) ? 1 : -1];
+    (sizeof(GameManagerSide) == 0x38 &&
+     offsetof(GameManagerSide, characterId) == 0x20 &&
+     offsetof(GameManager, sides) == 0) ? 1 : -1];
 
 extern GameErrorContext g_GameErrorContext;
 

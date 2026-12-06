@@ -4,7 +4,7 @@
 
 typedef char FrontSideNativeAuxTransitionFields[
     (offsetof(FrontSide, aux) +
-     offsetof(FrontSideAuxView, unknown554) == 0xABCC &&
+     offsetof(FrontSideAux, unknown554) == 0xABCC &&
      offsetof(FrontSide, transitionTimer) == 0xABD0) ? 1 : -1];
 
 void FrontSide::BeginAuxTransition()

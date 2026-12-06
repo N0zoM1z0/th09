@@ -29,7 +29,7 @@ enum PlayerRewardTailType
 
 struct PlayerRewardAnmView
 {
-    void ExecuteAnmIdx(PlayerAnmVmView *vm, int scriptIndex);
+    void ExecuteAnmIdx(PlayerAnmVm *vm, int scriptIndex);
 };
 
 struct PlayerRewardAnmBankView
@@ -45,24 +45,24 @@ struct PlayerRewardSideStateView
 };
 
 // The fastcall owner-state update operates on the genuine 0x44-byte
-// PlayerOwnerStateView embedded at Player +0x30410. Its +0x10 signed
+// PlayerOwnerState embedded at Player +0x30410. Its +0x10 signed
 // score threshold and +0x14/+0x20 native timers are the reward's fields.
 // The expired timer calls the real side AddScore at 0x0040F860.
 typedef char PlayerRuntimeNativeOwnerStateAt30410[
-    (offsetof(PlayerLifecycleView, ownerState) == 0x30410 &&
-     sizeof(PlayerOwnerStateView) == 0x44 &&
-     offsetof(PlayerOwnerStateView, maxValue) == 0x10 &&
-     offsetof(PlayerOwnerStateView, timer14) == 0x14 &&
-     offsetof(PlayerOwnerStateView, timer20) == 0x20 &&
-     offsetof(PlayerOwnerStateView, activeFrameCounter) == 0x3C) ? 1 : -1];
+    (offsetof(Player, ownerState) == 0x30410 &&
+     sizeof(PlayerOwnerState) == 0x44 &&
+     offsetof(PlayerOwnerState, maxValue) == 0x10 &&
+     offsetof(PlayerOwnerState, timer14) == 0x14 &&
+     offsetof(PlayerOwnerState, timer20) == 0x20 &&
+     offsetof(PlayerOwnerState, activeFrameCounter) == 0x3C) ? 1 : -1];
 
 // These runtime callbacks traverse the same true Player/ANM allocations
 // as the Player movement, selector, constructor and title-render owners.
 typedef char PlayerRuntimeNativeMovementVmAndTail[
-    (offsetof(PlayerLifecycleView, movement) == 0x1CCC &&
-     offsetof(PlayerLifecycleView, header) == 0x24 &&
-     offsetof(PlayerLifecycleView, tailStates) == 0x30454 &&
-     sizeof(PlayerTailStateCtorView) == 0x2C4 &&
+    (offsetof(Player, movement) == 0x1CCC &&
+     offsetof(Player, header) == 0x24 &&
+     offsetof(Player, tailStates) == 0x30454 &&
+     sizeof(PlayerTailState) == 0x2C4 &&
      offsetof(AnmVmBase, scale) == 0x18 &&
      offsetof(AnmVmBase, color1) == 0x1F0 &&
      offsetof(PlayerMovementFields, velocity) == 0x00 &&
@@ -75,25 +75,25 @@ typedef char PlayerRuntimeNativeMovementVmAndTail[
 // The opponent metric getter receives the real Player's embedded header
 // window at absolute +0x80 (header +0x5C). Its nominal owner remains open.
 typedef char PlayerRuntimeNativeOpponentHeaderMetricAt80[
-    (offsetof(PlayerLifecycleView, header) == 0x24 &&
-     offsetof(PlayerHeaderStateView, timer00) == 0 &&
-     offsetof(PlayerHeaderStateView, timer5C) == 0x5C &&
-     sizeof(((PlayerHeaderStateView *)0)->timer5C) == 0x0C &&
-     offsetof(PlayerLifecycleView, header) +
-         offsetof(PlayerHeaderStateView, timer5C) == 0x80) ? 1 : -1];
+    (offsetof(Player, header) == 0x24 &&
+     offsetof(PlayerHeaderState, timer00) == 0 &&
+     offsetof(PlayerHeaderState, timer5C) == 0x5C &&
+     sizeof(((PlayerHeaderState *)0)->timer5C) == 0x0C &&
+     offsetof(Player, header) +
+         offsetof(PlayerHeaderState, timer5C) == 0x80) ? 1 : -1];
 
 typedef char PlayerRuntimeNativeTrackingResetAt30364[
-    (offsetof(PlayerLifecycleView, tracking) == 0x30364 &&
-     sizeof(((PlayerLifecycleView *)0)->tracking) == 0x20 &&
-     offsetof(PlayerEnemyTrackingNativeView, trackedX) == 0 &&
-     offsetof(PlayerEnemyTrackingNativeView, unknown0C) == 0x0C &&
-     offsetof(PlayerLifecycleView, tracking) +
-         offsetof(PlayerEnemyTrackingNativeView, trailingWord) == 0x30380)
+    (offsetof(Player, tracking) == 0x30364 &&
+     sizeof(((Player *)0)->tracking) == 0x20 &&
+     offsetof(PlayerEnemyTracking, trackedX) == 0 &&
+     offsetof(PlayerEnemyTracking, unknown0C) == 0x0C &&
+     offsetof(Player, tracking) +
+         offsetof(PlayerEnemyTracking, trailingWord) == 0x30380)
     ? 1 : -1];
 
 // The ANM singleton uses the same native interface as the loader.
 extern AnmManager *g_AnmManager;
-PlayerShtFileView *g_PlayerShtFilesBySide[2];
+PlayerShtFile *g_PlayerShtFilesBySide[2];
 extern const char *g_PlayerResourcePaths[][6];
 int g_PlayerTable303F0[16] = {
     10, 10, 19, 10, 10, 10, 9, 12, 15, 15, 13, 12, 12, 14, 9, 9,
@@ -143,50 +143,50 @@ struct PlayerShotDraw2ShotView;
 struct PlayerShotCallbackPlayerView;
 struct PlayerShotCallbackPositionView;
 
-extern int __fastcall PlayerOwnerRewardCallbackType0(PlayerOwnerStateView *base, PlayerPositionView *position);
-extern int __fastcall PlayerOwnerRewardCallbackType1(PlayerOwnerStateView *base, PlayerPositionView *position);
-extern int __fastcall PlayerOwnerRewardCallbackType2(PlayerOwnerStateView *base, PlayerPositionView *position);
-extern int __fastcall PlayerOwnerRewardCallbackType3(PlayerOwnerStateView *base, PlayerPositionView *position);
-extern int __fastcall PlayerOwnerRewardCallbackType4(PlayerOwnerStateView *base, PlayerPositionView *position);
-extern int __fastcall PlayerOwnerRewardCallbackType5(PlayerOwnerStateView *base, PlayerPositionView *position);
-extern int __fastcall PlayerOwnerRewardCallbackType6(PlayerOwnerStateView *base, PlayerPositionView *position);
-extern int __fastcall PlayerOwnerRewardCallbackType7(PlayerOwnerStateView *base, PlayerPositionView *position);
-extern int __fastcall PlayerOwnerRewardCallbackType8(PlayerOwnerStateView *base, PlayerPositionView *position);
-extern int __fastcall PlayerOwnerRewardCallbackType9(PlayerOwnerStateView *base, PlayerPositionView *position);
-extern int __fastcall PlayerOwnerRewardCallbackType10(PlayerOwnerStateView *base, PlayerPositionView *position);
-extern int __fastcall PlayerOwnerRewardCallbackType11(PlayerOwnerStateView *base, PlayerPositionView *position);
-extern int __fastcall PlayerOwnerRewardCallbackType12(PlayerOwnerStateView *base, PlayerPositionView *position);
-extern int __fastcall PlayerOwnerRewardCallbackType13(PlayerOwnerStateView *base, PlayerPositionView *position);
-extern int __fastcall PlayerOwnerRewardCallbackType14(PlayerOwnerStateView *base, PlayerPositionView *position);
-extern int __fastcall PlayerOwnerRewardCallbackType15(PlayerOwnerStateView *base, PlayerPositionView *position);
+extern int __fastcall PlayerOwnerRewardCallbackType0(PlayerOwnerState *base, PlayerPosition *position);
+extern int __fastcall PlayerOwnerRewardCallbackType1(PlayerOwnerState *base, PlayerPosition *position);
+extern int __fastcall PlayerOwnerRewardCallbackType2(PlayerOwnerState *base, PlayerPosition *position);
+extern int __fastcall PlayerOwnerRewardCallbackType3(PlayerOwnerState *base, PlayerPosition *position);
+extern int __fastcall PlayerOwnerRewardCallbackType4(PlayerOwnerState *base, PlayerPosition *position);
+extern int __fastcall PlayerOwnerRewardCallbackType5(PlayerOwnerState *base, PlayerPosition *position);
+extern int __fastcall PlayerOwnerRewardCallbackType6(PlayerOwnerState *base, PlayerPosition *position);
+extern int __fastcall PlayerOwnerRewardCallbackType7(PlayerOwnerState *base, PlayerPosition *position);
+extern int __fastcall PlayerOwnerRewardCallbackType8(PlayerOwnerState *base, PlayerPosition *position);
+extern int __fastcall PlayerOwnerRewardCallbackType9(PlayerOwnerState *base, PlayerPosition *position);
+extern int __fastcall PlayerOwnerRewardCallbackType10(PlayerOwnerState *base, PlayerPosition *position);
+extern int __fastcall PlayerOwnerRewardCallbackType11(PlayerOwnerState *base, PlayerPosition *position);
+extern int __fastcall PlayerOwnerRewardCallbackType12(PlayerOwnerState *base, PlayerPosition *position);
+extern int __fastcall PlayerOwnerRewardCallbackType13(PlayerOwnerState *base, PlayerPosition *position);
+extern int __fastcall PlayerOwnerRewardCallbackType14(PlayerOwnerState *base, PlayerPosition *position);
+extern int __fastcall PlayerOwnerRewardCallbackType15(PlayerOwnerState *base, PlayerPosition *position);
 
-extern int __fastcall PlayerPositionCallbackWithinRange(PlayerPositionRangeCallbackView *player, const PlayerPositionView *other);
-extern int __fastcall PlayerPositionCallback30404Type1(PlayerPositionCallbackType1View *player, const PlayerPositionView *other);
-extern int __fastcall PlayerPositionCallback30404Type2(PlayerPositionCallbackType2View *player, const PlayerPositionView *other);
+extern int __fastcall PlayerPositionCallbackWithinRange(PlayerPositionRangeCallbackView *player, const PlayerPosition *other);
+extern int __fastcall PlayerPositionCallback30404Type1(PlayerPositionCallbackType1View *player, const PlayerPosition *other);
+extern int __fastcall PlayerPositionCallback30404Type2(PlayerPositionCallbackType2View *player, const PlayerPosition *other);
 extern int __fastcall PlayerPositionCallback30404Type4(PlayerPositionCallbackType4View *player, const Float3 *other);
-extern int __fastcall PlayerPositionCallback30404Type6(PlayerPositionPredicateView *player, const PlayerPositionView *other);
-extern int __fastcall PlayerPositionCallback30404Type7(PlayerPositionPredicateView *player, const PlayerPositionView *other);
+extern int __fastcall PlayerPositionCallback30404Type6(PlayerPositionPredicateView *player, const PlayerPosition *other);
+extern int __fastcall PlayerPositionCallback30404Type7(PlayerPositionPredicateView *player, const PlayerPosition *other);
 extern int __fastcall PlayerPositionCallback30404Type8(PlayerPositionCallbackType4View *player, const Float3 *other);
-extern int __fastcall PlayerPositionCallback30404Type9(PlayerPositionCallbackType9View *player, const PlayerPositionView *other);
+extern int __fastcall PlayerPositionCallback30404Type9(PlayerPositionCallbackType9View *player, const PlayerPosition *other);
 extern int __fastcall PlayerPositionCallback30404Type11(PlayerPositionCallbackType11View *player, const Float3 *other);
-extern int __fastcall PlayerPositionCallback30404Type14(PlayerPositionPredicateView *player, const PlayerPositionView *other);
-extern int __fastcall PlayerPositionCallback30404Type15(PlayerPositionPredicateView *player, const PlayerPositionView *other);
+extern int __fastcall PlayerPositionCallback30404Type14(PlayerPositionPredicateView *player, const PlayerPosition *other);
+extern int __fastcall PlayerPositionCallback30404Type15(PlayerPositionPredicateView *player, const PlayerPosition *other);
 
-extern int __fastcall PlayerEnemyCallback30408Default(PlayerLifecycleView *player, PlayerEnemyCallback30408EnemyView *enemy);
-extern int __fastcall PlayerEnemyCallback30408Type2(PlayerLifecycleView *player, PlayerEnemyCallback30408EnemyView *enemy);
-extern int __fastcall PlayerEnemyCallback30408Type4(PlayerLifecycleView *player, PlayerEnemyCallback30408EnemyView *enemy);
+extern int __fastcall PlayerEnemyCallback30408Default(Player *player, PlayerEnemyCallback30408EnemyView *enemy);
+extern int __fastcall PlayerEnemyCallback30408Type2(Player *player, PlayerEnemyCallback30408EnemyView *enemy);
+extern int __fastcall PlayerEnemyCallback30408Type4(Player *player, PlayerEnemyCallback30408EnemyView *enemy);
 
-extern int __fastcall PlayerShotSpawnCallbackType1(PlayerLifecycleView *player, PlayerShotCtorView *shot, int value, PlayerShtDescriptorView *entry);
+extern int __fastcall PlayerShotSpawnCallbackType1(Player *player, PlayerShot *shot, int value, PlayerShtDescriptor *entry);
 extern int __fastcall PlayerShotSpawnCallbackType2(PlayerShotSpawnPlayerView *player, PlayerShotSpawnShotView *shot, int value, PlayerShotSpawnDescriptorView *entry);
 extern int __fastcall PlayerShotSpawnCallbackType3(PlayerShotSpawn3PlayerView *player, PlayerShotSpawn3ShotView *shot, int value, PlayerShotSpawn3DescriptorView *entry);
 extern int __fastcall PlayerShotSpawnCallbackType4(PlayerShotSpawnPlayerView *player, PlayerShotSpawnShotView *shot, int value, PlayerShotSpawnDescriptorView *entry);
 extern int __fastcall PlayerShotSpawnCallbackType5(PlayerShotSpawnPlayerView *player, PlayerShotSpawnShotView *shot, int value, PlayerShotSpawnDescriptorView *entry);
 extern int __fastcall PlayerShotSpawnCallbackType6(PlayerShotSpawn6PlayerView *player, PlayerShotSpawn6ShotView *shot, int value, PlayerShotSpawn6DescriptorView *entry);
-extern int __fastcall PlayerShotSpawnCallbackType7(PlayerLifecycleView *player, PlayerShotCtorView *shot, int value, PlayerShtDescriptorView *entry);
+extern int __fastcall PlayerShotSpawnCallbackType7(Player *player, PlayerShot *shot, int value, PlayerShtDescriptor *entry);
 
-extern int __fastcall PlayerShotUpdateCallbackType1(PlayerLifecycleView *player, PlayerShotCtorView *shot);
+extern int __fastcall PlayerShotUpdateCallbackType1(Player *player, PlayerShot *shot);
 extern int __fastcall PlayerShotUpdateCallbackType2(PlayerShotUpdate2PlayerView *player, PlayerShotUpdate2ShotView *shot);
-extern int __fastcall PlayerShotUpdateCallbackType3(PlayerLifecycleView *player, PlayerShotCtorView *shot);
+extern int __fastcall PlayerShotUpdateCallbackType3(Player *player, PlayerShot *shot);
 extern int __fastcall PlayerShotUpdateCallbackType4(PlayerShotUpdate4PlayerView *player, PlayerShotUpdate4ShotView *shot);
 extern int __fastcall PlayerShotUpdateCallbackType5(PlayerShotUpdate5PlayerView *player, PlayerShotUpdate5ShotView *shot);
 extern int __fastcall PlayerShotUpdateCallbackType6(PlayerShotUpdate67PlayerView *player, PlayerShotUpdate67ShotView *shot);
@@ -294,16 +294,16 @@ extern float __fastcall PlayerSin(float value);
 // file-backed Player allocation. Resolve each on-disk byte offset only
 // after loading that source file; preserve each callback pointer read.
 
-static int LoadPlayerShtFile(PlayerShtFileView **header, const char *path)
+static int LoadPlayerShtFile(PlayerShtFile **header, const char *path)
 {
     int i;
-    PlayerShtDescriptorView *descriptor;
+    PlayerShtDescriptor *descriptor;
 
-    *header = reinterpret_cast<PlayerShtFileView *>(FileSystem::OpenFile(path, NULL, 0));
+    *header = reinterpret_cast<PlayerShtFile *>(FileSystem::OpenFile(path, NULL, 0));
     if (*header == NULL)
         return -1;
 
-    PlayerShtFileView *shtFile = *header;
+    PlayerShtFile *shtFile = *header;
     float sine = PlayerSin(0.7853981852531433f);
     shtFile->normalDiagonalSpeed = static_cast<float>(sine * shtFile->normalAxisSpeed);
     (*header)->focusedDiagonalSpeed =
@@ -313,8 +313,8 @@ static int LoadPlayerShtFile(PlayerShtFileView **header, const char *path)
     {
         // SHT power-level entries contain file-relative descriptor offsets.
         // Rebase the native word into the actual file-backed byte allocation.
-        PlayerShtPowerLevelView &power = (*header)->shotPowerLevels[i];
-        power.descriptors = reinterpret_cast<PlayerShtDescriptorView *>(
+        PlayerShtPowerLevel &power = (*header)->shotPowerLevels[i];
+        power.descriptors = reinterpret_cast<PlayerShtDescriptor *>(
             reinterpret_cast<unsigned char *>(*header) +
             reinterpret_cast<unsigned int>(power.descriptors));
         descriptor = (*header)->shotPowerLevels[i].descriptors;
@@ -334,9 +334,9 @@ static int LoadPlayerShtFile(PlayerShtFileView **header, const char *path)
     return 0;
 }
 
-int __fastcall PlayerLifecycleView::AddedCallback(PlayerLifecycleView *player)
+int __fastcall Player::AddedCallback(Player *player)
 {
-    PlayerSideStateView *sideState;
+    GameManagerSide *sideState;
     if (g_PlayerShtFilesBySide[player->sideIndex] != NULL)
     {
         if (player->sideState->characterId == player->sideState->previousCharacterId)
@@ -362,7 +362,7 @@ resourceReady:
     player->tableValue30400 = g_PlayerTable30400[sideState->characterId];
     player->header.anmFile = g_AnmManager->GetAnm(player->sideIndex + 5);
 
-    PlayerShtFileView *sht = player->primaryShtFile;
+    PlayerShtFile *sht = player->primaryShtFile;
     player->hurtboxHalfSize.y = sht->hurtboxSize * 0.5f;
     player->hurtboxHalfSize.x = player->hurtboxHalfSize.y;
     player->hurtboxHalfSize.z = 5.0f;
@@ -391,7 +391,7 @@ resourceReady:
 }
 
 
-static void UpdatePlayerCollisionRegions(PlayerLifecycleView *player)
+static void UpdatePlayerCollisionRegions(Player *player)
 {
     PlayerCollisionRegionCreateRegionView **slot = player->activeB100;
     // Walk and compact the native Player-owned region slots directly. The
@@ -455,7 +455,7 @@ static void UpdatePlayerCollisionRegions(PlayerLifecycleView *player)
 }
 
 
-static void UpdatePlayerBombState(PlayerLifecycleView *player)
+static void UpdatePlayerBombState(Player *player)
 {
     if (g_GameManager.frontFactory->transitionVmCount1095C != 0)
         return;
@@ -516,20 +516,20 @@ typedef char PlayerRuntimeNativeBulletSpriteDimensions[
     (sizeof(AnmLoadedSprite) == 0x44 &&
      offsetof(AnmLoadedSprite, heightPx) == 0x30 &&
      offsetof(AnmLoadedSprite, widthPx) == 0x34 &&
-     offsetof(PlayerAnmVmView, loadedSprite) == 0x224) ? 1 : -1];
+     offsetof(PlayerAnmVm, loadedSprite) == 0x224) ? 1 : -1];
 
 extern PlayerPatternConfig g_PlayerPatternConfigs[];
 
 extern RngRuntimeView g_ReplayRng;
 
 
-void PlayerLifecycleView::AddRespawnResource(float value)
+void Player::AddRespawnResource(float value)
 {
-    PlayerLifecycleView *player = this;
+    Player *player = this;
     int previousLevel = static_cast<int>(player->scalar30388) / 100;
 
     player->scalar30388 += value;
-    PlayerSideStateView *sideState = player->sideState;
+    GameManagerSide *sideState = player->sideState;
     if (sideState->characterId == 1)
         player->scalar30388 += value * 0.15f;
 
@@ -543,10 +543,10 @@ void PlayerLifecycleView::AddRespawnResource(float value)
     }
 }
 
-static int PlayerCheckState4(PlayerLifecycleView *player);
+static int PlayerCheckState4(Player *player);
 extern int PlayerCheckState2();
-static void PlayerTransitionSpecial(PlayerLifecycleView *player);
-static void PlayerUpdateCommon(PlayerLifecycleView *player);
+static void PlayerTransitionSpecial(Player *player);
+static void PlayerUpdateCommon(Player *player);
 extern void PlayerUpdateStageA();
 extern void PlayerUpdateStageB();
 struct PlayerCollisionOwnerStateView
@@ -555,13 +555,13 @@ struct PlayerCollisionOwnerStateView
     short stateDBE;
 };
 
-static int PlayerUpdateStageC(PlayerLifecycleView *player);
-static void PlayerUpdateStageD(PlayerLifecycleView *player);
+static int PlayerUpdateStageC(Player *player);
+static void PlayerUpdateStageD(Player *player);
 extern void PlayerUpdateStageE();
 extern void __fastcall PlayerUpdateSelectorState(void *state);
 void __fastcall PlayerUpdateOwnerState(void *opaqueState)
 {
-    PlayerOwnerStateView *state = static_cast<PlayerOwnerStateView *>(opaqueState);
+    PlayerOwnerState *state = static_cast<PlayerOwnerState *>(opaqueState);
 
     if (state->timer20 > 0)
     {
@@ -589,7 +589,7 @@ void __fastcall PlayerUpdateOwnerState(void *opaqueState)
 }
 
 
-static void PlayerTransitionSpecial(PlayerLifecycleView *player)
+static void PlayerTransitionSpecial(Player *player)
 {
     player->transitionState.transitionCounter = 60;
 
@@ -633,7 +633,7 @@ static void PlayerTransitionSpecial(PlayerLifecycleView *player)
 }
 
 
-static void PlayerUpdateCommon(PlayerLifecycleView *player)
+static void PlayerUpdateCommon(Player *player)
 {
     int &transitionCounter =
         player->transitionState.transitionCounter;
@@ -695,7 +695,7 @@ static void PlayerUpdateCommon(PlayerLifecycleView *player)
     }
 }
 
-static int PlayerCheckState4(PlayerLifecycleView *player)
+static int PlayerCheckState4(Player *player)
 {
     ZunTimer *timer =
         &player->timer303C8;
@@ -746,7 +746,7 @@ static int PlayerCheckState4(PlayerLifecycleView *player)
     return 0;
 }
 
-static void PlayerUpdateStageD(PlayerLifecycleView *player)
+static void PlayerUpdateStageD(Player *player)
 {
     reinterpret_cast<Float3 &>(player->tracking.trackedX) =
         Float3(-999.0f, -999.0f, 0.0f);
@@ -758,13 +758,13 @@ static void PlayerUpdateStageD(PlayerLifecycleView *player)
     player->movement.speedMultiplier2 = 1.0f;
 }
 
-static int PlayerUpdateStageC(PlayerLifecycleView *player)
+static int PlayerUpdateStageC(Player *player)
 {
     if (!player->GetUpdateState())
     {
         if (!player->stateTimer.operator>(0))
         {
-            PlayerCollisionQueryRecordView *record =
+            PlayerCollisionQueryRecord *record =
                 player->collisionQuery.FindCollisionAtPlayer();
             if (record != NULL)
             {
@@ -781,12 +781,12 @@ static int PlayerUpdateStageC(PlayerLifecycleView *player)
     return 0;
 }
 
-int __fastcall PlayerLifecycleView::OnUpdate(PlayerLifecycleView *player)
+int __fastcall Player::OnUpdate(Player *player)
 {
     if ((g_GameManager.flags & 0x1800) != 0)
         return 1;
 
-    PlayerSideStateView *sideState = player->sideState;
+    GameManagerSide *sideState = player->sideState;
     if ((sideState->flags & 1) != 0 && sideState->characterId != 2)
         return 1;
 
@@ -842,14 +842,14 @@ afterTransition:
 
             if (g_GameManager.IsGameMode1() && player->sideIndex == 0)
             {
-                PlayerSideStateView *opponentState = player->opponentState;
-                PlayerLifecycleView *opponent = opponentState->playerLifecycle;
+                GameManagerSide *opponentState = player->opponentState;
+                Player *opponent = opponentState->playerLifecycle;
                 ZunTimer *metric = &opponent->header.timer5C;
                 int metricValue = static_cast<int>(*metric);
                 int timingValue = g_PlayerPatternConfigs[opponentState->selectedParameter].openingShort08;
                 timingValue *= 60;
                 timingValue -= metricValue;
-                PlayerSideStateView *currentSideState = player->sideState;
+                GameManagerSide *currentSideState = player->sideState;
                 currentSideState->frontSide->SetPatternTiming(timingValue);
             }
         }
@@ -871,20 +871,20 @@ afterTransition:
 }
 
 
-PlayerLifecycleView::PlayerLifecycleView()
+Player::Player()
 {
 }
 
 // The exact physical shot special-member body is generated in this same
 // PlayerRuntime translation unit from native VM + 32 constructed vectors +
 // native timer. Its explicit-vs-implicit original authorship is unresolved.
-PlayerShotCtorView::PlayerShotCtorView()
+PlayerShot::PlayerShot()
 {
 }
 
-void PlayerLifecycleView::UpdateBeforeState()
+void Player::UpdateBeforeState()
 {
-    PlayerTailStateCtorView *state = tailStates;
+    PlayerTailState *state = tailStates;
     Float3 collectionSize(
         primaryShtFile->itemCollectionBoxSize,
         primaryShtFile->itemCollectionBoxSize, 16.0f);
@@ -914,7 +914,7 @@ void PlayerLifecycleView::UpdateBeforeState()
 
         if (CalcItemCollectionCollision(
                 &state->position,
-                reinterpret_cast<PlayerPositionView *>(&collectionSize)))
+                reinterpret_cast<PlayerPosition *>(&collectionSize)))
         {
             switch (state->type)
             {
@@ -1010,10 +1010,10 @@ void PlayerLifecycleView::UpdateBeforeState()
 }
 
 
-void PlayerLifecycleView::SpawnRewardTailState(
-    int type, PlayerPositionView *position)
+void Player::SpawnRewardTailState(
+    int type, PlayerPosition *position)
 {
-    PlayerTailStateCtorView *state = tailStates;
+    PlayerTailState *state = tailStates;
 
     if (g_GameManager.frontFactory->transitionVmCount1095C != 0)
         return;
@@ -1038,9 +1038,9 @@ void PlayerLifecycleView::SpawnRewardTailState(
 }
 
 
-void PlayerLifecycleView::DrawTailStates()
+void Player::DrawTailStates()
 {
-    PlayerTailStateCtorView *state = &this->tailStates[0];
+    PlayerTailState *state = &this->tailStates[0];
     for (int i = 0; i < 4; ++i, ++state)
     {
         if (state->active == NULL)
@@ -1054,7 +1054,7 @@ void PlayerLifecycleView::DrawTailStates()
     }
 }
 
-int __fastcall PlayerLifecycleView::OnDrawHighPrio(PlayerLifecycleView *player)
+int __fastcall Player::OnDrawHighPrio(Player *player)
 {
     g_Supervisor.ConfigureScreenViewport(player->sideIndex);
     if (player->GetUpdateState() == 5)
@@ -1082,19 +1082,19 @@ drawOptions:
     return 1;
 }
 
-int __fastcall PlayerLifecycleView::OnDrawLowPrio(PlayerLifecycleView *player)
+int __fastcall Player::OnDrawLowPrio(Player *player)
 {
     g_Supervisor.ConfigureGameplayViewport(player->sideIndex);
     player->DrawHitShots();
     return 1;
 }
 
-void PlayerLifecycleView::UpdateShots()
+void Player::UpdateShots()
 {
     if ((this->sideState->flags & 1) != 0)
         return;
 
-    PlayerShotCtorView *shot = this->shots;
+    PlayerShot *shot = this->shots;
     for (int i = 0; i < 128; ++i, ++shot)
     {
         if (shot->state == 0)
@@ -1126,9 +1126,9 @@ void PlayerLifecycleView::UpdateShots()
     }
 }
 
-void PlayerLifecycleView::DrawActiveShots()
+void Player::DrawActiveShots()
 {
-    PlayerShotCtorView *shot = this->shots;
+    PlayerShot *shot = this->shots;
     for (int i = 0; i < 128; ++i, ++shot)
     {
         if (shot->state != 1)
@@ -1153,9 +1153,9 @@ void PlayerLifecycleView::DrawActiveShots()
     }
 }
 
-void PlayerLifecycleView::DrawHitShots()
+void Player::DrawHitShots()
 {
-    PlayerShotCtorView *shot = this->shots;
+    PlayerShot *shot = this->shots;
     for (int i = 0; i < 128; ++i, ++shot)
     {
         if (shot->state != 2)

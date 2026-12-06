@@ -10,22 +10,22 @@
 
 // The result score uses the real native Player and side allocations.
 typedef char FrontResultRealNativePlayerScores[
-    (offsetof(PlayerLifecycleView, header) + offsetof(PlayerHeaderStateView, state84) == 0xA8 &&
-     offsetof(PlayerLifecycleView, header) + offsetof(PlayerHeaderStateView, state8C) == 0xB0 &&
-     offsetof(PlayerLifecycleView, header) + offsetof(PlayerHeaderStateView, state90) == 0xB4 &&
-     offsetof(PlayerLifecycleView, header) + offsetof(PlayerHeaderStateView, state94) == 0xB8 &&
-     offsetof(PlayerLifecycleView, ownerState) + offsetof(PlayerOwnerStateView, maxState) == 0x30418 &&
-     sizeof(AsciiGameManagerSideView) == 0x38 &&
-     offsetof(AsciiGameManagerSideView, playerLifecycle) == 0x04 &&
-     offsetof(AsciiGameManagerSideView, state) == 0x1C &&
-     offsetof(AsciiGameSideRuntimeView, phase) == 0x10) ? 1 : -1];
+    (offsetof(Player, header) + offsetof(PlayerHeaderState, state84) == 0xA8 &&
+     offsetof(Player, header) + offsetof(PlayerHeaderState, state8C) == 0xB0 &&
+     offsetof(Player, header) + offsetof(PlayerHeaderState, state90) == 0xB4 &&
+     offsetof(Player, header) + offsetof(PlayerHeaderState, state94) == 0xB8 &&
+     offsetof(Player, ownerState) + offsetof(PlayerOwnerState, maxState) == 0x30418 &&
+     sizeof(GameManagerSide) == 0x38 &&
+     offsetof(GameManagerSide, playerLifecycle) == 0x04 &&
+     offsetof(GameManagerSide, state) == 0x1C &&
+     offsetof(GameSideRuntime, phase) == 0x10) ? 1 : -1];
 
 
 // The result transition uses genuine 0x38-byte GameManager side slots.
 // Preserve independent live reads and modulo-32 native index addresses.
-static inline AsciiGameManagerSideView &NativeResultBonusSide(int index)
+static inline GameManagerSide &NativeResultBonusSide(int index)
 {
-    return *reinterpret_cast<AsciiGameManagerSideView *>(
+    return *reinterpret_cast<GameManagerSide *>(
         reinterpret_cast<unsigned int>(&g_GameManager.sides[0]) +
         static_cast<unsigned int>(index) * sizeof(g_GameManager.sides[0]));
 }
@@ -43,7 +43,7 @@ void FrontFactoryConstructView::InitializeResultBonus()
         100000 * NativeResultBonusSide(side).playerLifecycle->header.state84;
 
     {
-        PlayerLifecycleView *player =
+        Player *player =
             NativeResultBonusSide(side).playerLifecycle;
         if (player->ownerState.maxState < 1000)
             this->resultValues11E88[1] =

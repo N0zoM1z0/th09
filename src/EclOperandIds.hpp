@@ -1,7 +1,7 @@
 #pragma once
 
 // TH09 v1.50a ECL operand selector protocol recovered from ResolveInt,
-// ResolveIntLValue, ResolveFloatLValue, and EnemyView::ResolveFloat in
+// ResolveIntLValue, ResolveFloatLValue, and Enemy::ResolveFloat in
 // src/EclOperands.cpp. Every value is explicit because these selectors are
 // embedded in serialized ECL instruction operands. Names follow the
 // target-observed storage and behavior in TH09; unconfirmed slots stay

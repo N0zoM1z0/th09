@@ -3,10 +3,10 @@
 # fields are masked. Never edit by hand; record improvements with --update.
 
 [frontier.player-movement]
-function = "PlayerLifecycleView::UpdateMovementAndOptions"
+function = "Player::UpdateMovementAndOptions"
 source = "src/PlayerMovement.cpp"
 profile = ["/MT", "/EHsc", "/Gs", "/DNDEBUG", "/Zi", "/Gy", "/GF", "/Oi", "/Gr", "/O2", "/Ob1", "/Oy-", "/I", "src"]
-symbol = "?UpdateMovementAndOptions@PlayerLifecycleView@@QAEHXZ"
+symbol = "?UpdateMovementAndOptions@Player@@QAEHXZ"
 address = 0x0041C170
 size = 1900
 candidate_size = 1900

@@ -15,15 +15,15 @@ extern ZunMemory g_ZunMemory;
 
 // Native Player-owned Timer: the original registration initializes it at +0x303C8.
 typedef char PlayerRegisterNativeTimerAt303C8[
-    (offsetof(PlayerLifecycleView, timer303C8) == 0x303C8) ? 1 : -1];
+    (offsetof(Player, timer303C8) == 0x303C8) ? 1 : -1];
 
-PlayerLifecycleView *__fastcall PlayerRegisterChain(int playerType, int sideIndex, int selector)
+Player *__fastcall PlayerRegisterChain(int playerType, int sideIndex, int selector)
 {
-    PlayerLifecycleView *player = static_cast<PlayerLifecycleView *>(
-        g_ZunMemory.AddToRegistry(new PlayerLifecycleView, sizeof(PlayerLifecycleView),
+    Player *player = static_cast<Player *>(
+        g_ZunMemory.AddToRegistry(new Player, sizeof(Player),
                                   const_cast<char *>("PlayerInf")));
 
-    memset(player, 0, sizeof(PlayerLifecycleView));
+    memset(player, 0, sizeof(Player));
     player->timer303C8 = 0;
     player->InitializeType(playerType);
 
@@ -33,15 +33,15 @@ PlayerLifecycleView *__fastcall PlayerRegisterChain(int playerType, int sideInde
     player->selector = selector;
 
     player->calcChain = g_Chain.CreateElem(
-        reinterpret_cast<ChainCallback>(PlayerLifecycleView::OnUpdate));
+        reinterpret_cast<ChainCallback>(Player::OnUpdate));
     player->calcChain->arg = player;
     player->calcChain->addedCallback =
-        reinterpret_cast<ChainLifetimeCallback>(PlayerLifecycleView::AddedCallback);
+        reinterpret_cast<ChainLifetimeCallback>(Player::AddedCallback);
     if (g_Chain.AddToCalcChain(player->calcChain, sideIndex + 15) == 0) {
         player->drawChainHighPrio = g_Chain.CreateElem(
-            reinterpret_cast<ChainCallback>(PlayerLifecycleView::OnDrawHighPrio));
+            reinterpret_cast<ChainCallback>(Player::OnDrawHighPrio));
         player->drawChainLowPrio = g_Chain.CreateElem(
-            reinterpret_cast<ChainCallback>(PlayerLifecycleView::OnDrawLowPrio));
+            reinterpret_cast<ChainCallback>(Player::OnDrawLowPrio));
         player->drawChainHighPrio->arg = player;
         player->drawChainLowPrio->arg = player;
         g_Chain.AddToDrawChain(player->drawChainHighPrio, sideIndex + 12);
@@ -51,9 +51,9 @@ PlayerLifecycleView *__fastcall PlayerRegisterChain(int playerType, int sideInde
 }
 
 
-extern PlayerShtFileView *g_PlayerShtFilesBySide[2];
+extern PlayerShtFile *g_PlayerShtFilesBySide[2];
 
-static int ReleasePlayerOwnedResources(PlayerLifecycleView *player)
+static int ReleasePlayerOwnedResources(Player *player)
 {
     if (ShouldReleaseStageResources())
     {
@@ -68,7 +68,7 @@ static int ReleasePlayerOwnedResources(PlayerLifecycleView *player)
     return 0;
 }
 
-void __fastcall PlayerRelease(PlayerLifecycleView *player)
+void __fastcall PlayerRelease(Player *player)
 {
     if (player != NULL) {
         ReleasePlayerOwnedResources(player);

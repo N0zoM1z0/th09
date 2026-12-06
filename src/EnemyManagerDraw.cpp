@@ -42,30 +42,30 @@ typedef char EnemyDrawVmPos2At288[(offsetof(AnmVm, pos2) == 0x288) ? 1 : -1];
 
 // The native array constructs 194 vertices; drawing consumes only the
 // first 192 (two for each of 96 samples), all with 0x1C-byte records.
-typedef EnemyTrailVertexView EnemyDrawVertex;
-typedef char EnemyDrawVertexSizeIs1C[(sizeof(EnemyTrailVertexView) == 0x1C) ? 1 : -1];
+typedef EnemyTrailVertex EnemyDrawVertex;
+typedef char EnemyDrawVertexSizeIs1C[(sizeof(EnemyTrailVertex) == 0x1C) ? 1 : -1];
 typedef char EnemyDrawNativeVertexLayoutAt3E68[
-    (offsetof(EnemyView, trailVertices) == 0x3E68 &&
-     sizeof(((EnemyView *)0)->trailVertices) == 194 * 0x1C &&
-     offsetof(EnemyTrailVertexView, position00) == 0x00 &&
-     offsetof(EnemyTrailVertexView, rhw) == 0x0C &&
-     offsetof(EnemyTrailVertexView, diffuse) == 0x10 &&
-     offsetof(EnemyTrailVertexView, u) == 0x14 &&
-     offsetof(EnemyTrailVertexView, v) == 0x18) ? 1 : -1];
+    (offsetof(Enemy, trailVertices) == 0x3E68 &&
+     sizeof(((Enemy *)0)->trailVertices) == 194 * 0x1C &&
+     offsetof(EnemyTrailVertex, position00) == 0x00 &&
+     offsetof(EnemyTrailVertex, rhw) == 0x0C &&
+     offsetof(EnemyTrailVertex, diffuse) == 0x10 &&
+     offsetof(EnemyTrailVertex, u) == 0x14 &&
+     offsetof(EnemyTrailVertex, v) == 0x18) ? 1 : -1];
 
 typedef char EnemyDrawTrailSampleSizeIs1C[
-    (sizeof(EnemyTrailSampleView) == 0x1C) ? 1 : -1];
+    (sizeof(EnemyTrailSample) == 0x1C) ? 1 : -1];
 
-// Source alias only: draw groups contain genuine 0x5430-byte EnemyView
+// Source alias only: draw groups contain genuine 0x5430-byte Enemy
 // objects already owned by the exact ECL, Enemy calc and post-ECL callbacks.
-typedef EnemyView EnemyDrawView;
+typedef Enemy EnemyDrawView;
 typedef char EnemyDrawViewSizeIs5430[(sizeof(EnemyDrawView) == 0x5430) ? 1 : -1];
 typedef char EnemyDrawSecondaryAt2AC[(offsetof(EnemyDrawView, secondaryVms) == 0x2AC) ? 1 : -1];
 typedef char EnemyDrawWorldAt2DD4[(offsetof(EnemyDrawView, worldPosition) == 0x2DD4) ? 1 : -1];
 typedef char EnemyDrawFlagsAt337C[(offsetof(EnemyDrawView, primaryFlags) == 0x337C) ? 1 : -1];
-typedef char EnemyDrawTrailAt33E8[(offsetof(EnemyView, trailSamples) == 0x33E8) ? 1 : -1];
-typedef char EnemyDrawVerticesAt3E68[(offsetof(EnemyView, trailVertices) == 0x3E68) ? 1 : -1];
-typedef char EnemyDrawTrailFlagsAt53A0[(offsetof(EnemyView, trailFlags) == 0x53A0) ? 1 : -1];
+typedef char EnemyDrawTrailAt33E8[(offsetof(Enemy, trailSamples) == 0x33E8) ? 1 : -1];
+typedef char EnemyDrawVerticesAt3E68[(offsetof(Enemy, trailVertices) == 0x3E68) ? 1 : -1];
+typedef char EnemyDrawTrailFlagsAt53A0[(offsetof(Enemy, trailFlags) == 0x53A0) ? 1 : -1];
 
 // All ANM rendering methods in this 1,758-byte owner use the exact
 // native AnmManager receiver and its true Draw2D/DrawVertices ABI.
@@ -74,8 +74,8 @@ typedef char EnemyDrawTrailFlagsAt53A0[(offsetof(EnemyView, trailFlags) == 0x53A
 // Enemy rendering uses the same native GameManager instance and exact
 // popup coordinate helpers as the bullet and Effect renderers.
 typedef char EnemyDrawNativeGameManagerCoordinates[
-    (offsetof(AsciiGameManagerView, coordinateOffsetX) == 0x350 &&
-     offsetof(AsciiGameManagerView, coordinateOffsetY) == 0x354) ? 1 : -1];
+    (offsetof(GameManager, coordinateOffsetX) == 0x350 &&
+     offsetof(GameManager, coordinateOffsetY) == 0x354) ? 1 : -1];
 
 // Both native draw-chain callbacks call the independently exact 71-byte
 // Supervisor::ConfigureScreenViewport, not a standalone Enemy-only method.
@@ -94,7 +94,7 @@ enum EnemyTrailRenderFlags
     ENEMY_TRAIL_HIDE_HEAD = 0x10
 };
 
-// The native 0x1C-byte trail samples belong to the real EnemyView array.
+// The native 0x1C-byte trail samples belong to the real Enemy array.
 // Live loop indices select each record directly; the separate stride
 // arithmetic retains its original DWORD wrapping where required.
 
@@ -106,7 +106,7 @@ enum EnemyTrailRenderFlags
 // Draw heads, secondary VMs and trail vertices are actual EnemyManager
 // arrays with their original native record widths.
 static int EnemyManagerDrawImpl(
-    EnemyManagerView *enemyManager, int drawGroup, int chainPriority)
+    EnemyManager *enemyManager, int drawGroup, int chainPriority)
 {
     for (int group = drawGroup; group < chainPriority;
          ++group)
@@ -363,13 +363,13 @@ static int EnemyManagerDrawImpl(
     return 1;
 }
 
-int __fastcall EnemyManagerView::OnDrawHighPrio(EnemyManagerView *enemyManager)
+int __fastcall EnemyManager::OnDrawHighPrio(EnemyManager *enemyManager)
 {
     g_Supervisor.ConfigureScreenViewport(enemyManager->sideIndex);
     return EnemyManagerDrawImpl(enemyManager, 0, EnemyNativeTrailRenderCapacity::DrawGroupCount / 2);
 }
 
-int __fastcall EnemyManagerView::OnDrawLowPrio(EnemyManagerView *enemyManager)
+int __fastcall EnemyManager::OnDrawLowPrio(EnemyManager *enemyManager)
 {
     g_Supervisor.ConfigureScreenViewport(enemyManager->sideIndex);
     return EnemyManagerDrawImpl(enemyManager, EnemyNativeTrailRenderCapacity::DrawGroupCount / 2, EnemyNativeTrailRenderCapacity::DrawGroupCount);

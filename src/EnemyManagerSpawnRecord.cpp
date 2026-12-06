@@ -11,9 +11,9 @@ void *EnemyManagerCardAttackSpawnView::SpawnEnemyRecord(
     int mirrorMovementX,
     int useOpposingEclManager)
 {
-    EnemyManagerView *manager = static_cast<EnemyManagerView *>(this);
+    EnemyManager *manager = static_cast<EnemyManager *>(this);
     int enemyIndex;
-    EnemyView *enemy;
+    Enemy *enemy;
 
     enemy = &manager->enemies[0];
     // This original 128-slot scan walks the real contiguous Enemy pool.

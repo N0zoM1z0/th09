@@ -4,13 +4,13 @@
 
 #include <math.h>
 
-void __fastcall PlayerLifecycleView::InitializeShot(
-    PlayerShotCtorView *shot,
-    PlayerShtDescriptorView *entry)
+void __fastcall Player::InitializeShot(
+    PlayerShot *shot,
+    PlayerShtDescriptor *entry)
 {
-    PlayerLifecycleView &nativePlayer = *this;
-    PlayerShotCtorView &nativeShot = *shot;
-    PlayerShtDescriptorView &nativeEntry = *entry;
+    Player &nativePlayer = *this;
+    PlayerShot &nativeShot = *shot;
+    PlayerShtDescriptor &nativeEntry = *entry;
     if (nativeEntry.sourceOptionIndex == 0)
         nativeShot.position = nativePlayer.position;
     else

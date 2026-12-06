@@ -196,41 +196,41 @@ extern void __cdecl DrawTitleHelpText(TitleAnmManagerView *manager, AnmVmView *v
 
 
 
-typedef char TitleSide0CursorAt10[(offsetof(TitleScreenView, side0CharacterCursor) == 0x10) ? 1 : -1];
-typedef char TitleSide1CursorAt14[(offsetof(TitleScreenView, side1CharacterCursor) == 0x14) ? 1 : -1];
-typedef char TitleSide0ConfirmedAt18[(offsetof(TitleScreenView, side0CharacterConfirmed) == 0x18) ? 1 : -1];
-typedef char TitleSide1ConfirmedAt1C[(offsetof(TitleScreenView, side1CharacterConfirmed) == 0x1C) ? 1 : -1];
-typedef char TitleStateAt28[(offsetof(TitleScreenView, replaySaveState) == 0x28) ? 1 : -1];
-typedef char TitleReplayNameAt8C[(offsetof(TitleScreenView, replayName) == 0x8C) ? 1 : -1];
-typedef char TitleReplayPathsAt28C[(offsetof(TitleScreenView, replayPaths) == 0x28C) ? 1 : -1];
-typedef char TitleReplayAllocationsAt681C[(offsetof(TitleScreenView, replayAllocations) == 0x681C) ? 1 : -1];
-typedef char TitleCurrentReplayAtC8FC[(offsetof(TitleScreenView, currentReplay) == 0xC8FC) ? 1 : -1];
-typedef char TitleReplayEnumResetAtC900[(offsetof(TitleScreenView, replayEnumerationResetState) == 0xC900) ? 1 : -1];
-typedef char TitleReplaySlotCountAtC904[(offsetof(TitleScreenView, replaySlotCount) == 0xC904) ? 1 : -1];
-typedef char TitleReplaysAt68E4[(offsetof(TitleScreenView, replays) == 0x68E4) ? 1 : -1];
-typedef char TitleSelectedReplayAtC908[(offsetof(TitleScreenView, selectedReplay) == 0xC908) ? 1 : -1];
-typedef char TitleUnknownC918AtC918[(offsetof(TitleScreenView, unknown0C918) == 0xC918) ? 1 : -1];
-typedef char TitleUiVmAt11B98[(offsetof(TitleScreenView, uiVm) == 0x11B98) ? 1 : -1];
-typedef char TitleUiScriptAt1B224[(offsetof(TitleScreenView, uiScript) == 0x1B224) ? 1 : -1];
-typedef char TitlePhaseAt1B230[(offsetof(TitleScreenView, phaseTimer) == 0x1B230) ? 1 : -1];
-typedef char TitlePrevCursorAt24[(offsetof(TitleScreenView, previousCursor) == 0x24) ? 1 : -1];
-typedef char TitlePrevScreenAt84[(offsetof(TitleScreenView, previousScreen) == 0x84) ? 1 : -1];
-typedef char TitlePracticeStateAt88[(offsetof(TitleScreenView, practiceState) == 0x88) ? 1 : -1];
-typedef char TitleSide0SettingAt11B84[(offsetof(TitleScreenView, side0CharacterSetting) == 0x11B84) ? 1 : -1];
-typedef char TitleSide1SettingAt11B88[(offsetof(TitleScreenView, side1CharacterSetting) == 0x11B88) ? 1 : -1];
-typedef char TitleAnmAt11B90[(offsetof(TitleScreenView, titleAnm) == 0x11B90) ? 1 : -1];
-typedef char TitleResultAnmAt11B94[(offsetof(TitleScreenView, resultTextAnm) == 0x11B94) ? 1 : -1];
-typedef char TitleVmsAt11B98[(offsetof(TitleScreenView, vms) == 0x11B98) ? 1 : -1];
-typedef char TitleHelpAt11BA0[(offsetof(TitleScreenView, embeddedVms) == 0x11BA0) ? 1 : -1];
-typedef char TitleVmCountAt1B224[(offsetof(TitleScreenView, vmCount) == 0x1B224) ? 1 : -1];
-typedef char TitleCurrentScreenAt1B228[(offsetof(TitleScreenView, currentScreen) == 0x1B228) ? 1 : -1];
-typedef char TitleIdleAt1B234[(offsetof(TitleScreenView, idleFrames) == 0x1B234) ? 1 : -1];
-typedef char TitleMenuStartAt1B240[(offsetof(TitleScreenView, menuVmStart) == 0x1B240) ? 1 : -1];
-typedef char TitleMenuCountAt1B244[(offsetof(TitleScreenView, menuItemCount) == 0x1B244) ? 1 : -1];
-typedef char TitleCalcChainAt1B248[(offsetof(TitleScreenView, calcChain) == 0x1B248) ? 1 : -1];
-typedef char TitleDrawChainAt1B24C[(offsetof(TitleScreenView, drawChain) == 0x1B24C) ? 1 : -1];
-typedef char TitleConfigAt1B2BC[(offsetof(TitleScreenView, configSnapshot) == 0x1B2BC) ? 1 : -1];
-typedef char TitleScreenSizeIs1B388[(sizeof(TitleScreenView) == 0x1B388) ? 1 : -1];
+typedef char TitleSide0CursorAt10[(offsetof(TitleScreen, side0CharacterCursor) == 0x10) ? 1 : -1];
+typedef char TitleSide1CursorAt14[(offsetof(TitleScreen, side1CharacterCursor) == 0x14) ? 1 : -1];
+typedef char TitleSide0ConfirmedAt18[(offsetof(TitleScreen, side0CharacterConfirmed) == 0x18) ? 1 : -1];
+typedef char TitleSide1ConfirmedAt1C[(offsetof(TitleScreen, side1CharacterConfirmed) == 0x1C) ? 1 : -1];
+typedef char TitleStateAt28[(offsetof(TitleScreen, replaySaveState) == 0x28) ? 1 : -1];
+typedef char TitleReplayNameAt8C[(offsetof(TitleScreen, replayName) == 0x8C) ? 1 : -1];
+typedef char TitleReplayPathsAt28C[(offsetof(TitleScreen, replayPaths) == 0x28C) ? 1 : -1];
+typedef char TitleReplayAllocationsAt681C[(offsetof(TitleScreen, replayAllocations) == 0x681C) ? 1 : -1];
+typedef char TitleCurrentReplayAtC8FC[(offsetof(TitleScreen, currentReplay) == 0xC8FC) ? 1 : -1];
+typedef char TitleReplayEnumResetAtC900[(offsetof(TitleScreen, replayEnumerationResetState) == 0xC900) ? 1 : -1];
+typedef char TitleReplaySlotCountAtC904[(offsetof(TitleScreen, replaySlotCount) == 0xC904) ? 1 : -1];
+typedef char TitleReplaysAt68E4[(offsetof(TitleScreen, replays) == 0x68E4) ? 1 : -1];
+typedef char TitleSelectedReplayAtC908[(offsetof(TitleScreen, selectedReplay) == 0xC908) ? 1 : -1];
+typedef char TitleUnknownC918AtC918[(offsetof(TitleScreen, unknown0C918) == 0xC918) ? 1 : -1];
+typedef char TitleUiVmAt11B98[(offsetof(TitleScreen, uiVm) == 0x11B98) ? 1 : -1];
+typedef char TitleUiScriptAt1B224[(offsetof(TitleScreen, uiScript) == 0x1B224) ? 1 : -1];
+typedef char TitlePhaseAt1B230[(offsetof(TitleScreen, phaseTimer) == 0x1B230) ? 1 : -1];
+typedef char TitlePrevCursorAt24[(offsetof(TitleScreen, previousCursor) == 0x24) ? 1 : -1];
+typedef char TitlePrevScreenAt84[(offsetof(TitleScreen, previousScreen) == 0x84) ? 1 : -1];
+typedef char TitlePracticeStateAt88[(offsetof(TitleScreen, practiceState) == 0x88) ? 1 : -1];
+typedef char TitleSide0SettingAt11B84[(offsetof(TitleScreen, side0CharacterSetting) == 0x11B84) ? 1 : -1];
+typedef char TitleSide1SettingAt11B88[(offsetof(TitleScreen, side1CharacterSetting) == 0x11B88) ? 1 : -1];
+typedef char TitleAnmAt11B90[(offsetof(TitleScreen, titleAnm) == 0x11B90) ? 1 : -1];
+typedef char TitleResultAnmAt11B94[(offsetof(TitleScreen, resultTextAnm) == 0x11B94) ? 1 : -1];
+typedef char TitleVmsAt11B98[(offsetof(TitleScreen, vms) == 0x11B98) ? 1 : -1];
+typedef char TitleHelpAt11BA0[(offsetof(TitleScreen, embeddedVms) == 0x11BA0) ? 1 : -1];
+typedef char TitleVmCountAt1B224[(offsetof(TitleScreen, vmCount) == 0x1B224) ? 1 : -1];
+typedef char TitleCurrentScreenAt1B228[(offsetof(TitleScreen, currentScreen) == 0x1B228) ? 1 : -1];
+typedef char TitleIdleAt1B234[(offsetof(TitleScreen, idleFrames) == 0x1B234) ? 1 : -1];
+typedef char TitleMenuStartAt1B240[(offsetof(TitleScreen, menuVmStart) == 0x1B240) ? 1 : -1];
+typedef char TitleMenuCountAt1B244[(offsetof(TitleScreen, menuItemCount) == 0x1B244) ? 1 : -1];
+typedef char TitleCalcChainAt1B248[(offsetof(TitleScreen, calcChain) == 0x1B248) ? 1 : -1];
+typedef char TitleDrawChainAt1B24C[(offsetof(TitleScreen, drawChain) == 0x1B24C) ? 1 : -1];
+typedef char TitleConfigAt1B2BC[(offsetof(TitleScreen, configSnapshot) == 0x1B2BC) ? 1 : -1];
+typedef char TitleScreenSizeIs1B388[(sizeof(TitleScreen) == 0x1B388) ? 1 : -1];
 
 // Title scrolling accesses three genuine 0x8E-byte input records;
 // preserve each original signed cursor expression without extra guards.
@@ -273,9 +273,9 @@ extern void __fastcall ResetTitleMode4Supervisor(TitleSupervisorView *supervisor
 extern int SaveTitleScoreData();
 
 
-extern TitleScreenView *g_TitleScreen;
+extern TitleScreen *g_TitleScreen;
 
-void __cdecl TitleScreenView::TitleSetupThread(void *unused)
+void __cdecl TitleScreen::TitleSetupThread(void *unused)
 {
     (void)unused;
 
@@ -283,7 +283,7 @@ void __cdecl TitleScreenView::TitleSetupThread(void *unused)
         Sleep(1);
 
     TitleAnmView *loadedTitleAnm = static_cast<TitleAnmView *>(g_AnmManager->PreloadAnm(15, "title01.anm"));
-    TitleScreenView *title = g_TitleScreen;
+    TitleScreen *title = g_TitleScreen;
     title->titleAnm = loadedTitleAnm;
     if (loadedTitleAnm == 0)
     {
@@ -368,7 +368,7 @@ void __cdecl TitleScreenView::TitleSetupThread(void *unused)
     g_TitleSupervisor.subthreadActive = 0;
 }
 
-int TitleScreenView::ActualAddedCallback()
+int TitleScreen::ActualAddedCallback()
 {
     g_ScreenEffectCounter = 0;
     g_AsciiManager.Reset();
@@ -431,16 +431,16 @@ int TitleScreenView::ActualAddedCallback()
     g_GameManager.flags &= ~2u;
     chainState = 1;
     g_TitleSupervisor.ThreadStart(
-        reinterpret_cast<LPTHREAD_START_ROUTINE>(TitleScreenView::TitleSetupThread), 0);
+        reinterpret_cast<LPTHREAD_START_ROUTINE>(TitleScreen::TitleSetupThread), 0);
     return 0;
 }
 
-int TitleScreenView::AddedCallback(TitleScreenView *titleScreen)
+int TitleScreen::AddedCallback(TitleScreen *titleScreen)
 {
     return titleScreen->ActualAddedCallback();
 }
 
-int TitleScreenView::Release()
+int TitleScreen::Release()
 {
     if (currentReplay != 0)
     {
@@ -463,7 +463,7 @@ int TitleScreenView::Release()
     return 0;
 }
 
-int TitleScreenView::DeletedCallback(TitleScreenView *titleScreen)
+int TitleScreen::DeletedCallback(TitleScreen *titleScreen)
 {
     g_TitleSupervisor.d3dDevice->ResourceManagerDiscardBytes(0);
     g_AnmManager->ReleaseAnm(15);
@@ -480,7 +480,7 @@ int TitleScreenView::DeletedCallback(TitleScreenView *titleScreen)
 
 // Retail menu cursor movement uses i386 DWORD increments, decrements and
 // wrap adjustments; retain signed comparisons on each 32-bit result.
-int TitleScreenView::MoveCursorVertical(i32 count)
+int TitleScreen::MoveCursorVertical(i32 count)
 {
     if (count == 0)
         return 0;
@@ -510,7 +510,7 @@ int TitleScreenView::MoveCursorVertical(i32 count)
 }
 
 
-int TitleScreenView::MoveCursorHorizontal(i32 count)
+int TitleScreen::MoveCursorHorizontal(i32 count)
 {
     if (count == 0)
         return 0;
@@ -538,7 +538,7 @@ int TitleScreenView::MoveCursorHorizontal(i32 count)
 }
 
 
-void TitleScreenView::SetMenuSelectionSprites(i32 selected, i32 start, i32 count)
+void TitleScreen::SetMenuSelectionSprites(i32 selected, i32 start, i32 count)
 {
     for (i32 index = start; index < start + count; index++)
     {
@@ -593,7 +593,7 @@ int AnmVmView::ConfigureColorInterpolation(
 
 
 
-int TitleScreenView::SetTwoDigitVmValue(AnmVmView *digitVms, short value)
+int TitleScreen::SetTwoDigitVmValue(AnmVmView *digitVms, short value)
 {
     if (value < 0)
     {
@@ -615,7 +615,7 @@ int TitleScreenView::SetTwoDigitVmValue(AnmVmView *digitVms, short value)
 }
 
 
-void TitleScreenView::SetIndexedSpriteChoice(i32 choice, i32 vmIndex)
+void TitleScreen::SetIndexedSpriteChoice(i32 choice, i32 vmIndex)
 {
     titleAnm->SetSprite(
         &vms[vmIndex],
@@ -624,7 +624,7 @@ void TitleScreenView::SetIndexedSpriteChoice(i32 choice, i32 vmIndex)
 }
 
 
-void TitleScreenView::SetRangeSelectionInterrupts(i32 selected, i32 start, i32 count)
+void TitleScreen::SetRangeSelectionInterrupts(i32 selected, i32 start, i32 count)
 {
     for (i32 index = start; index < start + count; index++)
         vms[index].pendingInterrupt = 8;
@@ -633,13 +633,13 @@ void TitleScreenView::SetRangeSelectionInterrupts(i32 selected, i32 start, i32 c
 }
 
 
-void TitleScreenView::UpdateMenuSelection()
+void TitleScreen::UpdateMenuSelection()
 {
     SetMenuSelectionSprites(keyboardSelection, menuVmStart, menuItemCount);
 }
 
 
-int TitleScreenView::MoveCursorFourWay(i32 count)
+int TitleScreen::MoveCursorFourWay(i32 count)
 {
     if (count == 0)
         return 0;
@@ -687,10 +687,10 @@ int TitleScreenView::MoveCursorFourWay(i32 count)
 
 
 typedef char TitleCharacterCursorsAreAdjacentDwords[
-    (offsetof(TitleScreenView, side0CharacterCursor) == 0x10 &&
-     offsetof(TitleScreenView, side1CharacterCursor) == 0x14 &&
-     sizeof(((TitleScreenView *)0)->side0CharacterCursor) == sizeof(i32) &&
-     sizeof(((TitleScreenView *)0)->side1CharacterCursor) == sizeof(i32)) ? 1 : -1];
+    (offsetof(TitleScreen, side0CharacterCursor) == 0x10 &&
+     offsetof(TitleScreen, side1CharacterCursor) == 0x14 &&
+     sizeof(((TitleScreen *)0)->side0CharacterCursor) == sizeof(i32) &&
+     sizeof(((TitleScreen *)0)->side1CharacterCursor) == sizeof(i32)) ? 1 : -1];
 
 // These are TWO distinct consecutive DWORD fields at Title+0x10/+0x14,
 // not a C++ array beginning at the first cursor. Retail forms the actual
@@ -703,7 +703,7 @@ typedef char TitleCharacterCursorsAreAdjacentDwords[
 // The three character-unlock cursor loops use original i386 DWORD
 // arithmetic for direction advances and bound wrapping. Preserve signed
 // comparisons on the resulting bit pattern without signed C++ overflow.
-void *TitleScreenView::MoveCharacterCursor(i32 side, i32 direction, char *order, i32 count)
+void *TitleScreen::MoveCharacterCursor(i32 side, i32 direction, char *order, i32 count)
 {
     void *result = g_SupervisorNetworkState;
     if (g_SupervisorNetworkState->active == 0)
@@ -723,7 +723,7 @@ void *TitleScreenView::MoveCharacterCursor(i32 side, i32 direction, char *order,
 }
 
 
-void *TitleScreenView::MoveCharacterCursorNormal(i32 side, i32 direction, char *order, i32 count)
+void *TitleScreen::MoveCharacterCursorNormal(i32 side, i32 direction, char *order, i32 count)
 {
     void *result = g_SupervisorNetworkState;
     if (g_SupervisorNetworkState->active == 0)
@@ -743,7 +743,7 @@ void *TitleScreenView::MoveCharacterCursorNormal(i32 side, i32 direction, char *
 }
 
 
-void *TitleScreenView::MoveCharacterCursorMode4(i32 side, i32 direction, char *order, i32 count)
+void *TitleScreen::MoveCharacterCursorMode4(i32 side, i32 direction, char *order, i32 count)
 {
     void *result = g_SupervisorNetworkState;
     if (g_SupervisorNetworkState->active == 0)
@@ -763,7 +763,7 @@ void *TitleScreenView::MoveCharacterCursorMode4(i32 side, i32 direction, char *o
 }
 
 
-int TitleScreenView::MoveCharacterCursorHorizontal(i32 cursorIndex, i32 count)
+int TitleScreen::MoveCharacterCursorHorizontal(i32 cursorIndex, i32 count)
 {
     if (count == 0)
         return 0;
@@ -811,7 +811,7 @@ int TitleScreenView::MoveCharacterCursorHorizontal(i32 cursorIndex, i32 count)
 }
 
 
-int TitleScreenView::MoveCharacterCursorHorizontalForInput(i32 inputIndex, i32 cursorIndex, i32 count)
+int TitleScreen::MoveCharacterCursorHorizontalForInput(i32 inputIndex, i32 cursorIndex, i32 count)
 {
     if (count == 0)
         return 0;
@@ -859,7 +859,7 @@ int TitleScreenView::MoveCharacterCursorHorizontalForInput(i32 inputIndex, i32 c
 }
 
 
-void TitleScreenView::SetCharacterCursorActive(i32 selectedCharacter, i32 start, i32 count, i32 stride)
+void TitleScreen::SetCharacterCursorActive(i32 selectedCharacter, i32 start, i32 count, i32 stride)
 {
     for (int i = start; i < start + count * stride; i += stride)
     {
@@ -873,7 +873,7 @@ void TitleScreenView::SetCharacterCursorActive(i32 selectedCharacter, i32 start,
 }
 
 
-void TitleScreenView::SetCharacterCursorReverse(i32 selectedCharacter, i32 start, i32 count, i32 stride)
+void TitleScreen::SetCharacterCursorReverse(i32 selectedCharacter, i32 start, i32 count, i32 stride)
 {
     for (int i = start; i < start + count * stride; i += stride)
     {
@@ -885,7 +885,7 @@ void TitleScreenView::SetCharacterCursorReverse(i32 selectedCharacter, i32 start
 }
 
 
-void TitleScreenView::SetCharacterCursorInactive(i32 selectedCharacter, i32 start, i32 count, i32 stride)
+void TitleScreen::SetCharacterCursorInactive(i32 selectedCharacter, i32 start, i32 count, i32 stride)
 {
     for (int i = start; i < start + count * stride; i += stride)
     {
@@ -899,7 +899,7 @@ void TitleScreenView::SetCharacterCursorInactive(i32 selectedCharacter, i32 star
 
 #undef TH09_TITLE_NATIVE_SIDE_CURSOR
 
-int TitleScreenView::SetCharacterSettingSprites(i32 side0Setting, i32 side1Setting)
+int TitleScreen::SetCharacterSettingSprites(i32 side0Setting, i32 side1Setting)
 {
     titleAnm->SetSprite(&vms[142], side0Setting == 0 ? 197 : (side0Setting == 1 ? 196 : 195));
     side0Setting -= 2;
@@ -924,7 +924,7 @@ int TitleScreenView::SetCharacterSettingSprites(i32 side0Setting, i32 side1Setti
 }
 
 
-int TitleScreenView::UpdateCharacterSettings(i32 side0Setting, i32 side1Setting)
+int TitleScreen::UpdateCharacterSettings(i32 side0Setting, i32 side1Setting)
 {
     vms[141].pendingInterrupt = 9;
     vms[147].pendingInterrupt = 9;
@@ -942,7 +942,7 @@ int TitleScreenView::UpdateCharacterSettings(i32 side0Setting, i32 side1Setting)
 }
 
 
-int TitleScreenView::SetCharacterSettingIndicator(i32 side, i32 value)
+int TitleScreen::SetCharacterSettingIndicator(i32 side, i32 value)
 {
     value = value ? 9 : 10;
     vms[153 + side].pendingInterrupt = (u16)value;
@@ -967,7 +967,7 @@ int TitleCharacterConfigView::GetOptionState(char character, i32 option)
 }
 
 
-void TitleScreenView::UpdateCharacterSelectionVisuals(
+void TitleScreen::UpdateCharacterSelectionVisuals(
     i32 side, i32 selectedCharacter, i32 otherCharacter, char *order)
 {
     AnmVmView *marker = &vms[189 + side];
@@ -1058,7 +1058,7 @@ void TitleScreenView::UpdateCharacterSelectionVisuals(
 }
 
 
-void TitleScreenView::UpdateScreen16SelectionVisuals(i32 unusedSide, i32 selectedCharacter, char *order)
+void TitleScreen::UpdateScreen16SelectionVisuals(i32 unusedSide, i32 selectedCharacter, char *order)
 {
     (void)unusedSide;
 
@@ -1106,7 +1106,7 @@ void TitleScreenView::UpdateScreen16SelectionVisuals(i32 unusedSide, i32 selecte
     }
 }
 
-int TitleScreenView::OnUpdateCharacterSelect()
+int TitleScreen::OnUpdateCharacterSelect()
 {
     char characters[2];
     i32 value;
@@ -1368,7 +1368,7 @@ int TitleScreenView::OnUpdateCharacterSelect()
 
 
 
-int TitleScreenView::UpdateScreen8Mode0()
+int TitleScreen::UpdateScreen8Mode0()
 {
     char characters[2];
     switch (currentScreenState)
@@ -1672,7 +1672,7 @@ int TitleScreenView::UpdateScreen8Mode0()
     return 1;
 }
 
-int TitleScreenView::UpdateScreen8Mode123()
+int TitleScreen::UpdateScreen8Mode123()
 {
     i32 value;
     char characters[2];
@@ -1941,7 +1941,7 @@ int TitleScreenView::UpdateScreen8Mode123()
 }
 
 
-int TitleScreenView::UpdateScreen16()
+int TitleScreen::UpdateScreen16()
 {
     switch (currentScreenState)
     {
@@ -2120,7 +2120,7 @@ typedef char TitleNativeNameTableStrides[
      sizeof(g_TitleScoreTable[0][0]) == 0xDC &&
      sizeof(g_TitleScoreTable[0]) == 0x44C) ? 1 : -1];
 
-int TitleScreenView::OnUpdateResultNameEntry()
+int TitleScreen::OnUpdateResultNameEntry()
 {
     switch (currentScreenState)
     {
@@ -2290,7 +2290,7 @@ int TitleScreenView::OnUpdateResultNameEntry()
 #define RESULT_UNLOCK_RESET 0x4000
 #define RESULT_CANCEL_BUTTONS 0xA
 
-int TitleScreenView::OnUpdateResult()
+int TitleScreen::OnUpdateResult()
 {
     enum { FullCharacterSlots = sizeof(g_PlayStatsRecord.characterUnlocked[0]) };
     switch (currentScreenState)
@@ -2427,7 +2427,7 @@ int TitleScreenView::OnUpdateResult()
 
 // The replay menu accesses the original TitleScreen-owned 50-entry arrays
 // directly. Keep every native cursor use and independent field read intact.
-int TitleScreenView::OnUpdateReplayMenu()
+int TitleScreen::OnUpdateReplayMenu()
 {
     char fullPath[1024];
     WIN32_FIND_DATAA findData;
@@ -2459,7 +2459,7 @@ int TitleScreenView::OnUpdateReplayMenu()
                 if (fileData != 0)
                 {
                     ReplayDataView *loadedReplay =
-                        ReplayManagerView::LoadReplayData(fileData, fileSize);
+                        ReplayManager::LoadReplayData(fileData, fileSize);
                     replayAllocations[static_cast<unsigned int>(replayIndex)] = loadedReplay;
                     if (loadedReplay != 0)
                     {
@@ -2484,7 +2484,7 @@ int TitleScreenView::OnUpdateReplayMenu()
                         continue;
 
                     ReplayDataView *loadedReplay =
-                        ReplayManagerView::LoadReplayData(fileData, fileSize);
+                        ReplayManager::LoadReplayData(fileData, fileSize);
                     replayAllocations[static_cast<unsigned int>(25 + replayIndex)] = loadedReplay;
                     if (loadedReplay != 0)
                     {
@@ -2680,7 +2680,7 @@ int TitleScreenView::OnUpdateReplayMenu()
 }
 
 
-int TitleScreenView::UpdateReplaySave()
+int TitleScreen::UpdateReplaySave()
 {
     char path[256];
     char source[64];
@@ -2717,7 +2717,7 @@ int TitleScreenView::UpdateReplaySave()
                     replayIndex = 999;
 
                 sprintf(path, "./replay/th9_udn%.3d.rpy", replayIndex + 1);
-                ReplayManagerView::SaveReplay(g_GameManager.replayManager, path, g_LastNameRecord.name);
+                ReplayManager::SaveReplay(g_GameManager.replayManager, path, g_LastNameRecord.name);
                 stateTimer = 0;
                 ChangeCurrentScreen(1);
                 keyboardSelection = 0;
@@ -2788,7 +2788,7 @@ int TitleScreenView::UpdateReplaySave()
                 void *fileData = FileSystem::OpenFile(source, &fileSize, 1);
                 if (fileData != 0)
                 {
-                    loadedReplay = ReplayManagerView::LoadReplayData((ReplayDataView *)fileData, fileSize);
+                    loadedReplay = ReplayManager::LoadReplayData((ReplayDataView *)fileData, fileSize);
                     if (loadedReplay != 0)
                     {
                         *replayCursor = *loadedReplay;
@@ -2945,7 +2945,7 @@ int TitleScreenView::UpdateReplaySave()
             {
                 PlayMenuSound(SOUND_SELECT, 0);
                 sprintf(path, "replay/th9_%.2d.rpy", selectedReplay + 1);
-                ReplayManagerView::SaveReplay(g_GameManager.replayManager, path, replayName);
+                ReplayManager::SaveReplay(g_GameManager.replayManager, path, replayName);
                 stateTimer = 0;
                 ChangeCurrentScreen(1);
                 keyboardSelection = 0;
@@ -3002,7 +3002,7 @@ int TitleScreenView::UpdateReplaySave()
 // Start menu accesses native help-text, demo-path and 57-element
 // embedded VM arrays, retaining the original selector expressions.
 
-int TitleScreenView::OnUpdateStartMenu()
+int TitleScreen::OnUpdateStartMenu()
 {
     switch (currentScreenState)
     {
@@ -3244,7 +3244,7 @@ int TitleScreenView::OnUpdateStartMenu()
 
 
 
-int TitleScreenView::OnUpdateDifficultySelect()
+int TitleScreen::OnUpdateDifficultySelect()
 {
     i32 oldScreen;
 
@@ -3413,7 +3413,7 @@ int TitleScreenView::OnUpdateDifficultySelect()
 }
 
 
-int TitleScreenView::OnUpdateModeSelect()
+int TitleScreen::OnUpdateModeSelect()
 {
     switch (currentScreenState)
     {

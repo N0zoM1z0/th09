@@ -17,8 +17,8 @@ typedef char EclSdkPositionStorageMatchesNative[
      offsetof(D3DXVECTOR3, y) == offsetof(EnemyFloat3, y) &&
      offsetof(D3DXVECTOR3, z) == offsetof(EnemyFloat3, z)) ? 1 : -1];
 
-static void EnemyPostEclUpdateMovement(EnemyView *enemy);
-static void EnemyPostEclUpdateShotAndAnm(EnemyView *enemy);
+static void EnemyPostEclUpdateMovement(Enemy *enemy);
+static void EnemyPostEclUpdateShotAndAnm(Enemy *enemy);
 
 // Maintained non-exact reconstruction of the complete TH09 v1.50a enemy ECL
 // interpreter owner at 0x004086C0.  The six lexical fragments preserve the
@@ -29,7 +29,7 @@ static void EnemyPostEclUpdateShotAndAnm(EnemyView *enemy);
 namespace Th09EclRunControl
 {
 
-static int PopContext(EnemyView *enemy)
+static int PopContext(Enemy *enemy)
 {
     // The original DEC WORD wraps the native signed call-stack depth at 16 bits.
     enemy->activeCallDepth = static_cast<short>(
@@ -64,8 +64,8 @@ namespace Th09EclRunMovement
 // The encoded instruction length, not a fabricated fixed array extent,
 // determines which operands each opcode actually uses.
 static void SetPrimaryAnmScripts(
-    EnemyView *enemy,
-    Th09EclRawInstructionHeaderView *,
+    Enemy *enemy,
+    EclInstruction *,
     int script0,
     int script1,
     int script2,
@@ -84,8 +84,8 @@ static void SetPrimaryAnmScripts(
 }
 
 static void ConfigurePolarMotion(
-    EnemyView *enemy,
-    Th09EclRawInstructionHeaderView *instruction)
+    Enemy *enemy,
+    EclInstruction *instruction)
 {
     EnemyMovementView *view = View(enemy);
     float angle = Th09EclRunControl::AddNormalizeAngle(
@@ -113,8 +113,8 @@ static void ConfigurePolarMotion(
 }
 
 static void ConfigureRelativeMotion(
-    EnemyView *enemy,
-    Th09EclRawInstructionHeaderView *instruction)
+    Enemy *enemy,
+    EclInstruction *instruction)
 {
     EnemyMovementView *view = View(enemy);
     EnemyFloat3 target;
@@ -141,8 +141,8 @@ static void ConfigureRelativeMotion(
 }
 
 static void StartTimedPolarDisplacement(
-    EnemyView *enemy,
-    Th09EclRawInstructionHeaderView *instruction,
+    Enemy *enemy,
+    EclInstruction *instruction,
     float angle)
 {
     EnemyMovementView *view = enemy;
@@ -183,8 +183,8 @@ static void StartTimedPolarDisplacement(
 }
 
 static void BeginBoundaryAwareMove(
-    EnemyView *enemy,
-    Th09EclRawInstructionHeaderView *instruction)
+    Enemy *enemy,
+    EclInstruction *instruction)
 {
     EnemyMovementView *view = View(enemy);
     EnemyRewardPlayerView *player = Player(enemy);
@@ -250,8 +250,8 @@ namespace Th09EclRunLate
 // Preserve the out-of-line calls while sharing this carrier with RunEcl.
 #pragma inline_depth(0)
 static void MoveRandomBiased(
-    EnemyView *enemy,
-    Th09EclRawInstructionHeaderView *instruction)
+    Enemy *enemy,
+    EclInstruction *instruction)
 {
     Th09EclRunMovement::EnemyMovementView *view =
         enemy;
@@ -343,8 +343,8 @@ namespace Th09EclRunMovement
 {
 
 static void SetExtraAnmScript(
-    EnemyView *enemy,
-    Th09EclRawInstructionHeaderView *instruction)
+    Enemy *enemy,
+    EclInstruction *instruction)
 {
     // Retail ECL takes the signed VM slot word without a bounds check and
     // scales it as a native DWORD from the actual secondary-VM storage.
@@ -383,9 +383,9 @@ static void SetExtraAnmScript(
 namespace Th09EclRunControl
 {
 
-static Th09EclRawInstructionHeaderView *CompareOperands(
-    EnemyView *enemy,
-    Th09EclRawInstructionHeaderView *instruction)
+static EclInstruction *CompareOperands(
+    Enemy *enemy,
+    EclInstruction *instruction)
 {
     short opcode = static_cast<short>(instruction->opcode);
     switch (opcode)
@@ -447,14 +447,14 @@ comparison_succeeded:
         RawInt(instruction, 2);
     // The ECL jump displacement is signed, but the target i386 ADD wraps
     // the instruction address as a native 32-bit word (including back-jumps).
-    return reinterpret_cast<Th09EclRawInstructionHeaderView *>(
+    return reinterpret_cast<EclInstruction *>(
         reinterpret_cast<unsigned char *>(instruction) +
         static_cast<unsigned int>(RawInt(instruction, 3)));
 }
 
 static void ApplyInterpolationOperation(
-    EnemyView *enemy,
-    Th09EclRawInstructionHeaderView *instruction)
+    Enemy *enemy,
+    EclInstruction *instruction)
 {
     float delta = ReadFloat(enemy, instruction, 1) -
                   ReadFloat(enemy, instruction, 2);
@@ -466,10 +466,10 @@ static void ApplyInterpolationOperation(
 // The ECL context owns eight native 0x30-byte interpolation records;
 // insertion and RunEcl walk the same actual contiguous slot array.
 static void InstallInterpolationSlot(
-    EnemyView *enemy,
-    Th09EclRawInstructionHeaderView *instruction)
+    Enemy *enemy,
+    EclInstruction *instruction)
 {
-    Th09EclInterpolationSlotView *slot =
+    EclInterpolationSlot *slot =
         enemy->activeContext->interpolationSlots;
     for (int index = 0; index < TH09_ECL_INTERPOLATION_SLOT_COUNT;
          ++index, ++slot)
@@ -500,12 +500,12 @@ static void InstallInterpolationSlot(
 }
 
 static void CallSubroutine(
-    EnemyView *enemy,
-    Th09EclRawInstructionHeaderView *instruction,
+    Enemy *enemy,
+    EclInstruction *instruction,
     int rawSubroutineId)
 {
     enemy->activeContext->currentInstruction =
-        reinterpret_cast<Th09EclRawInstructionHeaderView *>(
+        reinterpret_cast<EclInstruction *>(
             reinterpret_cast<unsigned char *>(instruction) +
             static_cast<unsigned int>(static_cast<short>(instruction->nextOffset)));
 
@@ -529,13 +529,13 @@ static void CallSubroutine(
 
 } // namespace Th09EclRunControl
 
-int EclManager::RunEcl(EnemyView *enemy)
+int EclManager::RunEcl(Enemy *enemy)
 {
-    Th09EclContextView *savedMainContext;
-    Th09EclContextView *savedMainCallStack;
-    Th09EclRawInstructionHeaderView *instruction;
+    EclContext *savedMainContext;
+    EclContext *savedMainCallStack;
+    EclInstruction *instruction;
     Th09EclRunState::ChildEclBlock *child;
-    Th09EclInterpolationSlotView *slot;
+    EclInterpolationSlot *slot;
     Float3 *position;
     Float3 *positionOffset;
     EnemyEclExInstruction perFrameCallback;
@@ -568,7 +568,7 @@ th09_ecl_restart_context:
 
 th09_ecl_enter_pending_subroutine:
     enemy->activeContext->currentInstruction =
-        reinterpret_cast<Th09EclRawInstructionHeaderView *>(
+        reinterpret_cast<EclInstruction *>(
             reinterpret_cast<unsigned char *>(instruction) +
             static_cast<unsigned int>(static_cast<short>(instruction->nextOffset)));
 
@@ -577,7 +577,7 @@ th09_ecl_enter_pending_subroutine:
         memcpy(
             &enemy->activeCallStack[enemy->activeCallDepth],
             savedMainContext,
-            sizeof(Th09EclContextView));
+            sizeof(EclContext));
     }
 
     enemy->manager->primaryEclManager.InitializeSubroutine(
@@ -611,7 +611,7 @@ th09_ecl_instruction_loop:
 
         // Bind the time field for the immediate by-value comparison.
         const int &instructionTime = instruction->time;
-        Th09EclContextView *comparisonContext =
+        EclContext *comparisonContext =
             enemy->activeContext;
         if (comparisonContext->time == instructionTime)
         {
@@ -649,7 +649,7 @@ th09_ecl_instruction_loop:
 #undef TH09_ECL_RUN_SHARED_SWITCH
 
 th09_ecl_advance_instruction:
-            instruction = reinterpret_cast<Th09EclRawInstructionHeaderView *>(
+            instruction = reinterpret_cast<EclInstruction *>(
                 reinterpret_cast<unsigned char *>(instruction) +
                 static_cast<unsigned int>(static_cast<short>(instruction->nextOffset)));
 
@@ -767,7 +767,7 @@ th09_ecl_after_dispatch:
 
 th09_ecl_select_next_context:
     // The child iterator starts from an original DWORD increment; all child
-    // block reads use the same live EnemyView allocation as PopContext.
+    // block reads use the same live Enemy allocation as PopContext.
     for (int next = static_cast<int>(static_cast<unsigned int>(childIndex) + 1u);
          next < TH09_ECL_CHILD_CONTEXT_COUNT;
          ++next)

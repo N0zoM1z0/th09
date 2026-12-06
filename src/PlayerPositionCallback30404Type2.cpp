@@ -16,16 +16,16 @@ struct PlayerPositionCallbackType2View
     unsigned char unknown00000[0x368];
     PlayerType2RangeSourceView *rangeSource368;
     unsigned char unknown0036C[0x1B88 - 0x36C];
-    PlayerPositionView position;
+    PlayerPosition position;
 };
 
 long double __stdcall AnmProjectionAbs(float value);
 
 int __fastcall PlayerPositionCallback30404Type2(
     PlayerPositionCallbackType2View *player,
-    const PlayerPositionView *other)
+    const PlayerPosition *other)
 {
-    PlayerPositionView delta = player->position - *other;
+    PlayerPosition delta = player->position - *other;
     PlayerType2RangeSourceView *source = player->rangeSource368;
     float radius = source->radius;
 
@@ -35,7 +35,7 @@ int __fastcall PlayerPositionCallback30404Type2(
             reinterpret_cast<PlayerForwardAngleView *>(player)
                 ->AngleFromPlayerToPoint(
                     reinterpret_cast<PlayerForwardAngleFloat3View *>(
-                        const_cast<PlayerPositionView *>(other))) -
+                        const_cast<PlayerPosition *>(other))) -
             source->angle;
 
         if (static_cast<float>(AnmProjectionAbs(angle)) > 3.1415927f)

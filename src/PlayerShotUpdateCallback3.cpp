@@ -10,14 +10,14 @@ float __stdcall VectorAngle(float y, float x);
 
 
 int __fastcall PlayerShotUpdateCallbackType3(
-    PlayerLifecycleView *player,
-    PlayerShotCtorView *shot)
+    Player *player,
+    PlayerShot *shot)
 {
     if (shot->state == 1 && static_cast<int>(shot->timer) == 30)
     {
         float angle;
 
-        const PlayerEnemyTrackingNativeView &tracking = player->tracking;
+        const PlayerEnemyTracking &tracking = player->tracking;
         if (tracking.trackedX >= -144.0f)
         {
             float xDelta =

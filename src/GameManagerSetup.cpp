@@ -47,21 +47,21 @@ void __fastcall ResetExAttackRecords(ExAttackController *controller);
 typedef char SetupStateBufferSizeIsA0[
     (sizeof(SetupStateBuffer) == 0xA0) ? 1 : -1];
 typedef char SetupPlayerCounterA0[
-    (offsetof(PlayerLifecycleView, header) +
-     offsetof(PlayerHeaderStateView, state7C) == 0xA0) ? 1 : -1];
+    (offsetof(Player, header) +
+     offsetof(PlayerHeaderState, state7C) == 0xA0) ? 1 : -1];
 typedef char SetupPlayerCounterA4[
-    (offsetof(PlayerLifecycleView, header) +
-     offsetof(PlayerHeaderStateView, state80) == 0xA4) ? 1 : -1];
+    (offsetof(Player, header) +
+     offsetof(PlayerHeaderState, state80) == 0xA4) ? 1 : -1];
 
 typedef char SetupLoadingPositionSizeCheck[
     (sizeof(SetupLoadingPosition) == 0x0C) ? 1 : -1];
 
-// The gameplay spawn thread receives a real EnemyView from the original
+// The gameplay spawn thread receives a real Enemy from the original
 // EnemyManager allocation. Its +0x335C and +0x3380 reward fields already
 // belong to that native 0x5430-byte record, not a separate spawn overlay.
 typedef char SetupNativeSpawnedEnemyFields[
-    (offsetof(EnemyView, itemDropType) == 0x335C &&
-     offsetof(EnemyView, secondaryFlags) == 0x3380) ? 1 : -1];
+    (offsetof(Enemy, itemDropType) == 0x335C &&
+     offsetof(Enemy, secondaryFlags) == 0x3380) ? 1 : -1];
 
 
 
@@ -82,18 +82,18 @@ typedef char SupervisorSetupLayoutLoadingFlagAt740[
 
 typedef char SetupGameManagerInstructionMaskAt120[
     (offsetof(GameManagerSetupLayout, instructionMask) ==
-     offsetof(AsciiGameManagerView, instructionMask)) ? 1 : -1];
+     offsetof(GameManager, instructionMask)) ? 1 : -1];
 // OnUpdate's replay mode, selectors and pause flag are the same original
 // manager words read by the independent replay recording/playback owners.
 typedef char SetupGameManagerNativeReplayOffsets[
     (offsetof(GameManagerSetupLayout, gameMode) ==
-         offsetof(AsciiGameManagerView, gameMode) &&
+         offsetof(GameManager, gameMode) &&
      offsetof(GameManagerSetupLayout, replayPauseRecorded) ==
-         offsetof(AsciiGameManagerView, replayPauseRecorded) &&
+         offsetof(GameManager, replayPauseRecorded) &&
      offsetof(SetupSideState, selector) ==
-         offsetof(AsciiGameManagerSideView, replaySelector)) ? 1 : -1];
+         offsetof(GameManagerSide, replaySelector)) ? 1 : -1];
 
-AsciiGameManagerView g_GameManager;
+GameManager g_GameManager;
 
 extern Chain g_Chain;
 extern ChainElem g_GameManagerCalcChain;
@@ -112,7 +112,7 @@ extern void __fastcall ReleaseSubsystem4(void *object);
 extern void __fastcall ResetGameManager(GameManagerSetupLayout *manager);
 extern void __fastcall FormatCurrentDateString(char *buffer);
 extern void __fastcall ReleaseStageObject(void *object);
-extern void __fastcall DispatchReplayStage(ReplayManagerView *manager, int replayMode);
+extern void __fastcall DispatchReplayStage(ReplayManager *manager, int replayMode);
 extern void __fastcall FinishLoading(Supervisor *supervisor);
 extern void *__fastcall CreateGameSubsystem();
 extern int __fastcall PreloadPlayerAnmResources();
@@ -294,15 +294,15 @@ int GameManagerSetupLayout::OnUpdate(GameManagerSetupLayout *gameManager)
             g_GameManager.lastSpawnLane = lane;
             position.y = -32.0f;
 
-            EnemyView *object =
-                static_cast<EnemyView *>(
+            Enemy *object =
+                static_cast<Enemy *>(
                     static_cast<EnemyManagerCardAttackSpawnView *>(globalManager.sides[0].enemyManager)
                         ->SpawnEnemyRecord(19, &position, 830, -2, 10000, 0, 0));
             object->itemDropType = lane;
             object->secondaryFlags |= 0x2000u;
 
             object =
-                static_cast<EnemyView *>(
+                static_cast<Enemy *>(
                     static_cast<EnemyManagerCardAttackSpawnView *>(globalManager.sides[1].enemyManager)
                         ->SpawnEnemyRecord(19, &position, 830, -2, 10000, 0, 0));
             object->secondaryFlags |= 0x2000u;
@@ -535,7 +535,7 @@ int GameManagerSetupLayout::DeletedCallback(GameManagerSetupLayout *gameManager)
     {
         ReleaseSubsystem0(side->background);
         side->background = NULL;
-        PlayerRelease(static_cast<PlayerLifecycleView *>(side->playerLifecycle));
+        PlayerRelease(static_cast<Player *>(side->playerLifecycle));
         side->playerLifecycle = NULL;
         EtamaController::Release(static_cast<EtamaController *>(side->etama));
         side->etama = NULL;
@@ -618,10 +618,10 @@ void GameManagerSetupLayout::CleanupGameplayState()
         SetupSideState *side = &globalManager.sides[sideIndex];
         side->flags &= ~1u;
         static_cast<Background *>(side->background)->ClearSpellBackgroundState();
-        static_cast<PlayerLifecycleView *>(side->playerLifecycle)->InitializeAddedState();
+        static_cast<Player *>(side->playerLifecycle)->InitializeAddedState();
         static_cast<EtamaController *>(side->etama)->ResetProjectiles();
         static_cast<EffectManager *>(side->effectManager)->ResetPool();
-        static_cast<EnemyManagerView *>(side->enemyManager)->ResetForGameplayCleanup();
+        static_cast<EnemyManager *>(side->enemyManager)->ResetForGameplayCleanup();
         static_cast<CardAttack *>(side->cardAttack)->RefreshResource();
         static_cast<FrontSide *>(side->frontSide)->ResetTransitionState();
     }
@@ -798,11 +798,11 @@ mode_ready:
         {
             g_GameManager.seedCopy = g_ReplayRng.seed;
             g_GameManager.SelectOpponentConfiguration();
-            g_GameManager.replayManager = ReplayManagerView::Create(0, NULL);
+            g_GameManager.replayManager = ReplayManager::Create(0, NULL);
         }
         else
         {
-            g_GameManager.replayManager = ReplayManagerView::Create(
+            g_GameManager.replayManager = ReplayManager::Create(
                 1, reinterpret_cast<const char *>(&g_GameManager.modeByte));
             g_GameManager.SelectOpponentConfiguration();
         }
@@ -869,7 +869,7 @@ mode_ready:
         g_GameManager.sides[sideIndex].effectManager = EffectManager::Create(sideIndex, 0x100, 7);
         if (g_GameManager.sides[sideIndex].effectManager == NULL)
             goto setup_failed;
-        g_GameManager.sides[sideIndex].enemyManager = EnemyManagerView::Create(sideIndex);
+        g_GameManager.sides[sideIndex].enemyManager = EnemyManager::Create(sideIndex);
         if (g_GameManager.sides[sideIndex].enemyManager == NULL)
             goto setup_failed;
         g_GameManager.sides[sideIndex].cardAttack = CardAttack::Create(sideIndex);
@@ -1020,7 +1020,7 @@ void __fastcall ResetGameManager(GameManagerSetupLayout *manager)
     manager->inGameMenu = 0;
     manager->menuState97C8Active = 0;
     manager->menuStateA7A8Active = 0;
-    reinterpret_cast<AsciiGameManagerView *>(manager)->value380 = 0;
+    reinterpret_cast<GameManager *>(manager)->value380 = 0;
 }
 
 // The gameplay cleanup resets the actual native Supervisor frame-time

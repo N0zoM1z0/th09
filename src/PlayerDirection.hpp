@@ -1,7 +1,7 @@
 #pragma once
 
 // Observed TH09 8-way player movement direction codes (1..8), shared by
-// PlayerMovement and PlayerLifecycleView::ResolvePatternOffset.
+// PlayerMovement and Player::ResolvePatternOffset.
 enum PlayerMoveDirection
 {
     PLAYER_DIR_NONE = 0,

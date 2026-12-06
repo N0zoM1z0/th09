@@ -12,15 +12,15 @@ int __fastcall PlayerShotDrawCallbackType1(
 {
     // Recover the full constructed PlayerShot allocation instead of
     // maintaining a second sparse view of its VM/history/trail tail.
-    PlayerShotCtorView *nativeShot =
-        reinterpret_cast<PlayerShotCtorView *>(shot);
+    PlayerShot *nativeShot =
+        reinterpret_cast<PlayerShot *>(shot);
     unsigned int alpha = nativeShot->vm.color1Bytes[3];
     int index = 0;
 
     if (2 * nativeShot->trailSegmentCount > 0)
     {
         int alphaAccumulator = 0;
-        PlayerConstructedVector3View *point = nativeShot->trailVectors;
+        PlayerVector3 *point = nativeShot->trailVectors;
 
         do
         {
@@ -51,7 +51,7 @@ int __fastcall PlayerShotDrawCallbackType1(
             // The original drawn trail advances through genuine contiguous
         // 0x0C-byte shot history records using an i386 DWORD address,
         // not a guessed independent C++ pointer/array bound.
-        point = reinterpret_cast<PlayerConstructedVector3View *>(
+        point = reinterpret_cast<PlayerVector3 *>(
             reinterpret_cast<unsigned int>(point) + sizeof(*point));
             alphaAccumulator += alpha;
         }

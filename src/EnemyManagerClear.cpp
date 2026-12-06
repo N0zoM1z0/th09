@@ -11,24 +11,24 @@ extern AsciiManager g_AsciiManager;
 // records use the independently established native allocations.  A mismatch
 // between ECL and native field coordinates must fail this source build.
 typedef char EnemyClearNativeLayout[
-    (sizeof(EnemyManagerView) == sizeof(EnemyManagerCoreView) &&
-     sizeof(EnemyView) == 0x5430 &&
-     offsetof(EnemyManagerView, enemies) ==
+    (sizeof(EnemyManager) == sizeof(EnemyManagerCoreView) &&
+     sizeof(Enemy) == 0x5430 &&
+     offsetof(EnemyManager, enemies) ==
          offsetof(EnemyManagerCoreView, enemies) &&
-     offsetof(EnemyManagerView, sideIndex) ==
+     offsetof(EnemyManager, sideIndex) ==
          offsetof(EnemyManagerCoreView, sideIndex) &&
-     sizeof(((EnemyManagerView *)0)->enemies) ==
+     sizeof(((EnemyManager *)0)->enemies) ==
          sizeof(((EnemyManagerCoreView *)0)->enemies) &&
-     offsetof(EnemyView, trailSamples) == 0x33E8 &&
-     offsetof(EnemyView, deathCallbackSubId) == 0x2D2E) ? 1 : -1];
+     offsetof(Enemy, trailSamples) == 0x33E8 &&
+     offsetof(Enemy, deathCallbackSubId) == 0x2D2E) ? 1 : -1];
 
 int EnemyManagerCoreView::KillAllNonBossEnemies(
     int transitionValue, int startingValue)
 {
-    EnemyManagerView *manager = static_cast<EnemyManagerView *>(this);
+    EnemyManager *manager = static_cast<EnemyManager *>(this);
     int totalValue = startingValue;
     int popupValue = 2000;
-    EnemyView *enemy = manager->enemies;
+    Enemy *enemy = manager->enemies;
 
     for (int i = 0; i < EnemyNativePoolCapacity::ActiveSlots; ++i, ++enemy)
     {
@@ -63,7 +63,7 @@ int EnemyManagerCoreView::KillAllNonBossEnemies(
                 int sampleIndex = 0;
                 if (sampleIndex < enemy->trailHistoryLength)
                 {
-                    EnemyTrailSampleView *sample =
+                    EnemyTrailSample *sample =
                         enemy->trailSamples;
                     do
                     {

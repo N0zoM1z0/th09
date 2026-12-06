@@ -9,7 +9,7 @@
 
 class AnmLoaded;
 
-struct FrontSideAuxView
+struct FrontSideAux
 {
     AnmLoaded *sideAnm;
     AnmLoaded *optionalAnm;
@@ -17,15 +17,15 @@ struct FrontSideAuxView
     AnmVm vms[2];
     int unknown554;
 
-    FrontSideAuxView();
+    FrontSideAux();
 };
 
 typedef char FrontSideAuxVmsAt0C[
-    (offsetof(FrontSideAuxView, vms) == 0x0C) ? 1 : -1];
+    (offsetof(FrontSideAux, vms) == 0x0C) ? 1 : -1];
 typedef char FrontSideAuxUnknown554At554[
-    (offsetof(FrontSideAuxView, unknown554) == 0x554) ? 1 : -1];
+    (offsetof(FrontSideAux, unknown554) == 0x554) ? 1 : -1];
 typedef char FrontSideAuxSizeIs558[
-    (sizeof(FrontSideAuxView) == 0x558) ? 1 : -1];
+    (sizeof(FrontSideAux) == 0x558) ? 1 : -1];
 
 // Target-facing reconstruction of the TH09 per-side gameplay HUD owner. The
 // semantic name is anchored by the target registry tag "FrontSideInf". Member
@@ -73,9 +73,9 @@ struct FrontSide
     ChainElem *drawChain;
     AnmLoaded *frontAnm;
     int sideIndex;
-    PlayerSideStateView *sideState;
-    PlayerSideStateView *otherSideState;
-    FrontSideAuxView aux;
+    GameManagerSide *sideState;
+    GameManagerSide *otherSideState;
+    FrontSideAux aux;
     ZunTimer transitionTimer;
     ZunTimer updateTimer;
 };

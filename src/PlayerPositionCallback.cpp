@@ -2,7 +2,7 @@
 #include "PlayerPositionCallbackView.hpp"
 
 int PlayerPositionCallbackView::InvokePositionCallback(
-    PlayerPositionView *position)
+    PlayerPosition *position)
 {
     return callback30404(this, position);
 }

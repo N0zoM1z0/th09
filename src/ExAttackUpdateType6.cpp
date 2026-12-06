@@ -45,8 +45,8 @@ struct ExAttackType6Record
 typedef char ExAttackType6NativeDescriptorSizeIs214[
     (sizeof(BulletSpawnDescriptorCtorView) == 0x214) ? 1 : -1];
 typedef char ExAttackType6NativePlayerAnmAtBC[
-    (offsetof(PlayerLifecycleView, header) +
-     offsetof(PlayerHeaderStateView, anmFile) == 0xBC) ? 1 : -1];
+    (offsetof(Player, header) +
+     offsetof(PlayerHeaderState, anmFile) == 0xBC) ? 1 : -1];
 
 
 
@@ -100,9 +100,9 @@ int __fastcall ExAttackUpdateCallbackType6(ExAttackRecord *base)
 
             if (g_GameManager.sides[record->opponentSide]
                     .playerLifecycle->CheckBulletCollision(
-                    reinterpret_cast<PlayerPositionView *>(
+                    reinterpret_cast<PlayerPosition *>(
                         &record->position20),
-                    reinterpret_cast<PlayerPositionView *>(
+                    reinterpret_cast<PlayerPosition *>(
                         &collisionSize),
                     0) == 2)
             {

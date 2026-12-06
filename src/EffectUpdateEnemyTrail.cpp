@@ -15,15 +15,15 @@ extern RngRuntimeView g_ReplayRng;
 // member. The original bitfield at +0x3380 bits 6..8 shares the native
 // secondary flag allocation without changing the other protocol bits.
 typedef char EffectTrailNativeEnemyStorage[
-    (sizeof(EnemyView) == 0x5430 &&
-     offsetof(EnemyView, worldPosition) == 0x2DD4 &&
-     offsetof(EnemyView, movementAngle) == 0x2DE0 &&
-     offsetof(EnemyView, acceleration) == 0x2DF8 &&
-     offsetof(EnemyView, secondaryFlags) == 0x3380 &&
+    (sizeof(Enemy) == 0x5430 &&
+     offsetof(Enemy, worldPosition) == 0x2DD4 &&
+     offsetof(Enemy, movementAngle) == 0x2DE0 &&
+     offsetof(Enemy, acceleration) == 0x2DF8 &&
+     offsetof(Enemy, secondaryFlags) == 0x3380 &&
      sizeof(Th09EclEnemySecondaryFlagBits) == 4 &&
      sizeof(PlayerAngleFloat3View) == sizeof(EnemyFloat3)) ? 1 : -1];
 
-static inline AsciiGameManagerSideView *EffectTrailOpponent(
+static inline GameManagerSide *EffectTrailOpponent(
     EffectRandomAxesRuntimeView *state)
 {
     return &g_GameManager.sides[1 - state->sideIndexA8];
@@ -53,7 +53,7 @@ int __fastcall EffectUpdateCallbackType3Type4(Effect *effect)
     if (g_GameManager.frontFactory->GetTransitionBlockFlag() == 0 &&
         EffectTrailOpponent(state)->enemyManager->rewardEnemyCount < 10)
     {
-        EnemyView *enemy = reinterpret_cast<EnemyView *>(
+        Enemy *enemy = reinterpret_cast<Enemy *>(
             static_cast<EnemyManagerCardAttackSpawnView *>(
                 EffectTrailOpponent(state)->enemyManager)->SpawnEnemyRecord(
                     state->subroutineA4,

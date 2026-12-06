@@ -6,14 +6,14 @@ struct PlayerShotSpawn3DescriptorView
 };
 
 // Preserve the original shot callback parameter's ABI spelling.  Its
-// physical +0x43C..+0x448 velocity fields are PlayerShotCtorView's
+// physical +0x43C..+0x448 velocity fields are PlayerShot's
 // native Float3, already used by movement and the exact update callback.
 struct PlayerShotSpawn3ShotView;
 typedef char PlayerShotSpawn3NativeVelocityAt43C[
-    (offsetof(PlayerShotCtorView, velocity) == 0x43C) ? 1 : -1];
+    (offsetof(PlayerShot, velocity) == 0x43C) ? 1 : -1];
 
 // Keep the recorded function-pointer ABI symbol; its receiver is the real
-// PlayerLifecycleView, not an independent 0x1CE4-byte player model.
+// Player, not an independent 0x1CE4-byte player model.
 struct PlayerShotSpawn3PlayerView;
 
 int __fastcall PlayerShotSpawnCallbackType3(
@@ -24,15 +24,15 @@ int __fastcall PlayerShotSpawnCallbackType3(
 {
     if (value == entry->scheduleValue00)
     {
-        reinterpret_cast<PlayerLifecycleView *>(player)->InitializeShot(
-            reinterpret_cast<PlayerShotCtorView *>(shot),
-            reinterpret_cast<PlayerShtDescriptorView *>(entry));
-        PlayerShotCtorView *nativeShot =
-            reinterpret_cast<PlayerShotCtorView *>(shot);
+        reinterpret_cast<Player *>(player)->InitializeShot(
+            reinterpret_cast<PlayerShot *>(shot),
+            reinterpret_cast<PlayerShtDescriptor *>(entry));
+        PlayerShot *nativeShot =
+            reinterpret_cast<PlayerShot *>(shot);
         nativeShot->velocity.x = 0.0f;
         nativeShot->velocity.y = -24.0f;
-        PlayerLifecycleView *lifecycle =
-            reinterpret_cast<PlayerLifecycleView *>(player);
+        Player *lifecycle =
+            reinterpret_cast<Player *>(player);
         lifecycle->movement.speedMultiplier1 = 0.5f;
         lifecycle->movement.speedMultiplier0 = 0.5f;
         return 1;

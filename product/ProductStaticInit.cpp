@@ -24,14 +24,14 @@ typedef char SupervisorSizeIs7B0Check[(sizeof(Supervisor) == 0x7B0) ? 1 : -1];
 typedef char AnmVmSizeIs2A4Check[(sizeof(AnmVm) == 0x2A4) ? 1 : -1];
 typedef char SoundPlayerSizeIs6224Check[(sizeof(SoundPlayer) == 0x6224) ? 1 : -1];
 
-struct AsciiGameManagerView;
+struct GameManager;
 struct GameManagerResetView { void ResetForSupervisorAdded(); };
 struct TitleScoreRecordView { unsigned char storage[0x2C]; };
 struct ScoreRecordCtorView { ScoreRecordCtorView(); };
 struct NativeVmCompositeOwnerView { NativeVmCompositeOwnerView(); };
 class AsciiManager { public: unsigned char storage[0xE0AC]; };
 
-extern AsciiGameManagerView g_GameManager;
+extern GameManager g_GameManager;
 extern TitleScoreRecordView g_TitleScoreTable[16][5][5];
 extern TitleScoreRecordView g_TitleScoreRecord;
 

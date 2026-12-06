@@ -5,6 +5,6 @@
 // out-of-line VC7.1 special member naturally emits that 28-byte sequence.
 // The target cannot reveal whether retail C++ authored this body explicitly
 // or received the identical body from implicit special-member generation.
-PlayerHeaderStateView::PlayerHeaderStateView()
+PlayerHeaderState::PlayerHeaderState()
 {
 }

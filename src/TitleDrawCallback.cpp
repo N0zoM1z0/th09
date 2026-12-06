@@ -9,15 +9,15 @@
 
 #include "AnmManagerSpriteHasTexture.inl"
 
-// The complete 0x1B388-byte TitleScreenView owns the VM prefix and all
+// The complete 0x1B388-byte TitleScreen owns the VM prefix and all
 // four draw methods; no second owner allocation or local shadow class.
 typedef char TitleDrawFullOwnerCoordinates[
-    (sizeof(TitleScreenView) == 0x1B388 &&
-     offsetof(TitleScreenView, vms) == 0x11B98 &&
-     offsetof(TitleScreenView, currentHelpTextVm) == 0x11B9C &&
-     offsetof(TitleScreenView, vmCount) == 0x1B224 &&
-     offsetof(TitleScreenView, currentScreen) == 0x1B228 &&
-     offsetof(TitleScreenView, chainState) == 0x1B238 &&
+    (sizeof(TitleScreen) == 0x1B388 &&
+     offsetof(TitleScreen, vms) == 0x11B98 &&
+     offsetof(TitleScreen, currentHelpTextVm) == 0x11B9C &&
+     offsetof(TitleScreen, vmCount) == 0x1B224 &&
+     offsetof(TitleScreen, currentScreen) == 0x1B228 &&
+     offsetof(TitleScreen, chainState) == 0x1B238 &&
      offsetof(AnmManager, currentTexture12880) == 0x12880) ? 1 : -1];
 // The draw branch checks native VM rotation.z, not an unrelated float at
 // a manually computed +0x08 byte offset.
@@ -26,7 +26,7 @@ typedef char TitleDrawNativeVmRotationZAt08[
 
 int __fastcall TitleDrawCallback(void *object)
 {
-    TitleScreenView *title = static_cast<TitleScreenView *>(object);
+    TitleScreen *title = static_cast<TitleScreen *>(object);
 
     g_Supervisor.ConfigureGameplayViewport(2);
     if (title->chainState == 0)

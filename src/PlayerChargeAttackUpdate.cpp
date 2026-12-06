@@ -100,7 +100,7 @@ static inline u8 ReadFocusMode(int side, const GameConfiguration *configuration)
     return options.Read();
 }
 
-int PlayerLifecycleView::UpdateChargeAttack()
+int Player::UpdateChargeAttack()
 {
     // PlayerRegisterChain is only called from GameManagerSetup's two-side
     // setup loop; the playable side index is therefore always 0 or 1.
@@ -228,7 +228,7 @@ afterCharge:
         timer30398++;
         // Complete the timer call before reloading the SHT pointer.
         float shotTime = static_cast<float>(timer30398);
-        PlayerShtFileView *sht = primaryShtFile;
+        PlayerShtFile *sht = primaryShtFile;
         if (shotTime >= sht->shotDuration)
         {
             timer30398 = 0;
