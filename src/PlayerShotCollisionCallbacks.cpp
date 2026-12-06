@@ -11,7 +11,7 @@ int __fastcall PlayerShotCollisionCallbackType1(
 {
     PlayerLifecycleView *nativePlayer =
         reinterpret_cast<PlayerLifecycleView *>(player);
-    ++nativePlayer->shotCollisionCount30354;
+    ++nativePlayer->shotCollisionCount;
     return 0;
 }
 

@@ -19,8 +19,8 @@ struct EffectRingVertex
 typedef Effect EffectRingRuntimeView;
 
 typedef char EffectRingVertexSizeIs1C[(sizeof(EffectRingVertex) == 0x1C) ? 1 : -1];
-typedef char EffectRingOriginAt48[(offsetof(EffectRingRuntimeView, origin48) == 0x48) ? 1 : -1];
-typedef char EffectRingRadiusAt7C[(offsetof(EffectRingRuntimeView, radius7C) == 0x7C) ? 1 : -1];
-typedef char EffectRingSegmentsAt8C[(offsetof(EffectRingRuntimeView, segments8C) == 0x8C) ? 1 : -1];
-typedef char EffectRingFrequencyAt9C[(offsetof(EffectRingRuntimeView, frequency9C) == 0x9C) ? 1 : -1];
+typedef char EffectRingOriginAt48[(offsetof(EffectRingRuntimeView, origin) == 0x48) ? 1 : -1];
+typedef char EffectRingRadiusAt7C[(offsetof(EffectRingRuntimeView, radius) == 0x7C) ? 1 : -1];
+typedef char EffectRingSegmentsAt8C[(offsetof(EffectRingRuntimeView, segments) == 0x8C) ? 1 : -1];
+typedef char EffectRingFrequencyAt9C[(offsetof(EffectRingRuntimeView, frequency) == 0x9C) ? 1 : -1];
 typedef char EffectRingPrefixSizeIsA0[(offsetof(EffectRingRuntimeView, unknown0A0) == 0xA0) ? 1 : -1];

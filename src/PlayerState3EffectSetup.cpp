@@ -7,7 +7,7 @@
 // declaration. Reuse its exact source-facing methods and 0xB0BC/+0xB100
 // layout rather than redefining the same C++ classes in this source file.
 typedef char PlayerState3NativeRegionProducer[
-    (offsetof(PlayerLifecycleView, collisionRegionB0BC) ==
+    (offsetof(PlayerLifecycleView, collisionRegionSentinel) ==
          offsetof(PlayerCollisionRegionCreateView, embeddedB0BC) &&
      offsetof(PlayerLifecycleView, activeB100) ==
          offsetof(PlayerCollisionRegionCreateView, activeB100)) ? 1 : -1];
@@ -15,41 +15,41 @@ typedef char PlayerState3NativeRegionProducer[
 Effect *PlayerLifecycleView::ConfigureState3Effect13()
 {
     CreateCircleType1(
-        reinterpret_cast<PlayerRegionPointView *>(&position1B88),
+        reinterpret_cast<PlayerRegionPointView *>(&position),
         0.0f, 4.0f, 0x30, 0);
     CreateCircleType4(
-        reinterpret_cast<PlayerRegionPointView *>(&position1B88),
+        reinterpret_cast<PlayerRegionPointView *>(&position),
         0.0f, 4.0f, 2, 0x30, 0);
     SetUpdateState(3);
     timer303C8 = 0x30;
     return sideState->effectManager->SpawnEffect(
-        TH09_EFFECT_PLAYER_STATE3_TIER1, reinterpret_cast<EffectFloat3 *>(&position1B88), 1, 0xFFFFFFFF);
+        TH09_EFFECT_PLAYER_STATE3_TIER1, reinterpret_cast<EffectFloat3 *>(&position), 1, 0xFFFFFFFF);
 }
 
 Effect *PlayerLifecycleView::ConfigureState3Effect14()
 {
     CreateCircleType1(
-        reinterpret_cast<PlayerRegionPointView *>(&position1B88),
+        reinterpret_cast<PlayerRegionPointView *>(&position),
         0.0f, 4.0f, 0x40, 0);
     CreateCircleType4(
-        reinterpret_cast<PlayerRegionPointView *>(&position1B88),
+        reinterpret_cast<PlayerRegionPointView *>(&position),
         0.0f, 4.0f, 2, 0x40, 0);
     SetUpdateState(3);
     timer303C8 = 0x40;
     return sideState->effectManager->SpawnEffect(
-        TH09_EFFECT_PLAYER_STATE3_TIER2, reinterpret_cast<EffectFloat3 *>(&position1B88), 1, 0xFFFFFFFF);
+        TH09_EFFECT_PLAYER_STATE3_TIER2, reinterpret_cast<EffectFloat3 *>(&position), 1, 0xFFFFFFFF);
 }
 
 Effect *PlayerLifecycleView::ConfigureState3Effect15()
 {
     CreateCircleType1(
-        reinterpret_cast<PlayerRegionPointView *>(&position1B88),
+        reinterpret_cast<PlayerRegionPointView *>(&position),
         0.0f, 3.5f, 0x80, 0);
     CreateCircleType4(
-        reinterpret_cast<PlayerRegionPointView *>(&position1B88),
+        reinterpret_cast<PlayerRegionPointView *>(&position),
         0.0f, 3.5f, 2, 0x80, 0);
     SetUpdateState(3);
     timer303C8 = 0x80;
     return sideState->effectManager->SpawnEffect(
-        TH09_EFFECT_PLAYER_STATE3_TIER3, reinterpret_cast<EffectFloat3 *>(&position1B88), 1, 0xFFFFFFFF);
+        TH09_EFFECT_PLAYER_STATE3_TIER3, reinterpret_cast<EffectFloat3 *>(&position), 1, 0xFFFFFFFF);
 }

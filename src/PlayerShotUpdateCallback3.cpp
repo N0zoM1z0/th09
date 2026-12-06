@@ -13,29 +13,29 @@ int __fastcall PlayerShotUpdateCallbackType3(
     PlayerLifecycleView *player,
     PlayerShotCtorView *shot)
 {
-    if (shot->state462 == 1 && static_cast<int>(shot->timer454) == 30)
+    if (shot->state == 1 && static_cast<int>(shot->timer) == 30)
     {
         float angle;
 
-        const PlayerEnemyTrackingNativeView &tracking = player->tracking30364;
-        if (tracking.trackedX00 >= -144.0f)
+        const PlayerEnemyTrackingNativeView &tracking = player->tracking;
+        if (tracking.trackedX >= -144.0f)
         {
             float xDelta =
-                tracking.trackedX00 -
-                shot->position2A4.x;
+                tracking.trackedX -
+                shot->position.x;
             float yDelta =
-                tracking.trackedY04 -
-                shot->position2A4.y;
+                tracking.trackedY -
+                shot->position.y;
 
             if (yDelta == 0.0f && xDelta == 0.0f)
             {
-                angle = shot->angle450 + 1.5707964f;
+                angle = shot->angle + 1.5707964f;
             }
             else
             {
                 angle =
                     Th09EclRunControl::VectorAngle(yDelta, xDelta) +
-                    shot->angle450;
+                    shot->angle;
             }
         }
         else
@@ -44,9 +44,9 @@ int __fastcall PlayerShotUpdateCallbackType3(
         }
 
         angle = AddNormalizeAngle(angle, 0.0f);
-        shot->velocity43C.x = cosf(angle) * shot->speed44C;
-        shot->velocity43C.y = sinf(angle) * shot->speed44C;
-        shot->angle450 = angle;
+        shot->velocity.x = cosf(angle) * shot->speed;
+        shot->velocity.y = sinf(angle) * shot->speed;
+        shot->angle = angle;
     }
 
     return 0;

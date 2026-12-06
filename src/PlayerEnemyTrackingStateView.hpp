@@ -13,10 +13,10 @@ struct PlayerEnemyTrackingStateView
 {
     Float3 trackedEnemyPosition00;
     unsigned char unknown0C[0x0C];
-    EnemyView *homingTarget18;
+    EnemyView *homingTarget;
 };
 
 typedef char PlayerEnemyTrackingStateSizeIs1C[
     sizeof(PlayerEnemyTrackingStateView) == 0x1C ? 1 : -1];
 typedef char PlayerEnemyTrackingHomingAt18[
-    offsetof(PlayerEnemyTrackingStateView, homingTarget18) == 0x18 ? 1 : -1];
+    offsetof(PlayerEnemyTrackingStateView, homingTarget) == 0x18 ? 1 : -1];

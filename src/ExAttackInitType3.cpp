@@ -23,19 +23,19 @@ int __fastcall ExAttackInitializeCallbackType3(ExAttackRecord *base)
     ExAttackType3Extra *extra = record->extra34;
 
     reinterpret_cast<ExAttackRecordSideView *>(record)
-        ->GetSideState()->playerLifecycle->header24.anmFile98->ExecuteAnmIdx(
+        ->GetSideState()->playerLifecycle->header.anmFile->ExecuteAnmIdx(
             record->vms1C + 0, 9);
     reinterpret_cast<ExAttackRecordSideView *>(record)
-        ->GetSideState()->playerLifecycle->header24.anmFile98->ExecuteAnmIdx(
+        ->GetSideState()->playerLifecycle->header.anmFile->ExecuteAnmIdx(
             record->vms1C + 1, 10);
     reinterpret_cast<ExAttackRecordSideView *>(record)
-        ->GetSideState()->playerLifecycle->header24.anmFile98->ExecuteAnmIdx(
+        ->GetSideState()->playerLifecycle->header.anmFile->ExecuteAnmIdx(
             record->vms1C + 2, 11);
     reinterpret_cast<ExAttackRecordSideView *>(record)
-        ->GetSideState()->playerLifecycle->header24.anmFile98->ExecuteAnmIdx(
+        ->GetSideState()->playerLifecycle->header.anmFile->ExecuteAnmIdx(
             record->vms1C + 3, 12);
     reinterpret_cast<ExAttackRecordSideView *>(record)
-        ->GetSideState()->playerLifecycle->header24.anmFile98->ExecuteAnmIdx(
+        ->GetSideState()->playerLifecycle->header.anmFile->ExecuteAnmIdx(
             record->vms1C + 4, 13);
 
     g_Supervisor.SelectSide(record->opponentSide04);
@@ -43,9 +43,9 @@ int __fastcall ExAttackInitializeCallbackType3(ExAttackRecord *base)
         g_GameManager.sides[record->opponentSide04].playerLifecycle;
     ExAttackVec3 opponentPosition;
     opponentPosition.x =
-        g_GameManager.TransformPopupX(opponent->position1B88.x);
+        g_GameManager.TransformPopupX(opponent->position.x);
     opponentPosition.y =
-        g_GameManager.TransformPopupY(opponent->position1B88.y);
+        g_GameManager.TransformPopupY(opponent->position.y);
 
     g_Supervisor.SelectSide(record->side08);
     ExAttackVec3 spawnPosition;

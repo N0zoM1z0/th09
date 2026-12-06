@@ -15,13 +15,13 @@ int __fastcall PlayerShotUpdateCallbackType6(
     PlayerShotCtorView *nativeShot =
         reinterpret_cast<PlayerShotCtorView *>(shot);
     float angle =
-        AddNormalizeAngle(nativeShot->angle450, 0.07853981852531433f);
-    nativeShot->angle450 = angle;
+        AddNormalizeAngle(nativeShot->angle, 0.07853981852531433f);
+    nativeShot->angle = angle;
 
-    float speed = nativeShot->speed44C * 0.96f;
-    nativeShot->speed44C = speed;
-    nativeShot->velocity43C.x = cosf(angle) * speed;
-    nativeShot->velocity43C.y = sinf(angle) * speed;
+    float speed = nativeShot->speed * 0.96f;
+    nativeShot->speed = speed;
+    nativeShot->velocity.x = cosf(angle) * speed;
+    nativeShot->velocity.y = sinf(angle) * speed;
     return 0;
 }
 
@@ -32,12 +32,12 @@ int __fastcall PlayerShotUpdateCallbackType7(
     PlayerShotCtorView *nativeShot =
         reinterpret_cast<PlayerShotCtorView *>(shot);
     float angle =
-        AddNormalizeAngle(nativeShot->angle450, -0.07853981852531433f);
-    nativeShot->angle450 = angle;
+        AddNormalizeAngle(nativeShot->angle, -0.07853981852531433f);
+    nativeShot->angle = angle;
 
-    float speed = nativeShot->speed44C * 0.96f;
-    nativeShot->speed44C = speed;
-    nativeShot->velocity43C.x = cosf(angle) * speed;
-    nativeShot->velocity43C.y = sinf(angle) * speed;
+    float speed = nativeShot->speed * 0.96f;
+    nativeShot->speed = speed;
+    nativeShot->velocity.x = cosf(angle) * speed;
+    nativeShot->velocity.y = sinf(angle) * speed;
     return 0;
 }

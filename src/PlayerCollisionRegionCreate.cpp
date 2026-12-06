@@ -6,19 +6,19 @@ PlayerLifecycleView::AllocateCollisionRegion(
     const PlayerRegionPointView *center, int lifetime, int delay)
 {
     PlayerCollisionRegionCreateRegionView *region;
-    if (collisionRegionReleasedCountC114 <= 1)
+    if (collisionRegionReleasedCount <= 1)
     {
-        region = &collisionRegionB0BC;
+        region = &collisionRegionSentinel;
     }
     else
     {
         // Recycle the last released region through the original Player-owned
         // pointer arrays; there is no secondary pool or shadow allocation.
-        --collisionRegionReleasedCountC114;
-        region = releasedB908[collisionRegionReleasedCountC114];
-        releasedB908[collisionRegionReleasedCountC114] = NULL;
-        activeB100[collisionRegionActiveCountC110] = region;
-        ++collisionRegionActiveCountC110;
+        --collisionRegionReleasedCount;
+        region = releasedB908[collisionRegionReleasedCount];
+        releasedB908[collisionRegionReleasedCount] = NULL;
+        activeB100[collisionRegionActiveCount] = region;
+        ++collisionRegionActiveCount;
     }
 
     region->Reset();

@@ -23,13 +23,13 @@ void PlayerLifecycleView::EnterDeathState()
     if (g_GameManager.frontFactory->GetTransitionBlockFlag())
         return;
 
-    g_SoundPlayer.PlaySoundPositionedByIdx(SOUND_PICHUN, position1B88.x);
+    g_SoundPlayer.PlaySoundPositionedByIdx(SOUND_PICHUN, position.x);
 
     int counterStep = g_GameManager.rankTier;
     if (selector != 0)
         counterStep += g_GameManager.valueBC;
 
-    if (header24.state84 <= 1)
+    if (header.state84 <= 1)
     {
         if (sideState->characterId == 8 &&
             scalar30388 >= 200.0f)
@@ -71,45 +71,45 @@ void PlayerLifecycleView::EnterDeathState()
             return;
         }
 
-        header24.state84 = 0;
+        header.state84 = 0;
         g_GameManager.frontFactory->SelectOpponentSide(1 - sideIndex);
         sideState->effectManager->SpawnEffectInFixedSlot(
-            TH09_EFFECT_PLAYER_DEATH_RING, reinterpret_cast<const EffectFloat3 *>(&position1B88),
+            TH09_EFFECT_PLAYER_DEATH_RING, reinterpret_cast<const EffectFloat3 *>(&position),
             4, 0xFF4040FFu);
     }
     else
     {
-        int remaining = header24.state84 - counterStep;
+        int remaining = header.state84 - counterStep;
         if (remaining > 1)
         {
-            header24.state84 = remaining;
+            header.state84 = remaining;
         }
         else
         {
             g_SoundPlayer.PlaySoundByIdx(SOUND_LOW_LIFE_WARNING, sideIndex != 0 ? 500 : -500);
             sideState->frontSide->ClearState(0);
-            header24.state84 = 1;
+            header.state84 = 1;
         }
     }
 
-    updateState00 = 4;
+    updateState = 4;
     timer303C8 = 0;
 
     float angle = g_ReplayRng.GetRandomF32SignedInRange(3.1415927f);
-    movementFields1CCC.movementAngle1CD8 = angle;
-    SetPolar2D(reinterpret_cast<Float2 *>(reinterpret_cast<Float3 *>(&movementFields1CCC.velocity1CCC)), angle, 1.0f);
+    movement.movementAngle = angle;
+    SetPolar2D(reinterpret_cast<Float2 *>(reinterpret_cast<Float3 *>(&movement.velocity)), angle, 1.0f);
 
     FRONT_NATIVE_TIMER(g_GameManager.frontFactory, sideIndex) = 60;
     FRONT_NATIVE_COLOR(g_GameManager.frontFactory, sideIndex) = 0x80FF0000u;
 
-    Effect *vmHandle = focusEffect364;
+    Effect *vmHandle = focusEffect;
     if (vmHandle != NULL)
     {
         vmHandle->vms->SetInterrupt(1);
-        Effect *active = secondaryEffect368;
-        focusEffect364 = NULL;
+        Effect *active = secondaryEffect;
+        focusEffect = NULL;
         active->active = 0;
-        secondaryEffect368 = NULL;
+        secondaryEffect = NULL;
     }
 
     reinterpret_cast<GameManagerValueCCView *>(&g_GameManager.rankElapsedFrames)->
@@ -119,6 +119,6 @@ void PlayerLifecycleView::EnterDeathState()
     else if (g_GameManager.rankTier > 2)
         --g_GameManager.rankTier;
 
-    ownerState30410.Reset();
-    header24.Reset();
+    ownerState.Reset();
+    header.Reset();
 }

@@ -7,8 +7,8 @@
 struct PlayerType11RangeSourceView
 {
     unsigned char unknown00[0x7C];
-    float radius7C;
-    float angle80;
+    float radius;
+    float angle;
 };
 
 struct PlayerPositionCallbackType11View
@@ -16,17 +16,17 @@ struct PlayerPositionCallbackType11View
     unsigned char unknown00000[0x368];
     PlayerType11RangeSourceView *rangeSource368;
     unsigned char unknown0036C[0x1B88 - 0x36C];
-    Float3 position1B88;
+    Float3 position;
 };
 
 typedef char PlayerType11RadiusAt7C[
-    (offsetof(PlayerType11RangeSourceView, radius7C) == 0x7C) ? 1 : -1];
+    (offsetof(PlayerType11RangeSourceView, radius) == 0x7C) ? 1 : -1];
 typedef char PlayerType11AngleAt80[
-    (offsetof(PlayerType11RangeSourceView, angle80) == 0x80) ? 1 : -1];
+    (offsetof(PlayerType11RangeSourceView, angle) == 0x80) ? 1 : -1];
 typedef char PlayerType11RangeSourceAt368[
     (offsetof(PlayerPositionCallbackType11View, rangeSource368) == 0x368) ? 1 : -1];
 typedef char PlayerType11PositionAt1B88[
-    (offsetof(PlayerPositionCallbackType11View, position1B88) == 0x1B88) ? 1 : -1];
+    (offsetof(PlayerPositionCallbackType11View, position) == 0x1B88) ? 1 : -1];
 
 static int PlayerType11OrientationSign(
     const Float3 *a,
@@ -50,20 +50,20 @@ int __fastcall PlayerPositionCallback30404Type11(
     PlayerPositionCallbackType11View *player,
     const Float3 *other)
 {
-    Float3 delta = *other - player->position1B88;
+    Float3 delta = *other - player->position;
     Float3 points[10];
     PlayerType11RangeSourceView *source = player->rangeSource368;
 
-    float angle = source->angle80;
-    SetPolar2D(reinterpret_cast<Float2 *>(&(points[0])), angle, source->radius7C);
+    float angle = source->angle;
+    SetPolar2D(reinterpret_cast<Float2 *>(&(points[0])), angle, source->radius);
     angle = AddNormalizeAngle(angle, 1.2566371f);
-    SetPolar2D(reinterpret_cast<Float2 *>(&(points[2])), angle, source->radius7C);
+    SetPolar2D(reinterpret_cast<Float2 *>(&(points[2])), angle, source->radius);
     angle = AddNormalizeAngle(angle, 1.2566371f);
-    SetPolar2D(reinterpret_cast<Float2 *>(&(points[4])), angle, source->radius7C);
+    SetPolar2D(reinterpret_cast<Float2 *>(&(points[4])), angle, source->radius);
     angle = AddNormalizeAngle(angle, 1.2566371f);
-    SetPolar2D(reinterpret_cast<Float2 *>(&(points[6])), angle, source->radius7C);
+    SetPolar2D(reinterpret_cast<Float2 *>(&(points[6])), angle, source->radius);
     angle = AddNormalizeAngle(angle, 1.2566371f);
-    SetPolar2D(reinterpret_cast<Float2 *>(&(points[8])), angle, source->radius7C);
+    SetPolar2D(reinterpret_cast<Float2 *>(&(points[8])), angle, source->radius);
 
     points[1] = (points[0] - points[4]) / 1.618f + points[4];
     points[3] = (points[2] - points[6]) / 1.618f + points[6];

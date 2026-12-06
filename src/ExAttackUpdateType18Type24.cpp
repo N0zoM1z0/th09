@@ -52,14 +52,14 @@ struct ExAttackType1824RecordView
 // The original +0xBC ANM resource and +0x36C collision query are members
 // of the same native Player allocation as the other ExAttack receivers.
 typedef char ExAttackType1824NativePlayerFields[
-    (offsetof(PlayerLifecycleView, collisionQuery36C) == 0x36C &&
-     offsetof(PlayerLifecycleView, header24) +
-         offsetof(PlayerHeaderStateView, anmFile98) == 0xBC) ? 1 : -1];
+    (offsetof(PlayerLifecycleView, collisionQuery) == 0x36C &&
+     offsetof(PlayerLifecycleView, header) +
+         offsetof(PlayerHeaderStateView, anmFile) == 0xBC) ? 1 : -1];
 // The older 101-byte angle helper's receiver/operand projections share
 // the same X/Y coordinates as the genuine Player and 12-byte Float3.
 typedef char ExAttackType1824NativeAngleStorage[
-    (offsetof(PlayerLifecycleView, position1B88) ==
-         offsetof(PlayerAngleView, position1B88) &&
+    (offsetof(PlayerLifecycleView, position) ==
+         offsetof(PlayerAngleView, position) &&
      sizeof(PlayerAngleFloat3View) == sizeof(PlayerPositionView) &&
      offsetof(PlayerAngleFloat3View, x) == offsetof(PlayerPositionView, x) &&
      offsetof(PlayerAngleFloat3View, y) == offsetof(PlayerPositionView, y)) ? 1 : -1];
@@ -105,13 +105,13 @@ int __fastcall ExAttackUpdateCallbackType18_24(ExAttackRecord *base)
 
         if (record->timer10 > 90)
         {
-            g_GameManager.sides[record->side08].playerLifecycle->header24.anmFile98->ExecuteAnmIdx(
+            g_GameManager.sides[record->side08].playerLifecycle->header.anmFile->ExecuteAnmIdx(
                 &record->dynamicData1C[0], 9);
-            g_GameManager.sides[record->side08].playerLifecycle->header24.anmFile98->ExecuteAnmIdx(
+            g_GameManager.sides[record->side08].playerLifecycle->header.anmFile->ExecuteAnmIdx(
                 &record->dynamicData1C[1], 10);
-            g_GameManager.sides[record->side08].playerLifecycle->header24.anmFile98->ExecuteAnmIdx(
+            g_GameManager.sides[record->side08].playerLifecycle->header.anmFile->ExecuteAnmIdx(
                 &record->dynamicData1C[2], 10);
-            g_GameManager.sides[record->side08].playerLifecycle->header24.anmFile98->ExecuteAnmIdx(
+            g_GameManager.sides[record->side08].playerLifecycle->header.anmFile->ExecuteAnmIdx(
                 &record->dynamicData1C[3], 10);
 
             ++extra->state00;
@@ -217,7 +217,7 @@ int __fastcall ExAttackUpdateCallbackType18_24(ExAttackRecord *base)
             extra->angle4C, extra->speed50);
         collisionPoint += record->position20;
         g_GameManager.sides[record->opponentSide04]
-            .playerLifecycle->collisionQuery36C.AppendCircleRecord(
+            .playerLifecycle->collisionQuery.AppendCircleRecord(
                 reinterpret_cast<PlayerPositionView *>(&collisionPoint),
                 12.0f,
                 0);

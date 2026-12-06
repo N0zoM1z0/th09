@@ -46,7 +46,7 @@ int __fastcall ExAttackUpdateCallbackType14_22(ExAttackRecord *base)
         if (record->timer10 > 90)
         {
             g_GameManager.sides[static_cast<unsigned int>(record->side08)]
-                .playerLifecycle->header24.anmFile98->ExecuteAnmIdx(
+                .playerLifecycle->header.anmFile->ExecuteAnmIdx(
                     reinterpret_cast<AnmVm *>(record->dynamicData1C),
                     9);
             ++extra->state00;
@@ -60,7 +60,7 @@ int __fastcall ExAttackUpdateCallbackType14_22(ExAttackRecord *base)
     {
         PlayerPositionView delta;
         delta = g_GameManager.sides[static_cast<unsigned int>(record->opponentSide04)]
-                    .playerLifecycle->position1B88 -
+                    .playerLifecycle->position -
                 *reinterpret_cast<PlayerPositionView *>(&record->position20);
 
         record->position20 += extra->motion04;
@@ -112,7 +112,7 @@ int __fastcall ExAttackUpdateCallbackType14_22(ExAttackRecord *base)
             else
             {
                 g_GameManager.sides[static_cast<unsigned int>(record->opponentSide04)]
-                    .playerLifecycle->collisionQuery36C.AppendCircleRecord(
+                    .playerLifecycle->collisionQuery.AppendCircleRecord(
                         reinterpret_cast<PlayerPositionView *>(&record->position20),
                         extra->value50 * 0.80000001f,
                         0);

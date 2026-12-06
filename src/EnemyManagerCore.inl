@@ -41,7 +41,7 @@ void PlayerCollisionQueryStateView::AppendBoxRecord(
     const PlayerPositionView *size,
     int unknown)
 {
-    if (count1804 >= PlayerCollisionQueryCapacity::RecordCount)
+    if (count >= PlayerCollisionQueryCapacity::RecordCount)
         return;
 
     // Retail recomputes the live count seven times, addressing the original
@@ -50,27 +50,27 @@ void PlayerCollisionQueryStateView::AppendBoxRecord(
 
     (*reinterpret_cast<PlayerCollisionQueryRecordView *>(
         reinterpret_cast<unsigned int>(&records[0]) +
-        static_cast<unsigned int>(count1804) * sizeof(records[0]))).position00 = *position;
+        static_cast<unsigned int>(count) * sizeof(records[0]))).position00 = *position;
     (*reinterpret_cast<PlayerCollisionQueryRecordView *>(
         reinterpret_cast<unsigned int>(&records[0]) +
-        static_cast<unsigned int>(count1804) * sizeof(records[0]))).halfSize18 = *size;
+        static_cast<unsigned int>(count) * sizeof(records[0]))).halfSize = *size;
     (*reinterpret_cast<PlayerCollisionQueryRecordView *>(
         reinterpret_cast<unsigned int>(&records[0]) +
-        static_cast<unsigned int>(count1804) * sizeof(records[0]))).halfSize18.x *= 0.5f;
+        static_cast<unsigned int>(count) * sizeof(records[0]))).halfSize.x *= 0.5f;
     (*reinterpret_cast<PlayerCollisionQueryRecordView *>(
         reinterpret_cast<unsigned int>(&records[0]) +
-        static_cast<unsigned int>(count1804) * sizeof(records[0]))).halfSize18.y *= 0.5f;
+        static_cast<unsigned int>(count) * sizeof(records[0]))).halfSize.y *= 0.5f;
     (*reinterpret_cast<PlayerCollisionQueryRecordView *>(
         reinterpret_cast<unsigned int>(&records[0]) +
-        static_cast<unsigned int>(count1804) * sizeof(records[0]))).radius24 = 0.0f;
+        static_cast<unsigned int>(count) * sizeof(records[0]))).radius = 0.0f;
     (*reinterpret_cast<PlayerCollisionQueryRecordView *>(
         reinterpret_cast<unsigned int>(&records[0]) +
-        static_cast<unsigned int>(count1804) * sizeof(records[0]))).angle28 = 0.0f;
+        static_cast<unsigned int>(count) * sizeof(records[0]))).angle = 0.0f;
     (*reinterpret_cast<PlayerCollisionQueryRecordView *>(
         reinterpret_cast<unsigned int>(&records[0]) +
-        static_cast<unsigned int>(count1804) * sizeof(records[0]))).unknown2C = unknown;
+        static_cast<unsigned int>(count) * sizeof(records[0]))).unknown2C = unknown;
     // The final INC DWORD wraps before the next append's signed bound test.
-    count1804 = static_cast<int>(static_cast<unsigned int>(count1804) + 1u);
+    count = static_cast<int>(static_cast<unsigned int>(count) + 1u);
 }
 
 void EnemyView::AppendPlayerCollisionBox(
@@ -80,7 +80,7 @@ void EnemyView::AppendPlayerCollisionBox(
     Float3 scaledSize;
     scaledSize = *size / 1.5f;
 
-    manager00->sideState320->playerLifecycle->collisionQuery36C.AppendBoxRecord(
+    manager00->sideState320->playerLifecycle->collisionQuery.AppendBoxRecord(
             reinterpret_cast<const PlayerPositionView *>(position),
             reinterpret_cast<const PlayerPositionView *>(&scaledSize),
             0);
@@ -244,15 +244,15 @@ static void EnemyCoreUpdateAttachedEffects(EnemyView *enemy);
 // bounded runtime view, while leaving the unknown original C++ type open.
 #include "EffectRingRuntimeView.hpp"
 typedef char EnemyCoreAttachedEffectNativeOffsets[
-    (offsetof(EffectRingRuntimeView, origin48) == 0x48 &&
-     sizeof(((EffectRingRuntimeView *)0)->origin48) == sizeof(Float3) &&
+    (offsetof(EffectRingRuntimeView, origin) == 0x48 &&
+     sizeof(((EffectRingRuntimeView *)0)->origin) == sizeof(Float3) &&
      sizeof(EnemyFloat3) == sizeof(Float3) &&
      offsetof(EnemyFloat3, x) == offsetof(Float3, x) &&
      offsetof(EnemyFloat3, y) == offsetof(Float3, y) &&
      offsetof(EnemyFloat3, z) == offsetof(Float3, z) &&
      offsetof(EnemyView, position2D74) == 0x2D74 &&
-     offsetof(EffectRingRuntimeView, radius7C) == 0x7C &&
-     offsetof(EffectRingRuntimeView, angle80) == 0x80) ? 1 : -1];
+     offsetof(EffectRingRuntimeView, radius) == 0x7C &&
+     offsetof(EffectRingRuntimeView, angle) == 0x80) ? 1 : -1];
 
 #include "RuntimeAngleMath.hpp"
 extern long double __stdcall AnmProjectionAbs(float value);
@@ -275,14 +275,14 @@ static void EnemyCoreUpdateAttachedEffects(EnemyView *nativeEnemy)
                 NativeEnemyAttachedEffectSlot(nativeEnemy, i));
         if (effect != 0)
         {
-            effect->origin48 =
+            effect->origin =
                 reinterpret_cast<const Float3 &>(nativeEnemy->position2D74);
-            if (effect->radius7C < nativeEnemy->attachedEffectState53B4.distance64)
-                effect->radius7C += 0.3f;
+            if (effect->radius < nativeEnemy->attachedEffectState53B4.distance64)
+                effect->radius += 0.3f;
             else
-                effect->radius7C = nativeEnemy->attachedEffectState53B4.distance64;
-            effect->angle80 =
-                AddNormalizeAngle(effect->angle80, 0.031415928f);
+                effect->radius = nativeEnemy->attachedEffectState53B4.distance64;
+            effect->angle =
+                AddNormalizeAngle(effect->angle, 0.031415928f);
         }
     }
 }
@@ -374,7 +374,7 @@ int __fastcall EnemyManagerView::OnUpdate(EnemyManagerView *manager)
     manager->rewardEnemyCount2AC3B8 = 0;
 
     EnemyView *enemy = manager->enemies5758;
-    if (manager->sideState320->playerLifecycle->focusEffect364 != NULL)
+    if (manager->sideState320->playerLifecycle->focusEffect != NULL)
         manager->sideTimer2AC3C8 = 0;
     else
         manager->sideTimer2AC3C8++;
@@ -392,8 +392,8 @@ int __fastcall EnemyManagerView::OnUpdate(EnemyManagerView *manager)
         if (primaryFlags.active00 == 0)
         {
             // The shared native Player owns the tracking record at +0x30364.
-            if (manager->sideState320->playerLifecycle->tracking30364.homingTarget18 == enemy)
-                manager->sideState320->playerLifecycle->tracking30364.homingTarget18 = NULL;
+            if (manager->sideState320->playerLifecycle->tracking.homingTarget == enemy)
+                manager->sideState320->playerLifecycle->tracking.homingTarget = NULL;
             continue;
         }
 
@@ -726,33 +726,33 @@ int __fastcall EnemyManagerView::OnUpdate(EnemyManagerView *manager)
                     EnemyCoreSideStateView *side = manager->sideState320;
                     Float3 oldTargetDelta =
                         reinterpret_cast<const Float3 &>(
-                            side->playerLifecycle->tracking30364.trackedX00) -
+                            side->playerLifecycle->tracking.trackedX) -
                         reinterpret_cast<const Float3 &>(
-                            side->playerLifecycle->position1B88);
+                            side->playerLifecycle->position);
                     PlayerLifecycleView *player = side->playerLifecycle;
                     Float3 newTargetDelta =
                         reinterpret_cast<const Float3 &>(enemy->worldPosition2DD4) -
-                        reinterpret_cast<const Float3 &>(player->position1B88);
+                        reinterpret_cast<const Float3 &>(player->position);
                     if (oldTargetDelta.x * oldTargetDelta.x +
                             oldTargetDelta.y * oldTargetDelta.y >
                         newTargetDelta.x * newTargetDelta.x +
                             newTargetDelta.y * newTargetDelta.y)
                     {
                         reinterpret_cast<Float3 &>(
-                            player->tracking30364.trackedX00) =
+                            player->tracking.trackedX) =
                             reinterpret_cast<const Float3 &>(enemy->worldPosition2DD4);
                     }
 
                     player = manager->sideState320->playerLifecycle;
                     if (static_cast<float>(AnmProjectionAbs(
                             enemy->worldPosition2DD4.x -
-                            player->position1B88.x)) < 64.0f)
+                            player->position.x)) < 64.0f)
                     {
-                        EnemyView *homing = player->tracking30364.homingTarget18;
+                        EnemyView *homing = player->tracking.homingTarget;
                         if (homing == 0 ||
                             homing->position2D74.y > enemy->worldPosition2DD4.y)
                         {
-                            player->tracking30364.homingTarget18 = enemy;
+                            player->tracking.homingTarget = enemy;
                         }
                     }
                 }

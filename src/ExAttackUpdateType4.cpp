@@ -36,7 +36,7 @@ struct ExAttackType4UpdateRecord
 // Player's real collision query is embedded at +0x36C; the query's own
 // exact append method is shared with the other ExAttack callbacks.
 typedef char ExAttackType4NativePlayerQueryLayout[
-    (offsetof(PlayerLifecycleView, collisionQuery36C) == 0x36C &&
+    (offsetof(PlayerLifecycleView, collisionQuery) == 0x36C &&
      sizeof(PlayerCollisionQueryStateView) == 0x1808) ? 1 : -1];
 
 extern AsciiGameManagerView g_GameManager;
@@ -114,27 +114,27 @@ int __fastcall ExAttackUpdateCallbackType4(ExAttackRecord *base)
             *position += extra->motion04;
 
             (g_GameManager.sides[record->opponentSide04])
-                .playerLifecycle->collisionQuery36C.AppendCircleRecord(
+                .playerLifecycle->collisionQuery.AppendCircleRecord(
                     reinterpret_cast<const PlayerPositionView *>(position),
                     12.0f,
                     0);
             (g_GameManager.sides[record->opponentSide04])
-                .playerLifecycle->collisionQuery36C.AppendCircleRecord(
+                .playerLifecycle->collisionQuery.AppendCircleRecord(
                     reinterpret_cast<const PlayerPositionView *>(history6),
                     12.0f,
                     0);
             (g_GameManager.sides[record->opponentSide04])
-                .playerLifecycle->collisionQuery36C.AppendCircleRecord(
+                .playerLifecycle->collisionQuery.AppendCircleRecord(
                     reinterpret_cast<const PlayerPositionView *>(history12),
                     12.0f,
                     0);
             (g_GameManager.sides[record->opponentSide04])
-                .playerLifecycle->collisionQuery36C.AppendCircleRecord(
+                .playerLifecycle->collisionQuery.AppendCircleRecord(
                     reinterpret_cast<const PlayerPositionView *>(history18),
                     12.0f,
                     0);
             (g_GameManager.sides[record->opponentSide04])
-                .playerLifecycle->collisionQuery36C.AppendCircleRecord(
+                .playerLifecycle->collisionQuery.AppendCircleRecord(
                     reinterpret_cast<const PlayerPositionView *>(history24),
                     12.0f,
                     0);

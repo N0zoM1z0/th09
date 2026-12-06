@@ -38,7 +38,7 @@ typedef EnemyRewardPlayerView EclOperandPlayerView;
 typedef char EclOperandPlayerValueA0[
     (offsetof(EclOperandPlayerView, initialStateA0) == 0x00A0) ? 1 : -1];
 typedef char EclOperandPlayerPositionAt1B88[
-    (offsetof(EclOperandPlayerView, position1B88) == 0x1B88) ? 1 : -1];
+    (offsetof(EclOperandPlayerView, position) == 0x1B88) ? 1 : -1];
 
 // The exact operand resolver's +0x168/+0x178 values are the actual ECL
 // timeline subobject of its native 0x2AC450 EnemyManager, not a second
@@ -178,9 +178,9 @@ int __fastcall ResolveInt(EnemyView *enemy, int rawValue)
     case TH09_ECL_OPERAND_ENEMY_POSITION_X: return static_cast<int>(enemy->worldPosition2DD4.x);
     case TH09_ECL_OPERAND_ENEMY_POSITION_Y: return static_cast<int>(enemy->worldPosition2DD4.y);
     case TH09_ECL_OPERAND_ENEMY_POSITION_Z: return static_cast<int>(enemy->worldPosition2DD4.z);
-    case TH09_ECL_OPERAND_PLAYER_POSITION_X: return static_cast<int>(enemy->manager00->sideState320->rewardPlayer->position1B88.x);
-    case TH09_ECL_OPERAND_PLAYER_POSITION_Y: return static_cast<int>(enemy->manager00->sideState320->rewardPlayer->position1B88.y);
-    case TH09_ECL_OPERAND_PLAYER_POSITION_Z: return static_cast<int>(enemy->manager00->sideState320->rewardPlayer->position1B88.z);
+    case TH09_ECL_OPERAND_PLAYER_POSITION_X: return static_cast<int>(enemy->manager00->sideState320->rewardPlayer->position.x);
+    case TH09_ECL_OPERAND_PLAYER_POSITION_Y: return static_cast<int>(enemy->manager00->sideState320->rewardPlayer->position.y);
+    case TH09_ECL_OPERAND_PLAYER_POSITION_Z: return static_cast<int>(enemy->manager00->sideState320->rewardPlayer->position.z);
 
     case TH09_ECL_OPERAND_MOVEMENT_ORIGIN_X: return static_cast<int>(enemy->movementOrigin2E1C.x);
     case TH09_ECL_OPERAND_MOVEMENT_ORIGIN_Y: return static_cast<int>(enemy->movementOrigin2E1C.y);
@@ -219,7 +219,7 @@ int __fastcall ResolveInt(EnemyView *enemy, int rawValue)
 
     case TH09_ECL_OPERAND_DISTANCE_TO_PLAYER:
     {
-        EclOperandFloat3View delta = enemy->manager00->sideState320->rewardPlayer->position1B88 - reinterpret_cast<const EclOperandFloat3View &>(enemy->worldPosition2DD4);
+        EclOperandFloat3View delta = enemy->manager00->sideState320->rewardPlayer->position - reinterpret_cast<const EclOperandFloat3View &>(enemy->worldPosition2DD4);
         return static_cast<int>(D3DXVec3Length(reinterpret_cast<const D3DXVECTOR3 *>(&delta)));
     }
 
@@ -319,9 +319,9 @@ float *__fastcall ResolveFloatLValue(
     case TH09_ECL_OPERAND_ENEMY_POSITION_X: return &enemy->position2D74.x;
     case TH09_ECL_OPERAND_ENEMY_POSITION_Y: return &enemy->position2D74.y;
     case TH09_ECL_OPERAND_ENEMY_POSITION_Z: return &enemy->position2D74.z;
-    case TH09_ECL_OPERAND_PLAYER_POSITION_X: return &enemy->manager00->sideState320->rewardPlayer->position1B88.x;
-    case TH09_ECL_OPERAND_PLAYER_POSITION_Y: return &enemy->manager00->sideState320->rewardPlayer->position1B88.y;
-    case TH09_ECL_OPERAND_PLAYER_POSITION_Z: return &enemy->manager00->sideState320->rewardPlayer->position1B88.z;
+    case TH09_ECL_OPERAND_PLAYER_POSITION_X: return &enemy->manager00->sideState320->rewardPlayer->position.x;
+    case TH09_ECL_OPERAND_PLAYER_POSITION_Y: return &enemy->manager00->sideState320->rewardPlayer->position.y;
+    case TH09_ECL_OPERAND_PLAYER_POSITION_Z: return &enemy->manager00->sideState320->rewardPlayer->position.z;
 
     case TH09_ECL_OPERAND_EXTRA_FLOAT_0: return &enemy->activeContext2CE0->floatVariables6C[0];
     case TH09_ECL_OPERAND_EXTRA_FLOAT_1: return &enemy->activeContext2CE0->floatVariables6C[1];
@@ -435,9 +435,9 @@ float EnemyView::ResolveFloat(float rawValue)
     case TH09_ECL_OPERAND_ENEMY_POSITION_X: return this->worldPosition2DD4.x;
     case TH09_ECL_OPERAND_ENEMY_POSITION_Y: return this->worldPosition2DD4.y;
     case TH09_ECL_OPERAND_ENEMY_POSITION_Z: return this->worldPosition2DD4.z;
-    case TH09_ECL_OPERAND_PLAYER_POSITION_X: return this->manager00->sideState320->rewardPlayer->position1B88.x;
-    case TH09_ECL_OPERAND_PLAYER_POSITION_Y: return this->manager00->sideState320->rewardPlayer->position1B88.y;
-    case TH09_ECL_OPERAND_PLAYER_POSITION_Z: return this->manager00->sideState320->rewardPlayer->position1B88.z;
+    case TH09_ECL_OPERAND_PLAYER_POSITION_X: return this->manager00->sideState320->rewardPlayer->position.x;
+    case TH09_ECL_OPERAND_PLAYER_POSITION_Y: return this->manager00->sideState320->rewardPlayer->position.y;
+    case TH09_ECL_OPERAND_PLAYER_POSITION_Z: return this->manager00->sideState320->rewardPlayer->position.z;
 
     case TH09_ECL_OPERAND_EXTRA_FLOAT_0: return this->activeContext2CE0->floatVariables6C[0];
     case TH09_ECL_OPERAND_EXTRA_FLOAT_1: return this->activeContext2CE0->floatVariables6C[1];
@@ -487,7 +487,7 @@ float EnemyView::ResolveFloat(float rawValue)
 
     case TH09_ECL_OPERAND_DISTANCE_TO_PLAYER:
     {
-        EclOperandFloat3View delta = this->manager00->sideState320->rewardPlayer->position1B88 - reinterpret_cast<const EclOperandFloat3View &>(this->worldPosition2DD4);
+        EclOperandFloat3View delta = this->manager00->sideState320->rewardPlayer->position - reinterpret_cast<const EclOperandFloat3View &>(this->worldPosition2DD4);
         return D3DXVec3Length(reinterpret_cast<const D3DXVECTOR3 *>(&delta));
     }
 

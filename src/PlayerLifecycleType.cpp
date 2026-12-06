@@ -2,5 +2,5 @@
 
 void PlayerLifecycleView::InitializeType(unsigned char playerType)
 {
-    this->playerType04 = playerType;
+    this->playerType = playerType;
 }

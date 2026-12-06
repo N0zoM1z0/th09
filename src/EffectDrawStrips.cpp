@@ -16,14 +16,14 @@ typedef char EffectStripNativeOwnerFields[
     (sizeof(Effect) == 0xD8 &&
      offsetof(Effect, vms) == 0x04 &&
      offsetof(Effect, position) == 0x0C &&
-     offsetof(Effect, radius7C) == 0x7C &&
-     offsetof(Effect, drawFlag0C9) == 0xC9 &&
+     offsetof(Effect, radius) == 0x7C &&
+     offsetof(Effect, drawFlag) == 0xC9 &&
      offsetof(Effect, vertices) == 0xCC) ? 1 : -1];
 
 int __fastcall EffectDrawCallbackType27(Effect *effect)
 {
     Effect *view = effect;
-    if (view->drawFlag0C9 != 0)
+    if (view->drawFlag != 0)
     {
         VertexDiffuseXyzrhw *vertex = reinterpret_cast<VertexDiffuseXyzrhw *>(view->vertices);
         const Float3 *position =
@@ -31,7 +31,7 @@ int __fastcall EffectDrawCallbackType27(Effect *effect)
 
         vertex->pos = *position;
         vertex->pos.x =
-            g_GameManager.TransformPopupX(vertex->pos.x - view->radius7C);
+            g_GameManager.TransformPopupX(vertex->pos.x - view->radius);
         vertex->pos.y = g_GameManager.TransformPopupY(0.0f);
         vertex->rhw = 1.0f;
         vertex->diffuse = 0x70600040;
@@ -39,7 +39,7 @@ int __fastcall EffectDrawCallbackType27(Effect *effect)
 
         vertex->pos = *position;
         vertex->pos.x =
-            g_GameManager.TransformPopupX(vertex->pos.x - view->radius7C);
+            g_GameManager.TransformPopupX(vertex->pos.x - view->radius);
         vertex->pos.y = g_GameManager.TransformPopupY(448.0f);
         vertex->rhw = 1.0f;
         vertex->diffuse = 0x70600040;
@@ -59,7 +59,7 @@ int __fastcall EffectDrawCallbackType27(Effect *effect)
         vertex->diffuse = 0x30600040;
         ++vertex;
 
-        const float &positiveRadius = view->radius7C;
+        const float &positiveRadius = view->radius;
         vertex->pos = *position;
         vertex->pos.x =
             g_GameManager.TransformPopupX(positiveRadius + vertex->pos.x);
@@ -86,7 +86,7 @@ int __fastcall EffectDrawCallbackType27(Effect *effect)
 int __fastcall EffectDrawCallbackType36(Effect *effect)
 {
     Effect *view = effect;
-    if (view->drawFlag0C9 != 0)
+    if (view->drawFlag != 0)
     {
         VertexDiffuseXyzrhw *vertex = reinterpret_cast<VertexDiffuseXyzrhw *>(view->vertices);
         const Float3 *position =
@@ -94,7 +94,7 @@ int __fastcall EffectDrawCallbackType36(Effect *effect)
 
         vertex->pos = *position;
         vertex->pos.y =
-            g_GameManager.TransformPopupY(vertex->pos.y - view->radius7C);
+            g_GameManager.TransformPopupY(vertex->pos.y - view->radius);
         vertex->pos.x = g_GameManager.TransformPopupX(-144.0f);
         vertex->rhw = 1.0f;
         vertex->diffuse = 0x70600040;
@@ -102,7 +102,7 @@ int __fastcall EffectDrawCallbackType36(Effect *effect)
 
         vertex->pos = *position;
         vertex->pos.y =
-            g_GameManager.TransformPopupY(vertex->pos.y - view->radius7C);
+            g_GameManager.TransformPopupY(vertex->pos.y - view->radius);
         vertex->pos.x = g_GameManager.TransformPopupX(144.0f);
         vertex->rhw = 1.0f;
         vertex->diffuse = 0x70600040;
@@ -122,7 +122,7 @@ int __fastcall EffectDrawCallbackType36(Effect *effect)
         vertex->diffuse = 0x30600040;
         ++vertex;
 
-        const float &positiveRadius = view->radius7C;
+        const float &positiveRadius = view->radius;
         vertex->pos = *position;
         vertex->pos.y =
             g_GameManager.TransformPopupY(positiveRadius + vertex->pos.y);

@@ -45,15 +45,15 @@ int PlayerLifecycleView::CalcDamageToEnemy(
     for (int i = 0; i < 128;
          ++i, ++shot)
     {
-        if (shot->state462 == 0)
+        if (shot->state == 0)
             continue;
-        if (shot->state462 != 1)
+        if (shot->state != 1)
             continue;
 
         PlayerBuildAabb(
             &shotTopLeft, &shotBottomRight,
-            reinterpret_cast<const PlayerDamageFloat3 *>(&shot->position2A4),
-            reinterpret_cast<const PlayerDamageFloat3 *>(&shot->hitbox430));
+            reinterpret_cast<const PlayerDamageFloat3 *>(&shot->position),
+            reinterpret_cast<const PlayerDamageFloat3 *>(&shot->hitbox));
 
         if (shotTopLeft.y > enemyBottomRight.y ||
             shotTopLeft.x > enemyBottomRight.x ||
@@ -61,40 +61,40 @@ int PlayerLifecycleView::CalcDamageToEnemy(
             shotBottomRight.x < enemyTopLeft.x)
             continue;
 
-        if (shot->shotType464 == 2 && shot->timer454 % 2 != 0)
+        if (shot->shotType == 2 && shot->timer % 2 != 0)
             continue;
 
-        if (shot->collisionCallback47C != NULL &&
-            reinterpret_cast<PlayerDamageShotCollisionCallback>(shot->collisionCallback47C)(
+        if (shot->collisionCallback != NULL &&
+            reinterpret_cast<PlayerDamageShotCollisionCallback>(shot->collisionCallback)(
                 this, shot, position))
             continue;
 
         damage = static_cast<int>(
             static_cast<unsigned int>(damage) +
-            static_cast<unsigned int>(shot->damage460));
+            static_cast<unsigned int>(shot->damage));
 
-        if (shot->shotType464 != 2 && shot->shotType464 != 3)
+        if (shot->shotType != 2 && shot->shotType != 3)
         {
-            if (shot->state462 == 1)
+            if (shot->state == 1)
             {
                 savedRotation =
                     shot->vm.rotation.z;
-                header24.anmFile98->SetAndExecuteScriptIdx(
+                header.anmFile->SetAndExecuteScriptIdx(
                     &shot->vm, static_cast<int>(
-                        static_cast<unsigned int>(shot->animationIndex46C) + 6u));
+                        static_cast<unsigned int>(shot->animationIndex) + 6u));
                 shot->vm.rotation.z =
                     savedRotation;
                 reinterpret_cast<PlayerDamageFloat3 *>(
-                    shot->position2A4.operator float *())->z = 0.1f;
+                    shot->position.operator float *())->z = 0.1f;
             }
 
-            shot->state462 = 2;
-            shot->velocity43C.x *= 0.125f;
-            shot->velocity43C.y *= 0.125f;
+            shot->state = 2;
+            shot->velocity.x *= 0.125f;
+            shot->velocity.y *= 0.125f;
 
-            if (shot->shotType464 == 4)
+            if (shot->shotType == 4)
             {
-                PlayerPositionView *effectPosition = &shots[0].position2A4;
+                PlayerPositionView *effectPosition = &shots[0].position;
                 sideState->effectManager->SpawnEffectInFixedSlot(
                     TH09_EFFECT_PLAYER_DAMAGE_RING, reinterpret_cast<const EffectFloat3 *>(effectPosition), 6,
                     static_cast<unsigned int>(-1));

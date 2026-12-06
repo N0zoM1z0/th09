@@ -11,14 +11,14 @@ int __fastcall PlayerShotUpdateCallbackType5(
 {
     PlayerShotCtorView *nativeShot =
         reinterpret_cast<PlayerShotCtorView *>(shot);
-    if (nativeShot->mode470 == 1)
+    if (nativeShot->mode == 1)
     {
-        nativeShot->velocity43C.x = 0.0f;
-        nativeShot->velocity43C.y = 0.0f;
-        if (nativeShot->timer454 >= 90)
-            nativeShot->state462 = 0;
+        nativeShot->velocity.x = 0.0f;
+        nativeShot->velocity.y = 0.0f;
+        if (nativeShot->timer >= 90)
+            nativeShot->state = 0;
     }
 
-    nativeShot->flag472 = 1;
+    nativeShot->flag = 1;
     return 0;
 }

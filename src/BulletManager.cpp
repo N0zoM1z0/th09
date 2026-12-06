@@ -36,7 +36,7 @@ extern RngRuntimeView g_ReplayRng;
 // exact angle receiver is a projection onto that same Player allocation,
 // with both native position types sharing their full XYZ layout.
 typedef char BulletNativePlayerAngleStorage[
-    (offsetof(PlayerAngleView, position1B88) == offsetof(PlayerLifecycleView, position1B88) &&
+    (offsetof(PlayerAngleView, position) == offsetof(PlayerLifecycleView, position) &&
      sizeof(PlayerAngleFloat3View) == sizeof(Float3) &&
      sizeof(PlayerPositionView) == sizeof(Float3)) ? 1 : -1];
 
@@ -46,7 +46,7 @@ typedef char BulletNativePlayerAngleStorage[
 // The laser and bullet append receivers are the real Player's collision
 // subobject at +0x36C, not four synthetic byte-offset pointers.
 typedef char BulletNativePlayerCollisionQueryAt36C[
-    (offsetof(PlayerLifecycleView, collisionQuery36C) == 0x36C &&
+    (offsetof(PlayerLifecycleView, collisionQuery) == 0x36C &&
      sizeof(PlayerCollisionQueryStateView) == 0x1808) ? 1 : -1];
 
 typedef char BulletNativeGameManagerOwner[
@@ -817,7 +817,7 @@ int EtamaController::OnUpdate(EtamaController *controller)
                 }
                 else
                 {
-                    controller->sideState->playerLifecycle->collisionQuery36C.AppendBoxRecord(
+                    controller->sideState->playerLifecycle->collisionQuery.AppendBoxRecord(
                             reinterpret_cast<PlayerPositionView *>(&bullet->position),
                             reinterpret_cast<PlayerPositionView *>(
                                 &bullet->sprites.collisionSize),
@@ -892,7 +892,7 @@ updateTimers:
                 laserSize[0] = currentWidth / 2.0f;
             }
             if (laser->timer >= laser->hitboxStartTime)
-                controller->sideState->playerLifecycle->collisionQuery36C.AppendLaserRecord(
+                controller->sideState->playerLifecycle->collisionQuery.AppendLaserRecord(
                         reinterpret_cast<PlayerPositionView *>(laserCenter),
                         reinterpret_cast<PlayerPositionView *>(laserSize),
                         reinterpret_cast<PlayerPositionView *>(&laser->position),
@@ -904,7 +904,7 @@ updateTimers:
             ++laser->state;
             laser->currentWidth = laser->width;
         case 1:
-            controller->sideState->playerLifecycle->collisionQuery36C.AppendLaserRecord(
+            controller->sideState->playerLifecycle->collisionQuery.AppendLaserRecord(
                         reinterpret_cast<PlayerPositionView *>(laserCenter),
                         reinterpret_cast<PlayerPositionView *>(laserSize),
                         reinterpret_cast<PlayerPositionView *>(&laser->position),
@@ -939,7 +939,7 @@ updateTimers:
                 }
             }
             if (laser->timer < laser->hitboxEndDelay)
-                controller->sideState->playerLifecycle->collisionQuery36C.AppendLaserRecord(
+                controller->sideState->playerLifecycle->collisionQuery.AppendLaserRecord(
                         reinterpret_cast<PlayerPositionView *>(laserCenter),
                         reinterpret_cast<PlayerPositionView *>(laserSize),
                         reinterpret_cast<PlayerPositionView *>(&laser->position),

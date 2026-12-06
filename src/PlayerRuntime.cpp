@@ -49,25 +49,25 @@ struct PlayerRewardSideStateView
 // score threshold and +0x14/+0x20 native timers are the reward's fields.
 // The expired timer calls the real side AddScore at 0x0040F860.
 typedef char PlayerRuntimeNativeOwnerStateAt30410[
-    (offsetof(PlayerLifecycleView, ownerState30410) == 0x30410 &&
+    (offsetof(PlayerLifecycleView, ownerState) == 0x30410 &&
      sizeof(PlayerOwnerStateView) == 0x44 &&
-     offsetof(PlayerOwnerStateView, maxValue10) == 0x10 &&
+     offsetof(PlayerOwnerStateView, maxValue) == 0x10 &&
      offsetof(PlayerOwnerStateView, timer14) == 0x14 &&
      offsetof(PlayerOwnerStateView, timer20) == 0x20 &&
-     offsetof(PlayerOwnerStateView, activeFrameCounter3C) == 0x3C) ? 1 : -1];
+     offsetof(PlayerOwnerStateView, activeFrameCounter) == 0x3C) ? 1 : -1];
 
 // These runtime callbacks traverse the same true Player/ANM allocations
 // as the Player movement, selector, constructor and title-render owners.
 typedef char PlayerRuntimeNativeMovementVmAndTail[
-    (offsetof(PlayerLifecycleView, movementFields1CCC) == 0x1CCC &&
-     offsetof(PlayerLifecycleView, header24) == 0x24 &&
-     offsetof(PlayerLifecycleView, tailStates30454) == 0x30454 &&
+    (offsetof(PlayerLifecycleView, movement) == 0x1CCC &&
+     offsetof(PlayerLifecycleView, header) == 0x24 &&
+     offsetof(PlayerLifecycleView, tailStates) == 0x30454 &&
      sizeof(PlayerTailStateCtorView) == 0x2C4 &&
      offsetof(AnmVmBase, scale) == 0x18 &&
      offsetof(AnmVmBase, color1) == 0x1F0 &&
-     offsetof(PlayerMovementFields, velocity1CCC) == 0x00 &&
-     offsetof(PlayerMovementFields, speedMultiplier1CDC) == 0x10 &&
-     offsetof(PlayerMovementFields, speedMultiplier1CE8) == 0x1C) ? 1 : -1];
+     offsetof(PlayerMovementFields, velocity) == 0x00 &&
+     offsetof(PlayerMovementFields, speedMultiplier0) == 0x10 &&
+     offsetof(PlayerMovementFields, speedMultiplier3) == 0x1C) ? 1 : -1];
 
 // Stage D's nearest-target and reset windows are native to the existing
 // Player allocation. Preserve their original Float3 constructor calls;
@@ -75,20 +75,20 @@ typedef char PlayerRuntimeNativeMovementVmAndTail[
 // The opponent metric getter receives the real Player's embedded header
 // window at absolute +0x80 (header +0x5C). Its nominal owner remains open.
 typedef char PlayerRuntimeNativeOpponentHeaderMetricAt80[
-    (offsetof(PlayerLifecycleView, header24) == 0x24 &&
+    (offsetof(PlayerLifecycleView, header) == 0x24 &&
      offsetof(PlayerHeaderStateView, timer00) == 0 &&
      offsetof(PlayerHeaderStateView, timer5C) == 0x5C &&
      sizeof(((PlayerHeaderStateView *)0)->timer5C) == 0x0C &&
-     offsetof(PlayerLifecycleView, header24) +
+     offsetof(PlayerLifecycleView, header) +
          offsetof(PlayerHeaderStateView, timer5C) == 0x80) ? 1 : -1];
 
 typedef char PlayerRuntimeNativeTrackingResetAt30364[
-    (offsetof(PlayerLifecycleView, tracking30364) == 0x30364 &&
-     sizeof(((PlayerLifecycleView *)0)->tracking30364) == 0x20 &&
-     offsetof(PlayerEnemyTrackingNativeView, trackedX00) == 0 &&
+    (offsetof(PlayerLifecycleView, tracking) == 0x30364 &&
+     sizeof(((PlayerLifecycleView *)0)->tracking) == 0x20 &&
+     offsetof(PlayerEnemyTrackingNativeView, trackedX) == 0 &&
      offsetof(PlayerEnemyTrackingNativeView, unknown0C) == 0x0C &&
-     offsetof(PlayerLifecycleView, tracking30364) +
-         offsetof(PlayerEnemyTrackingNativeView, trailingWord1C) == 0x30380)
+     offsetof(PlayerLifecycleView, tracking) +
+         offsetof(PlayerEnemyTrackingNativeView, trailingWord) == 0x30380)
     ? 1 : -1];
 
 // The ANM singleton uses the same native interface as the loader.
@@ -305,9 +305,9 @@ static int LoadPlayerShtFile(PlayerShtFileView **header, const char *path)
 
     PlayerShtFileView *shtFile = *header;
     float sine = PlayerSin(0.7853981852531433f);
-    shtFile->normalDiagonalSpeed1C = static_cast<float>(sine * shtFile->normalAxisSpeed14);
-    (*header)->focusedDiagonalSpeed20 =
-        static_cast<float>(sine * (*header)->focusedAxisSpeed18);
+    shtFile->normalDiagonalSpeed = static_cast<float>(sine * shtFile->normalAxisSpeed);
+    (*header)->focusedDiagonalSpeed =
+        static_cast<float>(sine * (*header)->focusedAxisSpeed);
 
     for (i = 0; i < (*header)->shotPowerLevelCount; ++i)
     {
@@ -360,7 +360,7 @@ resourceReady:
     player->tableValue303F8 = g_PlayerTable303F8[sideState->characterId];
     player->tableValue303FC = g_PlayerTable303FC[sideState->characterId];
     player->tableValue30400 = g_PlayerTable30400[sideState->characterId];
-    player->header24.anmFile98 = g_AnmManager->GetAnm(player->sideIndex + 5);
+    player->header.anmFile = g_AnmManager->GetAnm(player->sideIndex + 5);
 
     PlayerShtFileView *sht = player->primaryShtFile;
     player->hurtboxHalfSize.y = sht->hurtboxSize * 0.5f;
@@ -374,16 +374,16 @@ resourceReady:
     player->itemCollectionHalfSize.z = 5.0f;
 
     player->scalar30388 = 100.0f;
-    player->ownerState30410.owner00 = player;
-    player->ownerState30410.callback40 = g_PlayerCallback30450[sideState->characterId];
-    player->header24.state7C = 1;
-    player->header24.state80 = 1;
-    player->header24.selfLink78 = player;
-    player->collisionQuery36C.player00 = player;
-    player->header24.state88 = 2;
-    player->header24.state8C = 0;
-    player->header24.state90 = 0;
-    player->header24.state94 = 0;
+    player->ownerState.owner = player;
+    player->ownerState.callback = g_PlayerCallback30450[sideState->characterId];
+    player->header.state7C = 1;
+    player->header.state80 = 1;
+    player->header.selfLink = player;
+    player->collisionQuery.ownerPlayer = player;
+    player->header.state88 = 2;
+    player->header.state8C = 0;
+    player->header.state90 = 0;
+    player->header.state94 = 0;
     player->callback30404 = g_PlayerCallback30404[sideState->characterId];
     player->callback30408 = g_PlayerCallback30408[sideState->characterId];
     player->InitializeAddedState();
@@ -396,7 +396,7 @@ static void UpdatePlayerCollisionRegions(PlayerLifecycleView *player)
     PlayerCollisionRegionCreateRegionView **slot = player->activeB100;
     // Walk and compact the native Player-owned region slots directly. The
     // creation, damage, bullet-collision and update paths share this record.
-    for (int index = 0; index < player->collisionRegionActiveCountC110; ++index)
+    for (int index = 0; index < player->collisionRegionActiveCount; ++index)
     {
         if ((*slot)->collisionDelay40 > 0)
         {
@@ -412,12 +412,12 @@ static void UpdatePlayerCollisionRegions(PlayerLifecycleView *player)
             if ((*slot)->lifetime24 <= 0)
             {
                 (*slot)->Deactivate();
-                player->releasedB908[player->collisionRegionReleasedCountC114++] = *slot;
+                player->releasedB908[player->collisionRegionReleasedCount++] = *slot;
 
                 PlayerCollisionRegionCreateRegionView **current = slot;
                 while ((*current = current[1]) != NULL)
                     ++current;
-                --player->collisionRegionActiveCountC110;
+                --player->collisionRegionActiveCount;
                 --index;
                 continue;
             }
@@ -425,7 +425,7 @@ static void UpdatePlayerCollisionRegions(PlayerLifecycleView *player)
         ++slot;
     }
 
-    PlayerCollisionRegionCreateRegionView *embedded = &player->collisionRegionB0BC;
+    PlayerCollisionRegionCreateRegionView *embedded = &player->collisionRegionSentinel;
     if (embedded->active3C)
     {
         if (embedded->collisionDelay40 > 0)
@@ -445,12 +445,12 @@ static void UpdatePlayerCollisionRegions(PlayerLifecycleView *player)
             return;
         }
         player->activeB100[static_cast<unsigned int>(
-            player->collisionRegionActiveCountC110)] = embedded;
+            player->collisionRegionActiveCount)] = embedded;
     }
     else
     {
         player->activeB100[static_cast<unsigned int>(
-            player->collisionRegionActiveCountC110)] = NULL;
+            player->collisionRegionActiveCount)] = NULL;
     }
 }
 
@@ -565,12 +565,12 @@ void __fastcall PlayerUpdateOwnerState(void *opaqueState)
 
     if (state->timer20 > 0)
     {
-        state->activeFrameCounter3C = 0;
+        state->activeFrameCounter = 0;
         state->timer20--;
         if (state->timer20 <= 0)
         {
             state->timer20 = 0;
-            state->state04 = 0;
+            state->state = 0;
             state->state38 = 0;
         }
     }
@@ -580,8 +580,8 @@ void __fastcall PlayerUpdateOwnerState(void *opaqueState)
         state->timer14--;
         if (state->timer14 <= 0)
         {
-            state->playerOwner00->sideState->AddScore(state->maxValue10);
-            state->maxValue10 = 0;
+            state->playerOwner->sideState->AddScore(state->maxValue);
+            state->maxValue = 0;
             state->value0C = 0;
             state->timer14 = 0;
         }
@@ -591,7 +591,7 @@ void __fastcall PlayerUpdateOwnerState(void *opaqueState)
 
 static void PlayerTransitionSpecial(PlayerLifecycleView *player)
 {
-    player->state3031C.transitionCounter18 = 60;
+    player->transitionState.transitionCounter = 60;
 
     float value =
         1.0f -
@@ -604,21 +604,21 @@ static void PlayerTransitionSpecial(PlayerLifecycleView *player)
         1.0f - value;
     player->mainVm.SetBlendModeAdditive();
 
-    player->movementFields1CCC.speedMultiplier1CE0 = 1.0f;
-    player->movementFields1CCC.speedMultiplier1CDC = 1.0f;
+    player->movement.speedMultiplier1 = 1.0f;
+    player->movement.speedMultiplier0 = 1.0f;
 
     int timerCurrent =
         static_cast<int>(player->timer303C8);
     player->mainVm.color1 =
         ((255 * timerCurrent / 30) << 24) | 0x00FFFFFF;
 
-    player->state3031C.stateWord10 = 0;
+    player->transitionState.stateWord = 0;
 
     if (player->sideIndex == 0)
-        player->position1B88.x = value * -176.0f;
+        player->position.x = value * -176.0f;
     else
-        player->position1B88.x = value * 176.0f;
-    player->position1B88.y = value * 64.0f + 384.0f;
+        player->position.x = value * 176.0f;
+    player->position.y = value * 64.0f + 384.0f;
 
     if (static_cast<int>(player->timer303C8) >= 30)
     {
@@ -627,8 +627,8 @@ static void PlayerTransitionSpecial(PlayerLifecycleView *player)
         player->mainVm.scale.y = 1.0f;
         player->mainVm.color1 = 0xFFFFFFFF;
         player->mainVm.SetBlendModeNormal();
-        player->position1B88.x = 0.0f;
-        player->position1B88.y = 384.0f;
+        player->position.x = 0.0f;
+        player->position.y = 384.0f;
     }
 }
 
@@ -636,25 +636,25 @@ static void PlayerTransitionSpecial(PlayerLifecycleView *player)
 static void PlayerUpdateCommon(PlayerLifecycleView *player)
 {
     int &transitionCounter =
-        player->state3031C.transitionCounter18;
+        player->transitionState.transitionCounter;
     if (transitionCounter != 0)
         --transitionCounter;
 
     if (player->GetUpdateState() == 3)
     {
-        if (player->stateEffect303E0 != NULL)
+        if (player->stateEffect != NULL)
         {
-            player->stateEffect303E0->position =
-                *reinterpret_cast<EffectFloat3 *>(&player->position1B88);
+            player->stateEffect->position =
+                *reinterpret_cast<EffectFloat3 *>(&player->position);
         }
 
         player->timer303C8.operator--(0);
         if (static_cast<int>(player->timer303C8) <= 0)
         {
-            if (player->stateEffect303E0 != NULL)
+            if (player->stateEffect != NULL)
             {
-                player->stateEffect303E0->active = 0;
-                player->stateEffect303E0 = NULL;
+                player->stateEffect->active = 0;
+                player->stateEffect = NULL;
             }
             player->SetUpdateState(0);
             player->timer303C8 = 0;
@@ -674,7 +674,7 @@ static void PlayerUpdateCommon(PlayerLifecycleView *player)
         player->timer303C8.operator++(0);
     }
 
-    if (player->timer1B74.operator>(0))
+    if (player->stateTimer.operator>(0))
     {
         int current =
             static_cast<int>(player->timer303C8);
@@ -685,10 +685,10 @@ static void PlayerUpdateCommon(PlayerLifecycleView *player)
             player->mainVm.color1 =
                 0xFFFFFFFFu;
 
-        player->timer1B74.operator--(0);
-        if (player->timer1B74.operator<=(0))
+        player->stateTimer.operator--(0);
+        if (player->stateTimer.operator<=(0))
         {
-            player->timer1B74 = 0;
+            player->stateTimer = 0;
             player->mainVm.color1 =
                 0xFFFFFFFFu;
         }
@@ -702,15 +702,15 @@ static int PlayerCheckState4(PlayerLifecycleView *player)
 
     if ((float)*timer < 60.0f)
     {
-        *reinterpret_cast<Float3 *>(&player->position1B88) +=
+        *reinterpret_cast<Float3 *>(&player->position) +=
             *reinterpret_cast<Float3 *>(
-                &player->movementFields1CCC.velocity1CCC) *
+                &player->movement.velocity) *
             (60.0f - (float)*timer) / 20.0f;
 
         // Keep the independently exact float-pointer conversion, then name
         // members of the actual Player XYZ rather than indexing a float x.
         Float3 *position = reinterpret_cast<Float3 *>(
-            reinterpret_cast<Float3 *>(&player->position1B88)->operator float *());
+            reinterpret_cast<Float3 *>(&player->position)->operator float *());
         if (position->x < g_GameManager.playfieldMinX)
             position->x = g_GameManager.playfieldMinX;
         else if (position->x > g_GameManager.playfieldMinX + g_GameManager.playfieldClampWidth)
@@ -729,43 +729,43 @@ static int PlayerCheckState4(PlayerLifecycleView *player)
     }
 
     float respawnValue;
-    if (player->header24.state84 == 1)
+    if (player->header.state84 == 1)
         respawnValue = 400.0f;
     else
-        respawnValue = 130.0f - player->header24.state84 * 10.0f;
+        respawnValue = 130.0f - player->header.state84 * 10.0f;
 
     player->AddRespawnResource(respawnValue);
     player->SetUpdateState(3);
     *timer = 60;
     player->CreateCircleType1(
-        reinterpret_cast<const PlayerRegionPointView *>(&player->position1B88),
+        reinterpret_cast<const PlayerRegionPointView *>(&player->position),
         16.0f, 20.0f, 8, 0);
     player->CreateCircleType4(
-        reinterpret_cast<const PlayerRegionPointView *>(&player->position1B88),
+        reinterpret_cast<const PlayerRegionPointView *>(&player->position),
         16.0f, 20.0f, 10, 8, 0);
     return 0;
 }
 
 static void PlayerUpdateStageD(PlayerLifecycleView *player)
 {
-    reinterpret_cast<Float3 &>(player->tracking30364.trackedX00) =
+    reinterpret_cast<Float3 &>(player->tracking.trackedX) =
         Float3(-999.0f, -999.0f, 0.0f);
-    *reinterpret_cast<Float3 *>(player->tracking30364.unknown0C) =
+    *reinterpret_cast<Float3 *>(player->tracking.unknown0C) =
         Float3(-999.0f, -999.0f, 0.0f);
 
-    player->tracking30364.trailingWord1C = 0;
-    player->movementFields1CCC.speedMultiplier1CE8 = 1.0f;
-    player->movementFields1CCC.speedMultiplier1CE4 = 1.0f;
+    player->tracking.trailingWord = 0;
+    player->movement.speedMultiplier3 = 1.0f;
+    player->movement.speedMultiplier2 = 1.0f;
 }
 
 static int PlayerUpdateStageC(PlayerLifecycleView *player)
 {
     if (!player->GetUpdateState())
     {
-        if (!player->timer1B74.operator>(0))
+        if (!player->stateTimer.operator>(0))
         {
             PlayerCollisionQueryRecordView *record =
-                player->collisionQuery36C.FindCollisionAtPlayer();
+                player->collisionQuery.FindCollisionAtPlayer();
             if (record != NULL)
             {
                 PlayerCollisionOwnerStateView *owner =
@@ -818,7 +818,7 @@ transitionSpecial:
 afterTransition:
     PlayerUpdateCommon(player);
     if (player->selector > 0)
-        PlayerUpdateSelectorState(&player->header24);
+        PlayerUpdateSelectorState(&player->header);
 
     UpdatePlayerCollisionRegions(player);
     if (!g_GameManager.frontFactory->IsBlocked())
@@ -833,18 +833,18 @@ afterTransition:
 
     if (!g_GameManager.frontFactory->IsBlocked())
     {
-        ++player->ownerState30410.activeFrameCounter3C;
-        if (player->flagBits1B80.frontSideClearPending03 != 0)
+        ++player->ownerState.activeFrameCounter;
+        if (player->flagBits.frontSideClearPending != 0)
         {
             g_SoundPlayer.PlaySoundByIdx(SOUND_LOW_LIFE_WARNING, player->sideIndex != 0 ? 500 : -500);
             player->sideState->frontSide->ClearState(0);
-            player->flagBits1B80.frontSideClearPending03 = 0;
+            player->flagBits.frontSideClearPending = 0;
 
             if (g_GameManager.IsGameMode1() && player->sideIndex == 0)
             {
                 PlayerSideStateView *opponentState = player->opponentState;
                 PlayerLifecycleView *opponent = opponentState->playerLifecycle;
-                ZunTimer *metric = &opponent->header24.timer5C;
+                ZunTimer *metric = &opponent->header.timer5C;
                 int metricValue = static_cast<int>(*metric);
                 int timingValue = g_PlayerPatternConfigs[opponentState->selectedParameter].openingShort08;
                 timingValue *= 60;
@@ -864,9 +864,9 @@ afterTransition:
 
     PlayerUpdateStageD(player);
     if ((player->sideState->flags & 1) == 0)
-        PlayerUpdateOwnerState(&player->ownerState30410);
+        PlayerUpdateOwnerState(&player->ownerState);
 
-    player->collisionQuery36C.count1804 = 0;
+    player->collisionQuery.count = 0;
     return 1;
 }
 
@@ -884,39 +884,39 @@ PlayerShotCtorView::PlayerShotCtorView()
 
 void PlayerLifecycleView::UpdateBeforeState()
 {
-    PlayerTailStateCtorView *state = tailStates30454;
+    PlayerTailStateCtorView *state = tailStates;
     Float3 collectionSize(
         primaryShtFile->itemCollectionBoxSize,
         primaryShtFile->itemCollectionBoxSize, 16.0f);
-    targetOverride30F64.x = -1000.0f;
+    targetOverride.x = -1000.0f;
 
     int i;
     for (i = 0; i < 4; ++i, ++state)
     {
-        if (state->active1C == 0)
+        if (state->active == 0)
             continue;
 
-        state->position04 += state->velocity10;
-        if (state->position04.y >= 464.0f)
+        state->position += state->velocity;
+        if (state->position.y >= 464.0f)
         {
-            state->active1C = 0;
+            state->active = 0;
             continue;
         }
 
-        float motionValue = state->velocity10.y;
+        float motionValue = state->velocity.y;
         if (motionValue < 3.0f)
         {
-            motionValue = state->velocity10.y + 0.03f;
-            state->velocity10.y = motionValue;
+            motionValue = state->velocity.y + 0.03f;
+            state->velocity.y = motionValue;
         }
         else
-            state->velocity10.y = 3.0f;
+            state->velocity.y = 3.0f;
 
         if (CalcItemCollectionCollision(
-                &state->position04,
+                &state->position,
                 reinterpret_cast<PlayerPositionView *>(&collectionSize)))
         {
-            switch (state->type00)
+            switch (state->type)
             {
             case PLAYER_REWARD_TAIL_RESPAWN_RESOURCE:
                 AddRespawnResource(400.0f);
@@ -931,10 +931,10 @@ void PlayerLifecycleView::UpdateBeforeState()
 
                     EffectFloat3 position;
                     position.x =
-                        g_GameManager.TransformPopupX(position1B88.x) +
+                        g_GameManager.TransformPopupX(this->position.x) +
                         g_ReplayRng.GetRandomF32SignedInRange(64.0f);
                     position.y =
-                        g_GameManager.TransformPopupY(position1B88.y) +
+                        g_GameManager.TransformPopupY(this->position.y) +
                         g_ReplayRng.GetRandomF32SignedInRange(64.0f);
                     position.z = 0.0f;
 
@@ -980,31 +980,31 @@ void PlayerLifecycleView::UpdateBeforeState()
                     }
 
                     effect->playerReward.side = static_cast<short>(sideIndex);
-                    effect->playerRewardDelay98 = static_cast<float>(i) * 2.0f;
+                    effect->playerRewardDelay = static_cast<float>(i) * 2.0f;
                 }
                 g_Supervisor.SelectSide(sideIndex);
                 break;
             case PLAYER_REWARD_TAIL_COMBO_400:
-                ownerState30410.ApplyReward(
-                    &position1B88, 1, 0, 400, 0);
+                ownerState.ApplyReward(
+                    &position, 1, 0, 400, 0);
                 break;
             case PLAYER_REWARD_TAIL_BONUS_70000:
-                ownerState30410.ApplyReward(
-                    &position1B88, 0, 0, 0, 70000);
+                ownerState.ApplyReward(
+                    &position, 0, 0, 0, 70000);
                 break;
             default:
                 break;
             }
 
-            state->active1C = 0;
+            state->active = 0;
             g_SoundPlayer.PlaySoundByIdx(
                 SOUND_POWERUP, sideIndex != 0 ? 500 : -500);
         }
         else
         {
-            targetOverride30F64.x = state->position04.x;
-            targetOverride30F64.y =
-                400.0f - (400.0f - state->position04.y) * 0.5f;
+            targetOverride.x = state->position.x;
+            targetOverride.y =
+                400.0f - (400.0f - state->position.y) * 0.5f;
         }
     }
 }
@@ -1013,25 +1013,25 @@ void PlayerLifecycleView::UpdateBeforeState()
 void PlayerLifecycleView::SpawnRewardTailState(
     int type, PlayerPositionView *position)
 {
-    PlayerTailStateCtorView *state = tailStates30454;
+    PlayerTailStateCtorView *state = tailStates;
 
     if (g_GameManager.frontFactory->transitionVmCount1095C != 0)
         return;
 
     for (int index = 0; index < 4; ++index, ++state)
     {
-        if (state->active1C == 0)
+        if (state->active == 0)
         {
-            state->type00 = type;
-            state->position04 = *position;
-            state->velocity10.x = 0.0f;
-            state->velocity10.y = -1.5f;
-            state->velocity10.z = 0.0f;
-            state->active1C = 1;
+            state->type = type;
+            state->position = *position;
+            state->velocity.x = 0.0f;
+            state->velocity.y = -1.5f;
+            state->velocity.z = 0.0f;
+            state->active = 1;
 
             reinterpret_cast<PlayerRewardSideStateView *>(sideState)
                 ->anmBank08->rewardAnm25E1BC
-                ->ExecuteAnmIdx(&state->vm20, type + 70);
+                ->ExecuteAnmIdx(&state->vm, type + 70);
             return;
         }
     }
@@ -1040,17 +1040,17 @@ void PlayerLifecycleView::SpawnRewardTailState(
 
 void PlayerLifecycleView::DrawTailStates()
 {
-    PlayerTailStateCtorView *state = &this->tailStates30454[0];
+    PlayerTailStateCtorView *state = &this->tailStates[0];
     for (int i = 0; i < 4; ++i, ++state)
     {
-        if (state->active1C == NULL)
+        if (state->active == NULL)
             continue;
-        state->vm20.pos.x =
-            g_GameManager.TransformPopupX(state->position04.x);
-        state->vm20.pos.y =
-            g_GameManager.TransformPopupY(state->position04.y);
-        state->vm20.pos.z = 0.15f;
-        g_AnmManager->DrawNoRotation(reinterpret_cast<AnmVm *>(&state->vm20));
+        state->vm.pos.x =
+            g_GameManager.TransformPopupX(state->position.x);
+        state->vm.pos.y =
+            g_GameManager.TransformPopupY(state->position.y);
+        state->vm.pos.z = 0.15f;
+        g_AnmManager->DrawNoRotation(reinterpret_cast<AnmVm *>(&state->vm));
     }
 }
 
@@ -1061,7 +1061,7 @@ int __fastcall PlayerLifecycleView::OnDrawHighPrio(PlayerLifecycleView *player)
         goto drawOptions;
 
     player->DrawActiveShots();
-    if (player->header24.state84 == 0)
+    if (player->header.state84 == 0)
     {
         if (g_GameManager.frontFactory->transitionVmCount1095C >= 2)
             return 1;
@@ -1071,8 +1071,8 @@ int __fastcall PlayerLifecycleView::OnDrawHighPrio(PlayerLifecycleView *player)
 
     if (g_GameManager.menuState97C8Active == 0)
     {
-        player->mainVm.pos.x = g_GameManager.TransformPopupX(player->position1B88.x);
-        player->mainVm.pos.y = g_GameManager.TransformPopupY(player->position1B88.y);
+        player->mainVm.pos.x = g_GameManager.TransformPopupX(player->position.x);
+        player->mainVm.pos.y = g_GameManager.TransformPopupY(player->position.y);
         player->mainVm.pos.z = 0.1f;
         g_AnmManager->DrawNoRotation(reinterpret_cast<AnmVm *>(&player->mainVm));
     }
@@ -1097,32 +1097,32 @@ void PlayerLifecycleView::UpdateShots()
     PlayerShotCtorView *shot = this->shots;
     for (int i = 0; i < 128; ++i, ++shot)
     {
-        if (shot->state462 == 0)
+        if (shot->state == 0)
             continue;
 
-        if (shot->updateCallback474 != NULL && shot->updateCallback474(this, shot) != 0)
+        if (shot->updateCallback != NULL && shot->updateCallback(this, shot) != 0)
         {
-            shot->state462 = 0;
+            shot->state = 0;
             continue;
         }
 
         // The exact conversion still executes; the returned native address
         // belongs to a complete Float3, not to a float[3] subobject.
         Float3 *position = reinterpret_cast<Float3 *>(
-            shot->position2A4.operator float *());
+            shot->position.operator float *());
         float &positionY = position->y;
-        position->x += g_Supervisor.framerateMultiplier * shot->velocity43C.x;
-        positionY += g_Supervisor.framerateMultiplier * shot->velocity43C.y;
+        position->x += g_Supervisor.framerateMultiplier * shot->velocity.x;
+        positionY += g_Supervisor.framerateMultiplier * shot->velocity.y;
 
-        if (shot->shotType464 != 2 &&
+        if (shot->shotType != 2 &&
             !g_GameManager.IsWithinPlayfield(
                 position->x, position->y, shot->vm.loadedSprite->widthPx,
                 shot->vm.loadedSprite->heightPx))
-            shot->state462 = 0;
+            shot->state = 0;
 
         if (g_AnmManager->ExecuteScript(reinterpret_cast<AnmVm *>(&shot->vm)) != 0)
-            shot->state462 = 0;
-        shot->timer454++;
+            shot->state = 0;
+        shot->timer++;
     }
 }
 
@@ -1131,23 +1131,23 @@ void PlayerLifecycleView::DrawActiveShots()
     PlayerShotCtorView *shot = this->shots;
     for (int i = 0; i < 128; ++i, ++shot)
     {
-        if (shot->state462 != 1)
+        if (shot->state != 1)
             continue;
         if (shot->vm.type != 0)
-            shot->vm.SetZRotation(shot->angle450);
+            shot->vm.SetZRotation(shot->angle);
 
-        shot->vm.pos.x = g_GameManager.TransformPopupX(shot->position2A4.x);
-        shot->vm.pos.y = g_GameManager.TransformPopupY(shot->position2A4.y);
+        shot->vm.pos.x = g_GameManager.TransformPopupX(shot->position.x);
+        shot->vm.pos.y = g_GameManager.TransformPopupY(shot->position.y);
         shot->vm.pos.z = 0.4f;
-        if (shot->tintFlag46E != 0)
+        if (shot->tintFlag != 0)
         {
             shot->vm.color1Script.r = 0xff;
             shot->vm.color1Script.g = 0x40;
             shot->vm.color1Script.b = 0x40;
         }
 
-        if (shot->drawCallback478 != NULL)
-            shot->drawCallback478(this, shot);
+        if (shot->drawCallback != NULL)
+            shot->drawCallback(this, shot);
         else
             g_AnmManager->Draw2D(reinterpret_cast<AnmVm *>(&shot->vm));
     }
@@ -1158,15 +1158,15 @@ void PlayerLifecycleView::DrawHitShots()
     PlayerShotCtorView *shot = this->shots;
     for (int i = 0; i < 128; ++i, ++shot)
     {
-        if (shot->state462 != 2)
+        if (shot->state != 2)
             continue;
         if (shot->vm.type != 0)
-            shot->vm.SetZRotation(shot->angle450);
+            shot->vm.SetZRotation(shot->angle);
 
-        shot->vm.pos.x = g_GameManager.TransformPopupX(shot->position2A4.x);
-        shot->vm.pos.y = g_GameManager.TransformPopupY(shot->position2A4.y);
+        shot->vm.pos.x = g_GameManager.TransformPopupX(shot->position.x);
+        shot->vm.pos.y = g_GameManager.TransformPopupY(shot->position.y);
         shot->vm.pos.z = 0.2f;
-        if (shot->tintFlag46E != 0)
+        if (shot->tintFlag != 0)
         {
             shot->vm.color1Script.r = 0xff;
             shot->vm.color1Script.g = 0x40;

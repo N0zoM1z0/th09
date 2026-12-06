@@ -17,10 +17,10 @@ int __fastcall PlayerShotDrawCallbackType1(
     unsigned int alpha = nativeShot->vm.color1Bytes[3];
     int index = 0;
 
-    if (2 * nativeShot->trailSegmentCount46A > 0)
+    if (2 * nativeShot->trailSegmentCount > 0)
     {
         int alphaAccumulator = 0;
-        PlayerConstructedVector3View *point = nativeShot->trailVectors2B0;
+        PlayerConstructedVector3View *point = nativeShot->trailVectors;
 
         do
         {
@@ -42,7 +42,7 @@ int __fastcall PlayerShotDrawCallbackType1(
             nativeShot->vm.color1Bytes[3] = static_cast<unsigned char>(
                 alpha -
                 alphaAccumulator /
-                    (2 * nativeShot->trailSegmentCount46A));
+                    (2 * nativeShot->trailSegmentCount));
 
             g_AnmManager->Draw2D(
                 &nativeShot->vm);
@@ -55,7 +55,7 @@ int __fastcall PlayerShotDrawCallbackType1(
             reinterpret_cast<unsigned int>(point) + sizeof(*point));
             alphaAccumulator += alpha;
         }
-        while (index < 2 * nativeShot->trailSegmentCount46A);
+        while (index < 2 * nativeShot->trailSegmentCount);
         nativeShot->vm.color1Bytes[3] = static_cast<unsigned char>(alpha);
         return 0;
     }

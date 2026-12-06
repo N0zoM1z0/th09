@@ -18,9 +18,9 @@ int __fastcall PlayerShotSpawnCallbackType2(
             reinterpret_cast<PlayerShotCtorView *>(shot);
         reinterpret_cast<PlayerLifecycleView *>(player)->InitializeShot(
             nativeShot, nativeEntry);
-        nativeShot->velocity43C.x = 0.0f;
-        nativeShot->velocity43C.y = 0.0f;
-        nativeShot->angle450 = nativeEntry->angle14;
+        nativeShot->velocity.x = 0.0f;
+        nativeShot->velocity.y = 0.0f;
+        nativeShot->angle = nativeEntry->angle;
         return 1;
     }
 
@@ -39,7 +39,7 @@ int __fastcall PlayerShotSpawnCallbackType4(
     {
         nativePlayer->sideState->effectManager->SpawnEffectInFixedSlot(
             TH09_EFFECT_PLAYER_SHOT_SPAWN,
-            reinterpret_cast<const EffectFloat3 *>(&nativePlayer->position1B88),
+            reinterpret_cast<const EffectFloat3 *>(&nativePlayer->position),
             5,
             static_cast<unsigned int>(-1));
     }

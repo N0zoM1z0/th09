@@ -45,8 +45,8 @@ struct ExAttackType6Record
 typedef char ExAttackType6NativeDescriptorSizeIs214[
     (sizeof(BulletSpawnDescriptorCtorView) == 0x214) ? 1 : -1];
 typedef char ExAttackType6NativePlayerAnmAtBC[
-    (offsetof(PlayerLifecycleView, header24) +
-     offsetof(PlayerHeaderStateView, anmFile98) == 0xBC) ? 1 : -1];
+    (offsetof(PlayerLifecycleView, header) +
+     offsetof(PlayerHeaderStateView, anmFile) == 0xBC) ? 1 : -1];
 
 
 
@@ -145,7 +145,7 @@ int __fastcall ExAttackUpdateCallbackType6(ExAttackRecord *base)
         if (record->timer10 > 90)
         {
             g_GameManager.sides[record->side08]
-                .playerLifecycle->header24.anmFile98->ExecuteAnmIdx(
+                .playerLifecycle->header.anmFile->ExecuteAnmIdx(
                     reinterpret_cast<AnmVm *>(record->dynamicData1C),
                     9);
             ++extra->state00;

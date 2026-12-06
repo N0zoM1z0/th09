@@ -73,7 +73,7 @@ int __fastcall ExAttackUpdateCallbackType17(ExAttackRecord *base)
             if (extra->variant4C < 2)
             {
                 g_GameManager.sides[record->opponentSide04]
-                    .playerLifecycle->collisionQuery36C.AppendCircleRecord(
+                    .playerLifecycle->collisionQuery.AppendCircleRecord(
                         reinterpret_cast<PlayerPositionView *>(&record->position20),
                         28.0f,
                         0);
@@ -81,7 +81,7 @@ int __fastcall ExAttackUpdateCallbackType17(ExAttackRecord *base)
             else
             {
                 g_GameManager.sides[record->opponentSide04]
-                    .playerLifecycle->collisionQuery36C.AppendCircleRecord(
+                    .playerLifecycle->collisionQuery.AppendCircleRecord(
                         reinterpret_cast<PlayerPositionView *>(&record->position20),
                         18.0f,
                         0);
@@ -107,7 +107,7 @@ int __fastcall ExAttackUpdateCallbackType17(ExAttackRecord *base)
             extra->variant4C =
                 static_cast<short>(g_ReplayRng.GetRandomU16InRange(4));
             g_GameManager.sides[record->side08]
-                .playerLifecycle->header24.anmFile98->ExecuteAnmIdx(
+                .playerLifecycle->header.anmFile->ExecuteAnmIdx(
                     reinterpret_cast<AnmVm *>(record->dynamicData1C),
                     extra->variant4C + 9);
             ++extra->state00;

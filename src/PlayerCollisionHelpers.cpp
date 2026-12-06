@@ -187,7 +187,7 @@ int PlayerLifecycleView::CheckBulletCollision(
 
             int rewardMode = (g_GameManager.difficulty >= 3) + 2;
             int rewardValue =
-                this->ownerState30410.state38;
+                this->ownerState.state38;
             if (rewardValue > 100)
                 rewardValue = 1000;
             else
@@ -196,7 +196,7 @@ int PlayerLifecycleView::CheckBulletCollision(
                 rewardValue = static_cast<int>(
                     static_cast<unsigned int>(rewardValue) * 10u);
 
-            this->ownerState30410.ApplyReward(
+            this->ownerState.ApplyReward(
                 position,
                 rewardMode, 2, 0, rewardValue);
 
@@ -228,13 +228,13 @@ int PlayerLifecycleView::CheckGrazeCollision(
     incomingMax.x = collisionSize->x * 0.5f + position->x + 60.0f;
     incomingMax.y = collisionSize->y * 0.5f + position->y + 60.0f;
 
-    if (!(grazeBoundsMin1C78.x > incomingMax.x))
+    if (!(grazeBoundsMin.x > incomingMax.x))
     {
-        if (!(grazeBoundsMax1C84.x < incomingMin.x))
+        if (!(grazeBoundsMax.x < incomingMin.x))
         {
-            if (!(grazeBoundsMin1C78.y > incomingMax.y))
+            if (!(grazeBoundsMin.y > incomingMax.y))
             {
-                if (!(grazeBoundsMax1C84.y < incomingMin.y))
+                if (!(grazeBoundsMax.y < incomingMin.y))
                     return 1;
             }
         }
@@ -247,7 +247,7 @@ int PlayerLifecycleView::CalcCircleCollision(
     float radius)
 {
     PlayerPositionView delta;
-    delta = position1B88 - *position;
+    delta = this->position - *position;
     float collisionRadius = radius + primaryShtFile->hurtboxSize;
     if (delta.x * delta.x + delta.y * delta.y >=
         collisionRadius * collisionRadius)
@@ -267,7 +267,7 @@ int PlayerLifecycleView::CalcLaserHitbox(
     PlayerPositionView playerMin;
     PlayerPositionView playerMax;
 
-    incomingMin = position1B88 - *origin;
+    incomingMin = this->position - *origin;
     RotatePlayerCollisionVector(&incomingMax, &incomingMin, -angle);
     incomingMax.z = 0.0f;
     incomingMin = incomingMax + *origin;
@@ -305,35 +305,35 @@ int PlayerLifecycleView::CalcLaserHitbox(
 
 PlayerCollisionQueryRecordView *PlayerCollisionQueryStateView::FindCollisionAtPlayer()
 {
-    PlayerLifecycleView *player = player00;
+    PlayerLifecycleView *player = ownerPlayer;
     if (player->GetUpdateState() != 0)
         return NULL;
-    if (player->timer1B74 > 0)
+    if (player->stateTimer > 0)
         return NULL;
 
     PlayerCollisionQueryRecordView *record = records;
-    player->collisionBoundsMin1C60 = player->position1B88 - player->hurtboxHalfSize;
-    player = player00;
-    player->collisionBoundsMax1C6C = player->position1B88 + player->hurtboxHalfSize;
+    player->collisionBoundsMin = player->position - player->hurtboxHalfSize;
+    player = ownerPlayer;
+    player->collisionBoundsMax = player->position + player->hurtboxHalfSize;
 
-    for (int i = 0; i < count1804; ++i, ++record)
+    for (int i = 0; i < count; ++i, ++record)
     {
         int hit;
-        if (record->radius24 == 0.0f)
+        if (record->radius == 0.0f)
         {
-            if (record->angle28 == 0.0f)
-                hit = player00->CalcItemBoxCollision(&record->position00, &record->halfSize18);
+            if (record->angle == 0.0f)
+                hit = ownerPlayer->CalcItemBoxCollision(&record->position00, &record->halfSize);
             else
-                hit = player00->CalcLaserHitbox(
+                hit = ownerPlayer->CalcLaserHitbox(
                     &record->position00,
-                    &record->halfSize18,
-                    &record->origin0C,
-                    record->angle28,
+                    &record->halfSize,
+                    &record->origin,
+                    record->angle,
                     0);
         }
         else
         {
-            hit = player00->CalcCircleCollision(&record->position00, record->radius24);
+            hit = ownerPlayer->CalcCircleCollision(&record->position00, record->radius);
         }
 
         if (hit)
@@ -347,7 +347,7 @@ int PlayerLifecycleView::CalcItemCollectionCollision(
     PlayerPositionView *position,
     PlayerPositionView *size)
 {
-    if (updateState00 != 0 && updateState00 != 3)
+    if (updateState != 0 && updateState != 3)
         return 0;
 
     PlayerPositionView itemMin;
@@ -355,10 +355,10 @@ int PlayerLifecycleView::CalcItemCollectionCollision(
     itemMin = *position - *size / 2.0f;
     itemMax = *position + *size / 2.0f;
 
-    if (unknownBoundsMin1C90.x > itemMax.x ||
-        unknownBoundsMax1C9C.x < itemMin.x ||
-        unknownBoundsMin1C90.y > itemMax.y ||
-        unknownBoundsMax1C9C.y < itemMin.y)
+    if (itemBoundsMin.x > itemMax.x ||
+        itemBoundsMax.x < itemMin.x ||
+        itemBoundsMin.y > itemMax.y ||
+        itemBoundsMax.y < itemMin.y)
         return 0;
     return 1;
 }

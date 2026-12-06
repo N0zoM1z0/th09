@@ -47,8 +47,8 @@ typedef char PlayerGameplayStateNativeWindow[
      offsetof(PlayerGameplayStateFields, distanceThreshold58) == 0x4C &&
      offsetof(PlayerHeaderStateView, timer5C) == 0x5C &&
      offsetof(PlayerHeaderStateView, timer68) == 0x68 &&
-     offsetof(PlayerHeaderStateView, flags74) == 0x74 &&
-     offsetof(PlayerHeaderStateView, selfLink78) == 0x78)
+     offsetof(PlayerHeaderStateView, flags) == 0x74 &&
+     offsetof(PlayerHeaderStateView, selfLink) == 0x78)
         ? 1 : -1];
 
 // The original global at 0x4ACE18 is the actual three-slot ReplayInputState
@@ -78,10 +78,10 @@ typedef char PlayerSelectorNativePlayfieldBounds[
 // PlayerLifecycleView as the 1,900-byte movement boss.  Its scale dwords and
 // SHT receiver are independently pinned by both source consumers.
 typedef char PlayerPatternNativeMovementAndShtOffsets[
-    (offsetof(PlayerLifecycleView, movementFields1CCC) +
-         offsetof(PlayerMovementFields, speedMultiplier1CDC) == 0x1CDC &&
-     offsetof(PlayerLifecycleView, movementFields1CCC) +
-         offsetof(PlayerMovementFields, speedMultiplier1CE8) == 0x1CE8 &&
+    (offsetof(PlayerLifecycleView, movement) +
+         offsetof(PlayerMovementFields, speedMultiplier0) == 0x1CDC &&
+     offsetof(PlayerLifecycleView, movement) +
+         offsetof(PlayerMovementFields, speedMultiplier3) == 0x1CE8 &&
      offsetof(PlayerLifecycleView, primaryShtFile) == 0x30338) ? 1 : -1];
 
 } // namespace
@@ -103,31 +103,31 @@ float *PlayerLifecycleView::ResolvePatternOffset(
         switch (pattern)
         {
         case PLAYER_DIR_RIGHT:
-            *offsetX = player->primaryShtFile->focusedAxisSpeed18;
+            *offsetX = player->primaryShtFile->focusedAxisSpeed;
             break;
         case PLAYER_DIR_LEFT:
-            *offsetX = -player->primaryShtFile->focusedAxisSpeed18;
+            *offsetX = -player->primaryShtFile->focusedAxisSpeed;
             break;
         case PLAYER_DIR_UP:
-            *offsetY = -player->primaryShtFile->focusedAxisSpeed18;
+            *offsetY = -player->primaryShtFile->focusedAxisSpeed;
             break;
         case PLAYER_DIR_DOWN:
-            *offsetY = player->primaryShtFile->focusedAxisSpeed18;
+            *offsetY = player->primaryShtFile->focusedAxisSpeed;
             break;
         case PLAYER_DIR_UP_LEFT:
-            *offsetX = -player->primaryShtFile->focusedDiagonalSpeed20;
+            *offsetX = -player->primaryShtFile->focusedDiagonalSpeed;
             *offsetY = *offsetX;
             break;
         case PLAYER_DIR_DOWN_LEFT:
-            *offsetY = player->primaryShtFile->focusedDiagonalSpeed20;
+            *offsetY = player->primaryShtFile->focusedDiagonalSpeed;
             *offsetX = -*offsetY;
             break;
         case PLAYER_DIR_UP_RIGHT:
-            *offsetX = player->primaryShtFile->focusedDiagonalSpeed20;
+            *offsetX = player->primaryShtFile->focusedDiagonalSpeed;
             *offsetY = -*offsetX;
             break;
         case PLAYER_DIR_DOWN_RIGHT:
-            *offsetX = player->primaryShtFile->focusedDiagonalSpeed20;
+            *offsetX = player->primaryShtFile->focusedDiagonalSpeed;
             *offsetY = *offsetX;
             break;
         default:
@@ -139,31 +139,31 @@ float *PlayerLifecycleView::ResolvePatternOffset(
         switch (pattern)
         {
         case PLAYER_DIR_RIGHT:
-            *offsetX = player->primaryShtFile->normalAxisSpeed14;
+            *offsetX = player->primaryShtFile->normalAxisSpeed;
             break;
         case PLAYER_DIR_LEFT:
-            *offsetX = -player->primaryShtFile->normalAxisSpeed14;
+            *offsetX = -player->primaryShtFile->normalAxisSpeed;
             break;
         case PLAYER_DIR_UP:
-            *offsetY = -player->primaryShtFile->normalAxisSpeed14;
+            *offsetY = -player->primaryShtFile->normalAxisSpeed;
             break;
         case PLAYER_DIR_DOWN:
-            *offsetY = player->primaryShtFile->normalAxisSpeed14;
+            *offsetY = player->primaryShtFile->normalAxisSpeed;
             break;
         case PLAYER_DIR_UP_LEFT:
-            *offsetX = -player->primaryShtFile->normalDiagonalSpeed1C;
+            *offsetX = -player->primaryShtFile->normalDiagonalSpeed;
             *offsetY = *offsetX;
             break;
         case PLAYER_DIR_DOWN_LEFT:
-            *offsetY = player->primaryShtFile->normalDiagonalSpeed1C;
+            *offsetY = player->primaryShtFile->normalDiagonalSpeed;
             *offsetX = -*offsetY;
             break;
         case PLAYER_DIR_UP_RIGHT:
-            *offsetX = player->primaryShtFile->normalDiagonalSpeed1C;
+            *offsetX = player->primaryShtFile->normalDiagonalSpeed;
             *offsetY = -*offsetX;
             break;
         case PLAYER_DIR_DOWN_RIGHT:
-            *offsetX = player->primaryShtFile->normalDiagonalSpeed1C;
+            *offsetX = player->primaryShtFile->normalDiagonalSpeed;
             *offsetY = *offsetX;
             break;
         default:
@@ -172,12 +172,12 @@ float *PlayerLifecycleView::ResolvePatternOffset(
     }
 
     *offsetX =
-        player->movementFields1CCC.speedMultiplier1CE4 *
-        player->movementFields1CCC.speedMultiplier1CDC *
+        player->movement.speedMultiplier2 *
+        player->movement.speedMultiplier0 *
         *offsetX;
     *offsetY =
-        player->movementFields1CCC.speedMultiplier1CE8 *
-        player->movementFields1CCC.speedMultiplier1CE0 *
+        player->movement.speedMultiplier3 *
+        player->movement.speedMultiplier1 *
         *offsetY;
     return offsetY;
 }
@@ -302,7 +302,7 @@ typedef char PlayerSelectorNativeEnemyOwnerFields[
      offsetof(EnemyManagerView, firstActiveEnemy2AC448) == 0x2AC448 &&
      offsetof(EnemyView, position2D74) == 0x2D74 &&
      offsetof(EnemyView, secondaryFlags3380) == 0x3380 &&
-     offsetof(PlayerLifecycleView, targetOverride30F64) == 0x30F64) ? 1 : -1];
+     offsetof(PlayerLifecycleView, targetOverride) == 0x30F64) ? 1 : -1];
 // EnemyFloat3 and PlayerPositionView are separate C++ types with the same
 // proven 0x0C XYZ layout. Copy the physical vector bytes without type-punning.
 typedef char PlayerSelectorNativeEnemyXYZWindow[
@@ -316,8 +316,8 @@ typedef char PlayerSelectorNativeEnemyXYZWindow[
 // at +0x30410 + 0x3C. The +0xC110 collision count is the same active region
 // pool used by the separately recovered collision-region producer.
 typedef char PlayerSelectorNativeOpponentAndCollisionCounters[
-    (offsetof(PlayerLifecycleView, ownerState30410) +
-         offsetof(PlayerOwnerStateView, activeFrameCounter3C) == 0x3044C &&
+    (offsetof(PlayerLifecycleView, ownerState) +
+         offsetof(PlayerOwnerStateView, activeFrameCounter) == 0x3044C &&
      offsetof(PlayerCollisionRegionCreateView, activeCountC110) == 0xC110) ? 1 : -1];
 
 // Retail pattern, input and history indices are native Win32 DWORD byte
@@ -339,7 +339,7 @@ void __fastcall PlayerUpdateSelectorState(void *state)
     int alternate = 0;
     PlayerConstructedVector3View constructedHalfSizes[3];
     memset(
-        &g_ReplayInputStates[static_cast<PlayerLifecycleView *>(header->selfLink78)->sideIndex],
+        &g_ReplayInputStates[static_cast<PlayerLifecycleView *>(header->selfLink)->sideIndex],
         0,
         0x58);
     PlayerPositionView *halfSizes =
@@ -357,7 +357,7 @@ void __fastcall PlayerUpdateSelectorState(void *state)
         return;
 
     // Preserve the initial receiver across the mode and timer calls.
-    PlayerLifecycleView *initialPlayer = static_cast<PlayerLifecycleView *>(header->selfLink78);
+    PlayerLifecycleView *initialPlayer = static_cast<PlayerLifecycleView *>(header->selfLink);
     PlayerPatternConfig *config =
         &g_PlayerPatternConfigs[initialPlayer->sideState->selectedParameter];
     if (g_GameManager.IsGameMode1())
@@ -372,14 +372,14 @@ void __fastcall PlayerUpdateSelectorState(void *state)
                 static_cast<unsigned int>(openingTime)));
     }
 
-    if ((header->flags74 & 1U) == 0)
+    if ((header->flags & 1U) == 0)
     {
-        if ((static_cast<PlayerLifecycleView *>(header->selfLink78)->sideState->flags & 1U) == 0 &&
-            static_cast<PlayerLifecycleView *>(header->selfLink78)->opponentState->playerLifecycle->ownerState30410.activeFrameCounter3C <= 360)
+        if ((static_cast<PlayerLifecycleView *>(header->selfLink)->sideState->flags & 1U) == 0 &&
+            static_cast<PlayerLifecycleView *>(header->selfLink)->opponentState->playerLifecycle->ownerState.activeFrameCounter <= 360)
             header->timer5C++;
 
-        PlayerLifecycleView *phasePlayer = static_cast<PlayerLifecycleView *>(header->selfLink78);
-        int phase = phasePlayer->header24.state84;
+        PlayerLifecycleView *phasePlayer = static_cast<PlayerLifecycleView *>(header->selfLink);
+        int phase = phasePlayer->header.state84;
         int threshold = phase >= 10
             ? config->openingLong00
             : (phase >= 2 ? config->openingMedium04
@@ -388,33 +388,33 @@ void __fastcall PlayerUpdateSelectorState(void *state)
             phasePlayer->GetUpdateState() != 1)
         {
             phasePlayer->SetUpdateState(3);
-            static_cast<PlayerLifecycleView *>(header->selfLink78)->timer303C8 = 2;
+            static_cast<PlayerLifecycleView *>(header->selfLink)->timer303C8 = 2;
         }
         if (static_cast<int>(header->timer5C) / 60 >= threshold)
         {
-            header->flags74 |= 1U;
+            header->flags |= 1U;
             if (g_GameManager.IsGameMode1())
             {
-                static_cast<PlayerLifecycleView *>(header->selfLink78)->opponentState->frontSide->ResetPatternTiming();
-                static_cast<PlayerLifecycleView *>(header->selfLink78)->opponentState->frontSide->SetTimingDigits(-1);
+                static_cast<PlayerLifecycleView *>(header->selfLink)->opponentState->frontSide->ResetPatternTiming();
+                static_cast<PlayerLifecycleView *>(header->selfLink)->opponentState->frontSide->SetTimingDigits(-1);
             }
         }
     }
-    else if ((header->flags74 & 2U) == 0)
+    else if ((header->flags & 2U) == 0)
     {
         header->timer68++;
-        int phase = static_cast<PlayerLifecycleView *>(header->selfLink78)->header24.state84;
+        int phase = static_cast<PlayerLifecycleView *>(header->selfLink)->header.state84;
         int threshold = phase >= 10
             ? config->secondaryLong0C
             : (phase >= 2 ? config->secondaryMedium10
                           : config->secondaryShort14);
         if (static_cast<int>(header->timer68) / 60 >= threshold)
-            header->flags74 |= 2U;
+            header->flags |= 2U;
     }
 
     g_GameManager.valueBC = config->protocolValue18;
 
-    if (static_cast<PlayerLifecycleView *>(header->selfLink78)->scalar30388 >= patternState.distanceThreshold58)
+    if (static_cast<PlayerLifecycleView *>(header->selfLink)->scalar30388 >= patternState.distanceThreshold58)
     {
         patternState.crossedThreshold0C = 1;
     }
@@ -422,18 +422,18 @@ void __fastcall PlayerUpdateSelectorState(void *state)
     {
         if (patternState.crossedThreshold0C != 0)
         {
-            g_ReplayInputStates[static_cast<PlayerLifecycleView *>(header->selfLink78)->sideIndex].historyReleased |= 1U;
+            g_ReplayInputStates[static_cast<PlayerLifecycleView *>(header->selfLink)->sideIndex].historyReleased |= 1U;
             patternState.crossedThreshold0C = 0;
         }
     }
-    int cell = static_cast<PlayerLifecycleView *>(header->selfLink78)->position1B88.x < -96.0f
+    int cell = static_cast<PlayerLifecycleView *>(header->selfLink)->position.x < -96.0f
                    ? 0
-                   : (static_cast<PlayerLifecycleView *>(header->selfLink78)->position1B88.x < 0.0f
+                   : (static_cast<PlayerLifecycleView *>(header->selfLink)->position.x < 0.0f
                           ? 1
-                          : (static_cast<PlayerLifecycleView *>(header->selfLink78)->position1B88.x < 96.0f ? 2 : 3));
-    if (static_cast<PlayerLifecycleView *>(header->selfLink78)->position1B88.y < 288.0f)
+                          : (static_cast<PlayerLifecycleView *>(header->selfLink)->position.x < 96.0f ? 2 : 3));
+    if (static_cast<PlayerLifecycleView *>(header->selfLink)->position.y < 288.0f)
         cell += 4;
-    if (static_cast<PlayerLifecycleView *>(header->selfLink78)->position1B88.y < 192.0f)
+    if (static_cast<PlayerLifecycleView *>(header->selfLink)->position.y < 192.0f)
         cell += 4;
 
     // These three constructor-initialized collision vectors share the exact
@@ -442,21 +442,21 @@ void __fastcall PlayerUpdateSelectorState(void *state)
     halfSizes[0].y = 28.0f;
     halfSizes[1].x = 10.0f;
     halfSizes[1].y = 10.0f;
-    halfSizes[2] = static_cast<PlayerLifecycleView *>(header->selfLink78)->hurtboxHalfSize;
+    halfSizes[2] = static_cast<PlayerLifecycleView *>(header->selfLink)->hurtboxHalfSize;
 
     {
-        EnemyManagerView *manager = static_cast<PlayerLifecycleView *>(header->selfLink78)->sideState->enemyManager;
+        EnemyManagerView *manager = static_cast<PlayerLifecycleView *>(header->selfLink)->sideState->enemyManager;
         if (manager->rewardEnemyCount2AC3B8 >= 4)
         {
-            g_ReplayInputStates[static_cast<PlayerLifecycleView *>(header->selfLink78)->sideIndex].historyCurrent |= 4U;
+            g_ReplayInputStates[static_cast<PlayerLifecycleView *>(header->selfLink)->sideIndex].historyCurrent |= 4U;
             alternate = 1;
         }
     }
 
     g_PlayerPatternGrid[cell][1] = patternState.currentPattern54;
 
-    if ((header->flags74 & 2U) == 0 ||
-        static_cast<PlayerLifecycleView *>(header->selfLink78)->opponentState->playerLifecycle->ownerState30410.activeFrameCounter3C > 300)
+    if ((header->flags & 2U) == 0 ||
+        static_cast<PlayerLifecycleView *>(header->selfLink)->opponentState->playerLifecycle->ownerState.activeFrameCounter > 300)
     {
         if (patternState.retryCooldown50 != 0)
         {
@@ -465,12 +465,12 @@ void __fastcall PlayerUpdateSelectorState(void *state)
             for (halfSizeIndex = 0; halfSizeIndex < 2; ++halfSizeIndex)
             {
                 selectedPattern = patternState.currentPattern54;
-                PlayerLifecycleView *candidatePlayer = static_cast<PlayerLifecycleView *>(header->selfLink78);
+                PlayerLifecycleView *candidatePlayer = static_cast<PlayerLifecycleView *>(header->selfLink);
 
                 {
                     candidatePlayer->ResolvePatternOffset(
                         selectedPattern, alternate, &offsetX, &offsetY);
-                    candidate = candidatePlayer->position1B88;
+                    candidate = candidatePlayer->position;
                     candidate.x += offsetX;
                     candidate.y += offsetY;
                     if (candidate.x < g_GameManager.playfieldMinX)
@@ -482,7 +482,7 @@ void __fastcall PlayerUpdateSelectorState(void *state)
                     else if (candidate.y > g_GameManager.playfieldMinY + g_GameManager.playfieldClampHeight)
                         candidate.y = g_GameManager.playfieldMinY + g_GameManager.playfieldClampHeight;
                 }
-                if (!((candidatePlayer)->collisionQuery36C.FindCollision(candidate, halfSizes[halfSizeIndex], radii[halfSizeIndex]) != NULL))
+                if (!((candidatePlayer)->collisionQuery.FindCollision(candidate, halfSizes[halfSizeIndex], radii[halfSizeIndex]) != NULL))
                     goto pattern_selected;
             }
         }
@@ -500,12 +500,12 @@ void __fastcall PlayerUpdateSelectorState(void *state)
                 for (int patternIndex = halfSizeIndex; patternIndex < 10; ++patternIndex)
                 {
                     selectedPattern = g_PlayerPatternGrid[cell][patternIndex];
-                    PlayerLifecycleView *candidatePlayer = static_cast<PlayerLifecycleView *>(header->selfLink78);
+                    PlayerLifecycleView *candidatePlayer = static_cast<PlayerLifecycleView *>(header->selfLink);
 
                     {
                         candidatePlayer->ResolvePatternOffset(
                             selectedPattern, alternate, &offsetX, &offsetY);
-                        candidate = candidatePlayer->position1B88;
+                        candidate = candidatePlayer->position;
                         candidate.x += offsetX;
                         candidate.y += offsetY;
                         if (candidate.x < g_GameManager.playfieldMinX)
@@ -517,24 +517,24 @@ void __fastcall PlayerUpdateSelectorState(void *state)
                         else if (candidate.y > g_GameManager.playfieldMinY + g_GameManager.playfieldClampHeight)
                             candidate.y = g_GameManager.playfieldMinY + g_GameManager.playfieldClampHeight;
                     }
-                    if (!((candidatePlayer)->collisionQuery36C.FindCollision(candidate, *gridHalfSize, *gridRadius) != NULL))
+                    if (!((candidatePlayer)->collisionQuery.FindCollision(candidate, *gridHalfSize, *gridRadius) != NULL))
                         goto pattern_selected;
                 }
             }
         }
 
-        if ((g_ReplayInputStates[static_cast<PlayerLifecycleView *>(header->selfLink78)->sideIndex].historyCurrent & 4U) != 0)
+        if ((g_ReplayInputStates[static_cast<PlayerLifecycleView *>(header->selfLink)->sideIndex].historyCurrent & 4U) != 0)
         {
-            g_ReplayInputStates[static_cast<PlayerLifecycleView *>(header->selfLink78)->sideIndex].historyCurrent &= ~4U;
+            g_ReplayInputStates[static_cast<PlayerLifecycleView *>(header->selfLink)->sideIndex].historyCurrent &= ~4U;
             alternate = 0;
             goto retry_pattern_grid;
         }
 
-        if ((header->flags74 & 1U) == 0)
+        if ((header->flags & 1U) == 0)
         {
-            PlayerLifecycleView *player = static_cast<PlayerLifecycleView *>(header->selfLink78);
+            PlayerLifecycleView *player = static_cast<PlayerLifecycleView *>(header->selfLink);
             if (player->GetUpdateState() == 0 &&
-                player->timer1B74.operator==(0))
+                player->stateTimer.operator==(0))
             {
                 if (patternState.crossedThreshold0C != 0 &&
                     player->scalar30384 >= 100.0f)
@@ -544,7 +544,7 @@ void __fastcall PlayerUpdateSelectorState(void *state)
                     return;
                 }
                 g_ReplayInputStates[player->sideIndex].historyPressed |= 2U;
-                g_ReplayInputStates[static_cast<PlayerLifecycleView *>(header->selfLink78)->sideIndex].historyCurrent |= 2U;
+                g_ReplayInputStates[static_cast<PlayerLifecycleView *>(header->selfLink)->sideIndex].historyCurrent |= 2U;
             }
         }
         patternState.currentPattern54 = selectedPattern;
@@ -553,9 +553,9 @@ void __fastcall PlayerUpdateSelectorState(void *state)
 
 pattern_selected:
     {
-        if (static_cast<PlayerLifecycleView *>(header->selfLink78)->scalar30384 >= patternState.distanceThreshold58)
+        if (static_cast<PlayerLifecycleView *>(header->selfLink)->scalar30384 >= patternState.distanceThreshold58)
         {
-            g_ReplayInputStates[static_cast<PlayerLifecycleView *>(header->selfLink78)->sideIndex].historyReleased |= 1U;
+            g_ReplayInputStates[static_cast<PlayerLifecycleView *>(header->selfLink)->sideIndex].historyReleased |= 1U;
             patternState.crossedThreshold0C = 0;
             patternState.distanceThreshold58 =
                 (static_cast<int>(g_ReplayRng.GetRandomU32InRange(4)) + 1.0f) * 100.0f;
@@ -565,11 +565,11 @@ pattern_selected:
         else
         {
             if (patternState.crossedThreshold0C != 0)
-                g_ReplayInputStates[static_cast<PlayerLifecycleView *>(header->selfLink78)->sideIndex].historyCurrent |= 1U;
+                g_ReplayInputStates[static_cast<PlayerLifecycleView *>(header->selfLink)->sideIndex].historyCurrent |= 1U;
         }
 
         int patternFlag = g_PlayerPatternFlags[selectedPattern];
-        if (patternFlag != 0 && (header->flags74 & 2U) == 0)
+        if (patternFlag != 0 && (header->flags & 2U) == 0)
         {
             if (patternState.retryCooldown50 == 0 &&
                 patternState.recentPatternFlags30[0] == patternState.recentPatternFlags30[1] &&
@@ -581,12 +581,12 @@ pattern_selected:
                 int candidatePattern = g_PlayerPatternAlternates[static_cast<int>(
                     static_cast<unsigned int>(g_ReplayRng.GetRandomU16InRange(2)) * 9u +
                     static_cast<unsigned int>(selectedPattern))];
-                PlayerLifecycleView *candidatePlayer = static_cast<PlayerLifecycleView *>(header->selfLink78);
+                PlayerLifecycleView *candidatePlayer = static_cast<PlayerLifecycleView *>(header->selfLink);
 
                 {
                     candidatePlayer->ResolvePatternOffset(
                         candidatePattern, alternate, &offsetX, &offsetY);
-                    candidate = candidatePlayer->position1B88;
+                    candidate = candidatePlayer->position;
                     candidate.x += offsetX;
                     candidate.y += offsetY;
                     if (candidate.x < g_GameManager.playfieldMinX)
@@ -601,7 +601,7 @@ pattern_selected:
                 int testHalfSize = halfSizeIndex < 2
                 ? halfSizeIndex + 1
                     : halfSizeIndex;
-                if (!((candidatePlayer)->collisionQuery36C.FindCollision(candidate, halfSizes[testHalfSize], radii[testHalfSize]) != NULL))
+                if (!((candidatePlayer)->collisionQuery.FindCollision(candidate, halfSizes[testHalfSize], radii[testHalfSize]) != NULL))
                 {
                     selectedPattern = candidatePattern;
                     patternState.retryCooldown50 = 8;
@@ -609,7 +609,7 @@ pattern_selected:
                 }
             }
 
-            g_ReplayInputStates[static_cast<PlayerLifecycleView *>(header->selfLink78)->sideIndex].historyCurrent |=
+            g_ReplayInputStates[static_cast<PlayerLifecycleView *>(header->selfLink)->sideIndex].historyCurrent |=
                 static_cast<unsigned short>(g_PlayerPatternFlags[selectedPattern]);
             if (patternState.retryCooldown50 == 0)
             {
@@ -626,9 +626,9 @@ pattern_selected:
             {
                 PlayerPositionView target;
                 {
-                    PlayerLifecycleView *player = static_cast<PlayerLifecycleView *>(header->selfLink78);
+                    PlayerLifecycleView *player = static_cast<PlayerLifecycleView *>(header->selfLink);
                     target.x = -1000.0f;
-                    const PlayerPositionView *overridePosition = &player->targetOverride30F64;
+                    const PlayerPositionView *overridePosition = &player->targetOverride;
                     if (overridePosition->x > -999.0f)
                     {
                         target = *overridePosition;
@@ -670,9 +670,9 @@ pattern_selected:
                     if (target.y < 448.0f)
                     {
                         int pattern;
-                        PlayerLifecycleView *trackingPlayer = static_cast<PlayerLifecycleView *>(header->selfLink78);
-                        candidate = trackingPlayer->position1B88;
-                        if (target.x + 6.0f < trackingPlayer->position1B88.x)
+                        PlayerLifecycleView *trackingPlayer = static_cast<PlayerLifecycleView *>(header->selfLink);
+                        candidate = trackingPlayer->position;
+                        if (target.x + 6.0f < trackingPlayer->position.x)
                         {
                             pattern =
                                 (target.y + 6.0f < candidate.y && candidate.y > 48.0f) ? 5 : 7;
@@ -691,14 +691,14 @@ pattern_selected:
                                 else if (candidate.y > g_GameManager.playfieldMinY + g_GameManager.playfieldClampHeight)
                                     candidate.y = g_GameManager.playfieldMinY + g_GameManager.playfieldClampHeight;
                             }
-                            if (trackingPlayer->collisionQuery36C.FindCollision(candidate, halfSizes[1], 0.0f) == NULL)
-                                g_ReplayInputStates[static_cast<PlayerLifecycleView *>(header->selfLink78)->sideIndex].historyCurrent |=
+                            if (trackingPlayer->collisionQuery.FindCollision(candidate, halfSizes[1], 0.0f) == NULL)
+                                g_ReplayInputStates[static_cast<PlayerLifecycleView *>(header->selfLink)->sideIndex].historyCurrent |=
                                     static_cast<unsigned short>(g_PlayerPatternFlags[pattern]);
                             else
-                                g_ReplayInputStates[static_cast<PlayerLifecycleView *>(header->selfLink78)->sideIndex].historyCurrent |=
+                                g_ReplayInputStates[static_cast<PlayerLifecycleView *>(header->selfLink)->sideIndex].historyCurrent |=
                                     static_cast<unsigned short>(g_PlayerPatternFlags[selectedPattern]);
                         }
-                        else if (target.x - 6.0f > trackingPlayer->position1B88.x)
+                        else if (target.x - 6.0f > trackingPlayer->position.x)
                         {
                             // Probe the retained pattern; emit the new direction only
                             // after a clear collision query, matching the original asymmetry.
@@ -719,11 +719,11 @@ pattern_selected:
                                 else if (candidate.y > g_GameManager.playfieldMinY + g_GameManager.playfieldClampHeight)
                                     candidate.y = g_GameManager.playfieldMinY + g_GameManager.playfieldClampHeight;
                             }
-                            if (trackingPlayer->collisionQuery36C.FindCollision(candidate, halfSizes[1], 0.0f) == NULL)
-                                g_ReplayInputStates[static_cast<PlayerLifecycleView *>(header->selfLink78)->sideIndex].historyCurrent |=
+                            if (trackingPlayer->collisionQuery.FindCollision(candidate, halfSizes[1], 0.0f) == NULL)
+                                g_ReplayInputStates[static_cast<PlayerLifecycleView *>(header->selfLink)->sideIndex].historyCurrent |=
                                     static_cast<unsigned short>(g_PlayerPatternFlags[pattern]);
                             else
-                                g_ReplayInputStates[static_cast<PlayerLifecycleView *>(header->selfLink78)->sideIndex].historyCurrent |=
+                                g_ReplayInputStates[static_cast<PlayerLifecycleView *>(header->selfLink)->sideIndex].historyCurrent |=
                                     static_cast<unsigned short>(g_PlayerPatternFlags[selectedPattern]);
                         }
                         else
@@ -734,11 +734,11 @@ pattern_selected:
                         }
                     }
                     else
-                        g_ReplayInputStates[static_cast<PlayerLifecycleView *>(header->selfLink78)->sideIndex].historyCurrent |=
+                        g_ReplayInputStates[static_cast<PlayerLifecycleView *>(header->selfLink)->sideIndex].historyCurrent |=
                             static_cast<unsigned short>(g_PlayerPatternFlags[selectedPattern]);
                 }
                 else
-                    g_ReplayInputStates[static_cast<PlayerLifecycleView *>(header->selfLink78)->sideIndex].historyCurrent |=
+                    g_ReplayInputStates[static_cast<PlayerLifecycleView *>(header->selfLink)->sideIndex].historyCurrent |=
                         static_cast<unsigned short>(g_PlayerPatternFlags[selectedPattern]);
             target_pattern_done:
                 ;
@@ -751,7 +751,7 @@ pattern_selected:
             for (int historyIndex = 7; historyIndex > 0; --historyIndex)
                 history[historyIndex] =
                         history[historyIndex - 1];
-            player = static_cast<PlayerLifecycleView *>(header->selfLink78);
+            player = static_cast<PlayerLifecycleView *>(header->selfLink);
             history[0] = g_PlayerPatternFlags[selectedPattern];
         }
 
@@ -769,9 +769,9 @@ pattern_selected:
                 g_ReplayInputStates[player->sideIndex].historyPressed |= 1U;
         }
 
-        if (g_GameManager.IsGameMode1() && (header->flags74 & 2U) != 0 &&
-            static_cast<PlayerLifecycleView *>(header->selfLink78)->opponentState->playerLifecycle->ownerState30410.activeFrameCounter3C <= 300)
-            g_ReplayInputStates[static_cast<PlayerLifecycleView *>(header->selfLink78)->sideIndex].historyPressed &= ~1U;
+        if (g_GameManager.IsGameMode1() && (header->flags & 2U) != 0 &&
+            static_cast<PlayerLifecycleView *>(header->selfLink)->opponentState->playerLifecycle->ownerState.activeFrameCounter <= 300)
+            g_ReplayInputStates[static_cast<PlayerLifecycleView *>(header->selfLink)->sideIndex].historyPressed &= ~1U;
 
         patternState.currentPattern54 = selectedPattern;
         header->timer00++;

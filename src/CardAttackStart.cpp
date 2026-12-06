@@ -13,7 +13,7 @@
 // state8C/state90/state94 are exactly the HUD/attack values at
 // +0xA0/+0xA4 and +0xB0/+0xB4/+0xB8, respectively.
 typedef char CardAttackStartNativePlayerHeader[
-    (offsetof(PlayerLifecycleView, header24) == 0x24 &&
+    (offsetof(PlayerLifecycleView, header) == 0x24 &&
      offsetof(PlayerHeaderStateView, state7C) + 0x24 == 0xA0 &&
      offsetof(PlayerHeaderStateView, state80) + 0x24 == 0xA4 &&
      offsetof(PlayerHeaderStateView, state8C) + 0x24 == 0xB0 &&
@@ -29,10 +29,10 @@ typedef char CardAttackStartNativeBackgroundTransition[
 // StartAttack reads the same full FrontSide HUD that exact OnDraw and
 // OnUpdate own, including the 0x558-byte auxiliary VM region at +0xA678.
 typedef char CardAttackStartNativeFrontAux[
-    (offsetof(FrontSide, auxA678) == 0xA678 &&
+    (offsetof(FrontSide, aux) == 0xA678 &&
      sizeof(FrontSideAuxView) == 0x558 &&
-     offsetof(FrontSideAuxView, sideAnm00) == 0 &&
-     offsetof(FrontSideAuxView, vms0C) == 0x0C) ? 1 : -1];
+     offsetof(FrontSideAuxView, sideAnm) == 0 &&
+     offsetof(FrontSideAuxView, vms) == 0x0C) ? 1 : -1];
 
 // The exact StartAttack uses the GameManager side record itself; only the
 // Player pointer needs the view that exposes the +0xA0/+0x303F0 counters.
@@ -117,9 +117,9 @@ void CardAttack::StartAttack(
 {
     int displayValue;
     if (attackClass < 2)
-        displayValue = startOtherSideState08->playerLifecycle->header24.state7C;
+        displayValue = startOtherSideState08->playerLifecycle->header.state7C;
     else
-        displayValue = startOtherSideState08->playerLifecycle->header24.state80;
+        displayValue = startOtherSideState08->playerLifecycle->header.state80;
 
     reinterpret_cast<GameManagerValueCCView *>(
         &g_GameManager.rankElapsedFrames)->SubtractSaturating(500);
@@ -137,10 +137,10 @@ void CardAttack::StartAttack(
             // Retail increments live signed Player header counters as native
             // 32-bit words, including their modulo-2^32 overflow behavior.
             ++*reinterpret_cast<unsigned int *>(
-                &startOtherSideState08->playerLifecycle->header24.state94);
+                &startOtherSideState08->playerLifecycle->header.state94);
         }
         ++*reinterpret_cast<unsigned int *>(
-            &startOtherSideState08->playerLifecycle->header24.state90);
+            &startOtherSideState08->playerLifecycle->header.state90);
 
         if (secondaryUpdate1334 != 0)
         {
@@ -165,12 +165,12 @@ void CardAttack::StartAttack(
         secondaryEnd133C =
             g_CardAttackCallbackRows[secondaryRow1358].end;
 
-        if (startOtherSideState08->playerLifecycle->header24.state80 < 16)
+        if (startOtherSideState08->playerLifecycle->header.state80 < 16)
             ++*reinterpret_cast<unsigned int *>(
-            &startOtherSideState08->playerLifecycle->header24.state80);
-        if (startSideState04->playerLifecycle->header24.state80 < 16)
+            &startOtherSideState08->playerLifecycle->header.state80);
+        if (startSideState04->playerLifecycle->header.state80 < 16)
             ++*reinterpret_cast<unsigned int *>(
-            &startSideState04->playerLifecycle->header24.state80);
+            &startSideState04->playerLifecycle->header.state80);
 
         g_SoundPlayer.PlaySoundByIdx(SOUND_CAT_LOUD, 0);
     }
@@ -190,7 +190,7 @@ void CardAttack::StartAttack(
         primaryClass1350 = attackClass;
         strcpy(text18, text);
         ++*reinterpret_cast<unsigned int *>(
-            &startOtherSideState08->playerLifecycle->header24.state8C);
+            &startOtherSideState08->playerLifecycle->header.state8C);
 
         g_CardAttackCallbackRows[primaryRow134C].begin(
             this);
@@ -201,9 +201,9 @@ void CardAttack::StartAttack(
         primaryEnd1330 =
             g_CardAttackCallbackRows[primaryRow134C].end;
 
-        if (startOtherSideState08->playerLifecycle->header24.state7C < 16)
+        if (startOtherSideState08->playerLifecycle->header.state7C < 16)
             ++*reinterpret_cast<unsigned int *>(
-            &startOtherSideState08->playerLifecycle->header24.state7C);
+            &startOtherSideState08->playerLifecycle->header.state7C);
 
         g_SoundPlayer.PlaySoundByIdx(SOUND_CAT, 0);
     }
@@ -232,20 +232,20 @@ void CardAttack::StartAttack(
 
     if (sideIndex00 == 1)
     {
-        startOtherSideState08->frontSide->auxA678.sideAnm00->ExecuteAnmIdx(
-            &startOtherSideState08->frontSide->auxA678.vms0C[0],
+        startOtherSideState08->frontSide->aux.sideAnm->ExecuteAnmIdx(
+            &startOtherSideState08->frontSide->aux.vms[0],
             startOtherSideState08->playerLifecycle->tableValue303F0);
-        startOtherSideState08->frontSide->auxA678.sideAnm00->ExecuteAnmIdx(
-            &startOtherSideState08->frontSide->auxA678.vms0C[1],
+        startOtherSideState08->frontSide->aux.sideAnm->ExecuteAnmIdx(
+            &startOtherSideState08->frontSide->aux.vms[1],
             static_cast<int>(static_cast<unsigned int>(startOtherSideState08->playerLifecycle->tableValue303F0) + 1u));
     }
     else
     {
-        startOtherSideState08->frontSide->auxA678.sideAnm00->ExecuteAnmIdx(
-            &startOtherSideState08->frontSide->auxA678.vms0C[0],
+        startOtherSideState08->frontSide->aux.sideAnm->ExecuteAnmIdx(
+            &startOtherSideState08->frontSide->aux.vms[0],
             static_cast<int>(static_cast<unsigned int>(startOtherSideState08->playerLifecycle->tableValue303F0) + 2u));
-        startOtherSideState08->frontSide->auxA678.sideAnm00->ExecuteAnmIdx(
-            &startOtherSideState08->frontSide->auxA678.vms0C[1],
+        startOtherSideState08->frontSide->aux.sideAnm->ExecuteAnmIdx(
+            &startOtherSideState08->frontSide->aux.vms[1],
             static_cast<int>(static_cast<unsigned int>(startOtherSideState08->playerLifecycle->tableValue303F0) + 3u));
     }
 }

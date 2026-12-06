@@ -373,7 +373,7 @@ struct ShotInstructionArgs
     int count208;
     float speed10C;
     float speed210;
-    float angle14;
+    float angle;
     float angleStep18;
     unsigned int transformFlags1C;
 };
@@ -409,8 +409,8 @@ static void DispatchShotInstruction(
             ? Th09EclRunControl::ResolveInt(enemy, args->count208)
             : args->count208);
     descriptor->angle = (instruction->parameterMask0A & 0x40)
-                            ? enemy->ResolveFloat(args->angle14)
-                            : args->angle14;
+                            ? enemy->ResolveFloat(args->angle)
+                            : args->angle;
     descriptor->speed1 = (instruction->parameterMask0A & 0x10)
                              ? enemy->ResolveFloat(args->speed10C)
                              : args->speed10C;

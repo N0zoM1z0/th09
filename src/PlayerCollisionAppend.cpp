@@ -8,7 +8,7 @@ void PlayerCollisionQueryStateView::AppendLaserRecord(
     float angle,
     int unknown)
 {
-    if (this->count1804 >= PlayerCollisionQueryCapacity::RecordCount)
+    if (this->count >= PlayerCollisionQueryCapacity::RecordCount)
         return;
 
     // The original 0x30-byte collision records are addressed with a live
@@ -17,28 +17,28 @@ void PlayerCollisionQueryStateView::AppendLaserRecord(
 
     (*reinterpret_cast<PlayerCollisionQueryRecordView *>(
         reinterpret_cast<unsigned int>(&this->records[0]) +
-        static_cast<unsigned int>(this->count1804) * sizeof(records[0]))).position00 = *position;
+        static_cast<unsigned int>(this->count) * sizeof(records[0]))).position00 = *position;
     (*reinterpret_cast<PlayerCollisionQueryRecordView *>(
         reinterpret_cast<unsigned int>(&this->records[0]) +
-        static_cast<unsigned int>(this->count1804) * sizeof(records[0]))).origin0C = *origin;
+        static_cast<unsigned int>(this->count) * sizeof(records[0]))).origin = *origin;
     (*reinterpret_cast<PlayerCollisionQueryRecordView *>(
         reinterpret_cast<unsigned int>(&this->records[0]) +
-        static_cast<unsigned int>(this->count1804) * sizeof(records[0]))).halfSize18 = *size;
+        static_cast<unsigned int>(this->count) * sizeof(records[0]))).halfSize = *size;
     (*reinterpret_cast<PlayerCollisionQueryRecordView *>(
         reinterpret_cast<unsigned int>(&this->records[0]) +
-        static_cast<unsigned int>(this->count1804) * sizeof(records[0]))).halfSize18.x *= 0.5f;
+        static_cast<unsigned int>(this->count) * sizeof(records[0]))).halfSize.x *= 0.5f;
     (*reinterpret_cast<PlayerCollisionQueryRecordView *>(
         reinterpret_cast<unsigned int>(&this->records[0]) +
-        static_cast<unsigned int>(this->count1804) * sizeof(records[0]))).halfSize18.y *= 0.5f;
+        static_cast<unsigned int>(this->count) * sizeof(records[0]))).halfSize.y *= 0.5f;
     (*reinterpret_cast<PlayerCollisionQueryRecordView *>(
         reinterpret_cast<unsigned int>(&this->records[0]) +
-        static_cast<unsigned int>(this->count1804) * sizeof(records[0]))).radius24 = 0.0f;
+        static_cast<unsigned int>(this->count) * sizeof(records[0]))).radius = 0.0f;
     (*reinterpret_cast<PlayerCollisionQueryRecordView *>(
         reinterpret_cast<unsigned int>(&this->records[0]) +
-        static_cast<unsigned int>(this->count1804) * sizeof(records[0]))).angle28 = angle;
+        static_cast<unsigned int>(this->count) * sizeof(records[0]))).angle = angle;
     (*reinterpret_cast<PlayerCollisionQueryRecordView *>(
         reinterpret_cast<unsigned int>(&this->records[0]) +
-        static_cast<unsigned int>(this->count1804) * sizeof(records[0]))).unknown2C = unknown;
+        static_cast<unsigned int>(this->count) * sizeof(records[0]))).unknown2C = unknown;
     // Final native INC DWORD preserves modulo-32 counter state.
-    this->count1804 = static_cast<int>(static_cast<unsigned int>(this->count1804) + 1u);
+    this->count = static_cast<int>(static_cast<unsigned int>(this->count) + 1u);
 }

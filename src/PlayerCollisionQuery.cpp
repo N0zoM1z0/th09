@@ -7,58 +7,58 @@ PlayerCollisionQueryRecordView *PlayerCollisionQueryStateView::FindCollision(
     const PlayerPositionView &halfSize,
     float extraRadius)
 {
-    PlayerLifecycleView *player = player00;
+    PlayerLifecycleView *player = ownerPlayer;
     if (player->GetUpdateState() != 0)
         return NULL;
-    if (player->timer1B74 > 0)
+    if (player->stateTimer > 0)
         return NULL;
 
     PlayerCollisionQueryRecordView *record = records;
-    PlayerPositionView *position = &player->position1B88;
+    PlayerPositionView *position = &player->position;
     PlayerPositionView previousPosition = *position;
     PlayerHalfSizeView previousHalfSize = player->hurtboxHalfSize;
 
     *position = center;
-    player00->collisionBoundsMin1C60 = center - halfSize;
-    player00->collisionBoundsMax1C6C = center + halfSize;
-    player00->hurtboxHalfSize = halfSize;
+    ownerPlayer->collisionBoundsMin = center - halfSize;
+    ownerPlayer->collisionBoundsMax = center + halfSize;
+    ownerPlayer->hurtboxHalfSize = halfSize;
 
-    for (int i = 0; i < count1804; ++i, ++record)
+    for (int i = 0; i < count; ++i, ++record)
     {
-        if (record->radius24 == 0.0f)
+        if (record->radius == 0.0f)
         {
-            if (record->angle28 == 0.0f)
+            if (record->angle == 0.0f)
             {
-                if (player00->CalcItemBoxCollision(&record->position00, &record->halfSize18))
+                if (ownerPlayer->CalcItemBoxCollision(&record->position00, &record->halfSize))
                 {
-                    player00->position1B88 = previousPosition;
-                    player00->hurtboxHalfSize = previousHalfSize;
+                    ownerPlayer->position = previousPosition;
+                    ownerPlayer->hurtboxHalfSize = previousHalfSize;
                     return record;
                 }
             }
-            else if (player00->CalcLaserHitbox(
+            else if (ownerPlayer->CalcLaserHitbox(
                          &record->position00,
-                         &record->halfSize18,
-                         &record->origin0C,
-                         record->angle28,
+                         &record->halfSize,
+                         &record->origin,
+                         record->angle,
                          0))
             {
-                player00->position1B88 = previousPosition;
-                player00->hurtboxHalfSize = previousHalfSize;
+                ownerPlayer->position = previousPosition;
+                ownerPlayer->hurtboxHalfSize = previousHalfSize;
                 return record;
             }
         }
-        else if (player00->CalcCircleCollision(
-                     &record->position00, extraRadius + record->radius24))
+        else if (ownerPlayer->CalcCircleCollision(
+                     &record->position00, extraRadius + record->radius))
         {
-            player00->position1B88 = previousPosition;
-            player00->hurtboxHalfSize = previousHalfSize;
+            ownerPlayer->position = previousPosition;
+            ownerPlayer->hurtboxHalfSize = previousHalfSize;
             return record;
         }
     }
 
-    player00->position1B88 = previousPosition;
-    player00->hurtboxHalfSize = previousHalfSize;
+    ownerPlayer->position = previousPosition;
+    ownerPlayer->hurtboxHalfSize = previousHalfSize;
     return NULL;
 }
 
@@ -74,10 +74,10 @@ int PlayerLifecycleView::CalcItemBoxCollision(
     incomingMax.x = position->x + halfSize->x;
     incomingMax.y = position->y + halfSize->y;
 
-    if (collisionBoundsMin1C60.x > incomingMax.x ||
-        collisionBoundsMin1C60.y > incomingMax.y ||
-        collisionBoundsMax1C6C.x < incomingMin.x ||
-        collisionBoundsMax1C6C.y < incomingMin.y)
+    if (collisionBoundsMin.x > incomingMax.x ||
+        collisionBoundsMin.y > incomingMax.y ||
+        collisionBoundsMax.x < incomingMin.x ||
+        collisionBoundsMax.y < incomingMin.y)
         return 0;
     return 1;
 }

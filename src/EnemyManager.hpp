@@ -64,11 +64,11 @@ struct EnemyRewardPlayerView
     // resolvers read the opposing Player's two native initial-state slots.
     int initialStateA0[2];
     unsigned char unknown000A8[0x364 - 0xA8];
-    Effect *focusEffect364;
+    Effect *focusEffect;
     unsigned char unknown00368[0x1B88 - 0x368];
-    Float3 position1B88;
+    Float3 position;
     unsigned char unknown1B94[0x30364 - 0x1B94];
-    PlayerEnemyTrackingStateView tracking30364;
+    PlayerEnemyTrackingStateView tracking;
     unsigned char unknown30380[0x30388 - 0x30380];
     float accumulatedDefeatValue30388;
     unsigned char unknown3038C[0x303C8 - 0x3038C];
@@ -82,14 +82,14 @@ typedef char EnemyRewardPlayerNativeInitialStateAtA0[
     (offsetof(EnemyRewardPlayerView, initialStateA0) == 0xA0 &&
      sizeof(((EnemyRewardPlayerView *)0)->initialStateA0) == 8) ? 1 : -1];
 typedef char EnemyRewardPlayerFocusAt364[
-    (offsetof(EnemyRewardPlayerView, focusEffect364) == 0x364) ? 1 : -1];
+    (offsetof(EnemyRewardPlayerView, focusEffect) == 0x364) ? 1 : -1];
 typedef char EnemyRewardPlayerHomingAt3037C[
-    (offsetof(EnemyRewardPlayerView, tracking30364) +
-         offsetof(PlayerEnemyTrackingStateView, homingTarget18) == 0x3037C) ? 1 : -1];
+    (offsetof(EnemyRewardPlayerView, tracking) +
+         offsetof(PlayerEnemyTrackingStateView, homingTarget) == 0x3037C) ? 1 : -1];
 typedef char EnemyRewardPlayerStateTimerAt303C8[
     (offsetof(EnemyRewardPlayerView, stateTimer303C8) == 0x303C8) ? 1 : -1];
 typedef char EnemyRewardPlayerPositionAt1B88[
-    (offsetof(EnemyRewardPlayerView, position1B88) == 0x1B88) ? 1 : -1];
+    (offsetof(EnemyRewardPlayerView, position) == 0x1B88) ? 1 : -1];
 typedef char EnemyRewardPlayerSideTableAt303F4[
     (offsetof(EnemyRewardPlayerView, tableValue303F4) == 0x303F4) ? 1 : -1];
 typedef char EnemyRewardPlayerAttackAt30410[

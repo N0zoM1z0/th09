@@ -24,9 +24,9 @@ typedef char FrontSideDrawNativePositionCursor[
 // The HUD stores the genuine shared 0x38-byte side record at +A670,
 // whose native Player points to the original position at +1B88.
 typedef char FrontSideDrawNativeSideAndPlayer[
-    (offsetof(FrontSide, sideStateA670) == 0xA670 &&
+    (offsetof(FrontSide, sideState) == 0xA670 &&
      offsetof(PlayerSideStateView, playerLifecycle) == 0x04 &&
-     offsetof(PlayerLifecycleView, position1B88) == 0x1B88) ? 1 : -1];
+     offsetof(PlayerLifecycleView, position) == 0x1B88) ? 1 : -1];
 
 
 typedef char FrontSideDrawSupervisorDeviceAt08[
@@ -60,11 +60,11 @@ int FrontSide::OnDraw(FrontSide *frontSide)
 {
     int i;
 
-    g_Supervisor.cameras[static_cast<unsigned int>(frontSide->sideIndexA66C)].screenShakeOffset.x = 0.0f;
-    g_Supervisor.cameras[static_cast<unsigned int>(frontSide->sideIndexA66C)].screenShakeOffset.y = 0.0f;
-    g_Supervisor.ConfigureScreenViewport(frontSide->sideIndexA66C);
+    g_Supervisor.cameras[static_cast<unsigned int>(frontSide->sideIndex)].screenShakeOffset.x = 0.0f;
+    g_Supervisor.cameras[static_cast<unsigned int>(frontSide->sideIndex)].screenShakeOffset.y = 0.0f;
+    g_Supervisor.ConfigureScreenViewport(frontSide->sideIndex);
 
-    AnmVm *statusVm = &frontSide->statusVms0000[0];
+    AnmVm *statusVm = &frontSide->statusVms[0];
     for (i = 0; i < 11; ++i, statusVm = statusVm + 1)
     {
         statusVm->pos.x = g_GameManager.TransformPopupX(statusVm->pos2.x);
@@ -73,7 +73,7 @@ int FrontSide::OnDraw(FrontSide *frontSide)
         g_AnmManager->Draw2D(statusVm);
     }
 
-    Float3 *cursor = &frontSide->stockVms1D0C[0].pos;
+    Float3 *cursor = &frontSide->stockVms[0].pos;
     for (i = 0; i < 5; ++i, cursor = reinterpret_cast<Float3 *>(reinterpret_cast<unsigned char *>(cursor) + sizeof(AnmVm)))
     {
         cursor->x = g_GameManager.TransformPopupX(reinterpret_cast<AnmVm *>(reinterpret_cast<unsigned char *>(cursor) - offsetof(AnmVm, pos))->pos2.x);
@@ -82,7 +82,7 @@ int FrontSide::OnDraw(FrontSide *frontSide)
         g_AnmManager->Draw2D(reinterpret_cast<AnmVm *>(reinterpret_cast<unsigned char *>(cursor) - offsetof(AnmVm, pos)));
     }
 
-    cursor = &frontSide->gaugeVms2A40[0].pos;
+    cursor = &frontSide->gaugeVms[0].pos;
     for (i = 0; i < 7; ++i, cursor = reinterpret_cast<Float3 *>(reinterpret_cast<unsigned char *>(cursor) + sizeof(AnmVm)))
     {
         cursor->x = g_GameManager.TransformPopupX(reinterpret_cast<AnmVm *>(reinterpret_cast<unsigned char *>(cursor) - offsetof(AnmVm, pos))->pos2.x);
@@ -91,7 +91,7 @@ int FrontSide::OnDraw(FrontSide *frontSide)
         g_AnmManager->Draw2D(reinterpret_cast<AnmVm *>(reinterpret_cast<unsigned char *>(cursor) - offsetof(AnmVm, pos)));
     }
 
-    cursor = &frontSide->auxA678.vms0C[0].pos;
+    cursor = &frontSide->aux.vms[0].pos;
     for (i = 0; i < 2; ++i, cursor = reinterpret_cast<Float3 *>(reinterpret_cast<unsigned char *>(cursor) + sizeof(AnmVm)))
     {
         cursor->x = g_GameManager.TransformPopupX(reinterpret_cast<AnmVm *>(reinterpret_cast<unsigned char *>(cursor) - offsetof(AnmVm, pos))->pos2.x);
@@ -105,7 +105,7 @@ int FrontSide::OnDraw(FrontSide *frontSide)
     frontSide->vm3CBC.pos.z = 0.0f;
     g_AnmManager->DrawNoRotation(&frontSide->vm3CBC);
 
-    cursor = &frontSide->scoreVms3F60[0].pos;
+    cursor = &frontSide->scoreVms[0].pos;
     for (i = 0; i < 10; ++i, cursor = reinterpret_cast<Float3 *>(reinterpret_cast<unsigned char *>(cursor) + sizeof(AnmVm)))
     {
         cursor->x = g_GameManager.TransformPopupX(reinterpret_cast<AnmVm *>(reinterpret_cast<unsigned char *>(cursor) - offsetof(AnmVm, pos))->pos2.x);
@@ -118,67 +118,67 @@ int FrontSide::OnDraw(FrontSide *frontSide)
     frontSide->vm59C8.pos.y = g_GameManager.TransformPopupY(frontSide->vm59C8.pos2.y);
     g_AnmManager->DrawNoRotation(&frontSide->vm59C8);
 
-    cursor = &frontSide->meterVms5C6C[0].pos;
+    cursor = &frontSide->meterVms[0].pos;
     for (i = 0; i < 4; ++i, cursor = reinterpret_cast<Float3 *>(reinterpret_cast<unsigned char *>(cursor) + sizeof(AnmVm)))
     {
         cursor->x = g_GameManager.TransformPopupX(
-            frontSide->sideStateA670->playerLifecycle->position1B88.x +
+            frontSide->sideState->playerLifecycle->position.x +
             reinterpret_cast<AnmVm *>(reinterpret_cast<unsigned char *>(cursor) - offsetof(AnmVm, pos))->pos2.x);
         cursor->y = g_GameManager.TransformPopupY(
-            frontSide->sideStateA670->playerLifecycle->position1B88.y +
+            frontSide->sideState->playerLifecycle->position.y +
             reinterpret_cast<AnmVm *>(reinterpret_cast<unsigned char *>(cursor) - offsetof(AnmVm, pos))->pos2.y);
         g_AnmManager->DrawNoRotation(reinterpret_cast<AnmVm *>(reinterpret_cast<unsigned char *>(cursor) - offsetof(AnmVm, pos)));
     }
 
-    cursor = &frontSide->markerVms66FC[0].pos;
+    cursor = &frontSide->markerVms[0].pos;
     for (i = 0; i < 3; ++i, cursor = reinterpret_cast<Float3 *>(reinterpret_cast<unsigned char *>(cursor) + sizeof(AnmVm)))
     {
         cursor->x = g_GameManager.TransformPopupX(
-            frontSide->sideStateA670->playerLifecycle->position1B88.x +
+            frontSide->sideState->playerLifecycle->position.x +
             reinterpret_cast<AnmVm *>(reinterpret_cast<unsigned char *>(cursor) - offsetof(AnmVm, pos))->pos2.x);
         cursor->y = g_GameManager.TransformPopupY(
-            frontSide->sideStateA670->playerLifecycle->position1B88.y +
+            frontSide->sideState->playerLifecycle->position.y +
             reinterpret_cast<AnmVm *>(reinterpret_cast<unsigned char *>(cursor) - offsetof(AnmVm, pos))->pos2.y);
-        if (frontSide->transitionStateA65C != 0)
+        if (frontSide->transitionState != 0)
             cursor->y -= 24.0f;
         g_AnmManager->DrawNoRotation(reinterpret_cast<AnmVm *>(reinterpret_cast<unsigned char *>(cursor) - offsetof(AnmVm, pos)));
     }
 
-    cursor = &frontSide->timingVms76D4[0].pos;
+    cursor = &frontSide->timingVms[0].pos;
     for (i = 0; i < 6; ++i, cursor = reinterpret_cast<Float3 *>(reinterpret_cast<unsigned char *>(cursor) + sizeof(AnmVm)))
     {
         cursor->x = g_GameManager.TransformPopupX(
-            frontSide->sideStateA670->playerLifecycle->position1B88.x +
+            frontSide->sideState->playerLifecycle->position.x +
             reinterpret_cast<AnmVm *>(reinterpret_cast<unsigned char *>(cursor) - offsetof(AnmVm, pos))->pos2.x);
         cursor->y = g_GameManager.TransformPopupY(
-            frontSide->sideStateA670->playerLifecycle->position1B88.y +
+            frontSide->sideState->playerLifecycle->position.y +
             reinterpret_cast<AnmVm *>(reinterpret_cast<unsigned char *>(cursor) - offsetof(AnmVm, pos))->pos2.y);
         g_AnmManager->DrawNoRotation(reinterpret_cast<AnmVm *>(reinterpret_cast<unsigned char *>(cursor) - offsetof(AnmVm, pos)));
     }
 
-    cursor = &frontSide->stateVms6EE8[0].pos;
+    cursor = &frontSide->stateVms[0].pos;
     for (i = 0; i < 2; ++i, cursor = reinterpret_cast<Float3 *>(reinterpret_cast<unsigned char *>(cursor) + sizeof(AnmVm)))
     {
         cursor->x = g_GameManager.TransformPopupX(
-            frontSide->sideStateA670->playerLifecycle->position1B88.x +
+            frontSide->sideState->playerLifecycle->position.x +
             reinterpret_cast<AnmVm *>(reinterpret_cast<unsigned char *>(cursor) - offsetof(AnmVm, pos))->pos2.x);
         cursor->y = g_GameManager.TransformPopupY(
-            frontSide->sideStateA670->playerLifecycle->position1B88.y +
+            frontSide->sideState->playerLifecycle->position.y +
             reinterpret_cast<AnmVm *>(reinterpret_cast<unsigned char *>(cursor) - offsetof(AnmVm, pos))->pos2.y);
         g_AnmManager->DrawNoRotation(reinterpret_cast<AnmVm *>(reinterpret_cast<unsigned char *>(cursor) - offsetof(AnmVm, pos)));
     }
 
     cursor = &frontSide->vm7430.pos;
-    PlayerSideStateView *singleSide = frontSide->sideStateA670;
+    PlayerSideStateView *singleSide = frontSide->sideState;
     cursor->x = g_GameManager.TransformPopupX(
-        singleSide->playerLifecycle->position1B88.x +
+        singleSide->playerLifecycle->position.x +
         frontSide->vm7430.pos2.x);
     cursor->y = g_GameManager.TransformPopupY(
-        singleSide->playerLifecycle->position1B88.y +
+        singleSide->playerLifecycle->position.y +
         frontSide->vm7430.pos2.y);
     g_AnmManager->DrawNoRotation(&frontSide->vm7430);
 
-    cursor = &frontSide->rankVms86AC[0].pos;
+    cursor = &frontSide->rankVms[0].pos;
     for (i = 0; i < 7; ++i, cursor = reinterpret_cast<Float3 *>(reinterpret_cast<unsigned char *>(cursor) + sizeof(AnmVm)))
     {
         cursor->x = g_GameManager.TransformPopupX(reinterpret_cast<AnmVm *>(reinterpret_cast<unsigned char *>(cursor) - offsetof(AnmVm, pos))->pos2.x);
@@ -186,7 +186,7 @@ int FrontSide::OnDraw(FrontSide *frontSide)
         g_AnmManager->DrawNoRotation(reinterpret_cast<AnmVm *>(reinterpret_cast<unsigned char *>(cursor) - offsetof(AnmVm, pos)));
     }
 
-    cursor = &frontSide->counterVms9928[0].pos;
+    cursor = &frontSide->counterVms[0].pos;
     for (i = 0; i < 5; ++i, cursor = reinterpret_cast<Float3 *>(reinterpret_cast<unsigned char *>(cursor) + sizeof(AnmVm)))
     {
         cursor->x = g_GameManager.TransformPopupX(reinterpret_cast<AnmVm *>(reinterpret_cast<unsigned char *>(cursor) - offsetof(AnmVm, pos))->pos2.x);
@@ -194,18 +194,18 @@ int FrontSide::OnDraw(FrontSide *frontSide)
         g_AnmManager->Draw2D(reinterpret_cast<AnmVm *>(reinterpret_cast<unsigned char *>(cursor) - offsetof(AnmVm, pos)));
     }
 
-    if (frontSide->auxA678.unknown554 != 0)
+    if (frontSide->aux.unknown554 != 0)
     {
         FrontSideDrawVertex vertices[4];
 
         float transitionTime;
-        if (static_cast<float>(frontSide->transitionTimerABD0) >= 30.0f)
+        if (static_cast<float>(frontSide->transitionTimer) >= 30.0f)
             transitionTime = 30.0f;
         else
-            transitionTime = static_cast<float>(frontSide->transitionTimerABD0);
+            transitionTime = static_cast<float>(frontSide->transitionTimer);
 
         float direction = 1.0f;
-        if (frontSide->auxA678.unknown554 != 1)
+        if (frontSide->aux.unknown554 != 1)
             direction = -1.0f;
 
         g_AnmManager->FlushVertexBuffer();
@@ -252,7 +252,7 @@ int FrontSide::OnDraw(FrontSide *frontSide)
             D3DPT_TRIANGLESTRIP, 1, vertices, sizeof(FrontSideDrawVertex))),
         (void)(transitionTime =
             448.0f -
-            static_cast<float>(frontSide->transitionTimerABD0) * 14.933333f),
+            static_cast<float>(frontSide->transitionTimer) * 14.933333f),
         (void)(vertices[0].pos = Float3(
             g_GameManager.TransformPopupX(edgeX),
             g_GameManager.TransformPopupY(448.0f),
@@ -275,10 +275,10 @@ int FrontSide::OnDraw(FrontSide *frontSide)
             D3DPT_TRIANGLESTRIP, 1, vertices, sizeof(FrontSideDrawVertex)));
 
         transitionTime =
-            static_cast<float>(frontSide->transitionTimerABD0) * 9.6000004f -
+            static_cast<float>(frontSide->transitionTimer) * 9.6000004f -
             144.0f;
 
-        if (frontSide->auxA678.unknown554 == 1)
+        if (frontSide->aux.unknown554 == 1)
         {
             // One full-expression keeps this triangle's three Float3
             // temporaries alive until all three immediate copies finish.
@@ -325,9 +325,9 @@ int FrontSide::OnDraw(FrontSide *frontSide)
 
         transitionTime =
             144.0f -
-            static_cast<float>(frontSide->transitionTimerABD0) * 9.6000004f;
+            static_cast<float>(frontSide->transitionTimer) * 9.6000004f;
 
-        if (frontSide->auxA678.unknown554 == 1)
+        if (frontSide->aux.unknown554 == 1)
         {
             // One full-expression keeps this triangle's three Float3
             // temporaries alive until all three immediate copies finish.

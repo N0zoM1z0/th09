@@ -10,11 +10,11 @@
 
 // The result score uses the real native Player and side allocations.
 typedef char FrontResultRealNativePlayerScores[
-    (offsetof(PlayerLifecycleView, header24) + offsetof(PlayerHeaderStateView, state84) == 0xA8 &&
-     offsetof(PlayerLifecycleView, header24) + offsetof(PlayerHeaderStateView, state8C) == 0xB0 &&
-     offsetof(PlayerLifecycleView, header24) + offsetof(PlayerHeaderStateView, state90) == 0xB4 &&
-     offsetof(PlayerLifecycleView, header24) + offsetof(PlayerHeaderStateView, state94) == 0xB8 &&
-     offsetof(PlayerLifecycleView, ownerState30410) + offsetof(PlayerOwnerStateView, maxState08) == 0x30418 &&
+    (offsetof(PlayerLifecycleView, header) + offsetof(PlayerHeaderStateView, state84) == 0xA8 &&
+     offsetof(PlayerLifecycleView, header) + offsetof(PlayerHeaderStateView, state8C) == 0xB0 &&
+     offsetof(PlayerLifecycleView, header) + offsetof(PlayerHeaderStateView, state90) == 0xB4 &&
+     offsetof(PlayerLifecycleView, header) + offsetof(PlayerHeaderStateView, state94) == 0xB8 &&
+     offsetof(PlayerLifecycleView, ownerState) + offsetof(PlayerOwnerStateView, maxState) == 0x30418 &&
      sizeof(AsciiGameManagerSideView) == 0x38 &&
      offsetof(AsciiGameManagerSideView, playerLifecycle) == 0x04 &&
      offsetof(AsciiGameManagerSideView, state) == 0x1C &&
@@ -40,36 +40,36 @@ void FrontFactoryConstructView::InitializeResultBonus()
     this->transitionVmCount1095C = 2;
 
     this->resultValues11E88[0] =
-        100000 * NativeResultBonusSide(side).playerLifecycle->header24.state84;
+        100000 * NativeResultBonusSide(side).playerLifecycle->header.state84;
 
     {
         PlayerLifecycleView *player =
             NativeResultBonusSide(side).playerLifecycle;
-        if (player->ownerState30410.maxState08 < 1000)
+        if (player->ownerState.maxState < 1000)
             this->resultValues11E88[1] =
                 10000 *
-                NativeResultBonusSide(side).playerLifecycle->ownerState30410.maxState08;
+                NativeResultBonusSide(side).playerLifecycle->ownerState.maxState;
         else
             this->resultValues11E88[1] = 9999990;
     }
 
-    if (NativeResultBonusSide(side).playerLifecycle->header24.state8C > 66)
+    if (NativeResultBonusSide(side).playerLifecycle->header.state8C > 66)
         this->resultValues11E88[2] = 9999990;
     else
         this->resultValues11E88[2] =
-            150000 * NativeResultBonusSide(side).playerLifecycle->header24.state8C;
+            150000 * NativeResultBonusSide(side).playerLifecycle->header.state8C;
 
-    if (NativeResultBonusSide(side).playerLifecycle->header24.state90 > 33)
+    if (NativeResultBonusSide(side).playerLifecycle->header.state90 > 33)
         this->resultValues11E88[3] = 9999990;
     else
         this->resultValues11E88[3] =
-            300000 * NativeResultBonusSide(side).playerLifecycle->header24.state90;
+            300000 * NativeResultBonusSide(side).playerLifecycle->header.state90;
 
-    if (NativeResultBonusSide(side).playerLifecycle->header24.state94 > 33)
+    if (NativeResultBonusSide(side).playerLifecycle->header.state94 > 33)
         this->resultValues11E88[4] = 9999990;
     else
         this->resultValues11E88[4] =
-            300000 * NativeResultBonusSide(side).playerLifecycle->header24.state94;
+            300000 * NativeResultBonusSide(side).playerLifecycle->header.state94;
 
     if (g_GameManager.stageNumber == 8)
     {

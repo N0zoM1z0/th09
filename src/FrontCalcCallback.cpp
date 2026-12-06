@@ -179,8 +179,8 @@ int __fastcall FrontCalcCallback(void *frontArg)
             g_GameManager.sides[1].playerLifecycle->CreateCircleType4(
                     reinterpret_cast<const PlayerRegionPointView *>(&point), 500.0f, 0.0f, 200, 30000, 0);
 
-            g_GameManager.sides[0].playerLifecycle->ownerState30410.Reset();
-            g_GameManager.sides[1].playerLifecycle->ownerState30410.Reset();
+            g_GameManager.sides[0].playerLifecycle->ownerState.Reset();
+            g_GameManager.sides[1].playerLifecycle->ownerState.Reset();
         }
         else if (frame == 30)
         {

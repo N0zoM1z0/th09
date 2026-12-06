@@ -72,7 +72,7 @@ int __fastcall ExAttackInitializeCallbackType5(ExAttackRecord *base)
 
     extra->spawn4C.x =
         g_ReplayRng.GetRandomF32SignedInRange(32.0f) +
-        g_GameManager.sides[record->opponentSide04].playerLifecycle->position1B88.x;
+        g_GameManager.sides[record->opponentSide04].playerLifecycle->position.x;
     extra->spawn4C.y = 16.0f;
     extra->spawn4C.z = 0.0f;
 

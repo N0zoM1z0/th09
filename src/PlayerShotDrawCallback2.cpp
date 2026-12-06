@@ -23,7 +23,7 @@ int __fastcall PlayerShotDrawCallbackType2(
     int alphaAccumulator = 0;
     int greenAccumulator = 0;
     int redAccumulator = 0;
-    PlayerConstructedVector3View *point = nativeShot->trailVectors2B0;
+    PlayerConstructedVector3View *point = nativeShot->trailVectors;
 
     do
     {

@@ -13,7 +13,7 @@ f32 PlayerAngleView::AngleToPoint(PlayerAngleFloat3View *position)
     f32 xDelta;
     f32 *playerPosition;
 
-    playerPosition = this->position1B88.operator f32 *();
+    playerPosition = this->position.operator f32 *();
     xDelta = playerPosition[0] - position->x;
     yDelta = playerPosition[1] - position->y;
 

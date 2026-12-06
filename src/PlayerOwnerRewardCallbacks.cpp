@@ -9,8 +9,8 @@
 // exact ApplyReward; there is no separate callback state allocation.
 typedef char PlayerRewardCallbackNativeStateAt34[
     (sizeof(PlayerOwnerStateView) == 0x44 &&
-     offsetof(PlayerOwnerStateView, playerOwner00) == 0x00 &&
-     offsetof(PlayerOwnerStateView, spawnCounter30) == 0x30 &&
+     offsetof(PlayerOwnerStateView, playerOwner) == 0x00 &&
+     offsetof(PlayerOwnerStateView, spawnCounter) == 0x30 &&
      offsetof(PlayerOwnerStateView, value34) == 0x34) ? 1 : -1];
 
 
@@ -24,7 +24,7 @@ int __fastcall PlayerOwnerRewardCallbackType1(
         g_GameManager.exAttackController->Spawn(
             2,
             reinterpret_cast<const Float3 *>(position),
-            state->playerOwner00->sideIndex,
+            state->playerOwner->sideIndex,
             0);
         state->value34 += 4 * g_GameManager.rankLevel - 120;
     }
@@ -41,7 +41,7 @@ int __fastcall PlayerOwnerRewardCallbackType2(
         g_GameManager.exAttackController->Spawn(
             3,
             reinterpret_cast<const Float3 *>(position),
-            state->playerOwner00->sideIndex,
+            state->playerOwner->sideIndex,
             0);
         state->value34 += 2 * g_GameManager.rankLevel - 90;
     }
@@ -58,7 +58,7 @@ int __fastcall PlayerOwnerRewardCallbackType3(
         g_GameManager.exAttackController->Spawn(
             13,
             reinterpret_cast<const Float3 *>(position),
-            state->playerOwner00->sideIndex,
+            state->playerOwner->sideIndex,
             0);
         state->value34 -= 70;
     }
@@ -75,7 +75,7 @@ int __fastcall PlayerOwnerRewardCallbackType4(
         g_GameManager.exAttackController->Spawn(
             14,
             reinterpret_cast<const Float3 *>(position),
-            state->playerOwner00->sideIndex,
+            state->playerOwner->sideIndex,
             0);
         state->value34 += 5 * g_GameManager.rankLevel - 140;
     }
@@ -92,7 +92,7 @@ int __fastcall PlayerOwnerRewardCallbackType5(
         g_GameManager.exAttackController->Spawn(
             5,
             reinterpret_cast<const Float3 *>(position),
-            state->playerOwner00->sideIndex,
+            state->playerOwner->sideIndex,
             0);
         state->value34 += g_GameManager.rankLevel / 2 - 25;
     }
@@ -109,7 +109,7 @@ int __fastcall PlayerOwnerRewardCallbackType6(
         g_GameManager.exAttackController->Spawn(
             15,
             reinterpret_cast<const Float3 *>(position),
-            state->playerOwner00->sideIndex,
+            state->playerOwner->sideIndex,
             0);
         state->value34 += 5 * g_GameManager.rankLevel - 140;
     }
@@ -126,13 +126,13 @@ int __fastcall PlayerOwnerRewardCallbackType7(
         g_GameManager.exAttackController->Spawn(
             6,
             reinterpret_cast<const Float3 *>(position),
-            state->playerOwner00->sideIndex,
+            state->playerOwner->sideIndex,
             0);
-        int oldValue30 = state->spawnCounter30;
+        int oldValue30 = state->spawnCounter;
         state->value34 += 3 * g_GameManager.rankLevel - 200;
-        state->spawnCounter30 = oldValue30 - 5;
-        if (state->spawnCounter30 < 0)
-            state->spawnCounter30 = 0;
+        state->spawnCounter = oldValue30 - 5;
+        if (state->spawnCounter < 0)
+            state->spawnCounter = 0;
     }
     return 0;
 }
@@ -147,7 +147,7 @@ int __fastcall PlayerOwnerRewardCallbackType8(
         g_GameManager.exAttackController->Spawn(
             16,
             reinterpret_cast<const Float3 *>(position),
-            state->playerOwner00->sideIndex,
+            state->playerOwner->sideIndex,
             0);
         state->value34 += 3 * g_GameManager.rankLevel - 100;
     }
@@ -164,7 +164,7 @@ int __fastcall PlayerOwnerRewardCallbackType9(
         g_GameManager.exAttackController->Spawn(
             17,
             reinterpret_cast<const Float3 *>(position),
-            state->playerOwner00->sideIndex,
+            state->playerOwner->sideIndex,
             0);
         state->value34 += 2 * g_GameManager.rankLevel - 60;
     }
@@ -181,7 +181,7 @@ int __fastcall PlayerOwnerRewardCallbackType10(
         g_GameManager.exAttackController->Spawn(
             18,
             reinterpret_cast<const Float3 *>(position),
-            state->playerOwner00->sideIndex,
+            state->playerOwner->sideIndex,
             0);
         state->value34 += 4 * g_GameManager.rankLevel - 100;
     }
@@ -198,7 +198,7 @@ int __fastcall PlayerOwnerRewardCallbackType11(
         g_GameManager.exAttackController->Spawn(
             19,
             reinterpret_cast<const Float3 *>(position),
-            state->playerOwner00->sideIndex,
+            state->playerOwner->sideIndex,
             0);
         state->value34 += 5 * g_GameManager.rankLevel - 140;
     }
@@ -215,7 +215,7 @@ int __fastcall PlayerOwnerRewardCallbackType12(
         g_GameManager.exAttackController->Spawn(
             20,
             reinterpret_cast<const Float3 *>(position),
-            state->playerOwner00->sideIndex,
+            state->playerOwner->sideIndex,
             0);
         state->value34 += 4 * g_GameManager.rankLevel - 160;
     }
@@ -232,7 +232,7 @@ int __fastcall PlayerOwnerRewardCallbackType13(
         g_GameManager.exAttackController->Spawn(
             21,
             reinterpret_cast<const Float3 *>(position),
-            state->playerOwner00->sideIndex,
+            state->playerOwner->sideIndex,
             0);
         state->value34 += 5 * g_GameManager.rankLevel - 140;
     }
@@ -249,7 +249,7 @@ int __fastcall PlayerOwnerRewardCallbackType14(
         g_GameManager.exAttackController->Spawn(
             25,
             reinterpret_cast<const Float3 *>(position),
-            state->playerOwner00->sideIndex,
+            state->playerOwner->sideIndex,
             0);
         state->value34 += 5 * g_GameManager.rankLevel - 140;
     }
@@ -266,7 +266,7 @@ int __fastcall PlayerOwnerRewardCallbackType15(
         g_GameManager.exAttackController->Spawn(
             26,
             reinterpret_cast<const Float3 *>(position),
-            state->playerOwner00->sideIndex,
+            state->playerOwner->sideIndex,
             0);
         state->value34 += 3 * g_GameManager.rankLevel - 80;
     }
@@ -283,7 +283,7 @@ int __fastcall PlayerOwnerRewardCallbackType0(
         g_GameManager.exAttackController->Spawn(
             0,
             reinterpret_cast<const Float3 *>(position),
-            state->playerOwner00->sideIndex,
+            state->playerOwner->sideIndex,
             0);
         state->value34 += 5 * g_GameManager.rankLevel - 140;
     }

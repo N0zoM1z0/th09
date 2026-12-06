@@ -42,7 +42,7 @@ typedef char Th09EclLateBackgroundVmsAtCE0[
 // reconstruction of +0x1B88 and +0x303F4.
 typedef ::EnemyCorePlayerView PlayerLateView;
 typedef char Th09EclLatePlayerPositionAt1B88[
-    (offsetof(PlayerLateView, position1B88) == 0x1B88) ? 1 : -1];
+    (offsetof(PlayerLateView, position) == 0x1B88) ? 1 : -1];
 typedef char Th09EclLatePlayerTableAt303F4[
     (offsetof(PlayerLateView, tableValue303F4) == 0x303F4) ? 1 : -1];
 
@@ -75,8 +75,8 @@ typedef char Th09EclLateSharedNativeSideLayout[
      offsetof(EnemySideStateView, flags) ==
          offsetof(SideStateView, flags)) ? 1 : -1];
 typedef char Th09EclLateSharedPlayerWindow[
-    (offsetof(EnemyRewardPlayerView, position1B88) ==
-         offsetof(PlayerLateView, position1B88) &&
+    (offsetof(EnemyRewardPlayerView, position) ==
+         offsetof(PlayerLateView, position) &&
      offsetof(EnemyRewardPlayerView, tableValue303F4) ==
          offsetof(PlayerLateView, tableValue303F4)) ? 1 : -1];
 
@@ -174,7 +174,7 @@ static void MoveRandomBiased(
 
     case TH09_ECL_OPCODE_RANDOM_HORIZONTAL_ANGLE:
         if ((enemy->manager00->sideState320->
-                 rewardPlayer->position1B88.x <
+                 rewardPlayer->position.x <
                  enemy->position2D74.x &&
              enemy->position2D74.x > 96.0f) ||
             enemy->position2D74.x > 288.0f)

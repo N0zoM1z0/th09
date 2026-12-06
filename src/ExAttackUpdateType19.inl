@@ -23,7 +23,7 @@ struct ExAttackType19UpdatePlayerView
     unsigned char unknown0000[0xBC];
     AnmLoaded *anmFileBC;
     unsigned char unknown00C0[0x1B88 - 0xC0];
-    Float3 position1B88;
+    Float3 position;
     unsigned char unknown1B94[0x1CE4 - 0x1B94];
     float multiplier1CE4;
     float multiplier1CE8;
@@ -150,7 +150,7 @@ int __fastcall ExAttackUpdateCallbackType19(ExAttackRecord *base)
         {
             ExAttackType19UpdatePlayerView *player = GetType19PlayerValue(record);
             ExAttackType19UpdatePlayerView *&slot = GetType19PlayerSlot(record);
-            Float3 delta = player->position1B88 - record->position20;
+            Float3 delta = player->position - record->position20;
 
             if (delta.x * delta.x + delta.y * delta.y <= 4096.0f)
             {

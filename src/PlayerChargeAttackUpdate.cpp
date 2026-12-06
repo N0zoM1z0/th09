@@ -148,7 +148,7 @@ int PlayerLifecycleView::UpdateChargeAttack()
              (sideMode == PLAYER_CHARGE_FROM_SHOT_INPUT && g_ReplayInputStates[side].IsHeld(PLAYER_CHARGE_BUTTON_SHOOT)))
     {
         timer303BC++;
-        if (timer303BC >= PLAYER_CHARGE_MIN_HOLD_FRAMES && flagBits1B80.chargeAttackActive02 == 0)
+        if (timer303BC >= PLAYER_CHARGE_MIN_HOLD_FRAMES && flagBits.chargeAttackActive == 0)
         {
             if (scalar30384 == 0.0f)
             {
@@ -157,7 +157,7 @@ int PlayerLifecycleView::UpdateChargeAttack()
             }
             previousLevel = static_cast<int>(scalar30384) / PLAYER_CHARGE_METER_INTERVAL;
             scalar30384 +=
-                g_Supervisor.framerateMultiplier * primaryShtFile->chargeRate24;
+                g_Supervisor.framerateMultiplier * primaryShtFile->chargeRate;
             if (scalar30384 >= scalar30388)
             {
                 ZunTimer &maxHoldTimer = timer3038C;
@@ -182,16 +182,16 @@ int PlayerLifecycleView::UpdateChargeAttack()
 resolveAttack:
     if (scalar30384 >= static_cast<float>(PLAYER_CHARGE_RELEASE_LEVEL))
     {
-        flagBits1B80.chargeAttackActive02 = 1;
+        flagBits.chargeAttackActive = 1;
         timer30398 = 0;
-        timer1B74 = PLAYER_CHARGE_EFFECT_FRAMES;
+        stateTimer = PLAYER_CHARGE_EFFECT_FRAMES;
         if (scalar30384 >= static_cast<float>(PLAYER_CHARGE_THIRD_ATTACK_LEVEL) &&
             opponentState->enemyManager->FindActiveEnemyBySideCategory(3) == NULL)
         {
             opponentState->cardAttack->StartAttack(
                         2, 2, 0, primaryShtFile->modePath2);
             SubtractResourceClamped(static_cast<float>(PLAYER_CHARGE_THIRD_ATTACK_COST));
-            timer1B74 = PLAYER_CHARGE_EFFECT_FRAMES;
+            stateTimer = PLAYER_CHARGE_EFFECT_FRAMES;
             ConfigureState3Effect15();
         }
         else if (scalar30384 >= static_cast<float>(PLAYER_CHARGE_SECOND_ATTACK_LEVEL))
@@ -199,14 +199,14 @@ resolveAttack:
             opponentState->cardAttack->StartAttack(
                         1, 1, 0, primaryShtFile->modePath1);
             SubtractResourceClamped(static_cast<float>(PLAYER_CHARGE_SECOND_ATTACK_COST));
-            timer1B74 = PLAYER_CHARGE_EFFECT_FRAMES;
+            stateTimer = PLAYER_CHARGE_EFFECT_FRAMES;
             ConfigureState3Effect14();
         }
         else if (scalar30384 >= static_cast<float>(PLAYER_CHARGE_FIRST_ATTACK_LEVEL))
         {
             opponentState->cardAttack->StartAttack(
                         0, 0, 0, primaryShtFile->modePath0);
-            timer1B74 = PLAYER_CHARGE_EFFECT_FRAMES;
+            stateTimer = PLAYER_CHARGE_EFFECT_FRAMES;
             SubtractResourceClamped(static_cast<float>(PLAYER_CHARGE_FIRST_ATTACK_COST));
             ConfigureState3Effect13();
         }
@@ -219,7 +219,7 @@ resolveAttack:
         timer303B0--;
     }
 afterCharge:
-    if (flagBits1B80.chargeAttackActive02 != 0)
+    if (flagBits.chargeAttackActive != 0)
     {
         if (timer30398.HasTicked())
         {
@@ -229,10 +229,10 @@ afterCharge:
         // Complete the timer call before reloading the SHT pointer.
         float shotTime = static_cast<float>(timer30398);
         PlayerShtFileView *sht = primaryShtFile;
-        if (shotTime >= sht->shotDuration28)
+        if (shotTime >= sht->shotDuration)
         {
             timer30398 = 0;
-            flagBits1B80.chargeAttackActive02 = 0;
+            flagBits.chargeAttackActive = 0;
         }
     }
     if (timer303A4 >= 0)

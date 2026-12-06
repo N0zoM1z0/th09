@@ -16,13 +16,13 @@ typedef char EffectType35NativeVmSlots[
 typedef char EffectType35NativeSidePlayer[
     (sizeof(PlayerSideStateView) == 0x38 &&
      offsetof(PlayerSideStateView, playerLifecycle) == 0x04 &&
-     offsetof(PlayerLifecycleView, header24) +
-         offsetof(PlayerHeaderStateView, anmFile98) == 0xBC) ? 1 : -1];
+     offsetof(PlayerLifecycleView, header) +
+         offsetof(PlayerHeaderStateView, anmFile) == 0xBC) ? 1 : -1];
 
 int __fastcall EffectInitializeCallbackType35(Effect *effect)
 {
     reinterpret_cast<PlayerSideStateView *>(effect->manager->sideState)->playerLifecycle
-        ->header24.anmFile98->SetAndExecuteScriptIdx(reinterpret_cast<AnmVm *>(effect->vms), 7);
+        ->header.anmFile->SetAndExecuteScriptIdx(reinterpret_cast<AnmVm *>(effect->vms), 7);
     reinterpret_cast<AnmVm *>(effect->vms)->flagsWord |= 0x2000;
     reinterpret_cast<AnmVm *>(effect->vms)->pos2.x = 0.0f;
     reinterpret_cast<AnmVm *>(effect->vms)->pos2.y = 0.0f;

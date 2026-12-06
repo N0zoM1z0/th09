@@ -11,41 +11,41 @@ void __fastcall PlayerLifecycleView::InitializeShot(
     PlayerLifecycleView &nativePlayer = *this;
     PlayerShotCtorView &nativeShot = *shot;
     PlayerShtDescriptorView &nativeEntry = *entry;
-    if (nativeEntry.sourceOptionIndex20 == 0)
-        nativeShot.position2A4 = nativePlayer.position1B88;
+    if (nativeEntry.sourceOptionIndex == 0)
+        nativeShot.position = nativePlayer.position;
     else
-        reinterpret_cast<Float3 &>(nativeShot.position2A4) =
-            nativePlayer.optionStates[nativeEntry.sourceOptionIndex20 - 1].position2A4;
+        reinterpret_cast<Float3 &>(nativeShot.position) =
+            nativePlayer.optionStates[nativeEntry.sourceOptionIndex - 1].position;
 
     // The original conversion is retained; its result points at the x
     // member of the genuine shot Float3, not a stand-alone float array.
     Float3 *position = reinterpret_cast<Float3 *>(
-        reinterpret_cast<Float3 &>(nativeShot.position2A4).operator float *());
-    position->x += nativeEntry.positionOffsetX04;
+        reinterpret_cast<Float3 &>(nativeShot.position).operator float *());
+    position->x += nativeEntry.positionOffsetX;
     float &positionY = position->y;
-    positionY += nativeEntry.positionOffsetY08;
+    positionY += nativeEntry.positionOffsetY;
     position->z = 0.495f;
 
-    nativeShot.hitbox430.x = nativeEntry.hitboxX0C;
-    nativeShot.hitbox430.y = nativeEntry.hitboxY10;
-    nativeShot.hitbox430.z = 1.0f;
+    nativeShot.hitbox.x = nativeEntry.hitboxX;
+    nativeShot.hitbox.y = nativeEntry.hitboxY;
+    nativeShot.hitbox.z = 1.0f;
 
-    nativeShot.angle450 = nativeEntry.angle14;
-    nativeShot.speed44C = nativeEntry.speed18;
-    nativeShot.velocity43C.x = cosf(nativeEntry.angle14) * nativeEntry.speed18;
-    nativeShot.velocity43C.y = sinf(nativeEntry.angle14) * nativeEntry.speed18;
+    nativeShot.angle = nativeEntry.angle;
+    nativeShot.speed = nativeEntry.speed;
+    nativeShot.velocity.x = cosf(nativeEntry.angle) * nativeEntry.speed;
+    nativeShot.velocity.y = sinf(nativeEntry.angle) * nativeEntry.speed;
 
-    nativeShot.timer454 = 0;
-    nativeShot.mode470 = 0;
-    nativeShot.shotType464 = nativeEntry.shotType22;
-    nativeShot.damage460 = nativeEntry.damage1C;
-    nativeShot.animationIndex46C = nativeEntry.animationIndex24;
+    nativeShot.timer = 0;
+    nativeShot.mode = 0;
+    nativeShot.shotType = nativeEntry.shotType;
+    nativeShot.damage = nativeEntry.damage;
+    nativeShot.animationIndex = nativeEntry.animationIndex;
 
-    if (nativeEntry.soundIndex26 >= 0)
+    if (nativeEntry.soundIndex >= 0)
         g_SoundPlayer.PlaySoundPositionedByIdx(
-            nativeEntry.soundIndex26, nativePlayer.position1B88.x);
+            nativeEntry.soundIndex, nativePlayer.position.x);
 
-    nativePlayer.header24.anmFile98->SetAndExecuteScriptIdx(
-        reinterpret_cast<AnmVm *>(shot), nativeEntry.animationIndex24 + 5);
-    nativeShot.tintFlag46E = 0;
+    nativePlayer.header.anmFile->SetAndExecuteScriptIdx(
+        reinterpret_cast<AnmVm *>(shot), nativeEntry.animationIndex + 5);
+    nativeShot.tintFlag = 0;
 }

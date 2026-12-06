@@ -29,13 +29,13 @@ typedef char PlayerMovementOptionSizeIs2F4[
 // Movement speed/velocity comes from the native Player object, not an
 // independent scratch buffer or second layout projection.
 typedef char PlayerMovementNativeFieldsAt1CCC[
-    (offsetof(PlayerLifecycleView, movementFields1CCC) == 0x1CCC &&
+    (offsetof(PlayerLifecycleView, movement) == 0x1CCC &&
      sizeof(PlayerMovementFields) == 0x20) ? 1 : -1];
 
 typedef char PlayerMovementOptionTimerAt2E0[
-    (offsetof(PlayerOptionStateCtorView, timer2E0) == 0x2E0) ? 1 : -1];
+    (offsetof(PlayerOptionStateCtorView, timer) == 0x2E0) ? 1 : -1];
 typedef char PlayerMovementOptionCallbackAt2EC[
-    (offsetof(PlayerOptionStateCtorView, updateCallback2EC) == 0x2EC) ? 1 : -1];
+    (offsetof(PlayerOptionStateCtorView, updateCallback) == 0x2EC) ? 1 : -1];
 
 // These existing Player vectors are three consecutive floats. Arithmetic
 // uses the implemented Float3 providers without changing Player construction.
@@ -81,34 +81,34 @@ int PlayerLifecycleView::UpdateMovementAndOptions()
     PlayerLifecycleView *player = this;
     // Keep the native reference for the vertical X87 add only: VC7.1's
     // operand schedule there changes if this is rewritten as a direct member.
-    PlayerMovementFields &runtime = player->movementFields1CCC;
+    PlayerMovementFields &runtime = player->movement;
     float horizontalSpeed = 0.0f;
     float verticalSpeed = 0.0f;
 
-    if (player->header24.state84 == 0)
+    if (player->header.state84 == 0)
         return 0;
 
     const int inputSide = player->sideIndex;
     ReplayInputState *input = &g_ReplayInputStates[inputSide];
 
     if (input->IsHeld(PLAYER_MOVE_UP_LEFT) == PLAYER_MOVE_UP_LEFT)
-        player->movementDirection30358 = 5;
+        player->movementDirection = 5;
     else if (input->IsHeld(PLAYER_MOVE_DOWN_LEFT) == PLAYER_MOVE_DOWN_LEFT)
-        player->movementDirection30358 = 7;
+        player->movementDirection = 7;
     else if (input->IsHeld(PLAYER_MOVE_UP_RIGHT) == PLAYER_MOVE_UP_RIGHT)
-        player->movementDirection30358 = 6;
+        player->movementDirection = 6;
     else if (input->IsHeld(PLAYER_MOVE_DOWN_RIGHT) == PLAYER_MOVE_DOWN_RIGHT)
-        player->movementDirection30358 = 8;
+        player->movementDirection = 8;
     else if (input->IsHeld(PLAYER_MOVE_DOWN))
-        player->movementDirection30358 = 2;
+        player->movementDirection = 2;
     else if (input->IsHeld(PLAYER_MOVE_UP))
-        player->movementDirection30358 = 1;
+        player->movementDirection = 1;
     else if (input->IsHeld(PLAYER_MOVE_LEFT))
-        player->movementDirection30358 = 3;
+        player->movementDirection = 3;
     else if (input->IsHeld(PLAYER_MOVE_RIGHT))
-        player->movementDirection30358 = 4;
+        player->movementDirection = 4;
     else
-        player->movementDirection30358 = 0;
+        player->movementDirection = 0;
 
     // Read the live configuration and side after the directional input calls.
     // The configuration pointer belongs to GameManager at +0xE8.
@@ -119,27 +119,27 @@ int PlayerLifecycleView::UpdateMovementAndOptions()
     else
         focused = input->IsHeld(PLAYER_MOVE_FOCUS) != 0;
 
-    player->flagBits1B80.focusState00_01 =
+    player->flagBits.focusState =
         static_cast<unsigned int>(focused);
 
 
 
-    if (player->flagBits1B80.focusState00_01 != 0)
+    if (player->flagBits.focusState != 0)
     {
-        if (player->focusEffect364 == NULL)
+        if (player->focusEffect == NULL)
         {
             EffectFloat3 *effectPosition =
-                reinterpret_cast<EffectFloat3 *>(&player->position1B88);
+                reinterpret_cast<EffectFloat3 *>(&player->position);
             // Preserve the first call's side argument before evaluating its
             // manager receiver. The second call still reloads the side slot.
             int spawnSide = player->sideIndex;
-            player->focusEffect364 =
+            player->focusEffect =
                 player->sideState->effectManager->SpawnEffectInFixedSlot(
                     TH09_EFFECT_PLAYER_FOCUS_RING,
                     effectPosition,
                     spawnSide,
                     static_cast<unsigned int>(-1));
-            player->secondaryEffect368 =
+            player->secondaryEffect =
                 player->sideState->effectManager->SpawnEffectInFixedSlot(
                     // Index the native focus-effect table with the live
                     // shot type, without adding a new range clamp.
@@ -151,65 +151,65 @@ int PlayerLifecycleView::UpdateMovementAndOptions()
                     static_cast<unsigned int>(-1));
         }
 
-        switch (player->movementDirection30358)
+        switch (player->movementDirection)
         {
         case PLAYER_DIR_RIGHT:
         {
             PlayerShtFileView *sht = player->primaryShtFile;
-            player->movementFields1CCC.movementAngle1CD8 = 0.0f;
-            horizontalSpeed = sht->focusedAxisSpeed18;
+            player->movement.movementAngle = 0.0f;
+            horizontalSpeed = sht->focusedAxisSpeed;
             break;
         }
         case PLAYER_DIR_LEFT:
         {
             PlayerShtFileView *sht = player->primaryShtFile;
-            player->movementFields1CCC.movementAngle1CD8 = 3.1415927f;
-            horizontalSpeed = -sht->focusedAxisSpeed18;
+            player->movement.movementAngle = 3.1415927f;
+            horizontalSpeed = -sht->focusedAxisSpeed;
             break;
         }
         case PLAYER_DIR_UP:
         {
             PlayerShtFileView *sht = player->primaryShtFile;
-            player->movementFields1CCC.movementAngle1CD8 = -1.5707964f;
-            verticalSpeed = -sht->focusedAxisSpeed18;
+            player->movement.movementAngle = -1.5707964f;
+            verticalSpeed = -sht->focusedAxisSpeed;
             break;
         }
         case PLAYER_DIR_DOWN:
         {
             PlayerShtFileView *sht = player->primaryShtFile;
-            player->movementFields1CCC.movementAngle1CD8 = 1.5707964f;
-            verticalSpeed = sht->focusedAxisSpeed18;
+            player->movement.movementAngle = 1.5707964f;
+            verticalSpeed = sht->focusedAxisSpeed;
             break;
         }
         case PLAYER_DIR_UP_LEFT:
         {
             PlayerShtFileView *sht = player->primaryShtFile;
-            player->movementFields1CCC.movementAngle1CD8 = -2.3561945f;
-            horizontalSpeed = -sht->focusedDiagonalSpeed20;
+            player->movement.movementAngle = -2.3561945f;
+            horizontalSpeed = -sht->focusedDiagonalSpeed;
             verticalSpeed = horizontalSpeed;
             break;
         }
         case PLAYER_DIR_DOWN_LEFT:
         {
             PlayerShtFileView *sht = player->primaryShtFile;
-            player->movementFields1CCC.movementAngle1CD8 = 2.3561945f;
-            verticalSpeed = sht->focusedDiagonalSpeed20;
+            player->movement.movementAngle = 2.3561945f;
+            verticalSpeed = sht->focusedDiagonalSpeed;
             horizontalSpeed = -verticalSpeed;
             break;
         }
         case PLAYER_DIR_UP_RIGHT:
         {
             PlayerShtFileView *sht = player->primaryShtFile;
-            player->movementFields1CCC.movementAngle1CD8 = -0.7853982f;
-            horizontalSpeed = sht->focusedDiagonalSpeed20;
+            player->movement.movementAngle = -0.7853982f;
+            horizontalSpeed = sht->focusedDiagonalSpeed;
             verticalSpeed = -horizontalSpeed;
             break;
         }
         case PLAYER_DIR_DOWN_RIGHT:
         {
             PlayerShtFileView *sht = player->primaryShtFile;
-            player->movementFields1CCC.movementAngle1CD8 = 0.7853982f;
-            horizontalSpeed = sht->focusedDiagonalSpeed20;
+            player->movement.movementAngle = 0.7853982f;
+            horizontalSpeed = sht->focusedDiagonalSpeed;
             verticalSpeed = horizontalSpeed;
             break;
         }
@@ -219,73 +219,73 @@ int PlayerLifecycleView::UpdateMovementAndOptions()
     }
     else
     {
-        if (player->focusEffect364 != NULL)
+        if (player->focusEffect != NULL)
         {
-            player->focusEffect364->vms->SetInterrupt(1);
-            player->focusEffect364 = NULL;
-            player->secondaryEffect368->active = 0;
-            player->secondaryEffect368 = NULL;
+            player->focusEffect->vms->SetInterrupt(1);
+            player->focusEffect = NULL;
+            player->secondaryEffect->active = 0;
+            player->secondaryEffect = NULL;
         }
 
-        switch (player->movementDirection30358)
+        switch (player->movementDirection)
         {
         case PLAYER_DIR_RIGHT:
         {
             PlayerShtFileView *sht = player->primaryShtFile;
-            player->movementFields1CCC.movementAngle1CD8 = 0.0f;
-            horizontalSpeed = sht->normalAxisSpeed14;
+            player->movement.movementAngle = 0.0f;
+            horizontalSpeed = sht->normalAxisSpeed;
             break;
         }
         case PLAYER_DIR_LEFT:
         {
             PlayerShtFileView *sht = player->primaryShtFile;
-            player->movementFields1CCC.movementAngle1CD8 = 3.1415927f;
-            horizontalSpeed = -sht->normalAxisSpeed14;
+            player->movement.movementAngle = 3.1415927f;
+            horizontalSpeed = -sht->normalAxisSpeed;
             break;
         }
         case PLAYER_DIR_UP:
         {
             PlayerShtFileView *sht = player->primaryShtFile;
-            player->movementFields1CCC.movementAngle1CD8 = -1.5707964f;
-            verticalSpeed = -sht->normalAxisSpeed14;
+            player->movement.movementAngle = -1.5707964f;
+            verticalSpeed = -sht->normalAxisSpeed;
             break;
         }
         case PLAYER_DIR_DOWN:
         {
             PlayerShtFileView *sht = player->primaryShtFile;
-            player->movementFields1CCC.movementAngle1CD8 = 1.5707964f;
-            verticalSpeed = sht->normalAxisSpeed14;
+            player->movement.movementAngle = 1.5707964f;
+            verticalSpeed = sht->normalAxisSpeed;
             break;
         }
         case PLAYER_DIR_UP_LEFT:
         {
             PlayerShtFileView *sht = player->primaryShtFile;
-            player->movementFields1CCC.movementAngle1CD8 = -2.3561945f;
-            horizontalSpeed = -sht->normalDiagonalSpeed1C;
+            player->movement.movementAngle = -2.3561945f;
+            horizontalSpeed = -sht->normalDiagonalSpeed;
             verticalSpeed = horizontalSpeed;
             break;
         }
         case PLAYER_DIR_DOWN_LEFT:
         {
             PlayerShtFileView *sht = player->primaryShtFile;
-            player->movementFields1CCC.movementAngle1CD8 = 2.3561945f;
-            verticalSpeed = sht->normalDiagonalSpeed1C;
+            player->movement.movementAngle = 2.3561945f;
+            verticalSpeed = sht->normalDiagonalSpeed;
             horizontalSpeed = -verticalSpeed;
             break;
         }
         case PLAYER_DIR_UP_RIGHT:
         {
             PlayerShtFileView *sht = player->primaryShtFile;
-            player->movementFields1CCC.movementAngle1CD8 = -0.7853982f;
-            horizontalSpeed = sht->normalDiagonalSpeed1C;
+            player->movement.movementAngle = -0.7853982f;
+            horizontalSpeed = sht->normalDiagonalSpeed;
             verticalSpeed = -horizontalSpeed;
             break;
         }
         case PLAYER_DIR_DOWN_RIGHT:
         {
             PlayerShtFileView *sht = player->primaryShtFile;
-            player->movementFields1CCC.movementAngle1CD8 = 0.7853982f;
-            horizontalSpeed = sht->normalDiagonalSpeed1C;
+            player->movement.movementAngle = 0.7853982f;
+            horizontalSpeed = sht->normalDiagonalSpeed;
             verticalSpeed = horizontalSpeed;
             break;
         }
@@ -295,44 +295,44 @@ int PlayerLifecycleView::UpdateMovementAndOptions()
     }
 
     horizontalSpeed =
-        player->movementFields1CCC.speedMultiplier1CE4 *
-        player->movementFields1CCC.speedMultiplier1CDC *
+        player->movement.speedMultiplier2 *
+        player->movement.speedMultiplier0 *
         horizontalSpeed;
     verticalSpeed =
-        player->movementFields1CCC.speedMultiplier1CE8 *
-        player->movementFields1CCC.speedMultiplier1CE0 *
+        player->movement.speedMultiplier3 *
+        player->movement.speedMultiplier1 *
         verticalSpeed;
 
     // The second transition group reloads the ANM owner after the first call.
-    if (horizontalSpeed < 0.0f && player->horizontalSpeed3035C >= 0.0f)
-        player->header24.anmFile98->SetAndExecuteScriptIdx(
+    if (horizontalSpeed < 0.0f && player->horizontalSpeed >= 0.0f)
+        player->header.anmFile->SetAndExecuteScriptIdx(
             &player->mainVm, 1);
-    else if (horizontalSpeed == 0.0f && player->horizontalSpeed3035C < 0.0f)
-        player->header24.anmFile98->SetAndExecuteScriptIdx(
+    else if (horizontalSpeed == 0.0f && player->horizontalSpeed < 0.0f)
+        player->header.anmFile->SetAndExecuteScriptIdx(
             &player->mainVm, 2);
 
-    if (horizontalSpeed > 0.0f && player->horizontalSpeed3035C <= 0.0f)
-        player->header24.anmFile98->SetAndExecuteScriptIdx(
+    if (horizontalSpeed > 0.0f && player->horizontalSpeed <= 0.0f)
+        player->header.anmFile->SetAndExecuteScriptIdx(
             &player->mainVm, 3);
-    else if (horizontalSpeed == 0.0f && player->horizontalSpeed3035C > 0.0f)
-        player->header24.anmFile98->SetAndExecuteScriptIdx(
+    else if (horizontalSpeed == 0.0f && player->horizontalSpeed > 0.0f)
+        player->header.anmFile->SetAndExecuteScriptIdx(
             &player->mainVm, 4);
 
-    player->horizontalSpeed3035C = horizontalSpeed;
-    player->verticalSpeed30360 = verticalSpeed;
+    player->horizontalSpeed = horizontalSpeed;
+    player->verticalSpeed = verticalSpeed;
 
-    player->movementFields1CCC.velocity1CCC.x =
+    player->movement.velocity.x =
         horizontalSpeed * g_Supervisor.framerateMultiplier;
-    player->movementFields1CCC.velocity1CCC.y =
+    player->movement.velocity.y =
         verticalSpeed * g_Supervisor.framerateMultiplier;
 
     // Keep retail's separate exact operator float*() call at this site,
     // but name the genuine Player position's x/y members instead of
     // indexing past the first float subobject through that returned pointer.
-    float *positionWords = player->position1B88;
+    float *positionWords = player->position;
     PlayerPositionView &position = *reinterpret_cast<PlayerPositionView *>(positionWords);
-    position.x += player->movementFields1CCC.velocity1CCC.x;
-    position.y += runtime.velocity1CCC.y;
+    position.x += player->movement.velocity.x;
+    position.y += runtime.velocity.y;
 
     if (position.x < g_GameManager.playfieldMinX)
         position.x = g_GameManager.playfieldMinX;
@@ -345,47 +345,47 @@ int PlayerLifecycleView::UpdateMovementAndOptions()
         position.y = g_GameManager.playfieldMinY + g_GameManager.playfieldClampHeight;
 
     const Float3 &positionVector =
-        reinterpret_cast<const Float3 &>(player->position1B88);
+        reinterpret_cast<const Float3 &>(player->position);
 
-    reinterpret_cast<Float3 &>(player->collisionBoundsMin1C60) =
+    reinterpret_cast<Float3 &>(player->collisionBoundsMin) =
         positionVector - reinterpret_cast<const Float3 &>(player->hurtboxHalfSize);
-    reinterpret_cast<Float3 &>(player->collisionBoundsMax1C6C) =
+    reinterpret_cast<Float3 &>(player->collisionBoundsMax) =
         positionVector + reinterpret_cast<const Float3 &>(player->hurtboxHalfSize);
-    reinterpret_cast<Float3 &>(player->grazeBoundsMin1C78) =
+    reinterpret_cast<Float3 &>(player->grazeBoundsMin) =
         positionVector - reinterpret_cast<const Float3 &>(player->grazeHalfSize);
-    reinterpret_cast<Float3 &>(player->grazeBoundsMax1C84) =
+    reinterpret_cast<Float3 &>(player->grazeBoundsMax) =
         positionVector + reinterpret_cast<const Float3 &>(player->grazeHalfSize);
-    reinterpret_cast<Float3 &>(player->unknownBoundsMin1C90) =
+    reinterpret_cast<Float3 &>(player->itemBoundsMin) =
         positionVector - reinterpret_cast<const Float3 &>(player->itemCollectionHalfSize);
-    reinterpret_cast<Float3 &>(player->unknownBoundsMax1C9C) =
+    reinterpret_cast<Float3 &>(player->itemBoundsMax) =
         positionVector + reinterpret_cast<const Float3 &>(player->itemCollectionHalfSize);
 
     enum
     {
         OptionCount = sizeof(player->optionStates) / sizeof(player->optionStates[0]),
-        PositionHistoryLast = sizeof(player->positions1BA0) /
-                              sizeof(player->positions1BA0[0]) - 1
+        PositionHistoryLast = sizeof(player->positionHistory) /
+                              sizeof(player->positionHistory[0]) - 1
     };
     PlayerOptionStateCtorView *option = player->optionStates;
     // Advance through the true 0x2F4-byte native option records.
     for (int optionCount = OptionCount; optionCount != 0; --optionCount,
          ++option)
     {
-        if (option->updateCallback2EC != NULL)
+        if (option->updateCallback != NULL)
         {
-            option->updateCallback2EC(player, option);
+            option->updateCallback(player, option);
             g_AnmManager->ExecuteScript(
-                &option->vm00);
-            option->timer2E0++;
+                &option->vm);
+            option->timer++;
         }
     }
 
     if (verticalSpeed != 0.0f || horizontalSpeed != 0.0f)
     {
         for (int historyIndex = PositionHistoryLast; historyIndex > 0; --historyIndex)
-            player->positions1BA0[historyIndex] = player->positions1BA0[historyIndex - 1];
-        player->positions1BA0[0] =
-            *reinterpret_cast<PlayerConstructedVector3View *>(&player->position1B88);
+            player->positionHistory[historyIndex] = player->positionHistory[historyIndex - 1];
+        player->positionHistory[0] =
+            *reinterpret_cast<PlayerConstructedVector3View *>(&player->position);
     }
 
     return 0;

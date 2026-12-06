@@ -47,10 +47,10 @@ void __fastcall ResetExAttackRecords(ExAttackController *controller);
 typedef char SetupStateBufferSizeIsA0[
     (sizeof(SetupStateBuffer) == 0xA0) ? 1 : -1];
 typedef char SetupPlayerCounterA0[
-    (offsetof(PlayerLifecycleView, header24) +
+    (offsetof(PlayerLifecycleView, header) +
      offsetof(PlayerHeaderStateView, state7C) == 0xA0) ? 1 : -1];
 typedef char SetupPlayerCounterA4[
-    (offsetof(PlayerLifecycleView, header24) +
+    (offsetof(PlayerLifecycleView, header) +
      offsetof(PlayerHeaderStateView, state80) == 0xA4) ? 1 : -1];
 
 typedef char SetupLoadingPositionSizeCheck[
@@ -240,14 +240,14 @@ int GameManagerSetupLayout::OnUpdate(GameManagerSetupLayout *gameManager)
         // original per-side below-16 bounds tests and read chronology.
         if (g_GameManager.rankElapsedFrames % 3600u == 3599u)
         {
-            if (globalManager.sides[0].playerLifecycle->header24.state7C < 16)
-                ++globalManager.sides[0].playerLifecycle->header24.state7C;
-            if (globalManager.sides[0].playerLifecycle->header24.state80 < 16)
-                ++globalManager.sides[0].playerLifecycle->header24.state80;
-            if (globalManager.sides[1].playerLifecycle->header24.state7C < 16)
-                ++globalManager.sides[1].playerLifecycle->header24.state7C;
-            if (globalManager.sides[1].playerLifecycle->header24.state80 < 16)
-                ++globalManager.sides[1].playerLifecycle->header24.state80;
+            if (globalManager.sides[0].playerLifecycle->header.state7C < 16)
+                ++globalManager.sides[0].playerLifecycle->header.state7C;
+            if (globalManager.sides[0].playerLifecycle->header.state80 < 16)
+                ++globalManager.sides[0].playerLifecycle->header.state80;
+            if (globalManager.sides[1].playerLifecycle->header.state7C < 16)
+                ++globalManager.sides[1].playerLifecycle->header.state7C;
+            if (globalManager.sides[1].playerLifecycle->header.state80 < 16)
+                ++globalManager.sides[1].playerLifecycle->header.state80;
         }
 
         if (g_GameManager.rankTier < 6 &&
@@ -892,20 +892,20 @@ mode_ready:
     {
     case DIFFICULTY_EXTRA:
         g_GameManager.rankLevel = 18;
-        g_GameManager.sides[0].playerLifecycle->header24.state7C = 10;
-        g_GameManager.sides[0].playerLifecycle->header24.state80 = 10;
-        g_GameManager.sides[1].playerLifecycle->header24.state7C = 10;
-        g_GameManager.sides[1].playerLifecycle->header24.state80 = 10;
+        g_GameManager.sides[0].playerLifecycle->header.state7C = 10;
+        g_GameManager.sides[0].playerLifecycle->header.state80 = 10;
+        g_GameManager.sides[1].playerLifecycle->header.state7C = 10;
+        g_GameManager.sides[1].playerLifecycle->header.state80 = 10;
         g_GameManager.rankStepInterval = 600;
         g_GameManager.rankMax = 22;
         break;
 
     case DIFFICULTY_NORMAL:
         g_GameManager.rankLevel = 1;
-        g_GameManager.sides[0].playerLifecycle->header24.state7C = 1;
-        g_GameManager.sides[0].playerLifecycle->header24.state80 = 1;
-        g_GameManager.sides[1].playerLifecycle->header24.state7C = 1;
-        g_GameManager.sides[1].playerLifecycle->header24.state80 = 1;
+        g_GameManager.sides[0].playerLifecycle->header.state7C = 1;
+        g_GameManager.sides[0].playerLifecycle->header.state80 = 1;
+        g_GameManager.sides[1].playerLifecycle->header.state7C = 1;
+        g_GameManager.sides[1].playerLifecycle->header.state80 = 1;
         if (g_GameManager.gameMode == 2)
         {
             g_GameManager.rankStepInterval = 900;
@@ -924,10 +924,10 @@ mode_ready:
     // in the original binary, including the mode-0 short back-jump.
     case DIFFICULTY_LUNATIC:
         g_GameManager.rankLevel = 8;
-        g_GameManager.sides[0].playerLifecycle->header24.state7C = 8;
-        g_GameManager.sides[0].playerLifecycle->header24.state80 = 8;
-        g_GameManager.sides[1].playerLifecycle->header24.state7C = 8;
-        g_GameManager.sides[1].playerLifecycle->header24.state80 = 8;
+        g_GameManager.sides[0].playerLifecycle->header.state7C = 8;
+        g_GameManager.sides[0].playerLifecycle->header.state80 = 8;
+        g_GameManager.sides[1].playerLifecycle->header.state7C = 8;
+        g_GameManager.sides[1].playerLifecycle->header.state80 = 8;
         if (g_GameManager.gameMode == 2)
         {
             g_GameManager.rankStepInterval = 900;
@@ -941,10 +941,10 @@ mode_ready:
 
     case DIFFICULTY_HARD:
         g_GameManager.rankLevel = 6;
-        g_GameManager.sides[0].playerLifecycle->header24.state7C = 4;
-        g_GameManager.sides[0].playerLifecycle->header24.state80 = 4;
-        g_GameManager.sides[1].playerLifecycle->header24.state7C = 4;
-        g_GameManager.sides[1].playerLifecycle->header24.state80 = 4;
+        g_GameManager.sides[0].playerLifecycle->header.state7C = 4;
+        g_GameManager.sides[0].playerLifecycle->header.state80 = 4;
+        g_GameManager.sides[1].playerLifecycle->header.state7C = 4;
+        g_GameManager.sides[1].playerLifecycle->header.state80 = 4;
         if (g_GameManager.gameMode == 2)
         {
             g_GameManager.rankStepInterval = 720;
@@ -958,10 +958,10 @@ mode_ready:
 
     case DIFFICULTY_EASY:
         g_GameManager.rankLevel = 1;
-        g_GameManager.sides[0].playerLifecycle->header24.state7C = 1;
-        g_GameManager.sides[0].playerLifecycle->header24.state80 = 1;
-        g_GameManager.sides[1].playerLifecycle->header24.state7C = 1;
-        g_GameManager.sides[1].playerLifecycle->header24.state80 = 1;
+        g_GameManager.sides[0].playerLifecycle->header.state7C = 1;
+        g_GameManager.sides[0].playerLifecycle->header.state80 = 1;
+        g_GameManager.sides[1].playerLifecycle->header.state7C = 1;
+        g_GameManager.sides[1].playerLifecycle->header.state80 = 1;
         g_GameManager.rankStepInterval = 1800;
         // Mode 2 uses the fixed rate; other modes use round-derived limits.
         if (g_GameManager.gameMode != 2)

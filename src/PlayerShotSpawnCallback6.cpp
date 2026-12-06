@@ -23,12 +23,12 @@ int __fastcall PlayerShotSpawnCallbackType6(
             reinterpret_cast<EffectFixedSlotManagerView *>(
                 reinterpret_cast<PlayerLifecycleView *>(player)
                     ->sideState->effectManager);
-        reinterpret_cast<EffectFloat3 &>(nativeShot->position2A4) =
+        reinterpret_cast<EffectFloat3 &>(nativeShot->position) =
             reinterpret_cast<Effect *>(
                 effectManager->GetFixedSlotEffect(5))->position;
-        nativeShot->angle450 = -1.5707964f;
-        nativeShot->velocity43C.x = 0.0f;
-        nativeShot->velocity43C.y = -nativeEntry->speed18;
+        nativeShot->angle = -1.5707964f;
+        nativeShot->velocity.x = 0.0f;
+        nativeShot->velocity.y = -nativeEntry->speed;
         return 1;
     }
     return 0;

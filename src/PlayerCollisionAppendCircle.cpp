@@ -8,7 +8,7 @@ void PlayerCollisionQueryStateView::AppendCircleRecord(
     float radius,
     int unknown)
 {
-    if (count1804 >= PlayerCollisionQueryCapacity::RecordCount)
+    if (count >= PlayerCollisionQueryCapacity::RecordCount)
         return;
 
     // The original 0x30-byte collision records are addressed with a live
@@ -17,13 +17,13 @@ void PlayerCollisionQueryStateView::AppendCircleRecord(
 
     (*reinterpret_cast<PlayerCollisionQueryRecordView *>(
         reinterpret_cast<unsigned int>(&records[0]) +
-        static_cast<unsigned int>(count1804) * sizeof(records[0]))).position00 = *position;
+        static_cast<unsigned int>(count) * sizeof(records[0]))).position00 = *position;
     (*reinterpret_cast<PlayerCollisionQueryRecordView *>(
         reinterpret_cast<unsigned int>(&records[0]) +
-        static_cast<unsigned int>(count1804) * sizeof(records[0]))).radius24 = radius;
+        static_cast<unsigned int>(count) * sizeof(records[0]))).radius = radius;
     (*reinterpret_cast<PlayerCollisionQueryRecordView *>(
         reinterpret_cast<unsigned int>(&records[0]) +
-        static_cast<unsigned int>(count1804) * sizeof(records[0]))).unknown2C = unknown;
+        static_cast<unsigned int>(count) * sizeof(records[0]))).unknown2C = unknown;
     // Final native INC DWORD preserves modulo-32 counter state.
-    count1804 = static_cast<int>(static_cast<unsigned int>(count1804) + 1u);
+    count = static_cast<int>(static_cast<unsigned int>(count) + 1u);
 }

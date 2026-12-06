@@ -145,12 +145,12 @@ int __fastcall EffectUpdateFromVm(Effect *effect)
     AnmVm *vm = effect->vms;
     effect->value8C = vm->intVar0;
     effect->value9C = static_cast<float>(vm->intVar1);
-    effect->thickness88 = vm->scale.x;
-    effect->radius7C = vm->pos2.x;
-    effect->ellipseY94 = vm->pos2.y;
-    effect->angle80 = vm->rotation.z;
-    effect->rotation98 = vm->rotation.y;
-    effect->drawFlag0C9 = 1;
+    effect->thickness = vm->scale.x;
+    effect->radius = vm->pos2.x;
+    effect->ellipseY = vm->pos2.y;
+    effect->angle = vm->rotation.z;
+    effect->rotation = vm->rotation.y;
+    effect->drawFlag = 1;
     return 1;
 }
 

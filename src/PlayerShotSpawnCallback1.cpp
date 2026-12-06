@@ -8,16 +8,16 @@
 
 typedef char PlayerShotSpawn1RealNativeState[
     (sizeof(PlayerState3031CView) == 0x1C &&
-     offsetof(PlayerLifecycleView, state3031C) == 0x3031C &&
+     offsetof(PlayerLifecycleView, transitionState) == 0x3031C &&
      offsetof(PlayerState3031CView, timer00) == 0x00 &&
-     offsetof(PlayerState3031CView, shot0C) == 0x0C &&
+     offsetof(PlayerState3031CView, shot) == 0x0C &&
      sizeof(PlayerShotCtorView) == 0x484 &&
-     offsetof(PlayerShotCtorView, sourceOption468) == 0x468 &&
-     offsetof(PlayerShotCtorView, trailSegmentCount46A) == 0x46A &&
-     offsetof(PlayerShotCtorView, trailVectors2B0) == 0x2B0 &&
-     offsetof(PlayerShtDescriptorView, positionOffsetX04) == 0x04 &&
-     offsetof(PlayerShtDescriptorView, positionOffsetY08) == 0x08 &&
-     offsetof(PlayerShtDescriptorView, sourceOptionIndex20) == 0x20) ? 1 : -1];
+     offsetof(PlayerShotCtorView, sourceOption) == 0x468 &&
+     offsetof(PlayerShotCtorView, trailSegmentCount) == 0x46A &&
+     offsetof(PlayerShotCtorView, trailVectors) == 0x2B0 &&
+     offsetof(PlayerShtDescriptorView, positionOffsetX) == 0x04 &&
+     offsetof(PlayerShtDescriptorView, positionOffsetY) == 0x08 &&
+     offsetof(PlayerShtDescriptorView, sourceOptionIndex) == 0x20) ? 1 : -1];
 
 int __fastcall PlayerShotSpawnCallbackType1(
     PlayerLifecycleView *player,
@@ -28,20 +28,20 @@ int __fastcall PlayerShotSpawnCallbackType1(
     if (value != entry->fireInterval)
         return 0;
 
-    player->state3031C.timer00 = 30;
-    player->state3031C.shot0C = shot;
+    player->transitionState.timer00 = 30;
+    player->transitionState.shot = shot;
 
-    shot->sourceOption468 = entry->sourceOptionIndex20;
-    shot->velocity43C.z = entry->positionOffsetX04;
-    shot->auxiliary448 = entry->positionOffsetY08;
-    shot->trailSegmentCount46A = 15;
+    shot->sourceOption = entry->sourceOptionIndex;
+    shot->velocity.z = entry->positionOffsetX;
+    shot->auxiliary = entry->positionOffsetY;
+    shot->trailSegmentCount = 15;
 
     player->InitializeShot(shot, entry);
-    shot->shotType464 = 2;
+    shot->shotType = 2;
 
     for (int i = 31; i >= 0; --i)
-        shot->trailVectors2B0[i].x = -999.0f;
-    shot->position2A4.x = -999.0f;
+        shot->trailVectors[i].x = -999.0f;
+    shot->position.x = -999.0f;
 
     return 1;
 }

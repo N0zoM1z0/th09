@@ -77,7 +77,7 @@ int __fastcall ExAttackUpdateCallbackType8_9(ExAttackRecord *base)
                 descriptor->aimMode = 5;
                 descriptor->count1 =
                     g_GameManager.sides[1 - record->opponentSide04]
-                            .playerLifecycle->header24.state7C /
+                            .playerLifecycle->header.state7C /
                         5 +
                     2;
                 descriptor->count2 = 1;
@@ -89,7 +89,7 @@ int __fastcall ExAttackUpdateCallbackType8_9(ExAttackRecord *base)
                 descriptor->InstallVectorAccelerationTransform(
                     1, 0, 120,
                     (g_GameManager.sides[1 - record->opponentSide04]
-                             .playerLifecycle->header24.state7C *
+                             .playerLifecycle->header.state7C *
                          0.1f +
                      2.0f) *
                         0.0083333338f,
@@ -147,7 +147,7 @@ int __fastcall ExAttackUpdateCallbackType8_9(ExAttackRecord *base)
         if (record->timer10 > 90)
         {
             g_GameManager.sides[record->side08].playerLifecycle
-                ->header24.anmFile98->ExecuteAnmIdx(
+                ->header.anmFile->ExecuteAnmIdx(
                     reinterpret_cast<AnmVm *>(record->dynamicData1C), 9);
             ++extra->state00;
             record->position20 = extra->spawn50;

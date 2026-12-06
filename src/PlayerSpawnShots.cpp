@@ -30,7 +30,7 @@ void __fastcall PlayerLifecycleView::SpawnShots(int value, int powerLevel)
          shot = reinterpret_cast<PlayerShotCtorView *>(
              reinterpret_cast<unsigned int>(shot) + sizeof(*shot)))
     {
-        if (shot->state462 != 0)
+        if (shot->state != 0)
             continue;
 
 processEntry:
@@ -45,11 +45,11 @@ processEntry:
         if (result == 1)
         {
             shot->vm.flagsWord |= 0x2000u;
-            shot->state462 = 1;
-            shot->descriptor480 = entry;
-            shot->updateCallback474 = reinterpret_cast<PlayerShotUpdateCallback>(entry->updateCallback);
-            shot->drawCallback478 = reinterpret_cast<PlayerShotDrawCallback>(entry->drawCallback);
-            shot->collisionCallback47C = entry->collisionCallback;
+            shot->state = 1;
+            shot->descriptor = entry;
+            shot->updateCallback = reinterpret_cast<PlayerShotUpdateCallback>(entry->updateCallback);
+            shot->drawCallback = reinterpret_cast<PlayerShotDrawCallback>(entry->drawCallback);
+            shot->collisionCallback = entry->collisionCallback;
         }
 
         // Each file-backed SHT spawn descriptor is a genuine 0x38-byte

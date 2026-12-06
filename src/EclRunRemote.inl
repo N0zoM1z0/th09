@@ -30,7 +30,7 @@ namespace Th09EclRunRemote
 struct SpawnPacket
 {
     int eclSubroutineId00;
-    EnemyFloat3 position04;
+    EnemyFloat3 position;
     int argument10;
     int argument14;
     int argument18;
@@ -38,7 +38,7 @@ struct SpawnPacket
 typedef char Th09EclSpawnPacketSizeIs1C[
     (sizeof(SpawnPacket) == 0x1C) ? 1 : -1];
 typedef char Th09EclSpawnPacketPositionAt04[
-    (offsetof(SpawnPacket, position04) == 0x04) ? 1 : -1];
+    (offsetof(SpawnPacket, position) == 0x04) ? 1 : -1];
 
 // TH09 indexes the real nine remote slots using the signed ECL wire word
 // as a native modulo-32 byte offset. The original does not first clamp the
@@ -80,16 +80,16 @@ __forceinline void ResolveSpawnPosition(
 {
     position->x = (instruction->parameterMask0A & (1U << 1))
                       ? Th09EclRunControl::ResolveFloat(
-                            enemy, packet.position04.x)
-                      : packet.position04.x;
+                            enemy, packet.position.x)
+                      : packet.position.x;
     position->y = (instruction->parameterMask0A & (1U << 2))
                       ? Th09EclRunControl::ResolveFloat(
-                            enemy, packet.position04.y)
-                      : packet.position04.y;
+                            enemy, packet.position.y)
+                      : packet.position.y;
     position->z = (instruction->parameterMask0A & (1U << 3))
                       ? Th09EclRunControl::ResolveFloat(
-                            enemy, packet.position04.z)
-                      : packet.position04.z;
+                            enemy, packet.position.z)
+                      : packet.position.z;
 }
 
 } // namespace Th09EclRunRemote

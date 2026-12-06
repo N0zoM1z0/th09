@@ -189,7 +189,7 @@ static void BeginBoundaryAwareMove(
     EnemyMovementView *view = View(enemy);
     EnemyRewardPlayerView *player = Player(enemy);
     float angle;
-    if (player->position1B88.x < view->position2D74.x)
+    if (player->position.x < view->position2D74.x)
         angle = Th09EclRunControl::AddNormalizeAngle(
             Th09EclRunControl::g_ReplayRng.GetRandomF32InRange(1.5707964f) +
                 2.3561945f,
@@ -261,11 +261,11 @@ static void MoveRandomBiased(
 
     if (Th09EclRunControl::g_ReplayRng.GetRandomU32InRange(4) != 0)
     {
-        if (enemy->manager00->sideState320->rewardPlayer->position1B88.x < view->position2D74.x)
+        if (enemy->manager00->sideState320->rewardPlayer->position.x < view->position2D74.x)
         {
             if (view->position2D74.x -
-                    enemy->manager00->sideState320->rewardPlayer->position1B88.x <
-                enemy->manager00->sideState320->rewardPlayer->position1B88.x +
+                    enemy->manager00->sideState320->rewardPlayer->position.x <
+                enemy->manager00->sideState320->rewardPlayer->position.x +
                     384.0f - view->position2D74.x)
             {
                 angle = Th09EclRunControl::AddNormalizeAngle(
@@ -283,10 +283,10 @@ static void MoveRandomBiased(
         }
         else
         {
-            if (enemy->manager00->sideState320->rewardPlayer->position1B88.x -
+            if (enemy->manager00->sideState320->rewardPlayer->position.x -
                     view->position2D74.x <
                 view->position2D74.x -
-                    (enemy->manager00->sideState320->rewardPlayer->position1B88.x -
+                    (enemy->manager00->sideState320->rewardPlayer->position.x -
                      384.0f))
             {
                 angle =

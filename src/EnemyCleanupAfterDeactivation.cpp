@@ -14,8 +14,8 @@ typedef char EnemyCleanupNativeSharedFields[
      offsetof(EnemyView, attachedEffectState53B4) +
          offsetof(EnemyAttachedEffectStateView, count60) == 0x5414 &&
      offsetof(EnemyManagerView, remoteSlots2AC388) == 0x2AC388 &&
-     offsetof(PlayerLifecycleView, tracking30364) +
-         offsetof(PlayerEnemyTrackingNativeView, homingTarget18) == 0x3037C)
+     offsetof(PlayerLifecycleView, tracking) +
+         offsetof(PlayerEnemyTrackingNativeView, homingTarget) == 0x3037C)
          ? 1 : -1];
 
 namespace Th09EclRunState
@@ -57,6 +57,6 @@ void EnemyView::CleanupAfterDeactivation()
 
     PlayerLifecycleView *player =
         enemy->manager00->sideState320->playerLifecycle;
-    if (player->tracking30364.homingTarget18 == this)
-        player->tracking30364.homingTarget18 = 0;
+    if (player->tracking.homingTarget == this)
+        player->tracking.homingTarget = 0;
 }
