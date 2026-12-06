@@ -1,5 +1,6 @@
 #include "FileSystem.hpp"
 #include "GameErrorContext.hpp"
+#include "PbgArchive.hpp"
 #include "Supervisor.hpp"
 #include "SupervisorVersionView.hpp"
 
@@ -11,14 +12,9 @@ typedef unsigned char u8;
 typedef unsigned int u32;
 typedef int i32;
 
-struct SupervisorVersionPbgArchiveView {
-    bool Load(const char *path);
-};
-
-extern SupervisorVersionPbgArchiveView g_PbgArchive;
 extern GameErrorContext g_GameErrorContext;
-extern const char g_DatNotFoundError[];
-extern const char g_DatVersionError[];
+extern const char g_DatNotFoundError[] = "error : \x83\x66\x81\x5B\x83\x5E\x83\x74\x83\x40\x83\x43\x83\x8B\x82\xAA\x91\xB6\x8D\xDD\x82\xB5\x82\xDC\x82\xB9\x82\xF1\r\n"; // error : データファイルが存在しません\r\n
+extern const char g_DatVersionError[] = "error : \x83\x66\x81\x5B\x83\x5E\x82\xCC\x83\x6F\x81\x5B\x83\x57\x83\x87\x83\x93\x82\xAA\x88\xE1\x82\xA2\x82\xDC\x82\xB7\r\n"; // error : データのバージョンが違います\r\n
 
 int SupervisorAddedLoadDat()
 {
@@ -29,10 +25,10 @@ int SupervisorAddedLoadDat()
         int fileSize;
         char versionFileName[128];
         sprintf(versionFileName, "th09_%.4x%c.ver", 0x150, 'a');
-        versionState->versionData7AC = reinterpret_cast<char *>(
+        versionState->versionData = reinterpret_cast<char *>(
             FileSystem::OpenFile(versionFileName, &fileSize, 0));
-        versionState->versionDataSize7A8 = fileSize;
-        if (versionState->versionData7AC == NULL)
+        versionState->versionDataSize = fileSize;
+        if (versionState->versionData == NULL)
         {
             g_GameErrorContext.Fatal(g_DatVersionError);
             return -1;
@@ -55,11 +51,11 @@ int SupervisorVersionView::CheckVersion(const char *version, i32 exeSize, i32 ex
     i32 versionDataExeChecksum;
 #endif
 
-    if (this->versionData7AC == NULL)
+    if (this->versionData == NULL)
         return 0;
 
-    versionData = reinterpret_cast<const char *>(this->versionData7AC);
-    versionDataSize = this->versionDataSize7A8;
+    versionData = reinterpret_cast<const char *>(this->versionData);
+    versionDataSize = this->versionDataSize;
 
     if (strncmp(version, "debug", 5) == 0)
         return 0;

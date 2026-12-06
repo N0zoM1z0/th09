@@ -1,6 +1,3 @@
-// Target-bound TH09 score.dat reconstruction views. These names describe
-// observed behavior; original identifier spelling and TU partition remain unknown.
-
 #include "FileSystem.hpp"
 #include "GameErrorContext.hpp"
 #include "Lzss.hpp"
@@ -10,10 +7,16 @@
 #include "ZunMemory.hpp"
 #include "RngRuntimeLeaves.hpp"
 #include "Supervisor.hpp"
-
 #include <windows.h>
-
 #include <stddef.h>
+
+// --- Merged from src/ScoreData.cpp ---
+
+// Target-bound TH09 score.dat reconstruction views. These names describe
+// observed behavior; original identifier spelling and TU partition remain unknown.
+
+
+
 
 // Keep these local while score-data ownership is still being reconciled.
 typedef unsigned char u8;
@@ -40,19 +43,6 @@ typedef char ScoreRecordNameAt18[(offsetof(TitleScoreRecordView, name) == 0x18) 
 typedef char ScoreRecordDateAt21[(offsetof(TitleScoreRecordView, date) == 0x21) ? 1 : -1];
 typedef char ScoreRecordValue2BAt2B[(offsetof(TitleScoreRecordView, scoreDigit) == 0x2B) ? 1 : -1];
 
-struct LastNameRecordView {
-    u32 magic;
-    u16 chapterSize;
-    u16 chapterSizeCopy;
-    u8 version;
-    u8 runtimeMarker;
-    u8 unknown0A[2];
-    char name[9];
-};
-
-typedef char LastNameRecordSizeIs18[(sizeof(LastNameRecordView) == 0x18) ? 1 : -1];
-typedef char LastNameRecordNameAt0C[(offsetof(LastNameRecordView, name) == 0x0C) ? 1 : -1];
-
 struct ScoreChapterView {
     u32 magic;
     u16 chapterSize;
@@ -77,7 +67,10 @@ typedef char ScoreVersionRecordSizeIs1C[(sizeof(ScoreVersionRecordView) == 0x1C)
 
 extern RngRuntimeView g_ReplayRng;
 
-extern LastNameRecordView g_LastNameRecord;
+LastNameRecordView g_LastNameRecord;
+PlayStatsRecordView g_PlayStatsRecord;
+TitleScoreRecordView g_TitleScoreRecord;
+TitleScoreRecordView g_TitleScoreTable[16][5][5];
 
 void Supervisor::UpdatePlayTime()
 {
@@ -197,8 +190,8 @@ int SaveTitleScoreData()
     vrsm.base.runtimeMarker = 0;
     strcpy(vrsm.version, "0150a");
     Supervisor *supervisor = &g_Supervisor;
-    vrsm.exeSize = supervisor->exeSize7A4;
-    vrsm.exeChecksum = supervisor->exeChecksum7A0;
+    vrsm.exeSize = supervisor->exeSize;
+    vrsm.exeChecksum = supervisor->exeChecksum;
     memcpy(scoreData + currentOffset, &vrsm, sizeof(vrsm));
     currentOffset += sizeof(vrsm);
 
@@ -541,5 +534,27 @@ int ScoreFileView::LoadPlayStats()
             reinterpret_cast<u8 *>(record) + static_cast<u32>(record->chapterSize));
     }
 
+    return 0;
+}
+
+// --- Merged from src/ScoreDataRelease.cpp ---
+
+void __fastcall ReleaseScoreFileBuffer(void *scoreFile)
+{
+    g_ZunMemory.Free(scoreFile);
+}
+
+// --- Merged from src/ScoreDataStartup.cpp ---
+
+void __fastcall ReleaseScoreFileBuffer(void *scoreFile);
+
+int InitializeScoreDataStartup()
+{
+    ScoreFileView *scoreFile = ScoreFileView::OpenScore("score.dat");
+    g_ScoreFileHeader = *scoreFile;
+    scoreFile->LoadScoreRecords();
+    scoreFile->LoadLastName();
+    scoreFile->LoadPlayStats();
+    ReleaseScoreFileBuffer(scoreFile);
     return 0;
 }

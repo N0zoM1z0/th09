@@ -1,4 +1,5 @@
 #include "Supervisor.hpp"
+#include "SupervisorDrawMainViews.hpp"
 #include "AnmManager.hpp"
 #include "AsciiManager.hpp"
 
@@ -12,21 +13,6 @@ struct SupervisorDrawMainLayout
 
 typedef char SupervisorDrawMainStateAt740[
     (offsetof(SupervisorDrawMainLayout, loadingState) == 0x740) ? 1 : -1];
-
-struct SupervisorDrawMainAnmManagerView
-{
-    void ResetDrawState();
-    void *GetSurface(int surfaceIndex);
-    int CopySurfaceToBackbuffer(int surfaceIndex, int left, int top, int right, int bottom);
-    void ReleaseSurface(int surfaceIndex);
-};
-
-struct SupervisorDrawMainAsciiManagerView
-{
-    void SetScale(float scaleX, float scaleY);
-    void SetAlpha(int alpha);
-    void ResetStrings();
-};
 
 extern AsciiManager g_AsciiManager;
 
@@ -47,7 +33,7 @@ int __fastcall SupervisorDrawMain(Supervisor *supervisor)
         if (layout->loadingState >= 5)
         {
             Float3 position(288.0f, 454.0f, 0.0f);
-            ascii->SetScale(0.5f, 0.5f);
+            g_AsciiManager.SetScale(0.5f, 0.5f);
 
             if (layout->loadingState < 35)
             {
@@ -61,7 +47,7 @@ int __fastcall SupervisorDrawMain(Supervisor *supervisor)
             }
 
             g_AsciiManager.AddFormatText(&position, "Press Shot Button");
-            ascii->SetScale(1.0f, 1.0f);
+            g_AsciiManager.SetScale(1.0f, 1.0f);
             g_AsciiManager.DrawStrings();
             g_AsciiManager.ResetStrings();
 

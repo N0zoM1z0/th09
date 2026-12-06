@@ -8,36 +8,36 @@
 
 extern Chain g_Chain;
 
-EnemyManagerView *__fastcall EnemyManagerView::Create(int sideIndex)
+EnemyManager *__fastcall EnemyManager::Create(int sideIndex)
 {
-    EnemyManagerView *enemyManager = static_cast<EnemyManagerView *>(
-        g_ZunMemory.AddToRegistry(new EnemyManagerView, sizeof(EnemyManagerView),
+    EnemyManager *enemyManager = static_cast<EnemyManager *>(
+        g_ZunMemory.AddToRegistry(new EnemyManager, sizeof(EnemyManager),
                                   const_cast<char *>("EnemyCtrlInf")));
 
     enemyManager->Initialize();
-    enemyManager->sideState320 = reinterpret_cast<EnemySideStateView *>(
+    enemyManager->sideState = reinterpret_cast<GameManagerSide *>(
         &g_GameManager.sides[sideIndex]);
-    enemyManager->sideIndex31C = sideIndex;
-    enemyManager->opposingSideState324 = reinterpret_cast<EnemySideStateView *>(
+    enemyManager->sideIndex = sideIndex;
+    enemyManager->opposingSideState = reinterpret_cast<GameManagerSide *>(
         &g_GameManager.sides[1 - sideIndex]);
 
-    enemyManager->calcChain310 =
-        g_Chain.CreateElem(reinterpret_cast<ChainCallback>(EnemyManagerView::OnUpdate));
-    enemyManager->calcChain310->arg = enemyManager;
-    enemyManager->calcChain310->addedCallback =
-        reinterpret_cast<ChainLifetimeCallback>(EnemyManagerView::AddedCallback);
-    if (g_Chain.AddToCalcChain(enemyManager->calcChain310, sideIndex + 10) != 0)
+    enemyManager->calcChain =
+        g_Chain.CreateElem(reinterpret_cast<ChainCallback>(EnemyManager::OnUpdate));
+    enemyManager->calcChain->arg = enemyManager;
+    enemyManager->calcChain->addedCallback =
+        reinterpret_cast<ChainLifetimeCallback>(EnemyManager::AddedCallback);
+    if (g_Chain.AddToCalcChain(enemyManager->calcChain, sideIndex + 10) != 0)
         return NULL;
 
-    enemyManager->drawHighChain314 =
-        g_Chain.CreateElem(reinterpret_cast<ChainCallback>(EnemyManagerView::OnDrawHighPrio));
-    enemyManager->drawHighChain314->arg = enemyManager;
-    g_Chain.AddToDrawChain(enemyManager->drawHighChain314, sideIndex + 10);
+    enemyManager->drawHighChain =
+        g_Chain.CreateElem(reinterpret_cast<ChainCallback>(EnemyManager::OnDrawHighPrio));
+    enemyManager->drawHighChain->arg = enemyManager;
+    g_Chain.AddToDrawChain(enemyManager->drawHighChain, sideIndex + 10);
 
-    enemyManager->drawLowChain318 =
-        g_Chain.CreateElem(reinterpret_cast<ChainCallback>(EnemyManagerView::OnDrawLowPrio));
-    enemyManager->drawLowChain318->arg = enemyManager;
-    g_Chain.AddToDrawChain(enemyManager->drawLowChain318, sideIndex + 17);
+    enemyManager->drawLowChain =
+        g_Chain.CreateElem(reinterpret_cast<ChainCallback>(EnemyManager::OnDrawLowPrio));
+    enemyManager->drawLowChain->arg = enemyManager;
+    g_Chain.AddToDrawChain(enemyManager->drawLowChain, sideIndex + 17);
 
     return enemyManager;
 }
@@ -48,124 +48,111 @@ EnemyManagerView *__fastcall EnemyManagerView::Create(int sideIndex)
 
 #include <string.h>
 
-// Loaded slot reads reuse the real AnmLoaded resource view.
-struct EnemyLifecycleCharacterResources
-{
-    char *eclPath;
-    void *unknown04;
-    void *unknown08;
-    void *unknown0C;
-    void *unknown10;
-    void *unknown14;
-};
-typedef char EnemyLifecycleCharacterResourcesSizeIs18[
-    (sizeof(EnemyLifecycleCharacterResources) == 0x18) ? 1 : -1];
-
-extern EnemyLifecycleCharacterResources g_EnemyCharacterResources[];
-extern RngRuntimeView g_Rng;
+extern const char *g_PlayerResourcePaths[][6];
+extern RngRuntimeView g_ReplayRng;
 extern unsigned char g_EnemySubroutineSchedule[256];
 
-Th09EclInterpolationSlotView::Th09EclInterpolationSlotView()
+EclInterpolationSlot::EclInterpolationSlot()
 {
 }
 
-Th09EclContextView::Th09EclContextView()
+EclContext::EclContext()
 {
 }
 
-EnemyBulletDescriptorView::EnemyBulletDescriptorView()
+EnemyBulletDescriptor::EnemyBulletDescriptor()
 {
     memset(this, 0, sizeof(*this));
     transformSound = -1;
 }
 
-EnemyView::EnemyView()
+Enemy::Enemy()
 {
 }
 
-EnemyEclTimelineStateView::EnemyEclTimelineStateView()
+EclTimelineState::EclTimelineState()
 {
 }
 
-EnemyEclManagerView::EnemyEclManagerView()
+EclManager::EclManager()
 {
 }
 
-EnemyScheduleRuntimeView::EnemyScheduleRuntimeView()
+EnemyScheduleRuntime::EnemyScheduleRuntime()
 {
 }
 
-EnemyManagerView::EnemyManagerView()
+EnemyManager::EnemyManager()
 {
     Initialize();
 }
 
-void EnemyManagerView::Initialize()
+void EnemyManager::Initialize()
 {
     int i;
 
     memset(this, 0, sizeof(*this));
     for (i = 0; i < 4; ++i)
-        this->timelineEventSlots2AC430[i] = -1;
+        this->timelineEventSlots[i] = -1;
 
-    EnemyView *enemy = &this->spawnTemplate328;
+    Enemy *enemy = &this->spawnTemplate;
     memset(enemy, 0, sizeof(*enemy));
-    enemy->manager00 = this;
+    enemy->manager = this;
     for (i = 0; i < 2; ++i)
-        enemy->secondaryVms2AC[i].scriptIndex = -1;
+        enemy->secondaryVms[i].scriptIndex = -1;
     for (i = 0; i < 96; ++i)
-        enemy->trailSamples33E8[i].position00.x = -999.0f;
+        enemy->trailSamples[i].position00.x = -999.0f;
 
-    enemy->primaryFlagBits337C.active00 = 1;
-    enemy->bossTimer2E64 = 0;
+    enemy->primaryFlagBits.active00 = 1;
+    enemy->bossTimer = 0;
 
-    enemy->primaryFlagBits337C.hasBeenInBounds21 = 0;
-    unsigned int movementFlags = enemy->flags337C;
+    enemy->primaryFlagBits.hasBeenInBounds21 = 0;
+    unsigned int movementFlags = enemy->primaryFlags;
 
-    reinterpret_cast<Float3 &>(enemy->hitboxDimensions2DBC) = Float3(24.0f, 24.0f, 24.0f);
-    reinterpret_cast<Float3 &>(enemy->velocity2D8C) = Float3(0.0f, 0.0f, 0.0f);
-    enemy->angularVelocity2DE4 = 0.0f;
-    enemy->movementAngle2DE0 = 0.0f;
-    enemy->acceleration2DF8 = 0.0f;
-    enemy->speed2DF4 = 0.0f;
+    reinterpret_cast<Float3 &>(enemy->hitboxDimensions) = Float3(24.0f, 24.0f, 24.0f);
+    reinterpret_cast<Float3 &>(enemy->velocity) = Float3(0.0f, 0.0f, 0.0f);
+    enemy->angularVelocity = 0.0f;
+    enemy->movementAngle = 0.0f;
+    enemy->acceleration = 0.0f;
+    enemy->speed = 0.0f;
 
     movementFlags &= ~0x0000C602u;
-    enemy->flags337C = movementFlags;
-    enemy->activeCallDepth2D2A = 0;
-    enemy->life2E48 = 1;
-    enemy->score2E54 = 100;
-    enemy->deathEffectVariant3368 = 0;
-    enemy->deathEffectVariant3369 = 0;
-    enemy->deathEffectVariant336A = 0;
-    enemy->shootIntervalFrames30B4 = 0;
-    enemy->shootIntervalTimer30B8 = 0;
-    reinterpret_cast<Float3 &>(enemy->shootOffset2E04) = Float3(0.0f, 0.0f, 0.0f);
+    enemy->primaryFlags = movementFlags;
+    enemy->activeCallDepth = 0;
+    enemy->life = 1;
+    enemy->score = 100;
+    enemy->deathEffectVariant0 = 0;
+    enemy->deathEffectVariant1 = 0;
+    enemy->deathEffectVariant2 = 0;
+    enemy->shootIntervalFrames = 0;
+    enemy->shootIntervalTimer = 0;
+    reinterpret_cast<Float3 &>(enemy->shootOffset) = Float3(0.0f, 0.0f, 0.0f);
 
     unsigned int animationFlags =
-        enemy->flags337C & ~0x000F0090u;
-    enemy->moveLeftAnm3390 = -1;
-    enemy->moveRightAnm3392 = -1;
-    enemy->idleInitialAnm338A = -1;
-    enemy->deathCallbackSubId2D2E = -1;
-    enemy->attachedEffectState53B4.count60 = 0;
-    enemy->pendingSubroutineId2D70 = -1;
+        enemy->primaryFlags & ~0x000F0090u;
+    enemy->moveLeftAnm = -1;
+    enemy->moveRightAnm = -1;
+    enemy->idleInitialAnm = -1;
+    enemy->deathCallbackSubId = -1;
+    enemy->attachedEffectState.count = 0;
+    enemy->pendingSubroutineId = -1;
     animationFlags |= 0x0000004Cu;
-    enemy->flags337C = animationFlags;
+    enemy->primaryFlags = animationFlags;
     for (i = 0; i < 4; ++i)
-        enemy->lifeCallbackThresholds33B0[i] = -1;
-    enemy->timerCallbackThreshold33D0 = -1;
-    enemy->selectedLaserSlot3358 = 0;
-    enemy->damageFlashTimer336C = 0;
-    enemy->primaryFlagBits337C.anmRotation22 = 0;
+        enemy->lifeCallbackThresholds[i] = -1;
+    enemy->timerCallbackThreshold = -1;
+    enemy->selectedLaserSlot = 0;
+    enemy->damageFlashTimer = 0;
+    enemy->primaryFlagBits.anmRotation22 = 0;
 
-    enemy->bulletRankSpeedLow2E38 = -0.15f;
-    enemy->bulletRankSpeedHigh2E3C = 0.15f;
-    enemy->bulletDescriptor2E74.spawnSound = 7;
-    enemy->bulletDescriptor2E74.transformSound = 25;
-    enemy->minimumPlayerDistanceSquared33A8 = 1024.0f;
+    enemy->bulletRankSpeedLow = -0.15f;
+    enemy->bulletRankSpeedHigh = 0.15f;
+    enemy->bulletDescriptor.spawnSound = 7;
+    enemy->bulletDescriptor.transformSound = 25;
+    enemy->minimumPlayerDistanceSquared = 1024.0f;
 }
 
-int __fastcall EnemyManagerView::AddedCallback(EnemyManagerView *enemyManager)
+int __fastcall EnemyManager::AddedCallback(EnemyManager *enemyManager)
 {
     {
         AnmManager *manager = g_AnmManager;
@@ -176,65 +163,65 @@ int __fastcall EnemyManagerView::AddedCallback(EnemyManagerView *enemyManager)
             int currentStage = g_GameManager.valueF4;
             if (currentStage == 0 || currentStage == 3 || currentStage == 7)
             {
-                enemyManager->enemyAnm2AC420 =
+                enemyManager->enemyAnm =
                     manager->PreloadAnm(9, "enemy1.anm");
-                if (enemyManager->enemyAnm2AC420 == NULL)
+                if (enemyManager->enemyAnm == NULL)
                     return -1;
             }
             else if (currentStage == 12 || currentStage == 15)
             {
-                enemyManager->enemyAnm2AC420 =
+                enemyManager->enemyAnm =
                     manager->PreloadAnm(9, "enemy13.anm");
-                if (enemyManager->enemyAnm2AC420 == NULL)
+                if (enemyManager->enemyAnm == NULL)
                     return -1;
             }
             else
             {
-                enemyManager->enemyAnm2AC420 =
+                enemyManager->enemyAnm =
                     manager->PreloadAnm(9, "enemy.anm");
-                if (enemyManager->enemyAnm2AC420 == NULL)
+                if (enemyManager->enemyAnm == NULL)
                     return -1;
             }
         }
         else
         {
-            enemyManager->enemyAnm2AC420 = loaded;
+            enemyManager->enemyAnm = loaded;
         }
     }
 
-    enemyManager->opposingEnemyAnm2AC424 =
-        g_AnmManager->GetAnm(6 - enemyManager->sideIndex31C);
+    enemyManager->opposingEnemyAnm =
+        g_AnmManager->GetAnm(6 - enemyManager->sideIndex);
 
-    EnemyEclManagerView *primary = &enemyManager->primaryEclManager000;
+    EclManager *primary = &enemyManager->primaryEclManager;
     memset(primary, 0, sizeof(*primary));
     if (primary->Load(const_cast<char *>("enemy.ecl")) != 0)
         return -1;
 
-    if (enemyManager->opposingEclManager188.Load(
-            g_EnemyCharacterResources[
-                enemyManager->opposingSideState324->characterIndex20].eclPath) != 0)
+    if (enemyManager->opposingEclManager.Load(
+            const_cast<char *>(g_PlayerResourcePaths[
+                enemyManager->opposingSideState->characterId][2])) != 0)
         return -1;
 
-    if (enemyManager->sideIndex31C == 0)
+    if (enemyManager->sideIndex == 0)
     {
         int index;
         for (index = 0; index < 256; index++)
         {
             g_EnemySubroutineSchedule[index] = static_cast<unsigned char>(
-                g_Rng.GetRandomU32InRange(
-                    enemyManager->primaryEclManager000.GetSubroutineCount()));
+                g_ReplayRng.GetRandomU32InRange(
+                    enemyManager->primaryEclManager.GetSubroutineCount()));
             g_EnemySubroutineSchedule[index] |= static_cast<unsigned char>(
-                g_Rng.GetRandomU32InRange(2) << 7);
+                g_ReplayRng.GetRandomU32InRange(2) << 7);
         }
     }
 
-    enemyManager->selfPointer2AC3FC = enemyManager;
+    enemyManager->selfPointer = enemyManager;
     unsigned char scheduleEntry =
-        g_EnemySubroutineSchedule[enemyManager->scheduleIndex2AC3D4++];
-    enemyManager->scheduledSubroutine2AC400 =
-        enemyManager->primaryEclManager000.GetSubroutine(scheduleEntry & 0x7F);
-    enemyManager->scheduleRuntime2AC3E0.timer0C = 200;
-    enemyManager->specialAttackThreshold2AC44C =
-        enemyManager->sideState320->characterIndex20 == 5 ? 200 : 160;
+        g_EnemySubroutineSchedule[enemyManager->scheduleIndex++];
+    enemyManager->scheduledSubroutine =
+        enemyManager->primaryEclManager.GetSubroutine(scheduleEntry & 0x7F);
+    enemyManager->scheduleRuntime.timer0C = 200;
+    enemyManager->specialAttackThreshold =
+        enemyManager->sideState->characterId == 5 ? 200 : 160;
     return 0;
 }

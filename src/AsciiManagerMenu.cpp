@@ -3,25 +3,19 @@
 #include "AsciiManager.hpp"
 #include "SoundPlayer.hpp"
 #include "AsciiGameManagerView.hpp"
+#include "AsciiInputView.hpp"
 #include "Supervisor.hpp"
 
 #include <windows.h>
 #include <mmsystem.h>
 
-struct AsciiInputView
-{
-    unsigned short WasPressed(unsigned short buttons);
-};
-
 // Native Supervisor owns +0x590 state and the +0x79C Win32 frame timer.
 typedef char AsciiMenuNativeSupervisorOffsets[
-    (offsetof(Supervisor, state590) == 0x590 &&
+    (offsetof(Supervisor, curState) == 0x590 &&
      offsetof(Supervisor, screenTransitionCountdown) == 0x5A4 &&
      offsetof(Supervisor, systemTime) == 0x79C) ? 1 : -1];
 
-extern AsciiInputView g_AsciiInput;
 extern AsciiManager g_AsciiManager;
-extern unsigned char *g_AsciiMenuConfig;
 extern Chain g_Chain;
 extern ChainElem g_AsciiManagerCalcChain;
 extern ChainElem g_AsciiManagerDrawChainLowPrio;
@@ -62,7 +56,7 @@ static const unsigned int COLOR_MENU_ITEM_NORMAL = 0xFF505050u;
 
 
 
-int AsciiGameManagerView::HasFlagBit0()
+int GameManager::HasFlagBit0()
 {
     return this->flags & 1;
 }
@@ -80,7 +74,7 @@ int PauseMenu::OnUpdate()
     unsigned int i;
 
     if (g_AsciiInput.WasPressed(8) && this->state != PAUSE_MENU_STATE_CLOSING) {
-        g_SoundPlayer.PlaySoundByIdx(10, 0);
+        g_SoundPlayer.PlaySoundByIdx(SOUND_SELECT, 0);
         this->state = PAUSE_MENU_STATE_CLOSING;
         for (i = 0; i < 7; i++) {
             if ((this->menuSprites[i]).IsVisible()) {
@@ -92,7 +86,7 @@ int PauseMenu::OnUpdate()
     }
 
     if (g_AsciiInput.WasPressed(0x200) && this->state != PAUSE_MENU_STATE_ACTION_A) {
-        g_SoundPlayer.PlaySoundByIdx(10, 0);
+        g_SoundPlayer.PlaySoundByIdx(SOUND_SELECT, 0);
         this->state = PAUSE_MENU_STATE_ACTION_A;
         for (i = 0; i < 7; i++) {
             if ((this->menuSprites[i]).IsVisible()) {
@@ -126,20 +120,20 @@ int PauseMenu::OnUpdate()
             if (!g_GameManager.IsReplayNeutral()) {
                 if (g_AsciiInput.WasPressed(0x10)) {
                     this->state = PAUSE_MENU_STATE_SECONDARY_SELECTED;
-                    g_SoundPlayer.PlaySoundByIdx(0, 0);
+                    g_SoundPlayer.PlaySoundByIdx(SOUND_SHOOT, 0);
                 }
             } else if (g_AsciiInput.WasPressed(0x10)) {
                 this->state = PAUSE_MENU_STATE_SECONDARY_SELECTED;
-                g_SoundPlayer.PlaySoundByIdx(0, 0);
+                g_SoundPlayer.PlaySoundByIdx(SOUND_SHOOT, 0);
             }
 
             if (g_AsciiInput.WasPressed(0x20)) {
                 this->state = PAUSE_MENU_STATE_SECONDARY_SELECTED;
-                g_SoundPlayer.PlaySoundByIdx(0, 0);
+                g_SoundPlayer.PlaySoundByIdx(SOUND_SHOOT, 0);
             }
 
             if (g_AsciiInput.WasPressed(0x1001)) {
-                g_SoundPlayer.PlaySoundByIdx(10, 0);
+                g_SoundPlayer.PlaySoundByIdx(SOUND_SELECT, 0);
                 for (i = 0; i < 3; i++) {
                     (this->menuSprites[i]).pendingInterrupt = ASCII_INTERRUPT_HIDE;
                 }
@@ -159,21 +153,21 @@ int PauseMenu::OnUpdate()
         if (this->frames >= 4) {
             if (g_AsciiInput.WasPressed(0x10)) {
                 this->state = PAUSE_MENU_STATE_PRIMARY_SELECTED;
-                g_SoundPlayer.PlaySoundByIdx(0, 0);
+                g_SoundPlayer.PlaySoundByIdx(SOUND_SHOOT, 0);
             }
 
             if (g_GameManager.IsReplayNeutral()) {
                 if (g_AsciiInput.WasPressed(0x20)) {
                     this->state = PAUSE_MENU_STATE_PRIMARY_SELECTED;
-                    g_SoundPlayer.PlaySoundByIdx(0, 0);
+                    g_SoundPlayer.PlaySoundByIdx(SOUND_SHOOT, 0);
                 }
             } else if (g_AsciiInput.WasPressed(0x20)) {
                 this->state = PAUSE_MENU_STATE_PRIMARY_SELECTED;
-                g_SoundPlayer.PlaySoundByIdx(0, 0);
+                g_SoundPlayer.PlaySoundByIdx(SOUND_SHOOT, 0);
             }
 
             if (g_AsciiInput.WasPressed(0x1001)) {
-                g_SoundPlayer.PlaySoundByIdx(10, 0);
+                g_SoundPlayer.PlaySoundByIdx(SOUND_SELECT, 0);
                 for (i = 0; i < 3; i++) {
                     (this->menuSprites[i]).pendingInterrupt = ASCII_INTERRUPT_HIDE;
                 }
@@ -210,11 +204,11 @@ int PauseMenu::OnUpdate()
                 this->state = stateAtDispatch == PAUSE_MENU_STATE_CONFIRM_A_YES
                                   ? PAUSE_MENU_STATE_CONFIRM_A_NO
                                   : PAUSE_MENU_STATE_CONFIRM_B_NO;
-                g_SoundPlayer.PlaySoundByIdx(0, 0);
+                g_SoundPlayer.PlaySoundByIdx(SOUND_SHOOT, 0);
             }
 
             if (g_AsciiInput.WasPressed(0x1001)) {
-                g_SoundPlayer.PlaySoundByIdx(10, 0);
+                g_SoundPlayer.PlaySoundByIdx(SOUND_SELECT, 0);
                 for (i = 3; i < 6; i++) {
                     (this->menuSprites[i]).pendingInterrupt = ASCII_INTERRUPT_HIDE;
                 }
@@ -238,11 +232,11 @@ int PauseMenu::OnUpdate()
                 this->state = stateAtDispatch == PAUSE_MENU_STATE_CONFIRM_A_NO
                                   ? PAUSE_MENU_STATE_CONFIRM_A_YES
                                   : PAUSE_MENU_STATE_CONFIRM_B_YES;
-                g_SoundPlayer.PlaySoundByIdx(0, 0);
+                g_SoundPlayer.PlaySoundByIdx(SOUND_SHOOT, 0);
             }
 
             if (g_AsciiInput.WasPressed(0x1001)) {
-                g_SoundPlayer.PlaySoundByIdx(10, 0);
+                g_SoundPlayer.PlaySoundByIdx(SOUND_SELECT, 0);
                 for (i = 0; i < 3; i++) {
                     (this->menuSprites[i]).pendingInterrupt = ASCII_INTERRUPT_SHOW;
                 }
@@ -260,7 +254,7 @@ int PauseMenu::OnUpdate()
     case PAUSE_MENU_STATE_ACTION_A:
         if (this->frames >= 20) {
             this->state = PAUSE_MENU_STATE_INIT;
-            g_Supervisor.state590 = 1;
+            g_Supervisor.curState = 1;
             g_GameManager.inGameMenu = 0;
             g_Supervisor.systemTime = timeGetTime();
         }
@@ -270,14 +264,14 @@ int PauseMenu::OnUpdate()
         if (this->frames >= 20) {
             if (g_GameManager.HasFlagBit0() || g_GameManager.difficulty == 4) {
                 g_Supervisor.StopAudio();
-                g_Supervisor.state590 = 11;
+                g_Supervisor.curState = 11;
                 g_GameManager.inGameMenu = 0;
                 g_Supervisor.systemTime = timeGetTime();
                 return 0;
             }
 
             this->state = PAUSE_MENU_STATE_INIT;
-            g_Supervisor.state590 = 10;
+            g_Supervisor.curState = 10;
             g_GameManager.inGameMenu = 0;
             g_Supervisor.systemTime = timeGetTime();
         }
@@ -287,12 +281,23 @@ int PauseMenu::OnUpdate()
     for (i = 0; i < 7; i++) {
         g_AnmManager->ExecuteScript(&(this->menuSprites[i]));
     }
-    if (g_Supervisor.flags5D4 & 2) {
+    if (g_Supervisor.volatileFlags & 2) {
         g_AnmManager->ExecuteScript(&this->menuBackground);
     }
     ++this->frames;
     return 0;
 }
+
+enum AsciiRetryMenuState
+{
+    ASCII_RETRY_MENU_INIT = 0,
+    ASCII_RETRY_MENU_SELECT_RETRY = 1,
+    ASCII_RETRY_MENU_SELECT_TITLE = 2,
+    ASCII_RETRY_MENU_SELECT_SAVE_REPLAY = 3,
+    ASCII_RETRY_MENU_CONFIRM_RETRY = 4,
+    ASCII_RETRY_MENU_CONFIRM_TITLE = 5,
+    ASCII_RETRY_MENU_CONFIRM_SAVE_REPLAY = 6,
+};
 
 int AsciiMenuState4::OnUpdate()
 {
@@ -300,12 +305,12 @@ int AsciiMenuState4::OnUpdate()
 
     if (g_GameManager.IsReplayNeutral()) {
         g_GameManager.menuStateA7A8Active = 0;
-        g_Supervisor.state590 = 1;
+        g_Supervisor.curState = 1;
         return 1;
     }
 
     switch (this->state) {
-    case 0:
+    case ASCII_RETRY_MENU_INIT:
         for (i = 0; i < 3; i++) {
             g_AsciiManager.asciiAnm->SetAndExecuteScriptIdx(&(this->menuSprites[i]), i + 13);
             (this->menuSprites[i]).pendingInterrupt = ASCII_INTERRUPT_SHOW;
@@ -314,7 +319,7 @@ int AsciiMenuState4::OnUpdate()
         this->frames = 0;
         // fallthrough
 
-    case 1:
+    case ASCII_RETRY_MENU_SELECT_RETRY:
         (this->menuSprites[0]).color1 = COLOR_WHITE;
         (this->menuSprites[2]).color1 = COLOR_MENU_ITEM_NORMAL;
         (this->menuSprites[1]).color1 = COLOR_MENU_ITEM_NORMAL;
@@ -324,25 +329,25 @@ int AsciiMenuState4::OnUpdate()
 
         if (this->frames >= 4) {
             if (g_AsciiInput.WasPressed(0x10)) {
-                this->state = 3;
-                g_SoundPlayer.PlaySoundByIdx(0, 0);
+                this->state = ASCII_RETRY_MENU_SELECT_SAVE_REPLAY;
+                g_SoundPlayer.PlaySoundByIdx(SOUND_SHOOT, 0);
             }
             if (g_AsciiInput.WasPressed(0x20)) {
-                this->state = 2;
-                g_SoundPlayer.PlaySoundByIdx(0, 0);
+                this->state = ASCII_RETRY_MENU_SELECT_TITLE;
+                g_SoundPlayer.PlaySoundByIdx(SOUND_SHOOT, 0);
             }
             if (g_AsciiInput.WasPressed(0x1001)) {
-                g_SoundPlayer.PlaySoundByIdx(10, 0);
+                g_SoundPlayer.PlaySoundByIdx(SOUND_SELECT, 0);
                 for (i = 0; i < 3; i++) {
                     (this->menuSprites[i]).pendingInterrupt = ASCII_INTERRUPT_HIDE;
                 }
-                this->state = 4;
+                this->state = ASCII_RETRY_MENU_CONFIRM_RETRY;
                 this->frames = 0;
             }
         }
         break;
 
-    case 2:
+    case ASCII_RETRY_MENU_SELECT_TITLE:
         (this->menuSprites[2]).color1 = COLOR_MENU_ITEM_NORMAL;
         (this->menuSprites[0]).color1 = COLOR_MENU_ITEM_NORMAL;
         (this->menuSprites[1]).color1 = COLOR_WHITE;
@@ -352,25 +357,25 @@ int AsciiMenuState4::OnUpdate()
 
         if (this->frames >= 4) {
             if (g_AsciiInput.WasPressed(0x10)) {
-                this->state = 1;
-                g_SoundPlayer.PlaySoundByIdx(0, 0);
+                this->state = ASCII_RETRY_MENU_SELECT_RETRY;
+                g_SoundPlayer.PlaySoundByIdx(SOUND_SHOOT, 0);
             }
             if (g_AsciiInput.WasPressed(0x20)) {
-                this->state = 3;
-                g_SoundPlayer.PlaySoundByIdx(0, 0);
+                this->state = ASCII_RETRY_MENU_SELECT_SAVE_REPLAY;
+                g_SoundPlayer.PlaySoundByIdx(SOUND_SHOOT, 0);
             }
             if (g_AsciiInput.WasPressed(0x1001)) {
-                g_SoundPlayer.PlaySoundByIdx(10, 0);
+                g_SoundPlayer.PlaySoundByIdx(SOUND_SELECT, 0);
                 for (i = 0; i < 3; i++) {
                     (this->menuSprites[i]).pendingInterrupt = ASCII_INTERRUPT_HIDE;
                 }
-                this->state = 5;
+                this->state = ASCII_RETRY_MENU_CONFIRM_TITLE;
                 this->frames = 0;
             }
         }
         break;
 
-    case 3:
+    case ASCII_RETRY_MENU_SELECT_SAVE_REPLAY:
         (this->menuSprites[1]).color1 = COLOR_MENU_ITEM_NORMAL;
         (this->menuSprites[0]).color1 = COLOR_MENU_ITEM_NORMAL;
         (this->menuSprites[2]).color1 = COLOR_WHITE;
@@ -380,48 +385,48 @@ int AsciiMenuState4::OnUpdate()
 
         if (this->frames >= 4) {
             if (g_AsciiInput.WasPressed(0x10)) {
-                this->state = 2;
-                g_SoundPlayer.PlaySoundByIdx(0, 0);
+                this->state = ASCII_RETRY_MENU_SELECT_TITLE;
+                g_SoundPlayer.PlaySoundByIdx(SOUND_SHOOT, 0);
             }
             if (g_AsciiInput.WasPressed(0x20)) {
-                this->state = 1;
-                g_SoundPlayer.PlaySoundByIdx(0, 0);
+                this->state = ASCII_RETRY_MENU_SELECT_RETRY;
+                g_SoundPlayer.PlaySoundByIdx(SOUND_SHOOT, 0);
             }
             if (g_AsciiInput.WasPressed(0x1001)) {
-                g_SoundPlayer.PlaySoundByIdx(10, 0);
+                g_SoundPlayer.PlaySoundByIdx(SOUND_SELECT, 0);
                 for (i = 0; i < 3; i++) {
                     (this->menuSprites[i]).pendingInterrupt = ASCII_INTERRUPT_HIDE;
                 }
-                this->state = 6;
+                this->state = ASCII_RETRY_MENU_CONFIRM_SAVE_REPLAY;
                 this->frames = 0;
             }
         }
         break;
 
-    case 5:
+    case ASCII_RETRY_MENU_CONFIRM_TITLE:
         if (this->frames >= 20) {
-            this->state = 0;
-            g_Supervisor.state590 = 1;
+            this->state = ASCII_RETRY_MENU_INIT;
+            g_Supervisor.curState = 1;
             g_GameManager.menuStateA7A8Active = 0;
             g_Supervisor.systemTime = timeGetTime();
             return 1;
         }
         break;
 
-    case 4:
+    case ASCII_RETRY_MENU_CONFIRM_RETRY:
         if (this->frames >= 20) {
-            this->state = 0;
-            g_Supervisor.state590 = 10;
+            this->state = ASCII_RETRY_MENU_INIT;
+            g_Supervisor.curState = 10;
             g_GameManager.menuStateA7A8Active = 0;
             g_Supervisor.systemTime = timeGetTime();
             return 1;
         }
         break;
 
-    case 6:
+    case ASCII_RETRY_MENU_CONFIRM_SAVE_REPLAY:
         if (this->frames >= 20) {
-            this->state = 0;
-            g_Supervisor.state590 = 6;
+            this->state = ASCII_RETRY_MENU_INIT;
+            g_Supervisor.curState = 6;
             g_GameManager.menuStateA7A8Active = 0;
             g_Supervisor.systemTime = timeGetTime();
             return 1;
@@ -451,7 +456,7 @@ int AsciiManager::OnUpdate(AsciiManager *ascii)
                  reinterpret_cast<int>(sideFlags) <
                      reinterpret_cast<int>(&g_GameManager.sides[2].flags);
                  popupBank += sizeof(ascii->scorePopups[0]) / sizeof(*popupBank),
-                 sideFlags += sizeof(AsciiGameManagerSideView)) {
+                 sideFlags += sizeof(GameManagerSide)) {
                 if ((*reinterpret_cast<unsigned int *>(sideFlags) & 1u) != 0) {
                     continue;
                 }
@@ -461,7 +466,7 @@ int AsciiManager::OnUpdate(AsciiManager *ascii)
                     if (!popup->inUse) {
                         continue;
                     }
-                    popup->position.y -= g_Supervisor.framerateMultiplier5B8 * 0.2f;
+                    popup->position.y -= g_Supervisor.framerateMultiplier * 0.2f;
                     popup->timer++;
                     if (popup->timer > 60) {
                         popup->inUse = 0;
@@ -497,7 +502,7 @@ void AsciiMenuState5::OnDraw()
 
     g_AnmManager->FlushVertexBuffer();
     g_Supervisor.ConfigureGameplayViewport(2);
-    if ((g_Supervisor.flags5D4 & 2) && (this->state != 0 || this->frames > 2)) {
+    if ((g_Supervisor.volatileFlags & 2) && (this->state != 0 || this->frames > 2)) {
         g_AnmManager->DrawNoRotation(&this->menuBackground);
     }
     for (i = 0; i < 5; i++) {

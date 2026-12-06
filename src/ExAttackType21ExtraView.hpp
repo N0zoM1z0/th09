@@ -63,13 +63,13 @@ typedef char ExAttackType21AngleAt688[
 struct ExAttackType21RecordView
 {
     union { int state00; int unknown00; };
-    int opponentSide04;
-    int side08;
+    int opponentSide;
+    int side;
     int active0C;
     ZunTimer timer10;
-    void *dynamicData1C;
+    void *dynamicData;
     Float3 position20;
-    int vmCount2C;
+    int vmCount;
     int unknown30;
     ExAttackType21Extra *extra34;
 };
@@ -80,7 +80,7 @@ typedef ExAttackType21Vertex ExAttackType21UpdateVertex;
 typedef ExAttackType21Extra ExAttackType21UpdateExtra;
 typedef ExAttackType21RecordView ExAttackType21UpdateRecord;
 typedef char ExAttackType21RecordDynamicAt1C[
-    (offsetof(ExAttackType21RecordView, dynamicData1C) == 0x1C) ? 1 : -1];
+    (offsetof(ExAttackType21RecordView, dynamicData) == 0x1C) ? 1 : -1];
 typedef char ExAttackType21RecordExtraAt34[
     (offsetof(ExAttackType21RecordView, extra34) == 0x34) ? 1 : -1];
 typedef char ExAttackType21RecordSizeIs38[

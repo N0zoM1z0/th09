@@ -1,10 +1,10 @@
 #pragma once
 
-struct PlayerLifecycleView;
+struct Player;
 
 // Shared lifecycle ABIs, checked against their target-bound implementations.
 // Original source spelling and translation-unit ownership remain unproven.
-PlayerLifecycleView *__fastcall PlayerRegisterChain(
+Player *__fastcall PlayerRegisterChain(
     int playerType, int sideIndex, int selector);
 
-void __fastcall PlayerRelease(PlayerLifecycleView *player);
+void __fastcall PlayerRelease(Player *player);

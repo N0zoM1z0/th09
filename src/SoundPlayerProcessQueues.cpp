@@ -33,13 +33,108 @@ typedef char SupervisorProcessQueuesPlaySoundsAt437[
     (offsetof(SupervisorProcessQueuesView, playSounds) == 0x437) ? 1 : -1];
 
 extern SupervisorProcessQueuesView g_Supervisor;
-extern SoundBufferIdxVolume g_SoundBufferIdxVol[54];
-extern char *g_SfxList[39];
-extern const char g_SoundLoadErrorMessage[];
-extern const char g_NotWavRiffMessage[];
-extern const char g_NotWavMessage[];
-extern const char g_DirectSoundInitializeErrorMessage[];
-extern const char g_DirectSoundInitializeSuccessMessage[];
+SoundBufferIdxVolume g_SoundBufferIdxVol[54] = {
+    {  0, -2100,   0 },
+    {  0, -2400,   0 },
+    {  1, -1600,   5 },
+    {  1, -1900,   5 },
+    {  2, -1500, 100 },
+    {  3, -1100, 100 },
+    {  4, -1100, 100 },
+    {  5, -1900,  50 },
+    {  6, -2200,  50 },
+    {  7, -2400,  50 },
+    {  8, -1500, 100 },
+    {  9, -1500, 100 },
+    { 10, -1800,  10 },
+    { 11, -1800,  10 },
+    { 12, -1100, 100 },
+    {  5, -1100,  50 },
+    { 13, -1300,  50 },
+    { 14, -1400,  50 },
+    { 15, -1300, 100 },
+    {  0, -1900,   0 },
+    { 16, -1080,   0 },
+    {  0, -1900,   0 },
+    {  5,  -900,  20 },
+    {  6, -1800,  20 },
+    {  7, -1800,  20 },
+    { 17, -1100,  50 },
+    { 18, -1300,  50 },
+    { 19, -1500,  50 },
+    { 20,  -500, 140 },
+    {  0, -1900,   0 },
+    { 21, -1100,  20 },
+    { 38,  -300, 100 },
+    { 21, -1200,  20 },
+    { 17,  -500,  50 },
+    { 22,  -800, 100 },
+    { 23,  -800, 100 },
+    {  0, -1900,   0 },
+    { 24, -1100,   0 },
+    { 25,  -300, 100 },
+    { 26,  -200, 100 },
+    { 27,     0, 100 },
+    { 27,  -600, 100 },
+    {  8,  -400, 100 },
+    { 28, -1000, 100 },
+    { 29, -1000, 100 },
+    { 30,  -400, 100 },
+    { 31,  -700,   0 },
+    { 32,  -700,   0 },
+    { 33,  -350, 100 },
+    { 34,  -500, 100 },
+    { 35,  -900, 100 },
+    { 36,  -900, 100 },
+    { 37,  -900, 100 },
+    { 12,  -500, 100 },
+};
+char *g_SfxList[39] = {
+    "se_plst00.wav",
+    "se_enep00.wav",
+    "se_pldead00.wav",
+    "se_power0.wav",
+    "se_power1.wav",
+    "se_tan00.wav",
+    "se_tan01.wav",
+    "se_tan02.wav",
+    "se_ok00.wav",
+    "se_cancel00.wav",
+    "se_select00.wav",
+    "se_gun00.wav",
+    "se_cat00.wav",
+    "se_lazer00.wav",
+    "se_lazer01.wav",
+    "se_enep01.wav",
+    "se_damage00.wav",
+    "se_kira00.wav",
+    "se_kira01.wav",
+    "se_kira02.wav",
+    "se_extend.wav",
+    "se_graze.wav",
+    "se_pause.wav",
+    "se_cardget.wav",
+    "se_damage01.wav",
+    "se_timeout2.wav",
+    "se_invalid.wav",
+    "se_slash.wav",
+    "se_charge00.wav",
+    "se_charge01b.wav",
+    "se_exattack.wav",
+    "se_eterase.wav",
+    "se_gosp.wav",
+    "se_life1.wav",
+    "se_playerdead.wav",
+    "se_chargeup.wav",
+    "se_warning.wav",
+    "se_timestop0.wav",
+    "se_powerup.wav",
+};
+extern const char g_SoundLoadErrorMessage[] = "error : Sound \x83\x74\x83\x40\x83\x43\x83\x8B\x82\xAA\x93\xC7\x82\xDD\x8D\x9E\x82\xDF\x82\xC8\x82\xA2 \x83\x66\x81\x5B\x83\x5E\x82\xF0\x8A\x6D\x94\x46 %s\r\n"; // error : Sound ファイルが読み込めない データを確認 %s\r\n
+extern const char g_NotWavRiffMessage[] = "Wav \x83\x74\x83\x40\x83\x43\x83\x8B\x82\xB6\x82\xE1\x82\xC8\x82\xA2 %s\r\n"; // Wav ファイルじゃない %s\r\n
+extern const char g_NotWavMessage[] = "Wav \x83\x74\x83\x40\x83\x43\x83\x8B\x82\xB6\x82\xE1\x82\xC8\x82\xA2? %s\r\n"; // Wav ファイルじゃない? %s\r\n
+extern const char g_DirectSoundInitializeErrorMessage[] = "DirectSound \x83\x49\x83\x75\x83\x57\x83\x46\x83\x4E\x83\x67\x82\xCC\x8F\x89\x8A\xFA\x89\xBB\x82\xAA\x8E\xB8\x94\x73\x82\xB5\x82\xBD\x82\xE6\r\n"; // DirectSound オブジェクトの初期化が失敗したよ\r\n
+extern const char g_DirectSoundInitializeSuccessMessage[] = "DirectSound \x82\xCD\x90\xB3\x8F\xED\x82\xC9\x8F\x89\x8A\xFA\x89\xBB\x82\xB3\x82\xEA\x82\xDC\x82\xB5\x82\xBD\r\n"; // DirectSound は正常に初期化されました\r\n
 extern GameErrorContext g_GameErrorContext;
 
 static WAVEFORMATEX *GetWavFormatData(

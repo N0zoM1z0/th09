@@ -27,31 +27,31 @@
 #include "RuntimeAngleMath.hpp"
 #include <math.h>
 
-extern RngRuntimeView g_Rng;
+extern RngRuntimeView g_ReplayRng;
 
 namespace Th09EclRunControl
 {
 
-using ::g_Rng;
+using ::g_ReplayRng;
 using ::AddNormalizeAngle;
 
 // Target-facing operand helper declarations. ResolveInt, both lvalue resolvers,
-// and EnemyView::ResolveFloat have canonical exact TH09 implementations.
+// and Enemy::ResolveFloat have canonical exact TH09 implementations.
 // Their exactness does not establish equality of this complete interpreter.
 // Keep this lexical interface aligned with the live ledger.
-int __fastcall ResolveInt(EnemyView *enemy, int rawValue);
+int __fastcall ResolveInt(Enemy *enemy, int rawValue);
 int *__fastcall ResolveIntLValue(
-    EnemyView *enemy,
+    Enemy *enemy,
     int *rawValue,
     unsigned short parameterMask,
     int operandIndex);
 float *__fastcall ResolveFloatLValue(
-    EnemyView *enemy,
+    Enemy *enemy,
     float *rawValue,
     unsigned short parameterMask,
     int operandIndex);
 
-__forceinline float ResolveFloat(EnemyView *enemy, float rawValue)
+__forceinline float ResolveFloat(Enemy *enemy, float rawValue)
 {
     return enemy->ResolveFloat(rawValue);
 }
@@ -83,31 +83,31 @@ float __stdcall VectorAngle(float y, float x);
 
 
 static void ApplyInterpolationOperation(
-    EnemyView *enemy,
-    Th09EclRawInstructionHeaderView *instruction);
+    Enemy *enemy,
+    EclInstruction *instruction);
 static void InstallInterpolationSlot(
-    EnemyView *enemy,
-    Th09EclRawInstructionHeaderView *instruction);
-static Th09EclRawInstructionHeaderView *CompareOperands(
-    EnemyView *enemy,
-    Th09EclRawInstructionHeaderView *instruction);
+    Enemy *enemy,
+    EclInstruction *instruction);
+static EclInstruction *CompareOperands(
+    Enemy *enemy,
+    EclInstruction *instruction);
 static void CallSubroutine(
-    EnemyView *enemy,
-    Th09EclRawInstructionHeaderView *instruction,
+    Enemy *enemy,
+    EclInstruction *instruction,
     int rawSubroutineId);
-static int PopContext(EnemyView *enemy);
+static int PopContext(Enemy *enemy);
 
 // Each ECL instruction carries native four-byte union words in its trailing
 // variable-length arguments array. The opcode decides which indices exist.
 inline int &RawInt(
-    Th09EclRawInstructionHeaderView *instruction,
+    EclInstruction *instruction,
     int operandIndex)
 {
     return instruction->arguments[operandIndex].integer;
 }
 
 inline float &RawFloat(
-    Th09EclRawInstructionHeaderView *instruction,
+    EclInstruction *instruction,
     int operandIndex)
 {
     return instruction->arguments[operandIndex].real;
@@ -117,46 +117,46 @@ inline float &RawFloat(
 // preserving the resolver boundaries.  Ordinary VC7.1 /Ob1 declines them, so
 // the explicit inline contract records the observed TU surface.
 __forceinline int ReadInt(
-    EnemyView *enemy,
-    Th09EclRawInstructionHeaderView *instruction,
+    Enemy *enemy,
+    EclInstruction *instruction,
     int operandIndex)
 {
-    return (instruction->parameterMask0A & (1U << operandIndex))
+    return (instruction->parameterMask & (1U << operandIndex))
                ? ResolveInt(enemy, RawInt(instruction, operandIndex))
                : RawInt(instruction, operandIndex);
 }
 
 __forceinline float ReadFloat(
-    EnemyView *enemy,
-    Th09EclRawInstructionHeaderView *instruction,
+    Enemy *enemy,
+    EclInstruction *instruction,
     int operandIndex)
 {
-    return (instruction->parameterMask0A & (1U << operandIndex))
+    return (instruction->parameterMask & (1U << operandIndex))
                ? enemy->ResolveFloat(RawFloat(instruction, operandIndex))
                : RawFloat(instruction, operandIndex);
 }
 
 __forceinline int *WriteInt(
-    EnemyView *enemy,
-    Th09EclRawInstructionHeaderView *instruction,
+    Enemy *enemy,
+    EclInstruction *instruction,
     int operandIndex)
 {
     return ResolveIntLValue(
         enemy,
         &RawInt(instruction, operandIndex),
-        instruction->parameterMask0A,
+        instruction->parameterMask,
         operandIndex);
 }
 
 __forceinline float *WriteFloat(
-    EnemyView *enemy,
-    Th09EclRawInstructionHeaderView *instruction,
+    Enemy *enemy,
+    EclInstruction *instruction,
     int operandIndex)
 {
     return ResolveFloatLValue(
         enemy,
         &RawFloat(instruction, operandIndex),
-        instruction->parameterMask0A,
+        instruction->parameterMask,
         operandIndex);
 }
 
@@ -170,8 +170,8 @@ __forceinline float *WriteFloat(
 #error EclRunControl.inl must be included lexically inside RunEcl's switch
 #endif
 
-// The outer function supplies EnemyView *enemy,
-// Th09EclRawInstructionHeaderView *instruction; context is the active-context macro,
+// The outer function supplies Enemy *enemy,
+// EclInstruction *instruction; context is the active-context macro,
 // and these four labels:
 //   th09_ecl_advance_instruction
 //   th09_ecl_redispatch_instruction
@@ -188,7 +188,7 @@ __forceinline float *WriteFloat(
         return -1;
 
     case TH09_ECL_OPCODE_SET_SECONDARY_TIME:
-        context->secondaryTime094 =
+        context->secondaryTime =
             Th09EclRunControl::ReadInt(enemy, instruction, 0);
         break;
 
@@ -200,8 +200,8 @@ __forceinline float *WriteFloat(
             break;
 
     case TH09_ECL_OPCODE_JUMP:
-        context->time008 = instruction->arguments[0].integer;
-        instruction = reinterpret_cast<Th09EclRawInstructionHeaderView *>(
+        context->time = instruction->arguments[0].integer;
+        instruction = reinterpret_cast<EclInstruction *>(
             reinterpret_cast<char *>(instruction) +
             instruction->arguments[1].integer);
         goto th09_ecl_redispatch_instruction;
@@ -227,12 +227,12 @@ __forceinline float *WriteFloat(
         *reinterpret_cast<unsigned int *>(randomSignedResult) =
             static_cast<unsigned int>(rhsInt) *
             static_cast<unsigned int>(
-                (Th09EclRunControl::g_Rng.NextU16() & 1U) ? 1 : -1);
+                (Th09EclRunControl::g_ReplayRng.NextU16() & 1U) ? 1 : -1);
         break;
     }
 
     case TH09_ECL_OPCODE_SET_FLOAT_RANDOM_SIGN:
-        lhsFloat = (Th09EclRunControl::g_Rng.NextU16() & 1U)
+        lhsFloat = (Th09EclRunControl::g_ReplayRng.NextU16() & 1U)
                        ? 1.0f
                        : -1.0f;
         rhsFloat = Th09EclRunControl::ReadFloat(enemy, instruction, 1);
@@ -442,7 +442,7 @@ __forceinline float *WriteFloat(
     case TH09_ECL_OPCODE_JUMP_IF_INT_GREATER_EQUAL:
     case TH09_ECL_OPCODE_JUMP_IF_FLOAT_GREATER_EQUAL:
     {
-        Th09EclRawInstructionHeaderView *branch =
+        EclInstruction *branch =
             Th09EclRunControl::CompareOperands(enemy, instruction);
         if (branch != 0)
         {

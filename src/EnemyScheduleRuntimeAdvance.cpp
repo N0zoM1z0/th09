@@ -13,10 +13,31 @@ typedef unsigned int u32;
 
 struct EnemyTimelineInstructionView
 {
-    int time00;
-    short opcode04;
+    int time;
+    short opcode;
     u8 size06;
     u8 mask07;
+};
+
+// TH09 v1.50a enemy stage-timeline opcodes recovered from
+// EnemyScheduleRuntime::Run.
+enum EnemyTimelineOpcode
+{
+    ENEMY_TIMELINE_OPCODE_SPAWN_0 = 0,
+    ENEMY_TIMELINE_OPCODE_SPAWN_1 = 1,
+    ENEMY_TIMELINE_OPCODE_SPAWN_RANDOM_X_RANGE = 2,
+    ENEMY_TIMELINE_OPCODE_SPAWN_RANDOM_X_PLAYFIELD = 3,
+    ENEMY_TIMELINE_OPCODE_SPAWN_RANDOM_X_RANGE_MIRRORED = 4,
+    ENEMY_TIMELINE_OPCODE_SPAWN_RANDOM_X_PLAYFIELD_MIRRORED = 5,
+    ENEMY_TIMELINE_OPCODE_SET_REMOTE_PENDING_SUBROUTINE = 8,
+    ENEMY_TIMELINE_OPCODE_WAIT_WHILE_REMOTE_ACTIVE = 10,
+    ENEMY_TIMELINE_OPCODE_SPAWN_WITH_DROP_COUNTS = 11,
+    ENEMY_TIMELINE_OPCODE_SPAWN_WITH_DROP_COUNTS_MIRRORED = 12,
+    ENEMY_TIMELINE_OPCODE_WAIT_FOR_EVENT = 13,
+    ENEMY_TIMELINE_OPCODE_SIGNAL_EVENT = 14,
+    ENEMY_TIMELINE_OPCODE_SPAWN_15 = 15,
+    ENEMY_TIMELINE_OPCODE_MARK_MODE0_DONE = 16,
+    ENEMY_TIMELINE_OPCODE_SPAWN_WITH_MOVEMENT_FLAG = 17
 };
 
 // Original timeline opcodes address the native Enemy pool/manager. These
@@ -24,14 +45,14 @@ struct EnemyTimelineInstructionView
 // slots are shared with the exact Enemy spawn and ECL owners, not a second
 // padded 0x2AC430-byte allocation.
 typedef char EnemyTimelineNativePoolAndEvents[
-    (sizeof(EnemyView) == 0x5430 &&
-     offsetof(EnemyView, pendingSubroutineId2D70) == 0x2D70 &&
-     offsetof(EnemyView, itemDropCount3360) == 0x3360 &&
-     offsetof(EnemyView, itemDropExtraCount3364) == 0x3364 &&
-     offsetof(EnemyView, secondaryFlags3380) == 0x3380 &&
-     offsetof(EnemyManagerView, remoteSlots2AC388) == 0x2AC388 &&
-     offsetof(EnemyManagerView, timelineEventSlots2AC430) == 0x2AC430 &&
-     sizeof(EnemyManagerView) == 0x2AC450) ? 1 : -1];
+    (sizeof(Enemy) == 0x5430 &&
+     offsetof(Enemy, pendingSubroutineId) == 0x2D70 &&
+     offsetof(Enemy, itemDropCount) == 0x3360 &&
+     offsetof(Enemy, itemDropExtraCount) == 0x3364 &&
+     offsetof(Enemy, secondaryFlags) == 0x3380 &&
+     offsetof(EnemyManager, remoteSlots) == 0x2AC388 &&
+     offsetof(EnemyManager, timelineEventSlots) == 0x2AC430 &&
+     sizeof(EnemyManager) == 0x2AC450) ? 1 : -1];
 
 struct EnemyTimelineSpawnManagerView
 {
@@ -50,7 +71,7 @@ struct EnemyScheduleRuntimeAdvanceOverlay
     ZunTimer timer00;
     ZunTimer delayTimer0C;
     int mirrorMovementX18;
-    EnemyManagerView *manager1C;
+    EnemyManager *manager1C;
     EnemyTimelineInstructionView *instruction20;
 };
 
@@ -61,9 +82,7 @@ typedef char EnemyScheduleAdvanceManagerAt1C[
 typedef char EnemyScheduleAdvanceInstructionAt20[
     (offsetof(EnemyScheduleRuntimeAdvanceOverlay, instruction20) == 0x20) ? 1 : -1];
 
-extern float g_EnemyTimelineStep;
-extern unsigned char g_FrontMode0Done;
-extern RngRuntimeView g_Rng;
+extern RngRuntimeView g_ReplayRng;
 
 // Timeline opcodes 8/10 select the real remote Enemy slots; opcodes
 // 13/14 visit the four native event flags. Their live access ordering is
@@ -73,11 +92,11 @@ extern RngRuntimeView g_Rng;
 // Address the payload through the instruction's byte representation,
 // then read its original 32-bit argument words using int *.
 
-int EnemyScheduleRuntimeView::Run()
+int EnemyScheduleRuntime::Run()
 {
     EnemyScheduleRuntimeAdvanceOverlay *runtime =
         reinterpret_cast<EnemyScheduleRuntimeAdvanceOverlay *>(this);
-    if (g_GameManager.frontFactoryA8->IsBlocked())
+    if (g_GameManager.frontFactory->IsBlocked())
         return 0;
 
     if (static_cast<float>(runtime->delayTimer0C) > 0.0f)
@@ -86,23 +105,23 @@ int EnemyScheduleRuntimeView::Run()
         return 0;
     }
 
-    while (runtime->instruction20->time00 >= 0)
+    while (runtime->instruction20->time >= 0)
     {
         EnemyTimelineInstructionView *instruction = runtime->instruction20;
-        int instructionTime = instruction->time00;
+        int instructionTime = instruction->time;
 
         if (runtime->timer00 == instructionTime)
         {
-            if ((g_GameManager.instructionMaskLowByte120 & instruction->mask07) != 0)
+            if ((g_GameManager.instructionMaskLowByte & instruction->mask07) != 0)
             {
-                switch (instruction->opcode04)
+                switch (instruction->opcode)
                 {
-                case 16:
-                    g_FrontMode0Done = 1;
+                case ENEMY_TIMELINE_OPCODE_MARK_MODE0_DONE:
+                    g_GameManager.menuState97C8Active = 1;
                     break;
 
-                case 0:
-                case 1:
+                case ENEMY_TIMELINE_OPCODE_SPAWN_0:
+                case ENEMY_TIMELINE_OPCODE_SPAWN_1:
                 {
                     int *args1 = reinterpret_cast<int *>(
                         reinterpret_cast<unsigned char *>(instruction) +
@@ -119,7 +138,7 @@ int EnemyScheduleRuntimeView::Run()
                     break;
                 }
 
-                case 17:
+                case ENEMY_TIMELINE_OPCODE_SPAWN_WITH_MOVEMENT_FLAG:
                 {
                     int *args17 = reinterpret_cast<int *>(
                         reinterpret_cast<unsigned char *>(instruction) +
@@ -128,19 +147,19 @@ int EnemyScheduleRuntimeView::Run()
                     position17.x = *reinterpret_cast<float *>(&args17[1]);
                     position17.y = *reinterpret_cast<float *>(&args17[2]);
                     position17.z = 0.0f;
-                    EnemyView *enemy17 =
-                        reinterpret_cast<EnemyView *>(
+                    Enemy *enemy17 =
+                        reinterpret_cast<Enemy *>(
                             reinterpret_cast<EnemyTimelineSpawnManagerView *>(
                                 runtime->manager1C)->SpawnEnemyRecord(
                                     args17[0],
                                     &position17, args17[3],
                                     args17[4], args17[5],
                                     runtime->mirrorMovementX18, 0));
-                    enemy17->secondaryFlagBits3380.movement.movementMode09_10 |= 1u;
+                    enemy17->secondaryFlagBits.movement.movementMode09_10 |= 1u;
                     break;
                 }
 
-                case 15:
+                case ENEMY_TIMELINE_OPCODE_SPAWN_15:
                 {
                     int *args15 = reinterpret_cast<int *>(
                         reinterpret_cast<unsigned char *>(instruction) +
@@ -157,13 +176,13 @@ int EnemyScheduleRuntimeView::Run()
                     break;
                 }
 
-                case 12:
+                case ENEMY_TIMELINE_OPCODE_SPAWN_WITH_DROP_COUNTS_MIRRORED:
                     runtime->mirrorMovementX18 = 1;
-                case 11:
+                case ENEMY_TIMELINE_OPCODE_SPAWN_WITH_DROP_COUNTS:
                 {
                     struct SpecialSpawnLocals
                     {
-                        EnemyView *enemy;
+                        Enemy *enemy;
                         int *args;
                     } locals;
                     locals.args = reinterpret_cast<int *>(
@@ -175,26 +194,26 @@ int EnemyScheduleRuntimeView::Run()
                     position11.y =
                         *reinterpret_cast<float *>(&locals.args[2]);
                     position11.z = 0.0f;
-                    locals.enemy = reinterpret_cast<EnemyView *>(
+                    locals.enemy = reinterpret_cast<Enemy *>(
                         reinterpret_cast<EnemyTimelineSpawnManagerView *>(
                             runtime->manager1C)->SpawnEnemyRecord(
                                 locals.args[0],
                                 &position11, locals.args[3], -1,
                                 locals.args[6], runtime->mirrorMovementX18, 0));
-                    locals.enemy->itemDropCount3360 = locals.args[4];
-                    locals.enemy->itemDropExtraCount3364 = locals.args[5];
+                    locals.enemy->itemDropCount = locals.args[4];
+                    locals.enemy->itemDropExtraCount = locals.args[5];
                     break;
                 }
 
-                case 4:
+                case ENEMY_TIMELINE_OPCODE_SPAWN_RANDOM_X_RANGE_MIRRORED:
                     runtime->mirrorMovementX18 = 1;
-                case 2:
+                case ENEMY_TIMELINE_OPCODE_SPAWN_RANDOM_X_RANGE:
                 {
                     int *argsRange = reinterpret_cast<int *>(
                         reinterpret_cast<unsigned char *>(instruction) +
                         sizeof(EnemyTimelineInstructionView));
                     CardAttackSpawnPosition positionRange;
-                    positionRange.x = g_Rng.GetRandomF32InRange(
+                    positionRange.x = g_ReplayRng.GetRandomF32InRange(
                             *reinterpret_cast<float *>(&argsRange[2]) -
                             *reinterpret_cast<float *>(&argsRange[1])) +
                         *reinterpret_cast<float *>(&argsRange[1]);
@@ -209,15 +228,15 @@ int EnemyScheduleRuntimeView::Run()
                     break;
                 }
 
-                case 5:
+                case ENEMY_TIMELINE_OPCODE_SPAWN_RANDOM_X_PLAYFIELD_MIRRORED:
                     runtime->mirrorMovementX18 = 1;
-                case 3:
+                case ENEMY_TIMELINE_OPCODE_SPAWN_RANDOM_X_PLAYFIELD:
                 {
                     int *argsPlay = reinterpret_cast<int *>(
                         reinterpret_cast<unsigned char *>(instruction) +
                         sizeof(EnemyTimelineInstructionView));
                     CardAttackSpawnPosition positionPlay;
-                    positionPlay.x = g_Rng.GetRandomF32InRange(384.0f);
+                    positionPlay.x = g_ReplayRng.GetRandomF32InRange(384.0f);
                     positionPlay.y =
                         *reinterpret_cast<float *>(&argsPlay[1]);
                     positionPlay.z = 0.0f;
@@ -229,25 +248,25 @@ int EnemyScheduleRuntimeView::Run()
                     break;
                 }
 
-                case 8:
+                case ENEMY_TIMELINE_OPCODE_SET_REMOTE_PENDING_SUBROUTINE:
                 {
                     int *args8 = reinterpret_cast<int *>(
                         reinterpret_cast<unsigned char *>(instruction) +
                         sizeof(EnemyTimelineInstructionView));
-                    runtime->manager1C->remoteSlots2AC388[static_cast<unsigned int>(args8[0])]
-                        ->pendingSubroutineId2D70 =
+                    runtime->manager1C->remoteSlots[static_cast<unsigned int>(args8[0])]
+                        ->pendingSubroutineId =
                             static_cast<short>(args8[1]);
                     break;
                 }
 
-                case 10:
+                case ENEMY_TIMELINE_OPCODE_WAIT_WHILE_REMOTE_ACTIVE:
                 {
                     int *args10 = reinterpret_cast<int *>(
                         reinterpret_cast<unsigned char *>(instruction) +
                         sizeof(EnemyTimelineInstructionView));
-                    if (runtime->manager1C->remoteSlots2AC388[static_cast<unsigned int>(args10[0])] != 0 &&
-                        runtime->manager1C->remoteSlots2AC388[static_cast<unsigned int>(args10[0])]->
-                            primaryFlagBits337C.active00 != 0)
+                    if (runtime->manager1C->remoteSlots[static_cast<unsigned int>(args10[0])] != 0 &&
+                        runtime->manager1C->remoteSlots[static_cast<unsigned int>(args10[0])]->
+                            primaryFlagBits.active00 != 0)
                     {
                         runtime->timer00--;
                         goto finish;
@@ -255,18 +274,18 @@ int EnemyScheduleRuntimeView::Run()
                     break;
                 }
 
-                case 13:
+                case ENEMY_TIMELINE_OPCODE_WAIT_FOR_EVENT:
                 {
                     int matchCount = 0;
                     for (unsigned int i = 0; i < 4; ++i)
                     {
-                        if (runtime->manager1C->timelineEventSlots2AC430[i] ==
+                        if (runtime->manager1C->timelineEventSlots[i] ==
                             *reinterpret_cast<const int *>(
                                 reinterpret_cast<const unsigned char *>(runtime->instruction20) +
                                 sizeof(EnemyTimelineInstructionView)))
                         {
                             ++matchCount;
-                            runtime->manager1C->timelineEventSlots2AC430[i] = -1;
+                            runtime->manager1C->timelineEventSlots[i] = -1;
                         }
                     }
                     if (matchCount == 0)
@@ -277,12 +296,12 @@ int EnemyScheduleRuntimeView::Run()
                     break;
                 }
 
-                case 14:
+                case ENEMY_TIMELINE_OPCODE_SIGNAL_EVENT:
                     for (unsigned int j = 0; j < 4; ++j)
                     {
-                        if (runtime->manager1C->timelineEventSlots2AC430[j] >= 0)
+                        if (runtime->manager1C->timelineEventSlots[j] >= 0)
                             continue;
-                        runtime->manager1C->timelineEventSlots2AC430[j] =
+                        runtime->manager1C->timelineEventSlots[j] =
                             *reinterpret_cast<const int *>(
                                 reinterpret_cast<const unsigned char *>(runtime->instruction20) +
                                 sizeof(EnemyTimelineInstructionView));
@@ -307,13 +326,13 @@ int EnemyScheduleRuntimeView::Run()
     }
 
 finish:
-    if (runtime->instruction20->time00 < 0)
+    if (runtime->instruction20->time < 0)
     {
         runtime->instruction20 = 0;
         runtime->timer00 = 0;
         return 1;
     }
 
-    runtime->timer00 += g_EnemyTimelineStep;
+    runtime->timer00 += g_GameManager.speed;
     return 0;
 }

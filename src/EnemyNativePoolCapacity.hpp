@@ -10,8 +10,8 @@ struct EnemyNativePoolCapacity
 {
     enum
     {
-        PhysicalSlots = sizeof(((EnemyManagerView *)0)->enemies5758) /
-                        sizeof(((EnemyManagerView *)0)->enemies5758[0]),
+        PhysicalSlots = sizeof(((EnemyManager *)0)->enemies) /
+                        sizeof(((EnemyManager *)0)->enemies[0]),
         ActiveSlots = PhysicalSlots - 1,
         FailureSentinelIndex = ActiveSlots
     };
@@ -21,11 +21,11 @@ struct EnemyNativePoolCapacity
 typedef char EnemyNativePoolCapacityLayout[
     (EnemyNativePoolCapacity::PhysicalSlots == 129 &&
      EnemyNativePoolCapacity::ActiveSlots == 128 &&
-     sizeof(EnemyView) == 0x5430 &&
-     offsetof(EnemyManagerView, enemies5758) == 0x5758 &&
-     offsetof(EnemyManagerView, enemies5758) +
-         EnemyNativePoolCapacity::FailureSentinelIndex * sizeof(EnemyView) ==
+     sizeof(Enemy) == 0x5430 &&
+     offsetof(EnemyManager, enemies) == 0x5758 &&
+     offsetof(EnemyManager, enemies) +
+         EnemyNativePoolCapacity::FailureSentinelIndex * sizeof(Enemy) ==
          0x2A6F58 &&
-     offsetof(EnemyManagerView, remoteSlots2AC388) ==
-         offsetof(EnemyManagerView, enemies5758) +
-         sizeof(((EnemyManagerView *)0)->enemies5758)) ? 1 : -1];
+     offsetof(EnemyManager, remoteSlots) ==
+         offsetof(EnemyManager, enemies) +
+         sizeof(((EnemyManager *)0)->enemies)) ? 1 : -1];

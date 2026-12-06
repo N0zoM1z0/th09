@@ -2,6 +2,7 @@
 #include "AnmManager.hpp"
 #include "RuntimeAngleMath.hpp"
 #include "BulletManager.hpp"
+#include "BulletSpawnDescriptorCtorView.hpp"
 #include "ExAttackController.hpp"
 #include "ExAttackInterpolation.hpp"
 #include "ExAttackType8GameManagerView.hpp"
@@ -28,40 +29,18 @@ typedef char ExAttackType7UpdateExtraSizeIs5C[
 struct ExAttackType7UpdateRecord
 {
     int unknown00;
-    int opponentSide04;
-    int side08;
+    int opponentSide;
+    int side;
     int active0C;
     ZunTimer timer10;
-    void *dynamicData1C;
+    void *dynamicData;
     Float3 position20;
-    int vmCount2C;
+    int vmCount;
     int unknown30;
     ExAttackType7UpdateExtra *extra34;
     int parameter38;
     float rotation3C;
 };
-
-struct ExAttackType7InterruptView
-{
-    void SetInterrupt(short interrupt);
-};
-
-struct ExAttackType7PlayerAnmView
-{
-    unsigned char unknown000[0xBC];
-    AnmLoaded *anmFileBC;
-};
-
-struct ExAttackType7BulletDescriptorStorage
-{
-    unsigned char storage[0x214];
-    ExAttackType7BulletDescriptorStorage();
-};
-
-typedef char ExAttackType7BulletDescriptorStorageSizeIs214[
-    (sizeof(ExAttackType7BulletDescriptorStorage) == 0x214) ? 1 : -1];
-
-
 
 int __fastcall ExAttackUpdateCallbackType7(ExAttackRecord *base)
 {
@@ -81,22 +60,21 @@ int __fastcall ExAttackUpdateCallbackType7(ExAttackRecord *base)
         if (record->timer10 > 20)
         {
             if (record->timer10.HasTickedEvery(
-                    10 - g_GameManager.difficulty11C))
+                    10 - g_GameManager.difficulty))
             {
                 float bulletAngle = AddNormalizeAngle(
                     extra->angle0C, 0.10471976f);
                 extra->angle0C = bulletAngle;
 
-                ExAttackType7BulletDescriptorStorage storage;
-                BulletSpawnDescriptor *descriptor =
-                    reinterpret_cast<BulletSpawnDescriptor *>(&storage);
+                BulletSpawnDescriptorCtorView storage;
+                BulletSpawnDescriptor *descriptor = &storage.descriptor;
 
                 descriptor->position = record->position20;
                 descriptor->bulletType = 6;
                 descriptor->aimMode = 5;
                 descriptor->count1 =
-                    g_GameManager.sides[1 - record->opponentSide04]
-                            .player04->header24.state7C /
+                    g_GameManager.sides[1 - record->opponentSide]
+                            .playerLifecycle->header.state7C /
                         5 +
                     2;
                 descriptor->count2 = 1;
@@ -109,8 +87,8 @@ int __fastcall ExAttackUpdateCallbackType7(ExAttackRecord *base)
                     1,
                     0,
                     120,
-                    (g_GameManager.sides[1 - record->opponentSide04]
-                             .player04->header24.state7C *
+                    (g_GameManager.sides[1 - record->opponentSide]
+                             .playerLifecycle->header.state7C *
                          0.1f +
                      2.0f) *
                         0.0083333338f,
@@ -121,30 +99,30 @@ int __fastcall ExAttackUpdateCallbackType7(ExAttackRecord *base)
                 descriptor->unknown1FA = 0;
                 descriptor->transformFlags = 0x00020014;
 
-                g_GameManager.sides[record->opponentSide04]
-                    .etama08->SpawnBulletPatternPrimary(descriptor);
+                g_GameManager.sides[record->opponentSide]
+                    .etama->SpawnBulletPatternPrimary(descriptor);
 
                 descriptor->bulletType = 0;
                 descriptor->aimMode = 3;
                 descriptor->angle = AddNormalizeAngle(
                     3.1415927f, -extra->angle0C);
 
-                g_GameManager.sides[record->opponentSide04]
-                    .etama08->SpawnBulletPatternPrimary(descriptor);
+                g_GameManager.sides[record->opponentSide]
+                    .etama->SpawnBulletPatternPrimary(descriptor);
             }
 
-            if (g_GameManager.sides[record->opponentSide04]
-                    .player04->CheckBulletCollision(
-                    reinterpret_cast<PlayerPositionView *>(
+            if (g_GameManager.sides[record->opponentSide]
+                    .playerLifecycle->CheckBulletCollision(
+                    reinterpret_cast<PlayerPosition *>(
                         &record->position20),
-                    reinterpret_cast<PlayerPositionView *>(
+                    reinterpret_cast<PlayerPosition *>(
                         &collisionSize),
                     0) == 2)
             {
                 extra->state00 = 2;
                 record->timer10 = 0;
-                reinterpret_cast<ExAttackType7InterruptView *>(
-                    record->dynamicData1C)->SetInterrupt(1);
+                reinterpret_cast<AnmVm *>(
+                    record->dynamicData)->SetInterrupt(1);
             }
             else
             {
@@ -177,14 +155,13 @@ int __fastcall ExAttackUpdateCallbackType7(ExAttackRecord *base)
 
         if (record->timer10 > 90)
         {
-            reinterpret_cast<ExAttackType7PlayerAnmView *>(
-                g_GameManager.sides[record->side08].player04)
-                ->anmFileBC->ExecuteAnmIdx(
-                    reinterpret_cast<AnmVm *>(record->dynamicData1C),
+            g_GameManager.sides[record->side].playerLifecycle
+                ->header.anmFile->ExecuteAnmIdx(
+                    reinterpret_cast<AnmVm *>(record->dynamicData),
                     9);
             ++extra->state00;
             record->position20 = extra->spawn50;
-            record->unknown00 = record->opponentSide04;
+            record->unknown00 = record->opponentSide;
             record->timer10 = 0;
         }
         break;

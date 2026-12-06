@@ -12,10 +12,6 @@
 #include "GameConfiguration.hpp"
 #include "GameManagerRuntimeView.hpp"
 #include "GameplaySetupNativeSides.hpp"
-// The original g_GameConfiguration pointer has its own canonical symbol at
-// 0x004A7E78, the same address as the GameManager's +0xE8 pointer field.
-// Its independent FrontResultBonus caller binds this actual global directly.
-extern GameConfiguration *g_GameConfiguration;
 #include "Supervisor.hpp"
 
 #include <stddef.h>
@@ -104,7 +100,7 @@ static inline u8 ReadFocusMode(int side, const GameConfiguration *configuration)
     return options.Read();
 }
 
-int PlayerLifecycleView::UpdateChargeAttack()
+int Player::UpdateChargeAttack()
 {
     // PlayerRegisterChain is only called from GameManagerSetup's two-side
     // setup loop; the playable side index is therefore always 0 or 1.
@@ -115,9 +111,9 @@ int PlayerLifecycleView::UpdateChargeAttack()
     // Both focus-mode tests and the post-charge test reread the real
     // two-byte configuration row, without caching the mode across calls.
     if ((g_ReplayInputStates[side].WasPressed(PLAYER_CHARGE_BUTTON_SHOOT) &&
-         !(ReadFocusMode(side, g_GameConfiguration) == PLAYER_CHARGE_FROM_FOCUS_INPUT &&
+         !(ReadFocusMode(side, g_GameManager.configuration) == PLAYER_CHARGE_FROM_FOCUS_INPUT &&
            g_ReplayInputStates[side].IsHeld(PLAYER_CHARGE_BUTTON_FOCUS))) ||
-        ((modeSnapshot = ReadFocusMode(side, g_GameConfiguration),
+        ((modeSnapshot = ReadFocusMode(side, g_GameManager.configuration),
           sideMode = modeSnapshot, modeSnapshot == PLAYER_CHARGE_FROM_FOCUS_INPUT) &&
          g_ReplayInputStates[side].IsHeld(PLAYER_CHARGE_BUTTON_SHOOT) &&
          !g_ReplayInputStates[side].IsHeld(PLAYER_CHARGE_BUTTON_FOCUS)))
@@ -143,7 +139,7 @@ int PlayerLifecycleView::UpdateChargeAttack()
         {
             timer303B0--;
         }
-        if (g_GameConfiguration->sideFocusMode[sideIndex] != PLAYER_CHARGE_FROM_FOCUS_INPUT)
+        if (g_GameManager.configuration->sideFocusMode[sideIndex] != PLAYER_CHARGE_FROM_FOCUS_INPUT)
         {
             goto afterCharge;
         }
@@ -152,16 +148,16 @@ int PlayerLifecycleView::UpdateChargeAttack()
              (sideMode == PLAYER_CHARGE_FROM_SHOT_INPUT && g_ReplayInputStates[side].IsHeld(PLAYER_CHARGE_BUTTON_SHOOT)))
     {
         timer303BC++;
-        if (timer303BC >= PLAYER_CHARGE_MIN_HOLD_FRAMES && flagBits1B80.chargeAttackActive02 == 0)
+        if (timer303BC >= PLAYER_CHARGE_MIN_HOLD_FRAMES && flagBits.chargeAttackActive == 0)
         {
             if (scalar30384 == 0.0f)
             {
-                g_SoundPlayer.PlaySoundByIdx(43, sideIndex != 0 ? 500 : -500);
-                sideState->frontSide18->ActivateMeterVms();
+                g_SoundPlayer.PlaySoundByIdx(SOUND_CHARGE_0, sideIndex != 0 ? 500 : -500);
+                sideState->frontSide->ActivateMeterVms();
             }
             previousLevel = static_cast<int>(scalar30384) / PLAYER_CHARGE_METER_INTERVAL;
             scalar30384 +=
-                g_Supervisor.framerateMultiplier5B8 * primaryShtFile->chargeRate24;
+                g_Supervisor.framerateMultiplier * primaryShtFile->chargeRate;
             if (scalar30384 >= scalar30388)
             {
                 ZunTimer &maxHoldTimer = timer3038C;
@@ -178,7 +174,7 @@ int PlayerLifecycleView::UpdateChargeAttack()
             }
             if (previousLevel < static_cast<int>(scalar30384) / PLAYER_CHARGE_METER_INTERVAL)
             {
-                g_SoundPlayer.PlaySoundByIdx(50, sideIndex != 0 ? 500 : -500);
+                g_SoundPlayer.PlaySoundByIdx(SOUND_CHARGE_UP, sideIndex != 0 ? 500 : -500);
             }
         }
         goto afterCharge;
@@ -186,36 +182,36 @@ int PlayerLifecycleView::UpdateChargeAttack()
 resolveAttack:
     if (scalar30384 >= static_cast<float>(PLAYER_CHARGE_RELEASE_LEVEL))
     {
-        flagBits1B80.chargeAttackActive02 = 1;
+        flagBits.chargeAttackActive = 1;
         timer30398 = 0;
-        timer1B74 = PLAYER_CHARGE_EFFECT_FRAMES;
+        stateTimer = PLAYER_CHARGE_EFFECT_FRAMES;
         if (scalar30384 >= static_cast<float>(PLAYER_CHARGE_THIRD_ATTACK_LEVEL) &&
-            opponentState->enemyManager10->FindActiveEnemyBySideCategory(3) == NULL)
+            opponentState->enemyManager->FindActiveEnemyBySideCategory(3) == NULL)
         {
-            opponentState->cardAttack14->StartAttack(
+            opponentState->cardAttack->StartAttack(
                         2, 2, 0, primaryShtFile->modePath2);
             SubtractResourceClamped(static_cast<float>(PLAYER_CHARGE_THIRD_ATTACK_COST));
-            timer1B74 = PLAYER_CHARGE_EFFECT_FRAMES;
+            stateTimer = PLAYER_CHARGE_EFFECT_FRAMES;
             ConfigureState3Effect15();
         }
         else if (scalar30384 >= static_cast<float>(PLAYER_CHARGE_SECOND_ATTACK_LEVEL))
         {
-            opponentState->cardAttack14->StartAttack(
+            opponentState->cardAttack->StartAttack(
                         1, 1, 0, primaryShtFile->modePath1);
             SubtractResourceClamped(static_cast<float>(PLAYER_CHARGE_SECOND_ATTACK_COST));
-            timer1B74 = PLAYER_CHARGE_EFFECT_FRAMES;
+            stateTimer = PLAYER_CHARGE_EFFECT_FRAMES;
             ConfigureState3Effect14();
         }
         else if (scalar30384 >= static_cast<float>(PLAYER_CHARGE_FIRST_ATTACK_LEVEL))
         {
-            opponentState->cardAttack14->StartAttack(
+            opponentState->cardAttack->StartAttack(
                         0, 0, 0, primaryShtFile->modePath0);
-            timer1B74 = PLAYER_CHARGE_EFFECT_FRAMES;
+            stateTimer = PLAYER_CHARGE_EFFECT_FRAMES;
             SubtractResourceClamped(static_cast<float>(PLAYER_CHARGE_FIRST_ATTACK_COST));
             ConfigureState3Effect13();
         }
     }
-    sideState->frontSide18->DeactivateMeterVms();
+    sideState->frontSide->DeactivateMeterVms();
     timer303BC = -1;
     scalar30384 = 0.0f;
     if (timer303B0 > 0)
@@ -223,7 +219,7 @@ resolveAttack:
         timer303B0--;
     }
 afterCharge:
-    if (flagBits1B80.chargeAttackActive02 != 0)
+    if (flagBits.chargeAttackActive != 0)
     {
         if (timer30398.HasTicked())
         {
@@ -232,11 +228,11 @@ afterCharge:
         timer30398++;
         // Complete the timer call before reloading the SHT pointer.
         float shotTime = static_cast<float>(timer30398);
-        PlayerShtFileView *sht = primaryShtFile;
-        if (shotTime >= sht->shotDuration28)
+        PlayerShtFile *sht = primaryShtFile;
+        if (shotTime >= sht->shotDuration)
         {
             timer30398 = 0;
-            flagBits1B80.chargeAttackActive02 = 0;
+            flagBits.chargeAttackActive = 0;
         }
     }
     if (timer303A4 >= 0)

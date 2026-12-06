@@ -1,6 +1,3 @@
-// SPDX-License-Identifier: GPL-3.0-only
-// OnDraw adapted from Cirno-Labs/th09 d7653152; original MIT portions retain
-// their grant in LICENSE. See THIRD_PARTY_NOTICES.md.
 #include "BulletManager.hpp"
 #include "AnmManager.hpp"
 #include "EtamaAnmResourceSlot.hpp"
@@ -8,9 +5,15 @@
 #include "RuntimeAngleMath.hpp"
 #include "AsciiGameManagerView.hpp"
 #include "Supervisor.hpp"
-
 #include <stddef.h>
 #include <d3dx8math.h>
+
+// --- Merged from src/EtamaControllerDraw.cpp ---
+
+// SPDX-License-Identifier: GPL-3.0-only
+// OnDraw adapted from Cirno-Labs/th09 d7653152; original MIT portions retain
+// their grant in LICENSE. See THIRD_PARTY_NOTICES.md.
+
 
 // The native VM position consumed by the renderer begins at Laser+0x208.
 typedef char EtamaDrawBodyPositionOffsetIs208[
@@ -38,21 +41,29 @@ typedef char EtamaSdkVectorLayoutMatchesFloat3[
      offsetof(D3DXVECTOR3, y) == offsetof(Float3, y) &&
      offsetof(D3DXVECTOR3, z) == offsetof(Float3, z)) ? 1 : -1];
 
+enum BulletRenderState
+{
+    BULLET_STATE_SPAWN_FAST = 2,
+    BULLET_STATE_SPAWN_NORMAL = 3,
+    BULLET_STATE_SPAWN_SLOW = 4,
+    BULLET_STATE_DESPAWN = 5
+};
+
 static int DrawSingleBullet(Bullet *bullet)
 {
     AnmVm *vm;
     switch (bullet->state)
     {
-    case 2:
+    case BULLET_STATE_SPAWN_FAST:
         vm = &bullet->sprites.spawnFastVm;
         break;
-    case 3:
+    case BULLET_STATE_SPAWN_NORMAL:
         vm = &bullet->sprites.spawnNormalVm;
         break;
-    case 4:
+    case BULLET_STATE_SPAWN_SLOW:
         vm = &bullet->sprites.spawnSlowVm;
         break;
-    case 5:
+    case BULLET_STATE_DESPAWN:
         vm = &bullet->sprites.despawnVm;
         break;
     default:
@@ -131,7 +142,7 @@ int EtamaController::OnDraw(EtamaController *mgr)
             bullet = bullet->nextInDrawBucket;
         }
     }
-    mgr->sideState->effectManager0C->DrawBulletLayerEffects();
+    mgr->sideState->effectManager->DrawBulletLayerEffects();
     return 1;
 }
 
@@ -265,3 +276,49 @@ int EtamaController::AddedCallback(EtamaController *controller)
 
     return 0;
 }
+
+// --- Merged from src/EtamaControllerCtor.cpp ---
+
+EtamaController::EtamaController()
+{
+    this->Initialize();
+}
+
+// --- Merged from src/BulletNativeConstructors.cpp ---
+
+// Original TH09 constructor semantics arise from the actual native members:
+// AnmVm groups, Bullet's ZunTimer pair and transform-state array, and Laser's
+// two AnmVm members plus its timer. The Bullet carrier is /Ob0: VC7.1 then
+// emits the native EH vector-constructor call for its seven 0x2C states;
+// /Ob1 instead expands that array into a loop and misses the retail body.
+BulletTypeSprites::BulletTypeSprites()
+{
+}
+
+Bullet::Bullet()
+{
+}
+
+Laser::Laser()
+{
+}
+
+// These physical offsets are proved independently by the exact Etama
+// constructor and the original Bullet/Laser caller operands.
+typedef char BulletNativeConstructionMembersAtTargetOffsets[
+    (sizeof(BulletTypeSprites) == 0xD48 &&
+     offsetof(BulletTypeSprites, bulletVm) == 0x00 &&
+     offsetof(BulletTypeSprites, spawnFastVm) == 0x2A4 &&
+     offsetof(BulletTypeSprites, spawnNormalVm) == 0x548 &&
+     offsetof(BulletTypeSprites, spawnSlowVm) == 0x7EC &&
+     offsetof(BulletTypeSprites, despawnVm) == 0xA90 &&
+     sizeof(Bullet) == 0x10C4 &&
+     offsetof(Bullet, sprites) == 0x04 &&
+     offsetof(Bullet, stateTimer) == 0xD88 &&
+     offsetof(Bullet, activeTimer) == 0xD94 &&
+     offsetof(Bullet, exStates) == 0xF88 &&
+     sizeof(BulletExState) == 0x2C &&
+     offsetof(BulletExState, timer) == 0x00 &&
+     sizeof(Laser) == 0x59C &&
+     offsetof(Laser, startCapVm) == 0x2A4 &&
+     offsetof(Laser, timer) == 0x588) ? 1 : -1];

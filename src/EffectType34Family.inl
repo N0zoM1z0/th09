@@ -15,11 +15,11 @@
 struct EffectType34SetupView
 {
     unsigned char unknown00[0x48];
-    EffectFloat3 origin48;
-    EffectFloat3 axis54;
-    EffectFloat3 axis60;
+    EffectFloat3 origin;
+    EffectFloat3 axis0;
+    EffectFloat3 axis1;
     unsigned char unknown6C[0x7C - 0x6C];
-    float radius7C;
+    float radius;
     float parameter80;
     unsigned char unknown84[4];
     float parameter88;
@@ -33,21 +33,21 @@ int __fastcall EffectInitializeCallbackType34(Effect *effect)
         return -1;
     memset(effect->vertices, 0, sizeof(EffectType34VerticesView));
     EffectType34SetupView *state = reinterpret_cast<EffectType34SetupView *>(effect);
-    state->origin48 = effect->position;
+    state->origin = effect->position;
     state->parameter80 = effect->velocity.x;
-    state->axis54.x = 0.0f;
-    state->axis54.y = 0.0f;
-    state->axis54.z = 1.0f;
-    state->axis60.x = 0.0f;
-    state->axis60.y = -1.0f;
-    state->axis60.z = 0.0f;
+    state->axis0.x = 0.0f;
+    state->axis0.y = 0.0f;
+    state->axis0.z = 1.0f;
+    state->axis1.x = 0.0f;
+    state->axis1.y = -1.0f;
+    state->axis1.z = 0.0f;
     state->parameter88 = effect->velocity.z;
     effect->value94 = 0;
     effect->value98 = 0;
     effect->value9C = 1.0f;
     effect->value8C = 32;
-    state->radius7C = 16.0f;
-    effect->drawFlag0C9 = 1;
+    state->radius = 16.0f;
+    effect->drawFlag = 1;
     EffectType34VerticesView *vertices = static_cast<EffectType34VerticesView *>(effect->vertices);
     vertices->width50 = 0.0f;
     vertices->state00 = 0;
@@ -90,12 +90,12 @@ int __fastcall EffectDrawCallbackType34(Effect *effect)
     g_AnmManager->DrawTriangleFan(reinterpret_cast<AnmVm *>(effect->vms), vertices->fan54, 33);
     g_AnmManager->FlushVertexBuffer();
     Supervisor *supervisor = &g_Supervisor;
-    supervisor->d3dDevice08->SetTextureStageState(0, D3DTSS_ALPHAOP, D3DTOP_SELECTARG1);
-    supervisor->d3dDevice08->SetTextureStageState(0, D3DTSS_COLOROP, D3DTOP_SELECTARG1);
-    supervisor->d3dDevice08->SetTextureStageState(0, D3DTSS_ALPHAARG1, D3DTA_DIFFUSE);
-    supervisor->d3dDevice08->SetTextureStageState(0, D3DTSS_COLORARG1, D3DTA_DIFFUSE);
-    supervisor->d3dDevice08->SetRenderState(D3DRS_ZWRITEENABLE, FALSE);
-    supervisor->d3dDevice08->SetRenderState(D3DRS_DESTBLEND, D3DBLEND_INVSRCALPHA);
+    supervisor->d3dDevice->SetTextureStageState(0, D3DTSS_ALPHAOP, D3DTOP_SELECTARG1);
+    supervisor->d3dDevice->SetTextureStageState(0, D3DTSS_COLOROP, D3DTOP_SELECTARG1);
+    supervisor->d3dDevice->SetTextureStageState(0, D3DTSS_ALPHAARG1, D3DTA_DIFFUSE);
+    supervisor->d3dDevice->SetTextureStageState(0, D3DTSS_COLORARG1, D3DTA_DIFFUSE);
+    supervisor->d3dDevice->SetRenderState(D3DRS_ZWRITEENABLE, FALSE);
+    supervisor->d3dDevice->SetRenderState(D3DRS_DESTBLEND, D3DBLEND_INVSRCALPHA);
     int layer = 0;
     const unsigned long lineColor = (static_cast<unsigned long>(alpha) << 24) | 0x00FFFFFF;
     do
@@ -115,8 +115,8 @@ int __fastcall EffectDrawCallbackType34(Effect *effect)
             angle += 0.2026834f;
             ++vertex;
         }
-        supervisor->d3dDevice08->SetVertexShader(D3DFVF_XYZRHW | D3DFVF_DIFFUSE);
-        supervisor->d3dDevice08->DrawPrimitiveUP(D3DPT_LINESTRIP, 31, vertices->lines2E8[layer], sizeof(VertexDiffuseXyzrhw));
+        supervisor->d3dDevice->SetVertexShader(D3DFVF_XYZRHW | D3DFVF_DIFFUSE);
+        supervisor->d3dDevice->DrawPrimitiveUP(D3DPT_LINESTRIP, 31, vertices->lines2E8[layer], sizeof(VertexDiffuseXyzrhw));
         if (vertices->state00 == 0)
             break;
         angle += 0.05067085f;
@@ -128,10 +128,10 @@ int __fastcall EffectDrawCallbackType34(Effect *effect)
     g_AnmManager->ClearColorOp();
     g_AnmManager->ClearBlendMode();
     g_AnmManager->ClearZWrite();
-    supervisor->d3dDevice08->SetTextureStageState(0, D3DTSS_ALPHAOP, D3DTOP_MODULATE);
-    supervisor->d3dDevice08->SetTextureStageState(0, D3DTSS_COLOROP, D3DTOP_MODULATE);
-    supervisor->d3dDevice08->SetTextureStageState(0, D3DTSS_ALPHAARG1, D3DTA_TEXTURE);
-    supervisor->d3dDevice08->SetTextureStageState(0, D3DTSS_COLORARG1, D3DTA_TEXTURE);
+    supervisor->d3dDevice->SetTextureStageState(0, D3DTSS_ALPHAOP, D3DTOP_MODULATE);
+    supervisor->d3dDevice->SetTextureStageState(0, D3DTSS_COLOROP, D3DTOP_MODULATE);
+    supervisor->d3dDevice->SetTextureStageState(0, D3DTSS_ALPHAARG1, D3DTA_TEXTURE);
+    supervisor->d3dDevice->SetTextureStageState(0, D3DTSS_COLORARG1, D3DTA_TEXTURE);
     vertices->unknown4C = 0;
     return 1;
 }

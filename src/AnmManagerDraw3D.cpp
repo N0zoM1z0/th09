@@ -10,14 +10,14 @@
 #include <d3d8.h>
 #include <d3dx8math.h>
 // Neutral view of the shared 0x0040F1C0 float absolute-value helper; owner/origin remain review.
-long double __stdcall AnmDraw3DAbs(float value);
+long double __stdcall AnmProjectionAbs(float value);
 
 typedef char VertexDiffuseXyzrhwSizeIs14[(sizeof(VertexDiffuseXyzrhw) == 0x14) ? 1 : -1];
 
 // The 811-byte Draw3D owner consumes the same physical Supervisor D3D8
 // device cell at +0x08 as 2D ANM primitives and gameplay presentation.
 typedef char Draw3DNativeSupervisorD3DDevice[
-    (offsetof(Supervisor, d3dDevice08) == 0x08) ? 1 : -1];
+    (offsetof(Supervisor, d3dDevice) == 0x08) ? 1 : -1];
 
 // The three original VM matrix slots are actual 4x4-float matrix values.
 // Assign and scale those native members directly; use a D3DX pointer view
@@ -95,17 +95,17 @@ int AnmManager::Draw3D(AnmVm *vm)
     if ((anchorBits & 1) == 0)
         worldTransformMatrix._41 = vm->pos.x;
     else
-        worldTransformMatrix._41 = AnmDraw3DAbs(vm->spriteSize.x * vm->scale.x / 2.0f) + vm->pos.x;
+        worldTransformMatrix._41 = AnmProjectionAbs(vm->spriteSize.x * vm->scale.x / 2.0f) + vm->pos.x;
     if ((anchorBits & 2) == 0)
         worldTransformMatrix._42 = vm->pos.y;
     else
-        worldTransformMatrix._42 = AnmDraw3DAbs(vm->spriteSize.y * vm->scale.y / 2.0f) + vm->pos.y;
+        worldTransformMatrix._42 = AnmProjectionAbs(vm->spriteSize.y * vm->scale.y / 2.0f) + vm->pos.y;
     worldTransformMatrix._41 += this->frameShakeX1C;
     worldTransformMatrix._42 += this->frameShakeY20;
 
     this->SetRenderStateForVm3D(vm);
     worldTransformMatrix._43 = vm->pos.z;
-    supervisor->d3dDevice08->SetTransform(D3DTS_WORLD, &worldTransformMatrix);
+    supervisor->d3dDevice->SetTransform(D3DTS_WORLD, &worldTransformMatrix);
 
     if (anm->currentSprite != vm->loadedSprite ||
         vm->uvScrollPos.x != 0.0f || vm->uvScrollPos.x != 0.0f) {
@@ -113,25 +113,25 @@ int AnmManager::Draw3D(AnmVm *vm)
         textureMatrix = *reinterpret_cast<const D3DMATRIX *>(&vm->matrix3);
         textureMatrix._31 = vm->loadedSprite->uvStartX + vm->uvScrollPos.x;
         textureMatrix._32 = vm->loadedSprite->uvStartY + vm->uvScrollPos.y;
-        supervisor->d3dDevice08->SetTransform(D3DTS_TEXTURE0, &textureMatrix);
+        supervisor->d3dDevice->SetTransform(D3DTS_TEXTURE0, &textureMatrix);
 
     }
 
     if (anm->currentTexture != vm->loadedSprite->texture) {
         anm->currentTexture = reinterpret_cast<IDirect3DTexture8 *>(vm->loadedSprite->texture);
-        supervisor->d3dDevice08->SetTexture(
+        supervisor->d3dDevice->SetTexture(
             0, reinterpret_cast<IDirect3DBaseTexture8 *>(anm->currentTexture));
     }
 
     if (anm->currentVertexShader != 2) {
-        supervisor->d3dDevice08->SetVertexShader(D3DFVF_XYZ | D3DFVF_TEX1);
-        supervisor->d3dDevice08->SetStreamSource(
+        supervisor->d3dDevice->SetVertexShader(D3DFVF_XYZ | D3DFVF_TEX1);
+        supervisor->d3dDevice->SetStreamSource(
             0, anm->quadVertexBuffer, sizeof(VertexDiffuseXyzrhw));
-        supervisor->d3dDevice08->SetTextureStageState(0, D3DTSS_ALPHAARG2, D3DTA_TFACTOR);
-        supervisor->d3dDevice08->SetTextureStageState(0, D3DTSS_COLORARG2, D3DTA_TFACTOR);
+        supervisor->d3dDevice->SetTextureStageState(0, D3DTSS_ALPHAARG2, D3DTA_TFACTOR);
+        supervisor->d3dDevice->SetTextureStageState(0, D3DTSS_COLORARG2, D3DTA_TFACTOR);
         anm->currentVertexShader = 2;
     }
 
-    supervisor->d3dDevice08->DrawPrimitive(D3DPT_TRIANGLESTRIP, 0, 2);
+    supervisor->d3dDevice->DrawPrimitive(D3DPT_TRIANGLESTRIP, 0, 2);
     return 0;
 }

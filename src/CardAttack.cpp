@@ -18,8 +18,6 @@ struct CardAttackResourceView
 };
 
 extern Chain g_Chain;
-extern CardAttackResourceView *g_CardAttackResource;
-extern AnmLoaded *g_CardAttackTextAnm;
 extern unsigned int g_CardAttackInputFlags;
 
 CardAttack::CardAttack()
@@ -28,7 +26,7 @@ CardAttack::CardAttack()
 
 void CardAttack::RefreshResource()
 {
-    this->presentationAnm14 = g_CardAttackResource->anm08;
+    this->presentationAnm14 = g_GameManager.cardAttackResource->anm08;
 }
 
 int CardAttack::OnUpdate(CardAttack *cardAttack)
@@ -40,7 +38,7 @@ int CardAttack::OnUpdate(CardAttack *cardAttack)
         {
             cardAttack->presentationAnm14->SetAndExecuteScriptIdx(
                 &cardAttack->mainVms0AC[0], cardAttack->sideIndex00 + 18);
-            g_CardAttackTextAnm->SetSprite(
+            g_Supervisor.textAnm->SetSprite(
                 &cardAttack->mainVms0AC[1], cardAttack->sideIndex00 + 4);
             cardAttack->mainVms0AC[1].scale.x = 1.0f;
             cardAttack->mainVms0AC[1].scale.y = 1.0f;
@@ -56,7 +54,7 @@ int CardAttack::OnUpdate(CardAttack *cardAttack)
         {
             cardAttack->presentationAnm14->SetAndExecuteScriptIdx(
                 &cardAttack->mainVms0AC[0], cardAttack->sideIndex00 + 18);
-            g_CardAttackTextAnm->SetSprite(
+            g_Supervisor.textAnm->SetSprite(
                 &cardAttack->mainVms0AC[1], cardAttack->sideIndex00 + 4);
             cardAttack->mainVms0AC[1].scale.x = 1.0f;
             cardAttack->mainVms0AC[1].scale.y = 1.0f;
@@ -66,8 +64,8 @@ int CardAttack::OnUpdate(CardAttack *cardAttack)
         cardAttack->secondaryPresentationCounterA8 = 0;
     }
 
-    if (g_GameManager.transitionBits134 != 0 && cardAttack->timer98 > 30)
-        g_GameManager.transitionBits134 &=
+    if (g_GameManager.transitionBits != 0 && cardAttack->timer98 > 30)
+        g_GameManager.transitionBits &=
             ~(1u << cardAttack->sideIndex00);
 
     if (cardAttack->primaryUpdate1328 != NULL &&
@@ -89,8 +87,8 @@ int CardAttack::OnUpdate(CardAttack *cardAttack)
         cardAttack->secondaryUpdate1334 = NULL;
         cardAttack->secondaryDraw1338 = NULL;
         cardAttack->secondaryEnd133C = NULL;
-        g_SoundPlayer.PlaySoundByIdx(15, 0);
-        cardAttack->sideState04->background00->ClearSpellBackgroundState();
+        g_SoundPlayer.PlaySoundByIdx(SOUND_BULLET_0_LOUD, 0);
+        cardAttack->sideState04->background->ClearSpellBackgroundState();
     }
 
     if (g_AnmManager->ExecuteScript(&cardAttack->mainVms0AC[0]) != 0)

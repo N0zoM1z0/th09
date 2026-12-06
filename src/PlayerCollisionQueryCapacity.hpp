@@ -10,16 +10,16 @@ struct PlayerCollisionQueryCapacity
 {
     enum
     {
-        RecordCount = sizeof(((PlayerCollisionQueryStateView *)0)->records) /
-                      sizeof(((PlayerCollisionQueryStateView *)0)->records[0])
+        RecordCount = sizeof(((PlayerCollisionQueryState *)0)->records) /
+                      sizeof(((PlayerCollisionQueryState *)0)->records[0])
     };
 };
 
 typedef char PlayerCollisionQueryCapacityLayout[
     (PlayerCollisionQueryCapacity::RecordCount == 128 &&
-     sizeof(PlayerCollisionQueryRecordView) == 0x30 &&
-     offsetof(PlayerCollisionQueryStateView, records) == 0x04 &&
-     offsetof(PlayerCollisionQueryStateView, count1804) ==
-         offsetof(PlayerCollisionQueryStateView, records) +
-         sizeof(((PlayerCollisionQueryStateView *)0)->records) &&
-     sizeof(PlayerCollisionQueryStateView) == 0x1808) ? 1 : -1];
+     sizeof(PlayerCollisionQueryRecord) == 0x30 &&
+     offsetof(PlayerCollisionQueryState, records) == 0x04 &&
+     offsetof(PlayerCollisionQueryState, count) ==
+         offsetof(PlayerCollisionQueryState, records) +
+         sizeof(((PlayerCollisionQueryState *)0)->records) &&
+     sizeof(PlayerCollisionQueryState) == 0x1808) ? 1 : -1];

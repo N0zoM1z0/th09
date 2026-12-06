@@ -3,6 +3,7 @@
 #include "Chain.hpp"
 #include "ZunTimer.hpp"
 #include "Float3.hpp"
+#include "EffectIds.hpp"
 
 #include <stddef.h>
 
@@ -73,19 +74,19 @@ struct Effect
     // these slots as floats; the general Effect manager also writes the
     // exact same words through its VM-snapshot integer transfer.
     unsigned char unknown024[0x48 - 0x24];
-    Float3 origin48;
-    Float3 axis54;
-    Float3 axis60;
+    Float3 origin;
+    Float3 axis0;
+    Float3 axis1;
     unsigned char unknown06C[0x7C - 0x6C];
-    union { int value7C; float radius7C; };
-    union { int value80; float angle80; };
+    union { int value7C; float radius; };
+    union { int value80; float angle; };
     unsigned char unknown084[0x88 - 0x84];
-    union { int value88; float thickness88; };
-    union { int value8C; int segments8C; };
+    union { int value88; float thickness; };
+    union { int value8C; int segments; };
     int fixedSlotIndex;
-    union { int value94; float ellipseY94; };
-    union { int value98; float rotation98; float playerRewardDelay98; };
-    union { float value9C; float frequency9C; };
+    union { int value94; float ellipseY; };
+    union { int value98; float rotation; float playerRewardDelay; };
+    union { float value9C; float frequency; };
     // Typed 12-byte death-reward payload, overlaid with the original
     // type-dependent storage used by other effect variants.
     union
@@ -103,7 +104,7 @@ struct Effect
     unsigned char effectId;
     unsigned char unknown0C6[2];
     unsigned char alternateDrawGroup;
-    unsigned char drawFlag0C9;
+    unsigned char drawFlag;
     unsigned char backgroundDrawGroup;
     unsigned char unknown0CB;
     void *vertices;
@@ -112,16 +113,16 @@ struct Effect
     Effect *nextInDrawGroup;
 };
 typedef char EffectSizeIsD8[(sizeof(Effect) == 0xD8) ? 1 : -1];
-typedef char EffectOriginAt48[(offsetof(Effect, origin48) == 0x48) ? 1 : -1];
-typedef char EffectAxis54At54[(offsetof(Effect, axis54) == 0x54) ? 1 : -1];
-typedef char EffectAxis60At60[(offsetof(Effect, axis60) == 0x60) ? 1 : -1];
-typedef char EffectRadiusAt7C[(offsetof(Effect, radius7C) == 0x7C) ? 1 : -1];
-typedef char EffectAngleAt80[(offsetof(Effect, angle80) == 0x80) ? 1 : -1];
-typedef char EffectSegmentsAt8C[(offsetof(Effect, segments8C) == 0x8C) ? 1 : -1];
+typedef char EffectOriginAt48[(offsetof(Effect, origin) == 0x48) ? 1 : -1];
+typedef char EffectAxis54At54[(offsetof(Effect, axis0) == 0x54) ? 1 : -1];
+typedef char EffectAxis60At60[(offsetof(Effect, axis1) == 0x60) ? 1 : -1];
+typedef char EffectRadiusAt7C[(offsetof(Effect, radius) == 0x7C) ? 1 : -1];
+typedef char EffectAngleAt80[(offsetof(Effect, angle) == 0x80) ? 1 : -1];
+typedef char EffectSegmentsAt8C[(offsetof(Effect, segments) == 0x8C) ? 1 : -1];
 typedef char EffectValue7CAt7C[(offsetof(Effect, value7C) == 0x7C) ? 1 : -1];
 typedef char EffectFixedSlotIndexAt90[(offsetof(Effect, fixedSlotIndex) == 0x90) ? 1 : -1];
 typedef char EffectPlayerRewardDelayAt98[
-    (offsetof(Effect, playerRewardDelay98) == 0x98) ? 1 : -1];
+    (offsetof(Effect, playerRewardDelay) == 0x98) ? 1 : -1];
 typedef char EffectValue9CAt9C[(offsetof(Effect, value9C) == 0x9C) ? 1 : -1];
 typedef char EffectRewardPayloadAtA0[
     (offsetof(Effect, reward) == 0xA0) ? 1 : -1];
@@ -132,7 +133,7 @@ typedef char EffectPlayerRewardPayloadAtA0[
 typedef char EffectTimerAtAC[(offsetof(Effect, timer) == 0xAC) ? 1 : -1];
 typedef char EffectUpdateAtBC[(offsetof(Effect, updateCallback) == 0xBC) ? 1 : -1];
 typedef char EffectActiveAtC4[(offsetof(Effect, active) == 0xC4) ? 1 : -1];
-typedef char EffectDrawFlagAtC9[(offsetof(Effect, drawFlag0C9) == 0xC9) ? 1 : -1];
+typedef char EffectDrawFlagAtC9[(offsetof(Effect, drawFlag) == 0xC9) ? 1 : -1];
 typedef char EffectVerticesAtCC[(offsetof(Effect, vertices) == 0xCC) ? 1 : -1];
 typedef char EffectNextAtD4[(offsetof(Effect, nextInDrawGroup) == 0xD4) ? 1 : -1];
 
@@ -190,3 +191,12 @@ typedef char EffectManagerSentinel0At3C[(offsetof(EffectManager, drawSentinel0) 
 typedef char EffectManagerSentinel1At114[(offsetof(EffectManager, drawSentinel1) == 0x114) ? 1 : -1];
 typedef char EffectManagerSentinel2At1EC[(offsetof(EffectManager, drawSentinel2) == 0x1EC) ? 1 : -1];
 typedef char EffectManagerAnmAt2D4[(offsetof(EffectManager, effectAnm) == 0x2D4) ? 1 : -1];
+
+struct EffectFixedSlotRecordView;
+struct EffectFixedSlotManagerView
+{
+    unsigned char unknown00[0x30];
+    Effect *effects30;
+
+    EffectFixedSlotRecordView *GetFixedSlotEffect(int slot);
+};

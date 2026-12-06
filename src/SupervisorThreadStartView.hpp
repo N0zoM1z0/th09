@@ -16,6 +16,6 @@ struct SupervisorThreadStartView : SupervisorStartEffectView
 typedef char SupervisorThreadStartNativeStorage[
     (sizeof(SupervisorThreadStartView) == sizeof(Supervisor) &&
      offsetof(SupervisorThreadStartView, runningSubthreadHandlePtr) == 0x6AC &&
-     offsetof(SupervisorThreadStartView, runningSubthreadId6B0) == 0x6B0 &&
+     offsetof(SupervisorThreadStartView, runningSubthreadId) == 0x6B0 &&
      offsetof(SupervisorThreadStartView, subthreadCloseRequestActive) == 0x6B4 &&
      offsetof(SupervisorThreadStartView, subthreadActive) == 0x6B8) ? 1 : -1];

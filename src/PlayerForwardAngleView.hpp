@@ -16,10 +16,10 @@ struct PlayerForwardAngleFloat3View
 struct PlayerForwardAngleView
 {
     unsigned char unknown000[0x1B88];
-    PlayerForwardAngleFloat3View position1B88;
+    PlayerForwardAngleFloat3View position;
 
     float AngleFromPlayerToPoint(PlayerForwardAngleFloat3View *position);
 };
 
 typedef char PlayerForwardAnglePositionAt1B88[
-    (offsetof(PlayerForwardAngleView, position1B88) == 0x1B88) ? 1 : -1];
+    (offsetof(PlayerForwardAngleView, position) == 0x1B88) ? 1 : -1];

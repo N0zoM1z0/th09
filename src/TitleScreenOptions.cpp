@@ -12,6 +12,7 @@
 #include "SoundPlayer.hpp"
 #include "ReplayInputState.hpp"
 #include "TitleScreenReplayView.hpp"
+#include "TitleScreenStates.hpp"
 
 #include <stddef.h>
 
@@ -61,7 +62,7 @@ typedef char OptionsConfigmusicVolumeAtBA[(offsetof(GameConfiguration, musicVolu
 typedef char OptionsConfigsfxVolumeAtBB[(offsetof(GameConfiguration, sfxVolume) == 0xBB) ? 1 : -1];
 
 // Title's stored 0xCC-byte snapshot is the same serialized native
-// GameConfiguration as Supervisor::config388, not another private prefix.
+// GameConfiguration as Supervisor::cfg, not another private prefix.
 typedef char OptionsConfigSnapshotNative[
     (sizeof(TitleConfigSnapshotView) == sizeof(GameConfiguration) &&
      sizeof(TitleConfigSnapshotView) == 0xCC &&
@@ -69,26 +70,36 @@ typedef char OptionsConfigSnapshotNative[
      offsetof(TitleConfigSnapshotView, windowed) == 0xB1) ? 1 : -1];
 
 
-extern const char *g_TitleOptionsHelpText[9];
+const char *g_TitleOptionsHelpText[9] = {
+    "\x83\x76\x83\x8C\x83\x43\x83\x84\x81\x5B\x82\xCC\x8F\x89\x8A\xFA\x90\x94\x82\xF0\x95\xCF\x8D\x58\x82\xB5\x82\xDC\x82\xB7\x81\x42\x81\x69\x8F\x89\x8A\xFA\x90\xDD\x92\xE8\x81\x40\x82\x52\x81\x6A", // [0] プレイヤーの初期数を変更します。（初期設定　３）
+    "\x89\xE6\x96\xCA\x82\xCC\x90\x46\x90\x94\x82\xF0\x95\xCF\x8D\x58\x82\xB5\x82\xDC\x82\xB7\x81\x42\x82\x52\x82\x51\x82\x61\x82\x68\x82\x73\x82\xBE\x82\xC6\x8D\xC5\x82\xE0\xE3\x59\x97\xED\x82\xC9\x95\x5C\x8E\xA6\x82\xB3\x82\xEA\x82\xDC\x82\xB7\x81\x42", // [1] 画面の色数を変更します。３２ＢＩＴだと最も綺麗に表示されます。
+    "\x82\x61\x82\x66\x82\x6C\x82\xCC\x8D\xC4\x90\xB6\x95\xFB\x96\x40\x82\xF0\x95\xCF\x8D\x58\x82\xB5\x82\xDC\x82\xB7\x81\x42\x81\x96\x8C\xBB\x8D\xDD\x82\xDC\x82\xBEMIDI\x82\xCD\x96\xA2\x91\xCE\x89\x9E\x82\xC5\x82\xB7", // [2] ＢＧＭの再生方法を変更します。＊現在まだMIDIは未対応です
+    "\x82\x61\x82\x66\x82\x6C\x82\xCC\x89\xB9\x97\xCA\x82\xF0\x92\xB2\x90\xAE\x82\xB5\x82\xDC\x82\xB7", // [3] ＢＧＭの音量を調整します
+    "\x8C\xF8\x89\xCA\x89\xB9\x82\xCC\x89\xB9\x97\xCA\x82\xF0\x92\xB2\x90\xAE\x82\xB5\x82\xDC\x82\xB7", // [4] 効果音の音量を調整します
+    "\x83\x45\x83\x42\x83\x93\x83\x68\x83\x45\x82\xA9\x83\x74\x83\x8B\x83\x58\x83\x4E\x83\x8A\x81\x5B\x83\x93\x82\xA9\x91\x49\x91\xF0\x82\xB5\x82\xDC\x82\xB7", // [5] ウィンドウかフルスクリーンか選択します
+    "\x91\x53\x82\xC4\x8F\x89\x8A\xFA\x90\xDD\x92\xE8\x82\xC9\x82\xB5\x82\xDC\x82\xB7", // [6] 全て初期設定にします
+    "\x91\x80\x8D\xEC\x8C\x6E\x82\xCC\x90\xDD\x92\xE8\x82\xF0\x82\xB5\x82\xDC\x82\xB7", // [7] 操作系の設定をします
+    "\x82\xA8\x82\xA2\x82\xBB\x82\xEA\x82\xC6\x8F\x49\x97\xB9\x82\xB5\x82\xDC\x82\xB7", // [8] おいそれと終了します
+};
 
 extern void __cdecl DrawTitleHelpText(TitleAnmManagerView *manager, AnmVmView *vm,
                                       u32 color, i32 width, const char *text);
 
 
 
-typedef char OptionsPreviousCursorAt24[(offsetof(TitleScreenView, previousCursor) == 0x24) ? 1 : -1];
-typedef char OptionsStateAt28[(offsetof(TitleScreenView, currentScreenState) == 0x28) ? 1 : -1];
-typedef char OptionsFrameAtC910[(offsetof(TitleScreenView, optionsFrameCounter) == 0xC910) ? 1 : -1];
-typedef char OptionsUiReadyAtC918[(offsetof(TitleScreenView, optionsUiReady) == 0xC918) ? 1 : -1];
-typedef char OptionsAnmAt11B90[(offsetof(TitleScreenView, titleAnm) == 0x11B90) ? 1 : -1];
-typedef char OptionsVmsAt11B98[(offsetof(TitleScreenView, vms) == 0x11B98) ? 1 : -1];
-typedef char OptionsHelpAt11BA0[(offsetof(TitleScreenView, embeddedVms) == 0x11BA0) ? 1 : -1];
-typedef char OptionsVmCountAt1B224[(offsetof(TitleScreenView, vmCount) == 0x1B224) ? 1 : -1];
-typedef char OptionsTimerAt1B230[(offsetof(TitleScreenView, stateTimer2) == 0x1B230) ? 1 : -1];
-typedef char OptionsMenuStartAt1B240[(offsetof(TitleScreenView, menuVmStart) == 0x1B240) ? 1 : -1];
-typedef char OptionsMenuCountAt1B244[(offsetof(TitleScreenView, menuItemCount) == 0x1B244) ? 1 : -1];
-typedef char OptionsConfigAt1B2BC[(offsetof(TitleScreenView, configSnapshot) == 0x1B2BC) ? 1 : -1];
-typedef char OptionsTitleScreenSizeIs1B388[(sizeof(TitleScreenView) == 0x1B388) ? 1 : -1];
+typedef char OptionsPreviousCursorAt24[(offsetof(TitleScreen, previousCursor) == 0x24) ? 1 : -1];
+typedef char OptionsStateAt28[(offsetof(TitleScreen, currentScreenState) == 0x28) ? 1 : -1];
+typedef char OptionsFrameAtC910[(offsetof(TitleScreen, optionsFrameCounter) == 0xC910) ? 1 : -1];
+typedef char OptionsUiReadyAtC918[(offsetof(TitleScreen, optionsUiReady) == 0xC918) ? 1 : -1];
+typedef char OptionsAnmAt11B90[(offsetof(TitleScreen, titleAnm) == 0x11B90) ? 1 : -1];
+typedef char OptionsVmsAt11B98[(offsetof(TitleScreen, vms) == 0x11B98) ? 1 : -1];
+typedef char OptionsHelpAt11BA0[(offsetof(TitleScreen, embeddedVms) == 0x11BA0) ? 1 : -1];
+typedef char OptionsVmCountAt1B224[(offsetof(TitleScreen, vmCount) == 0x1B224) ? 1 : -1];
+typedef char OptionsTimerAt1B230[(offsetof(TitleScreen, stateTimer2) == 0x1B230) ? 1 : -1];
+typedef char OptionsMenuStartAt1B240[(offsetof(TitleScreen, menuVmStart) == 0x1B240) ? 1 : -1];
+typedef char OptionsMenuCountAt1B244[(offsetof(TitleScreen, menuItemCount) == 0x1B244) ? 1 : -1];
+typedef char OptionsConfigAt1B2BC[(offsetof(TitleScreen, configSnapshot) == 0x1B2BC) ? 1 : -1];
+typedef char OptionsTitleScreenSizeIs1B388[(sizeof(TitleScreen) == 0x1B388) ? 1 : -1];
 
 // Music and SFX volumes are genuine GameConfiguration byte members.
 // Read them with signed-char semantics for display and bounds checks;
@@ -99,31 +110,31 @@ typedef char OptionsTitleScreenSizeIs1B388[(sizeof(TitleScreenView) == 0x1B388) 
 // The original Title object owns native help VMs and script VMs,
 // and the help-text pointers belong to a real four-byte global table.
 
-int TitleScreenView::OnUpdateOptions()
+int TitleScreen::OnUpdateOptions()
 {
     int i;
 
     switch (this->currentScreenState)
     {
-    case 0:
+    case TITLE_OPTIONS_STATE_INIT:
         if (this->stateTimer2 == 0)
         {
             g_AnmManager->SetInterruptArray(this->vms, this->vmCount, 3);
             g_AnmManager->ExecuteScriptArray(this->vms, this->vmCount);
-            this->currentScreenState = 0;
+            this->currentScreenState = TITLE_OPTIONS_STATE_INIT;
             this->stateTimer = 0;
             this->previousCursor = -1;
             this->menuItemCount = this->menuVmStart = 9;
             this->UpdateMenuSelection();
             this->optionsUiReady = 1;
         }
-        this->currentScreenState = 1;
+        this->currentScreenState = TITLE_OPTIONS_STATE_ACTIVE;
         for (i = 0; i < sizeof(g_TitleOptionsHelpText) / sizeof(g_TitleOptionsHelpText[0]); i++)
         {
             DrawTitleHelpText(reinterpret_cast<TitleAnmManagerView *>(g_AnmManager), &this->embeddedVms[i], 0xfff0e0, 0x300000, g_TitleOptionsHelpText[i]);
         }
-    case 1:
-        if (static_cast<i8>(g_Supervisor.config388.musicVolume) >= 100)
+    case TITLE_OPTIONS_STATE_ACTIVE:
+        if (static_cast<i8>(g_Supervisor.cfg.musicVolume) >= 100)
         {
             this->titleAnm->SetSprite(&this->vms[26], this->vms[26].baseSpriteIndex);
             this->vms[26].color1Script.a = 0xff;
@@ -134,10 +145,10 @@ int TitleScreenView::OnUpdateOptions()
             this->vms[26].color1Script.a = 0;
             this->vms[26].drawEnabled = 0;
         }
-        if (static_cast<i8>(g_Supervisor.config388.musicVolume) >= 10)
+        if (static_cast<i8>(g_Supervisor.cfg.musicVolume) >= 10)
         {
             this->titleAnm->SetSprite(&this->vms[27],
-                                 this->vms[27].baseSpriteIndex + static_cast<i8>(g_Supervisor.config388.musicVolume) / 10 % 10 * 2);
+                                 this->vms[27].baseSpriteIndex + static_cast<i8>(g_Supervisor.cfg.musicVolume) / 10 % 10 * 2);
             this->vms[27].color1Script.a = 0xff;
             this->vms[27].drawEnabled = 1;
         }
@@ -146,9 +157,9 @@ int TitleScreenView::OnUpdateOptions()
             this->vms[27].color1Script.a = 0;
             this->vms[27].drawEnabled = 0;
         }
-        this->titleAnm->SetSprite(&this->vms[28], this->vms[28].baseSpriteIndex + static_cast<i8>(g_Supervisor.config388.musicVolume) % 10 * 2);
+        this->titleAnm->SetSprite(&this->vms[28], this->vms[28].baseSpriteIndex + static_cast<i8>(g_Supervisor.cfg.musicVolume) % 10 * 2);
         this->titleAnm->SetSprite(&this->vms[29], this->vms[29].baseSpriteIndex);
-        if (static_cast<i8>(g_Supervisor.config388.sfxVolume) >= 100)
+        if (static_cast<i8>(g_Supervisor.cfg.sfxVolume) >= 100)
         {
             this->titleAnm->SetSprite(&this->vms[30], this->vms[30].baseSpriteIndex);
             this->vms[30].color1Script.a = 0xff;
@@ -159,10 +170,10 @@ int TitleScreenView::OnUpdateOptions()
             this->vms[30].color1Script.a = 0;
             this->vms[30].drawEnabled = 0;
         }
-        if (static_cast<i8>(g_Supervisor.config388.sfxVolume) >= 10)
+        if (static_cast<i8>(g_Supervisor.cfg.sfxVolume) >= 10)
         {
             this->titleAnm->SetSprite(&this->vms[31],
-                                 this->vms[31].baseSpriteIndex + static_cast<i8>(g_Supervisor.config388.sfxVolume) / 10 % 10 * 2);
+                                 this->vms[31].baseSpriteIndex + static_cast<i8>(g_Supervisor.cfg.sfxVolume) / 10 % 10 * 2);
             this->vms[31].color1Script.a = 0xff;
             this->vms[31].drawEnabled = 1;
         }
@@ -189,80 +200,80 @@ int TitleScreenView::OnUpdateOptions()
         {
             switch (this->keyboardSelection)
             {
-            case 0:
-                g_SoundPlayer.PlaySoundByIdx(12, 0);
-                if (g_Supervisor.config388.valueAC == 0)
+            case TITLE_OPTIONS_ITEM_STARTING_LIVES:
+                g_SoundPlayer.PlaySoundByIdx(SOUND_MOVE_MENU, 0);
+                if (g_Supervisor.cfg.valueAC == 0)
                 {
-                    g_Supervisor.config388.valueAC = 2;
+                    g_Supervisor.cfg.valueAC = 2;
                 }
                 else
                 {
-                    g_Supervisor.config388.valueAC--;
+                    g_Supervisor.cfg.valueAC--;
                 }
-                this->SetMenuSelectionSprites(g_Supervisor.config388.valueAC, 0x12, 3);
+                this->SetMenuSelectionSprites(g_Supervisor.cfg.valueAC, 0x12, 3);
                 break;
-            case 1:
-                g_SoundPlayer.PlaySoundByIdx(12, 0);
-                if (g_Supervisor.config388.valueAD == 0)
+            case TITLE_OPTIONS_ITEM_COLOR_DEPTH:
+                g_SoundPlayer.PlaySoundByIdx(SOUND_MOVE_MENU, 0);
+                if (g_Supervisor.cfg.valueAD == 0)
                 {
-                    g_Supervisor.config388.valueAD = 1;
+                    g_Supervisor.cfg.valueAD = 1;
                 }
                 else
                 {
-                    g_Supervisor.config388.valueAD--;
+                    g_Supervisor.cfg.valueAD--;
                 }
-                this->SetMenuSelectionSprites(g_Supervisor.config388.valueAD, 0x15, 2);
+                this->SetMenuSelectionSprites(g_Supervisor.cfg.valueAD, 0x15, 2);
                 break;
-            case 2:
-                g_SoundPlayer.PlaySoundByIdx(12, 0);
+            case TITLE_OPTIONS_ITEM_BGM_MODE:
+                g_SoundPlayer.PlaySoundByIdx(SOUND_MOVE_MENU, 0);
                 g_Supervisor.StopAudio();
-                if (g_Supervisor.config388.musicMode == 0)
+                if (g_Supervisor.cfg.musicMode == 0)
                 {
-                    g_Supervisor.config388.musicMode = 1;
+                    g_Supervisor.cfg.musicMode = 1;
                 }
                 else
                 {
-                    g_Supervisor.config388.musicMode--;
+                    g_Supervisor.cfg.musicMode--;
                 }
                 g_Supervisor.LoadMusic(0);
                 g_Supervisor.PlayMusic(0, 0);
-                this->SetMenuSelectionSprites(g_Supervisor.config388.musicMode, 0x17, 3);
+                this->SetMenuSelectionSprites(g_Supervisor.cfg.musicMode, 0x17, 3);
                 break;
-            case 5:
-                g_SoundPlayer.PlaySoundByIdx(12, 0);
-                if (g_Supervisor.config388.windowed == 0)
+            case TITLE_OPTIONS_ITEM_WINDOW_MODE:
+                g_SoundPlayer.PlaySoundByIdx(SOUND_MOVE_MENU, 0);
+                if (g_Supervisor.cfg.windowed == 0)
                 {
-                    g_Supervisor.config388.windowed = 1;
+                    g_Supervisor.cfg.windowed = 1;
                 }
                 else
                 {
-                    g_Supervisor.config388.windowed--;
+                    g_Supervisor.cfg.windowed--;
                 }
-                this->SetMenuSelectionSprites(g_Supervisor.config388.windowed, 0x22, 2);
+                this->SetMenuSelectionSprites(g_Supervisor.cfg.windowed, 0x22, 2);
                 break;
             default:
                 goto volume;
             }
-            this->PlayMenuSound(12, 0);
+            this->PlayMenuSound(SOUND_MOVE_MENU, 0);
         }
     volume:
         if (g_ReplayInputStates[2].word06 & 0x40)
         {
             switch (this->keyboardSelection)
             {
-            case 3:
-                g_Supervisor.config388.musicVolume -= 4u;
-                if (static_cast<i8>(g_Supervisor.config388.musicVolume) < 0)
+            case TITLE_OPTIONS_ITEM_BGM_VOLUME:
+                g_Supervisor.cfg.musicVolume -= 4u;
+                if (static_cast<i8>(g_Supervisor.cfg.musicVolume) < 0)
                 {
-                    g_Supervisor.config388.musicVolume = 0;
+                    g_Supervisor.cfg.musicVolume = 0;
                 }
                 g_SoundPlayer.QueueCommand(8, 0, "SetVol");
                 break;
-            case 4:
-                g_Supervisor.config388.sfxVolume -= 4u;
-                if (static_cast<i8>(g_Supervisor.config388.sfxVolume) < 0)
+            case TITLE_OPTIONS_ITEM_SFX_VOLUME:
+                g_Supervisor.cfg.sfxVolume -= 4u;
+                if (static_cast<i8>(g_Supervisor.cfg.sfxVolume) < 0)
                 {
-                    g_Supervisor.config388.sfxVolume = 0;
+                    g_Supervisor.cfg.sfxVolume = 0;
                 }
                 g_SoundPlayer.QueueCommand(8, 0, "SetVol");
                 break;
@@ -272,19 +283,19 @@ int TitleScreenView::OnUpdateOptions()
         {
             switch (this->keyboardSelection)
             {
-            case 3:
-                g_Supervisor.config388.musicVolume += 4u;
-                if (static_cast<i8>(g_Supervisor.config388.musicVolume) > 100)
+            case TITLE_OPTIONS_ITEM_BGM_VOLUME:
+                g_Supervisor.cfg.musicVolume += 4u;
+                if (static_cast<i8>(g_Supervisor.cfg.musicVolume) > 100)
                 {
-                    g_Supervisor.config388.musicVolume = 100;
+                    g_Supervisor.cfg.musicVolume = 100;
                 }
                 g_SoundPlayer.QueueCommand(8, 0, "SetVol");
                 break;
-            case 4:
-                g_Supervisor.config388.sfxVolume += 4u;
-                if (static_cast<i8>(g_Supervisor.config388.sfxVolume) > 100)
+            case TITLE_OPTIONS_ITEM_SFX_VOLUME:
+                g_Supervisor.cfg.sfxVolume += 4u;
+                if (static_cast<i8>(g_Supervisor.cfg.sfxVolume) > 100)
                 {
-                    g_Supervisor.config388.sfxVolume = 100;
+                    g_Supervisor.cfg.sfxVolume = 100;
                 }
                 g_SoundPlayer.QueueCommand(8, 0, "SetVol");
                 break;
@@ -294,17 +305,17 @@ int TitleScreenView::OnUpdateOptions()
         {
             switch (this->keyboardSelection)
             {
-            case 3:
-                if (static_cast<i8>(g_Supervisor.config388.musicVolume) > 0)
+            case TITLE_OPTIONS_ITEM_BGM_VOLUME:
+                if (static_cast<i8>(g_Supervisor.cfg.musicVolume) > 0)
                 {
-                    g_Supervisor.config388.musicVolume--;
+                    g_Supervisor.cfg.musicVolume--;
                 }
                 g_SoundPlayer.QueueCommand(8, 0, "SetVol");
                 break;
-            case 4:
-                if (static_cast<i8>(g_Supervisor.config388.sfxVolume) > 0)
+            case TITLE_OPTIONS_ITEM_SFX_VOLUME:
+                if (static_cast<i8>(g_Supervisor.cfg.sfxVolume) > 0)
                 {
-                    g_Supervisor.config388.sfxVolume--;
+                    g_Supervisor.cfg.sfxVolume--;
                 }
                 g_SoundPlayer.QueueCommand(8, 0, "SetVol");
                 break;
@@ -314,124 +325,126 @@ int TitleScreenView::OnUpdateOptions()
         {
             switch (this->keyboardSelection)
             {
-            case 3:
-                if (static_cast<i8>(g_Supervisor.config388.musicVolume) < 100)
+            case TITLE_OPTIONS_ITEM_BGM_VOLUME:
+                if (static_cast<i8>(g_Supervisor.cfg.musicVolume) < 100)
                 {
-                    g_Supervisor.config388.musicVolume++;
+                    g_Supervisor.cfg.musicVolume++;
                 }
                 g_SoundPlayer.QueueCommand(8, 0, "SetVol");
                 break;
-            case 4:
-                if (static_cast<i8>(g_Supervisor.config388.sfxVolume) < 100)
+            case TITLE_OPTIONS_ITEM_SFX_VOLUME:
+                if (static_cast<i8>(g_Supervisor.cfg.sfxVolume) < 100)
                 {
-                    g_Supervisor.config388.sfxVolume++;
+                    g_Supervisor.cfg.sfxVolume++;
                 }
                 g_SoundPlayer.QueueCommand(8, 0, "SetVol");
                 break;
             }
         }
-        g_SoundPlayer.bgmVolume = static_cast<i8>(g_Supervisor.config388.musicVolume);
-        g_SoundPlayer.sfxVolume = static_cast<i8>(g_Supervisor.config388.sfxVolume);
+        g_SoundPlayer.bgmVolume = static_cast<i8>(g_Supervisor.cfg.musicVolume);
+        g_SoundPlayer.sfxVolume = static_cast<i8>(g_Supervisor.cfg.sfxVolume);
         if (reinterpret_cast<InputView *>(&g_ReplayInputStates[2])->IsPressedScrolling(0x80))
         {
             switch (this->keyboardSelection)
             {
-            case 0:
-                g_SoundPlayer.PlaySoundByIdx(12, 0);
-                if (g_Supervisor.config388.valueAC >= 2)
+            case TITLE_OPTIONS_ITEM_STARTING_LIVES:
+                g_SoundPlayer.PlaySoundByIdx(SOUND_MOVE_MENU, 0);
+                if (g_Supervisor.cfg.valueAC >= 2)
                 {
-                    g_Supervisor.config388.valueAC = 0;
+                    g_Supervisor.cfg.valueAC = 0;
                 }
                 else
                 {
-                    g_Supervisor.config388.valueAC++;
+                    g_Supervisor.cfg.valueAC++;
                 }
-                this->SetMenuSelectionSprites(g_Supervisor.config388.valueAC, 0x12, 3);
+                this->SetMenuSelectionSprites(g_Supervisor.cfg.valueAC, 0x12, 3);
                 break;
-            case 1:
-                g_SoundPlayer.PlaySoundByIdx(12, 0);
-                if (g_Supervisor.config388.valueAD >= 1)
+            case TITLE_OPTIONS_ITEM_COLOR_DEPTH:
+                g_SoundPlayer.PlaySoundByIdx(SOUND_MOVE_MENU, 0);
+                if (g_Supervisor.cfg.valueAD >= 1)
                 {
-                    g_Supervisor.config388.valueAD = 0;
+                    g_Supervisor.cfg.valueAD = 0;
                 }
                 else
                 {
-                    g_Supervisor.config388.valueAD++;
+                    g_Supervisor.cfg.valueAD++;
                 }
-                this->SetMenuSelectionSprites(g_Supervisor.config388.valueAD, 0x15, 2);
+                this->SetMenuSelectionSprites(g_Supervisor.cfg.valueAD, 0x15, 2);
                 break;
-            case 2:
-                g_SoundPlayer.PlaySoundByIdx(12, 0);
+            case TITLE_OPTIONS_ITEM_BGM_MODE:
+                g_SoundPlayer.PlaySoundByIdx(SOUND_MOVE_MENU, 0);
                 g_Supervisor.StopAudio();
-                if (g_Supervisor.config388.musicMode >= 1)
+                if (g_Supervisor.cfg.musicMode >= 1)
                 {
-                    g_Supervisor.config388.musicMode = 0;
+                    g_Supervisor.cfg.musicMode = 0;
                 }
                 else
                 {
-                    g_Supervisor.config388.musicMode++;
+                    g_Supervisor.cfg.musicMode++;
                 }
                 g_Supervisor.LoadMusic(0);
                 g_Supervisor.PlayMusic(0, 0);
-                this->SetMenuSelectionSprites(g_Supervisor.config388.musicMode, 0x17, 3);
+                this->SetMenuSelectionSprites(g_Supervisor.cfg.musicMode, 0x17, 3);
                 break;
-            case 5:
-                g_SoundPlayer.PlaySoundByIdx(12, 0);
-                if (g_Supervisor.config388.windowed >= 1)
+            case TITLE_OPTIONS_ITEM_WINDOW_MODE:
+                g_SoundPlayer.PlaySoundByIdx(SOUND_MOVE_MENU, 0);
+                if (g_Supervisor.cfg.windowed >= 1)
                 {
-                    g_Supervisor.config388.windowed = 0;
+                    g_Supervisor.cfg.windowed = 0;
                 }
                 else
                 {
-                    g_Supervisor.config388.windowed++;
+                    g_Supervisor.cfg.windowed++;
                 }
-                this->SetMenuSelectionSprites(g_Supervisor.config388.windowed, 0x22, 2);
+                this->SetMenuSelectionSprites(g_Supervisor.cfg.windowed, 0x22, 2);
                 break;
             default:
                 goto idle;
             }
-            this->PlayMenuSound(12, 0);
+            this->PlayMenuSound(SOUND_MOVE_MENU, 0);
         }
     idle:
-        if (this->keyboardSelection >= 3 && this->keyboardSelection <= 4 && this->stateTimer2 % 50 == 0)
+        if (this->keyboardSelection >= TITLE_OPTIONS_ITEM_BGM_VOLUME &&
+            this->keyboardSelection <= TITLE_OPTIONS_ITEM_SFX_VOLUME &&
+            this->stateTimer2 % 50 == 0)
         {
-            g_SoundPlayer.PlaySoundByIdx(0x1d, 0);
+            g_SoundPlayer.PlaySoundByIdx(SOUND_SFX_TEST, 0);
         }
         this->optionsFrameCounter = 0;
         if (g_ReplayInputStates[2].word06 & 0x1001)
         {
             switch (this->keyboardSelection)
             {
-            case 6:
-                g_Supervisor.config388.valueAC = 0;
-                g_Supervisor.config388.musicMode = 1;
-                g_Supervisor.config388.valueAF = 1;
-                this->PlayMenuSound(10, 0);
-                this->SetMenuSelectionSprites(g_Supervisor.config388.valueAC, 0x12, 3);
-                this->SetMenuSelectionSprites(g_Supervisor.config388.valueAD, 0x15, 2);
-                this->SetMenuSelectionSprites(g_Supervisor.config388.musicMode, 0x17, 3);
-                this->SetMenuSelectionSprites(g_Supervisor.config388.windowed, 0x22, 2);
+            case TITLE_OPTIONS_ITEM_RESET_DEFAULTS:
+                g_Supervisor.cfg.valueAC = 0;
+                g_Supervisor.cfg.musicMode = 1;
+                g_Supervisor.cfg.valueAF = 1;
+                this->PlayMenuSound(SOUND_SELECT, 0);
+                this->SetMenuSelectionSprites(g_Supervisor.cfg.valueAC, 0x12, 3);
+                this->SetMenuSelectionSprites(g_Supervisor.cfg.valueAD, 0x15, 2);
+                this->SetMenuSelectionSprites(g_Supervisor.cfg.musicMode, 0x17, 3);
+                this->SetMenuSelectionSprites(g_Supervisor.cfg.windowed, 0x22, 2);
                 break;
-            case 7:
+            case TITLE_OPTIONS_ITEM_KEY_CONFIG:
                 this->keyboardSelection = 0;
-                this->ChangeCurrentScreen(10);
-                this->PlayMenuSound(10, 0);
+                this->ChangeCurrentScreen(TITLE_SCREEN_KEY_CONFIG);
+                this->PlayMenuSound(SOUND_SELECT, 0);
                 return 1;
-            case 8:
+            case TITLE_OPTIONS_ITEM_QUIT:
                 goto leave;
             }
         }
         if (g_ReplayInputStates[2].word06 & 0xa)
         {
-            if (this->keyboardSelection == 8)
+            if (this->keyboardSelection == TITLE_OPTIONS_ITEM_QUIT)
             {
             leave:
-                this->keyboardSelection = 6;
-                this->ChangeCurrentScreen(1);
+                this->keyboardSelection = TITLE_START_MENU_OPTIONS;
+                this->ChangeCurrentScreen(TITLE_SCREEN_START_MENU);
                 this->OnUpdateStartMenu();
-                this->PlayMenuSound(11, 0);
-                if (this->configSnapshot.valueAD != g_Supervisor.config388.valueAD ||
-                    this->configSnapshot.windowed != g_Supervisor.config388.windowed)
+                this->PlayMenuSound(SOUND_BACK, 0);
+                if (this->configSnapshot.valueAD != g_Supervisor.cfg.valueAD ||
+                    this->configSnapshot.windowed != g_Supervisor.cfg.windowed)
                 {
                     return 5;
                 }
@@ -440,7 +453,7 @@ int TitleScreenView::OnUpdateOptions()
             this->titleAnm->SetSprite(&this->vms[static_cast<int>(static_cast<u32>(this->keyboardSelection) + 9u)], this->vms[static_cast<int>(static_cast<u32>(this->keyboardSelection) + 9u)].baseSpriteIndex + 1);
             this->keyboardSelection = 8;
             this->titleAnm->SetSprite(&this->vms[static_cast<int>(static_cast<u32>(this->keyboardSelection) + 9u)], this->vms[static_cast<int>(static_cast<u32>(this->keyboardSelection) + 9u)].baseSpriteIndex);
-            this->PlayMenuSound(11, 0);
+            this->PlayMenuSound(SOUND_BACK, 0);
         }
     }
     // Advance the three original Title screen/timer members directly.
@@ -450,7 +463,7 @@ int TitleScreenView::OnUpdateOptions()
     return 1;
 }
 
-int TitleScreenView::PlayMenuSound(i32 soundId, i32 unused)
+int TitleScreen::PlayMenuSound(i32 soundId, i32 unused)
 {
     g_SoundPlayer.PlaySoundByIdx(soundId, unused);
     return g_SoundPlayer.ProcessQueues();

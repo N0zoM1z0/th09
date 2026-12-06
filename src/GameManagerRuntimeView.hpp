@@ -7,17 +7,21 @@
 
 struct EffectManager;
 class EtamaController;
-struct PlayerLifecycleView;
+struct Player;
 struct ReplayInputGateView;
 struct Background;
-struct EnemyManagerView;
+struct EnemyManager;
 struct CardAttack;
 struct FrontSide;
-struct ReplayManagerView;
+struct ReplayManager;
 struct GameConfiguration;
-struct ReplayStageDispatchView;
 struct OpponentSelectionEntry;
 struct FrontFactoryConstructView;
+struct CardAttackResourceView;
+struct ExAttackController;
+struct FrontMessageInitSourceView;
+struct FrontMessageSourceView;
+struct FrontMessageNeutralSourceView;
 
 struct AsciiPlayerPopupPositionView
 {
@@ -27,118 +31,153 @@ struct AsciiPlayerPopupPositionView
 
 // This is the target-backed 0xA0-byte side score/phase buffer, allocated
 // from GameManager setup and read from the ASCII side runtime at +0x1C.
-struct AsciiGameSideRuntimeView
+struct GameSideRuntime
 {
     float value00;
     unsigned int value04;
-    union { unsigned int value08; int score08; };
+    union { unsigned int value08; int score; };
     unsigned int value0C;
-    union { unsigned char unknown10[4]; int phase10; };
+    union { unsigned char unknown10[4]; int phase; };
     union { unsigned char counter14; unsigned char value14; };
     unsigned char unknown15[0x34 - 0x15];
     // The original Front transition reads/writes this float at side runtime +0x34.
-    float resultTransition34;
+    float resultTransition;
     unsigned char unknown38[0xA0 - 0x38];
 };
 
 // Both the independently exact 33-byte score leaf and real GameManager
 // setup operate on the same side +0x1C, runtime +0x08 native score word.
 typedef char AsciiGameSideNativeScoreAt08[
-    (offsetof(AsciiGameSideRuntimeView, value08) == 0x08 &&
-     offsetof(AsciiGameManagerSideView, state) == 0x1C) ? 1 : -1];
+    (offsetof(GameSideRuntime, value08) == 0x08 &&
+     offsetof(GameManagerSide, state) == 0x1C) ? 1 : -1];
 
-typedef AsciiGameSideRuntimeView SetupStateBuffer;
+typedef GameSideRuntime SetupStateBuffer;
 // The 33-byte original score leaf adds signed score/10 at side-runtime
 // +0x08. This shares the exact native scoreboard word with value08;
 // no second side-score allocation or signedness-changing memory copy.
 typedef char AsciiGameSideNativeScoreWordAt08[
-    (sizeof(AsciiGameSideRuntimeView) == 0xA0 &&
-     offsetof(AsciiGameSideRuntimeView, value08) == 0x08 &&
-     offsetof(AsciiGameSideRuntimeView, score08) == 0x08) ? 1 : -1];
+    (sizeof(GameSideRuntime) == 0xA0 &&
+     offsetof(GameSideRuntime, value08) == 0x08 &&
+     offsetof(GameSideRuntime, score) == 0x08) ? 1 : -1];
 
 typedef char AsciiGameSideNativeScoreSizeIsA0[
-    (sizeof(AsciiGameSideRuntimeView) == 0xA0 &&
-     offsetof(AsciiGameSideRuntimeView, resultTransition34) == 0x34 &&
-     offsetof(AsciiGameSideRuntimeView, phase10) == 0x10 &&
-     offsetof(AsciiGameSideRuntimeView, value14) == 0x14) ? 1 : -1];
+    (sizeof(GameSideRuntime) == 0xA0 &&
+     offsetof(GameSideRuntime, resultTransition) == 0x34 &&
+     offsetof(GameSideRuntime, phase) == 0x10 &&
+     offsetof(GameSideRuntime, value14) == 0x14) ? 1 : -1];
 
-struct AsciiGameManagerView
+struct GameManager
 {
-    AsciiGameManagerSideView sides[2];
-    unsigned char unknown070[0x38];
+    GameManagerSide sides[2];
+    unsigned char unknown070[0x0C];
+    EffectManager *sharedEffectManager;
+    unsigned char unknown080[0x28];
     // Original +0xA8 pointer is the same 0x1293C-byte Front allocation
     // constructed by CreateGameSubsystem and used by gameplay cleanup.
-    union { void *gameSubsystemA8; FrontFactoryConstructView *frontFactoryA8; };
-    unsigned char unknown0AC[0x04];
-    unsigned int valueB0;
-    union { int valueB4; int limitB4; };
-    int valueB8;
-    unsigned char unknownBC[4];
-    unsigned int valueC0;
-    unsigned int valueC4;
-    int valueC8;
-    int valueCC;
-    int valueD0;
-    union { void *stageObjectD4; ReplayManagerView *replayManagerD4; ReplayStageDispatchView *replayDispatchD4; };
-    union { unsigned char clearD8[0x10]; unsigned char usedCharactersD8[16]; };
-    union { ReplayInputGateView *replayInputGateE8; GameConfiguration *configurationE8; void *heapE8; };
-    float speedEC;
-    union { unsigned char unknown0F0[4]; OpponentSelectionEntry *selectedEntryF0; };
-    union { int valueF4; int selectedValueF4; };
+    union {
+        void *gameSubsystem;
+        FrontFactoryConstructView *frontFactory;
+        CardAttackResourceView *cardAttackResource;
+    };
+    ExAttackController *exAttackController;
+    unsigned int rankElapsedFrames;
+    int rankLevel;
+    int rankTier;
+    int valueBC;
+    unsigned int rankTierFrames;
+    unsigned int rankStepInterval;
+    int rankMax;
+    int exGaugeBonus;
+    int activeFrames;
+    union { void *stageObject; ReplayManager *replayManager; };
+    unsigned char usedCharacters[16];
+    union {
+        ReplayInputGateView *replayInputGate;
+        GameConfiguration *configuration;
+    };
+    float speed;
+    union {
+        unsigned char unknown0F0[4];
+        OpponentSelectionEntry *selectedEntry;
+        FrontMessageInitSourceView *frontMessageInitSource;
+        FrontMessageSourceView *frontMessageSource;
+        FrontMessageNeutralSourceView *frontMessageNeutralSource;
+        void *neutralMessageSource;
+    };
+    int valueF4;
     int valueF8;
-    union { int field0FC; int counterFC; };
-    int value100;
-    int value104;
-    int field108;
-    int field10C;
+    int stageNumber;
+    union {
+        struct {
+            int rankMin;
+            int roundsToWin;
+            int side0WinCount;
+            int side1WinCount;
+        };
+        int runtimeValues[4];
+    };
     unsigned char unknown110[4];
-    int replayMode114;
+    int replayMode;
     int gameMode;
-    union { int difficulty; int difficulty11C; int setupMode11C; };
+    int difficulty;
     // Native ECL and exact enemy-timeline instruction dispatch share the
     // +0x120 word/byte owner, never a second GameManager projection.
-    union { unsigned int instructionMask120; unsigned char instructionMaskLowByte120; };
-    int gameplaySetupState124;
-    int gameplaySetupWaitFrames128;
-    int playtimeFrames12C;
-    int replayPauseRecorded130;
+    union { unsigned int instructionMask; unsigned char instructionMaskLowByte; };
+    int gameplaySetupState;
+    int gameplaySetupWaitFrames;
+    int playtimeFrames;
+    int replayPauseRecorded;
     // CardAttack::OnUpdate and StartAttack consume exactly the original
     // two-bit transition window in the native +0x134 GameManager flags.
     union {
         unsigned int flags;
         struct {
-            unsigned int lowFlags134 : 11;
-            unsigned int transitionBits134 : 2;
-            unsigned int highFlags134 : 19;
+            unsigned int lowFlags : 11;
+            unsigned int transitionBits : 2;
+            unsigned int highFlags : 19;
         };
     };
-    union { unsigned char unknown138[4]; int value138; int selector138; };
+    int selectedStage;
     unsigned char inGameMenu;
-    union { unsigned char menuState97C8Active; unsigned char menuBlock13D; unsigned char suppressPlayerDraw13D; };
-    union { unsigned char menuStateA7A8Active; unsigned char menuBlock13E; };
-    union { unsigned char unknown13F; unsigned char resetFlag13F; };
-    int demoFrameCount140;
-    unsigned char unknown144;
-    unsigned char modeByte145;
-    unsigned short seed146;
-    unsigned char unknown148[0x346 - 0x148];
-    unsigned short seedCopy346;
+    unsigned char menuState97C8Active;
+    unsigned char menuStateA7A8Active;
+    unsigned char resetFlag;
+    int demoFrameCount;
+    union {
+        struct {
+            unsigned char unknown144;
+            unsigned char modeByte;
+            unsigned short seed;
+            unsigned char unknown148[0x346 - 0x148];
+        };
+        struct {
+            unsigned char unknown144_path;
+            char selectedReplayPath[260];
+        };
+    };
+    unsigned short seedCopy;
     // Original TH09 ScreenEffect::CalcShakeEnvelope reads this i32 counter.
-    int value348;
+    int stageFrameCount;
     unsigned char unknown34C[0x350 - 0x34C];
     float coordinateOffsetX;
     float coordinateOffsetY;
     // Same original eight-float playfield record initialized by the
     // independently exact GameManager coordinate-bound initializer.
-    float coordinate358;
-    float coordinate35C;
-    float coordinate360;
-    float coordinate364;
-    float coordinate368;
-    float coordinate36C;
-    unsigned char unknown370[0x378 - 0x370];
-    int value378;
-    int value37C;
+    float playfieldWidth;
+    float playfieldHeight;
+    float playfieldMinX;
+    float playfieldMinY;
+    float playfieldClampWidth;
+    float playfieldClampHeight;
+    unsigned char unknown370[4];
+    int lastSpawnLane;
+    union {
+        struct {
+            int side0LifeSetting;
+            int side1LifeSetting;
+        };
+        int sideLifeSettings[2];
+    };
     // Original RunEcl opcode 148 adds 1800 here; the GameManager reset
     // clears exactly the same physical four-byte word at +0x380.
     int value380;
@@ -158,99 +197,98 @@ struct AsciiGameManagerView
 };
 
 typedef char AsciiGameManagerNativeEclStorage[
-    (offsetof(AsciiGameManagerView, instructionMask120) == 0x120 &&
-     offsetof(AsciiGameManagerView, instructionMaskLowByte120) == 0x120 &&
-     offsetof(AsciiGameManagerView, value380) == 0x380 &&
-     sizeof(AsciiGameManagerView) == 0x390) ? 1 : -1];
+    (offsetof(GameManager, instructionMask) == 0x120 &&
+     offsetof(GameManager, instructionMaskLowByte) == 0x120 &&
+     offsetof(GameManager, value380) == 0x380 &&
+     sizeof(GameManager) == 0x390) ? 1 : -1];
 typedef char AsciiGameManagerNativeCardAttackTransitionFlags[
-    (offsetof(AsciiGameManagerView, flags) == 0x134 &&
-     sizeof(AsciiGameManagerView) == 0x390) ? 1 : -1];
+    (offsetof(GameManager, flags) == 0x134 &&
+     sizeof(GameManager) == 0x390) ? 1 : -1];
 typedef char AsciiGameManagerSideCharacterAt20[
-    (offsetof(AsciiGameManagerSideView, character20) == 0x20) ? 1 : -1];
+    (offsetof(GameManagerSide, characterId) == 0x20) ? 1 : -1];
 
 typedef char AsciiGameManagerSidePlayerAt04[
-    (offsetof(AsciiGameManagerSideView, player) == 0x04) ? 1 : -1];
+    (offsetof(GameManagerSide, player) == 0x04) ? 1 : -1];
 typedef char AsciiGameManagerSideRuntimeAt1C[
-    (offsetof(AsciiGameManagerSideView, runtime) == 0x1C) ? 1 : -1];
+    (offsetof(GameManagerSide, runtime) == 0x1C) ? 1 : -1];
 typedef char AsciiGameManagerSideEtamaAt08[
-    (offsetof(AsciiGameManagerSideView, etama08) == 0x08) ? 1 : -1];
+    (offsetof(GameManagerSide, etama) == 0x08) ? 1 : -1];
 typedef char AsciiGameManagerSideEffectManagerAt0C[
-    (offsetof(AsciiGameManagerSideView, effectManager0C) == 0x0C) ? 1 : -1];
+    (offsetof(GameManagerSide, effectManager) == 0x0C) ? 1 : -1];
 typedef char AsciiGameManagerField0FC[
-    (offsetof(AsciiGameManagerView, field0FC) == 0x0FC) ? 1 : -1];
+    (offsetof(GameManager, stageNumber) == 0x0FC) ? 1 : -1];
 typedef char AsciiGameManagerValueAtB4[
-    (offsetof(AsciiGameManagerView, valueB4) == 0xB4) ? 1 : -1];
+    (offsetof(GameManager, rankLevel) == 0xB4) ? 1 : -1];
 typedef char AsciiGameManagerSetupCountersAtB0[
-    (offsetof(AsciiGameManagerView, valueB0) == 0xB0 &&
-     offsetof(AsciiGameManagerView, limitB4) == 0xB4 &&
-     offsetof(AsciiGameManagerView, valueB8) == 0xB8 &&
-     offsetof(AsciiGameManagerView, valueC0) == 0xC0 &&
-     offsetof(AsciiGameManagerView, valueC4) == 0xC4 &&
-     offsetof(AsciiGameManagerView, valueC8) == 0xC8 &&
-     offsetof(AsciiGameManagerView, valueCC) == 0xCC &&
-     offsetof(AsciiGameManagerView, valueD0) == 0xD0 &&
-     offsetof(AsciiGameManagerView, stageObjectD4) == 0xD4 &&
-     offsetof(AsciiGameManagerView, replayManagerD4) == 0xD4 &&
-     offsetof(AsciiGameManagerView, replayDispatchD4) == 0xD4 &&
-     offsetof(AsciiGameManagerView, clearD8) == 0xD8 &&
-     offsetof(AsciiGameManagerView, heapE8) == 0xE8) ? 1 : -1];
+    (offsetof(GameManager, rankElapsedFrames) == 0xB0 &&
+     offsetof(GameManager, rankLevel) == 0xB4 &&
+     offsetof(GameManager, rankTier) == 0xB8 &&
+     offsetof(GameManager, rankTierFrames) == 0xC0 &&
+     offsetof(GameManager, rankStepInterval) == 0xC4 &&
+     offsetof(GameManager, rankMax) == 0xC8 &&
+     offsetof(GameManager, exGaugeBonus) == 0xCC &&
+     offsetof(GameManager, activeFrames) == 0xD0 &&
+     offsetof(GameManager, stageObject) == 0xD4 &&
+     offsetof(GameManager, replayManager) == 0xD4 &&
+     offsetof(GameManager, usedCharacters) == 0xD8 &&
+     offsetof(GameManager, configuration) == 0xE8) ? 1 : -1];
 typedef char AsciiGameManagerSpeedAtEC[
-    (offsetof(AsciiGameManagerView, speedEC) == 0xEC) ? 1 : -1];
+    (offsetof(GameManager, speed) == 0xEC) ? 1 : -1];
 typedef char AsciiGameManagerGameModeAt118[
-    (offsetof(AsciiGameManagerView, gameMode) == 0x118) ? 1 : -1];
+    (offsetof(GameManager, gameMode) == 0x118) ? 1 : -1];
 typedef char AsciiGameManagerNativeSetupControlOffsets[
-    (offsetof(AsciiGameManagerView, valueF4) == 0xF4 &&
-     offsetof(AsciiGameManagerView, valueF8) == 0xF8 &&
-     offsetof(AsciiGameManagerView, counterFC) == 0xFC &&
-     offsetof(AsciiGameManagerView, value100) == 0x100 &&
-     offsetof(AsciiGameManagerView, value104) == 0x104 &&
-     offsetof(AsciiGameManagerView, setupMode11C) == 0x11C &&
-     offsetof(AsciiGameManagerView, instructionMask120) == 0x120 &&
-     offsetof(AsciiGameManagerView, gameplaySetupState124) == 0x124 &&
-     offsetof(AsciiGameManagerView, gameplaySetupWaitFrames128) == 0x128 &&
-     offsetof(AsciiGameManagerView, playtimeFrames12C) == 0x12C &&
-     offsetof(AsciiGameManagerView, menuBlock13D) == 0x13D &&
-     offsetof(AsciiGameManagerView, suppressPlayerDraw13D) == 0x13D &&
-     offsetof(AsciiGameManagerView, menuBlock13E) == 0x13E &&
-     offsetof(AsciiGameManagerView, demoFrameCount140) == 0x140 &&
-     offsetof(AsciiGameManagerView, modeByte145) == 0x145 &&
-     offsetof(AsciiGameManagerView, seed146) == 0x146 &&
-     offsetof(AsciiGameManagerView, seedCopy346) == 0x346) ? 1 : -1];
+    (offsetof(GameManager, valueF4) == 0xF4 &&
+     offsetof(GameManager, valueF8) == 0xF8 &&
+     offsetof(GameManager, stageNumber) == 0xFC &&
+     offsetof(GameManager, rankMin) == 0x100 &&
+     offsetof(GameManager, roundsToWin) == 0x104 &&
+     offsetof(GameManager, difficulty) == 0x11C &&
+     offsetof(GameManager, instructionMask) == 0x120 &&
+     offsetof(GameManager, gameplaySetupState) == 0x124 &&
+     offsetof(GameManager, gameplaySetupWaitFrames) == 0x128 &&
+     offsetof(GameManager, playtimeFrames) == 0x12C &&
+     offsetof(GameManager, menuState97C8Active) == 0x13D &&
+     offsetof(GameManager, menuState97C8Active) == 0x13D &&
+     offsetof(GameManager, menuStateA7A8Active) == 0x13E &&
+     offsetof(GameManager, demoFrameCount) == 0x140 &&
+     offsetof(GameManager, modeByte) == 0x145 &&
+     offsetof(GameManager, seed) == 0x146 &&
+     offsetof(GameManager, seedCopy) == 0x346) ? 1 : -1];
 typedef char AsciiGameManagerDifficultyAt11C[
-    (offsetof(AsciiGameManagerView, difficulty) == 0x11C) ? 1 : -1];
+    (offsetof(GameManager, difficulty) == 0x11C) ? 1 : -1];
 typedef char AsciiGameManagerFlagsAt134[
-    (offsetof(AsciiGameManagerView, flags) == 0x134) ? 1 : -1];
+    (offsetof(GameManager, flags) == 0x134) ? 1 : -1];
 typedef char AsciiGameManagerReplayStateOffsets[
-    (offsetof(AsciiGameManagerView, replayInputGateE8) == 0xE8 &&
-     offsetof(AsciiGameManagerView, replayMode114) == 0x114 &&
-     offsetof(AsciiGameManagerView, replayPauseRecorded130) == 0x130 &&
-     offsetof(AsciiGameManagerSideView, replaySelector28) == 0x28) ? 1 : -1];
+    (offsetof(GameManager, replayInputGate) == 0xE8 &&
+     offsetof(GameManager, replayMode) == 0x114 &&
+     offsetof(GameManager, replayPauseRecorded) == 0x130 &&
+     offsetof(GameManagerSide, replaySelector) == 0x28) ? 1 : -1];
 typedef char AsciiGameManagerMenuAt13C[
-    (offsetof(AsciiGameManagerView, inGameMenu) == 0x13C) ? 1 : -1];
+    (offsetof(GameManager, inGameMenu) == 0x13C) ? 1 : -1];
 typedef char AsciiGameManagerValue348At348[
-    (offsetof(AsciiGameManagerView, value348) == 0x348) ? 1 : -1];
+    (offsetof(GameManager, stageFrameCount) == 0x348) ? 1 : -1];
 typedef char AsciiGameManagerCoordinateXAt350[
-    (offsetof(AsciiGameManagerView, coordinateOffsetX) == 0x350) ? 1 : -1];
+    (offsetof(GameManager, coordinateOffsetX) == 0x350) ? 1 : -1];
 typedef char AsciiGameManagerCoordinateYAt354[
-    (offsetof(AsciiGameManagerView, coordinateOffsetY) == 0x354) ? 1 : -1];
+    (offsetof(GameManager, coordinateOffsetY) == 0x354) ? 1 : -1];
 // This native allocation, the previously separate 0x390-byte reset view
 // and the exact 79-byte coordinate initializer cover the same byte owner.
 typedef char AsciiGameManagerNativePlayfieldBounds[
-    (offsetof(AsciiGameManagerView, coordinate358) == 0x358 &&
-     offsetof(AsciiGameManagerView, coordinate35C) == 0x35C &&
-     offsetof(AsciiGameManagerView, coordinate360) == 0x360 &&
-     offsetof(AsciiGameManagerView, coordinate364) == 0x364 &&
-     offsetof(AsciiGameManagerView, coordinate368) == 0x368 &&
-     offsetof(AsciiGameManagerView, coordinate36C) == 0x36C &&
-     offsetof(AsciiGameManagerView, value378) == 0x378 &&
-     offsetof(AsciiGameManagerView, value37C) == 0x37C &&
-     sizeof(AsciiGameManagerView) == 0x390) ? 1 : -1];
+    (offsetof(GameManager, playfieldWidth) == 0x358 &&
+     offsetof(GameManager, playfieldHeight) == 0x35C &&
+     offsetof(GameManager, playfieldMinX) == 0x360 &&
+     offsetof(GameManager, playfieldMinY) == 0x364 &&
+     offsetof(GameManager, playfieldClampWidth) == 0x368 &&
+     offsetof(GameManager, playfieldClampHeight) == 0x36C &&
+     offsetof(GameManager, side0LifeSetting) == 0x378 &&
+     offsetof(GameManager, side1LifeSetting) == 0x37C &&
+     sizeof(GameManager) == 0x390) ? 1 : -1];
 
 // StartupThread needs only the shared layout while retaining its original
 // StartupGameManager-typed external symbol (the type participates in MSVC's
 // decorated name). Ordinary owners keep the canonical runtime declaration.
 #ifndef TH09_GAME_MANAGER_TYPES_ONLY
-extern AsciiGameManagerView g_GameManager;
+extern GameManager g_GameManager;
 #endif
 
 struct RenderCoordinateOriginView
@@ -262,23 +300,21 @@ struct RenderCoordinateOriginView
     unsigned int height;
 };
 
-extern RenderCoordinateOriginView *g_RenderCoordinateOrigin;
-
 // Opponent selection's original 799-byte exact owner uses these same
 // physical +0xD8/+0xF0/+0xF4/+0xFC/+0x11C/+0x138 manager words.
 // No independent source-only 0x13C-byte opponent manager is allocated.
 typedef char NativeGameManagerOpponentSelectionOffsets[
-    (sizeof(AsciiGameManagerView) == 0x390 &&
-     offsetof(AsciiGameManagerView, usedCharactersD8) == 0xD8 &&
-     sizeof(((AsciiGameManagerView *)0)->usedCharactersD8) == 16 &&
-     offsetof(AsciiGameManagerView, selectedEntryF0) == 0xF0 &&
-     offsetof(AsciiGameManagerView, selectedValueF4) == 0xF4 &&
-     offsetof(AsciiGameManagerView, counterFC) == 0xFC &&
-     offsetof(AsciiGameManagerView, setupMode11C) == 0x11C &&
-     offsetof(AsciiGameManagerView, selector138) == 0x138 &&
-     offsetof(AsciiGameManagerSideView, selectedParameter2C) == 0x2C &&
-     sizeof(AsciiGameManagerSideView) == 0x38) ? 1 : -1];
+    (sizeof(GameManager) == 0x390 &&
+     offsetof(GameManager, usedCharacters) == 0xD8 &&
+     sizeof(((GameManager *)0)->usedCharacters) == 16 &&
+     offsetof(GameManager, selectedEntry) == 0xF0 &&
+     offsetof(GameManager, valueF4) == 0xF4 &&
+     offsetof(GameManager, stageNumber) == 0xFC &&
+     offsetof(GameManager, difficulty) == 0x11C &&
+     offsetof(GameManager, selectedStage) == 0x138 &&
+     offsetof(GameManagerSide, selectedParameter) == 0x2C &&
+     sizeof(GameManagerSide) == 0x38) ? 1 : -1];
 
 typedef char NativeGameManagerFrontOwnerAtA8[
-    (offsetof(AsciiGameManagerView, frontFactoryA8) == 0xA8 &&
-     offsetof(AsciiGameManagerView, gameSubsystemA8) == 0xA8) ? 1 : -1];
+    (offsetof(GameManager, frontFactory) == 0xA8 &&
+     offsetof(GameManager, gameSubsystem) == 0xA8) ? 1 : -1];

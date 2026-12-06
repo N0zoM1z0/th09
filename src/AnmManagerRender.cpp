@@ -23,7 +23,7 @@ struct VertexTex1DiffuseXyzrhw
 typedef char VertexTex1DiffuseXyzrhwSizeIs1C[
     (sizeof(VertexTex1DiffuseXyzrhw) == 0x1C) ? 1 : -1];
 
-extern VertexTex1DiffuseXyzrhw g_AnmRenderQuad[4];
+VertexTex1DiffuseXyzrhw g_AnmRenderQuad[4];
 static const float g_AnmHalfPixel = 0.5f;
 
 struct SupervisorRenderDeviceView
@@ -388,10 +388,10 @@ int AnmManager::DrawInner(AnmVm *vm, int flags)
     triangleY2 = g_AnmRenderQuad[3].y < triangleY2
         ? g_AnmRenderQuad[3].y : triangleY2;
 
-    if (triangleX1 < (float)g_RenderCoordinateOrigin->x ||
-        triangleY1 < (float)g_RenderCoordinateOrigin->y ||
-        triangleX2 > (float)(g_RenderCoordinateOrigin->x + g_RenderCoordinateOrigin->width) ||
-        triangleY2 > (float)(g_RenderCoordinateOrigin->y + g_RenderCoordinateOrigin->height)) {
+    if (triangleX1 < (float)g_Supervisor.renderCoordinateOrigin->x ||
+        triangleY1 < (float)g_Supervisor.renderCoordinateOrigin->y ||
+        triangleX2 > (float)(g_Supervisor.renderCoordinateOrigin->x + g_Supervisor.renderCoordinateOrigin->width) ||
+        triangleY2 > (float)(g_Supervisor.renderCoordinateOrigin->y + g_Supervisor.renderCoordinateOrigin->height)) {
         return 0;
     }
 
@@ -513,10 +513,10 @@ int AnmManager::DrawInnerFlippedX(AnmVm *vm, int flags)
     triangleY2 = g_AnmRenderQuad[3].y < triangleY2
         ? g_AnmRenderQuad[3].y : triangleY2;
 
-    if (triangleX1 < (float)g_RenderCoordinateOrigin->x ||
-        triangleY1 < (float)g_RenderCoordinateOrigin->y ||
-        triangleX2 > (float)(g_RenderCoordinateOrigin->x + g_RenderCoordinateOrigin->width) ||
-        triangleY2 > (float)(g_RenderCoordinateOrigin->y + g_RenderCoordinateOrigin->height)) {
+    if (triangleX1 < (float)g_Supervisor.renderCoordinateOrigin->x ||
+        triangleY1 < (float)g_Supervisor.renderCoordinateOrigin->y ||
+        triangleX2 > (float)(g_Supervisor.renderCoordinateOrigin->x + g_Supervisor.renderCoordinateOrigin->width) ||
+        triangleY2 > (float)(g_Supervisor.renderCoordinateOrigin->y + g_Supervisor.renderCoordinateOrigin->height)) {
         return 0;
     }
 

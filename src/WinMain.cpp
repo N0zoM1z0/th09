@@ -49,32 +49,25 @@ typedef char WinMainNativeGameWindowLayout[
 // Real Supervisor source allocation and all member/callee identities are
 // independently shared with D3D startup, network and critical-section owners.
 typedef char WinMainNativeSupervisorView[
-    (offsetof(Supervisor, instance00) == 0x00 &&
-     offsetof(Supervisor, d3d04) == 0x04 &&
-     offsetof(Supervisor, d3dDevice08) == 0x08 &&
-     offsetof(Supervisor, presentParameters350) == 0x350 &&
-     offsetof(Supervisor, config388) == 0x388 &&
+    (offsetof(Supervisor, hInstance) == 0x00 &&
+     offsetof(Supervisor, d3dIface) == 0x04 &&
+     offsetof(Supervisor, d3dDevice) == 0x08 &&
+     offsetof(Supervisor, presentParameters) == 0x350 &&
+     offsetof(Supervisor, cfg) == 0x388 &&
      offsetof(Supervisor, screenTransitionCountdown) == 0x5A4 &&
      offsetof(Supervisor, flags) == 0x5D4) ? 1 : -1];
 
-extern MidiOutput *g_MidiOutput;
 extern Chain g_Chain;
 extern RngRuntimeView g_ReplayRng;
 extern ZunMemory g_ZunMemory;
 extern GameErrorContext g_GameErrorContext;
 
-extern char g_ExecutableDirectory[MAX_PATH];
-extern int g_ScreenSaverActive;
-extern int g_LowPowerActive;
-extern int g_PowerOffActive;
-extern int g_WindowActivateWParam;
-extern int g_WindowInactive;
-extern HWND g_SupervisorGameWindow;
-extern const char g_WindowTitle[];
+namespace FileSystem { extern char g_ExecutableDirectory[MAX_PATH]; }
+extern const char g_WindowTitle[] = "\x93\x8C\x95\xFB\x89\xD4\x89\x66\x92\xCB\x81\x40\x81\x60 Phantasmagoria of Flower View. ver 1.50a"; // 東方花映塚　～ Phantasmagoria of Flower View. ver 1.50a
 
-extern const char g_MainLogStart[];
-extern const char g_DirectPlayInitFatal[];
-extern const char g_OptionRestartLog[];
+extern const char g_MainLogStart[] = "\x93\x8C\x95\xFB\x93\xAE\x8D\xEC\x8B\x4C\x98\x5E --------------------------------------------- \r\n"; // 東方動作記録 --------------------------------------------- \r\n
+extern const char g_DirectPlayInitFatal[] = "DirectPlay \x8F\x89\x8A\xFA\x89\xBB\x8E\xB8\x94\x73\r\n"; // DirectPlay 初期化失敗\r\n
+extern const char g_OptionRestartLog[] = "\x8D\xC4\x8B\x4E\x93\xAE\x82\xF0\x97\x76\x82\xB7\x82\xE9\x83\x49\x83\x76\x83\x56\x83\x87\x83\x93\x82\xAA\x95\xCF\x8D\x58\x82\xB3\x82\xEA\x82\xBD\x82\xCC\x82\xC5\x8D\xC4\x8B\x4E\x93\xAE\x82\xB5\x82\xDC\x82\xB7\r\n"; // 再起動を要するオプションが変更されたので再起動します\r\n
 
 LRESULT CALLBACK GameWindowProc(
     HWND hWnd, UINT message, WPARAM wParam, LPARAM lParam);
@@ -112,8 +105,8 @@ static int CreateGameWindow(HINSTANCE instance)
     baseClass.hCursor = LoadCursorA(NULL, IDC_ARROW);
     baseClass.hInstance = instance;
     baseClass.lpfnWndProc = GameWindowProc;
-    g_WindowActivateWParam = TRUE;
-    g_WindowInactive = FALSE;
+    g_GameWindow.isActive08 = TRUE;
+    g_GameWindow.isInactive0C = FALSE;
     baseClass.lpszClassName = "BASE";
     RegisterClassA(&baseClass);
 
@@ -139,7 +132,7 @@ static int CreateGameWindow(HINSTANCE instance)
     }
 
     g_GameWindow.window00 = window;
-    g_SupervisorGameWindow = window;
+    g_Supervisor.hwndGameWindow = window;
     if (window == NULL)
         return 1;
 
@@ -157,46 +150,46 @@ int WINAPI WinMain(
     MSG message;
     int renderResult = 0;
 
-    if (GetModuleFileNameA(NULL, g_ExecutableDirectory, MAX_PATH) != 0)
+    if (GetModuleFileNameA(NULL, FileSystem::g_ExecutableDirectory, MAX_PATH) != 0)
     {
-        int pathIndex = (int)strlen(g_ExecutableDirectory) - 1;
-        if (g_ExecutableDirectory[pathIndex] != '\\')
+        int pathIndex = (int)strlen(FileSystem::g_ExecutableDirectory) - 1;
+        if (FileSystem::g_ExecutableDirectory[pathIndex] != '\\')
         {
             do
             {
-                if (g_ExecutableDirectory[pathIndex] == '/')
+                if (FileSystem::g_ExecutableDirectory[pathIndex] == '/')
                     break;
                 if (pathIndex <= 0)
                     goto executable_path_fallback;
                 --pathIndex;
             }
-            while (g_ExecutableDirectory[pathIndex] != '\\');
+            while (FileSystem::g_ExecutableDirectory[pathIndex] != '\\');
         }
 
         if (pathIndex <= 0)
         {
         executable_path_fallback:
-            strcpy(g_ExecutableDirectory, "./");
+            strcpy(FileSystem::g_ExecutableDirectory, "./");
         }
         else
         {
-            g_ExecutableDirectory[pathIndex] = '/';
-            g_ExecutableDirectory[pathIndex + 1] = '\0';
+            FileSystem::g_ExecutableDirectory[pathIndex] = '/';
+            FileSystem::g_ExecutableDirectory[pathIndex + 1] = '\0';
         }
     }
     else
     {
-        strcpy(g_ExecutableDirectory, "./");
+        strcpy(FileSystem::g_ExecutableDirectory, "./");
     }
 
-    g_Supervisor.instance00 = hInstance;
+    g_Supervisor.hInstance = hInstance;
 
     SystemParametersInfoA(
-        SPI_GETSCREENSAVEACTIVE, 0, &g_ScreenSaverActive, 0);
+        SPI_GETSCREENSAVEACTIVE, 0, &g_GameWindow.screenSaverActive20, 0);
     SystemParametersInfoA(
-        SPI_GETLOWPOWERACTIVE, 0, &g_LowPowerActive, 0);
+        SPI_GETLOWPOWERACTIVE, 0, &g_GameWindow.lowPowerActive24, 0);
     SystemParametersInfoA(
-        SPI_GETPOWEROFFACTIVE, 0, &g_PowerOffActive, 0);
+        SPI_GETPOWEROFFACTIVE, 0, &g_GameWindow.powerOffActive28, 0);
     SystemParametersInfoA(
         SPI_SETSCREENSAVEACTIVE, 0, NULL, SPIF_SENDCHANGE);
     SystemParametersInfoA(
@@ -277,7 +270,7 @@ restart:
         else
         {
             HRESULT cooperativeResult =
-                g_Supervisor.d3dDevice08->TestCooperativeLevel();
+                g_Supervisor.d3dDevice->TestCooperativeLevel();
 
             if (cooperativeResult == D3D_OK)
             {
@@ -290,8 +283,8 @@ restart:
             else if (cooperativeResult == D3DERR_DEVICENOTRESET)
             {
                 g_AnmManager->ReleaseSurfaces();
-                if (g_Supervisor.d3dDevice08->Reset(
-                        &g_Supervisor.presentParameters350) != D3D_OK)
+                if (g_Supervisor.d3dDevice->Reset(
+                        &g_Supervisor.presentParameters) != D3D_OK)
                     goto release_runtime;
 
                 ResetRenderState();
@@ -317,19 +310,19 @@ stop:
         delete g_AnmManager;
     g_AnmManager = NULL;
 
-    if (g_Supervisor.d3dDevice08 != NULL)
-        g_Supervisor.d3dDevice08->Reset(&g_Supervisor.presentParameters350);
+    if (g_Supervisor.d3dDevice != NULL)
+        g_Supervisor.d3dDevice->Reset(&g_Supervisor.presentParameters);
 
-    if (g_Supervisor.d3dDevice08 != NULL)
+    if (g_Supervisor.d3dDevice != NULL)
     {
-        g_Supervisor.d3dDevice08->Release();
-        g_Supervisor.d3dDevice08 = NULL;
+        g_Supervisor.d3dDevice->Release();
+        g_Supervisor.d3dDevice = NULL;
     }
 
-    if (g_Supervisor.d3d04 != NULL)
+    if (g_Supervisor.d3dIface != NULL)
     {
-        g_Supervisor.d3d04->Release();
-        g_Supervisor.d3d04 = NULL;
+        g_Supervisor.d3dIface->Release();
+        g_Supervisor.d3dIface = NULL;
     }
 
     if (g_SupervisorNetworkState != NULL)
@@ -373,14 +366,14 @@ stop:
     }
 
     FileSystem::WriteDataToFile(
-        "th09.cfg", &g_Supervisor.config388, sizeof(GameConfiguration));
+        "th09.cfg", &g_Supervisor.cfg, sizeof(GameConfiguration));
 
-    if (g_MidiOutput != NULL)
+    if (g_Supervisor.midiOutput != NULL)
     {
-        g_MidiOutput->StopPlayback();
-        if (g_MidiOutput != NULL)
-            delete g_MidiOutput;
-        g_MidiOutput = NULL;
+        g_Supervisor.midiOutput->StopPlayback();
+        if (g_Supervisor.midiOutput != NULL)
+            delete g_Supervisor.midiOutput;
+        g_Supervisor.midiOutput = NULL;
     }
 
     g_GameErrorContext.Flush();
@@ -388,11 +381,11 @@ stop:
     CoUninitialize();
 
     SystemParametersInfoA(
-        SPI_SETSCREENSAVEACTIVE, g_ScreenSaverActive, NULL, SPIF_SENDCHANGE);
+        SPI_SETSCREENSAVEACTIVE, g_GameWindow.screenSaverActive20, NULL, SPIF_SENDCHANGE);
     SystemParametersInfoA(
-        SPI_SETLOWPOWERACTIVE, g_LowPowerActive, NULL, SPIF_SENDCHANGE);
+        SPI_SETLOWPOWERACTIVE, g_GameWindow.lowPowerActive24, NULL, SPIF_SENDCHANGE);
     SystemParametersInfoA(
-        SPI_SETPOWEROFFACTIVE, g_PowerOffActive, NULL, SPIF_SENDCHANGE);
+        SPI_SETPOWEROFFACTIVE, g_GameWindow.powerOffActive28, NULL, SPIF_SENDCHANGE);
     WINNLSEnableIME(NULL, TRUE);
 
     return 0;

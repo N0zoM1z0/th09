@@ -13,19 +13,18 @@
 #include "ExAttackType19ExtraView.hpp"
 
 extern RngRuntimeView g_ReplayRng;
-extern float g_ExAttackPlayfieldWidth;
 
 int __fastcall ExAttackInitializeCallbackType19(ExAttackRecord *base)
 {
     ExAttackType19RecordView *record =
         reinterpret_cast<ExAttackType19RecordView *>(base);
 
-    reinterpret_cast<ExAttackAllocateRecordView *>(record)
+    reinterpret_cast<ExAttackRecord *>(record)
         ->AllocateDynamicData(1, sizeof(ExAttackType19Extra));
 
-    reinterpret_cast<ExAttackRecordSideView *>(record)
-        ->GetSideState()->effectManager0C->effectAnm->ExecuteAnmIdx(
-            reinterpret_cast<AnmVm *>(record->dynamicData1C), 37);
+    reinterpret_cast<ExAttackRecord *>(record)
+        ->GetSideState()->effectManager->effectAnm->ExecuteAnmIdx(
+            reinterpret_cast<AnmVm *>(record->dynamicData), 37);
 
     ExAttackType19Extra *extra = record->extra34;
 
@@ -48,16 +47,16 @@ int __fastcall ExAttackInitializeCallbackType19(ExAttackRecord *base)
 
     extra->spawn40.x =
         g_ReplayRng.GetRandomF32SignedInRange(
-            g_ExAttackPlayfieldWidth * 0.5f - 24.0f);
+            g_GameManager.playfieldWidth * 0.5f - 24.0f);
     extra->spawn40.y =
         448.0f - g_ReplayRng.GetRandomF32InRange(256.0f);
     extra->spawn40.z = 0.0f;
 
-    g_Supervisor.SelectSide(record->opponentSide04);
+    g_Supervisor.SelectSide(record->opponentSide);
     extra->point1C.x = g_GameManager.TransformPopupX(extra->spawn40.x);
     extra->point1C.y = g_GameManager.TransformPopupY(extra->spawn40.y);
     extra->point1C.z = 0.0f;
-    g_Supervisor.SelectSide(record->side08);
+    g_Supervisor.SelectSide(record->side);
 
     extra->history3E8[0] = extra->spawn40;
     ExAttackType19Vertex *vertex = &extra->vertices4C[0];

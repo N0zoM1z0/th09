@@ -1,7 +1,8 @@
 #include "ZunTimer.hpp"
 #include "Supervisor.hpp"
-
 #include <stddef.h>
+
+// --- Merged from src/ZunTimer.cpp ---
 
 typedef char ZunTimerCurrentAt08[
     (offsetof(ZunTimer, current) == 0x08) ? 1 : -1];
@@ -57,13 +58,13 @@ unsigned int ZunTimer::operator<=(int value)
 void ZunTimer::Increment(float value)
 {
     this->previous = this->current;
-    if (g_Supervisor.framerateMultiplier5B8 > 0.99f)
+    if (g_Supervisor.framerateMultiplier > 0.99f)
         this->subFrame += value;
     else
-        this->subFrame += g_Supervisor.framerateMultiplier5B8 * value;
+        this->subFrame += g_Supervisor.framerateMultiplier * value;
 
     this->current = (int)this->subFrame;
-    if ((g_Supervisor.flags5D4 & 0x20) != 0)
+    if ((g_Supervisor.volatileFlags & 0x20) != 0)
     {
         this->previous = -999999;
         this->subFrame += (float)this->current;
@@ -110,4 +111,18 @@ void ZunTimer::operator--(int)
 int ZunTimer::operator%(int value)
 {
     return this->current % value;
+}
+
+// --- Merged from src/ZunTimerHasTicked.cpp ---
+
+int ZunTimer::HasTicked()
+{
+    return current != previous;
+}
+
+// --- Merged from src/ZunTimerSubtractInt.cpp ---
+
+void ZunTimer::operator-=(int value)
+{
+    this->Decrement(value);
 }

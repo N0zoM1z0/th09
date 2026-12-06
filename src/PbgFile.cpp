@@ -2,6 +2,18 @@
 
 #include <string.h>
 
+char *g_PbgFileOpenModes[3] = {
+    "r",
+    "w",
+    "a",
+};
+
+int g_PbgFileSeekModes[3] = {
+    FILE_BEGIN,
+    FILE_CURRENT,
+    FILE_END,
+};
+
 PbgFileView::PbgFileView()
 {
     handle = INVALID_HANDLE_VALUE;

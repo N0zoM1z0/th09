@@ -17,9 +17,9 @@ typedef char Effect29SdkNativeVectorAbi[
 int __fastcall EffectDrawCallbackType29(Effect *effect)
 {
 
-    if (effect->drawFlag0C9)
+    if (effect->drawFlag)
     {
-        int n = effect->segments8C;
+        int n = effect->segments;
         EffectRadialFanVertex *vtx = (EffectRadialFanVertex *)effect->vertices;
         EffectRadialFanVertex *fan;
         float step = 6.2831855f / (n - 1);
@@ -40,7 +40,7 @@ int __fastcall EffectDrawCallbackType29(Effect *effect)
                 angle -= 6.2831855f;
             }
             vtx->pos.z = 0.0f;
-            SetPolar2D(reinterpret_cast<Float2 *>(&vtx->pos), angle, effect->radius7C);
+            SetPolar2D(reinterpret_cast<Float2 *>(&vtx->pos), angle, effect->radius);
             vtx->pos += reinterpret_cast<const Float3 &>(effect->position);
             vtx->pos.x = g_GameManager.TransformPopupX(vtx->pos.x);
             vtx->pos.y = g_GameManager.TransformPopupY(vtx->pos.y);
@@ -53,10 +53,10 @@ int __fastcall EffectDrawCallbackType29(Effect *effect)
         n /= 2;
         {
             float step = 6.2831855f / (n - 1);
-            float angle = effect->angle80;
+            float angle = effect->angle;
             D3DXVECTOR3 centre(0.0f, 0.0f, 0.0f);
             fan = vtx;
-            SetPolar2D(reinterpret_cast<Float2 *>(&centre), angle, effect->radius7C + 24.0f);
+            SetPolar2D(reinterpret_cast<Float2 *>(&centre), angle, effect->radius + 24.0f);
             centre += reinterpret_cast<const D3DXVECTOR3 &>(effect->position);
             vtx->pos = reinterpret_cast<const Float3 &>(centre);
             vtx->pos.x = g_GameManager.TransformPopupX(vtx->pos.x);
@@ -84,11 +84,11 @@ int __fastcall EffectDrawCallbackType29(Effect *effect)
         }
         {
             float step = 6.2831855f / (n - 1);
-            float angle = effect->angle80;
+            float angle = effect->angle;
             D3DXVECTOR3 centre(0.0f, 0.0f, 0.0f);
             angle = AddNormalizeAngle(angle, 1.0471976f);
             fan = vtx;
-            SetPolar2D(reinterpret_cast<Float2 *>(&centre), angle, effect->radius7C + 24.0f);
+            SetPolar2D(reinterpret_cast<Float2 *>(&centre), angle, effect->radius + 24.0f);
             centre += reinterpret_cast<const D3DXVECTOR3 &>(effect->position);
             vtx->pos = reinterpret_cast<const Float3 &>(centre);
             vtx->pos.x = g_GameManager.TransformPopupX(vtx->pos.x);
@@ -116,11 +116,11 @@ int __fastcall EffectDrawCallbackType29(Effect *effect)
         }
         {
             float step = 6.2831855f / (n - 1);
-            float angle = effect->angle80;
+            float angle = effect->angle;
             D3DXVECTOR3 centre(0.0f, 0.0f, 0.0f);
             angle = AddNormalizeAngle(angle, 2.0943952f);
             fan = vtx;
-            SetPolar2D(reinterpret_cast<Float2 *>(&centre), angle, effect->radius7C + 24.0f);
+            SetPolar2D(reinterpret_cast<Float2 *>(&centre), angle, effect->radius + 24.0f);
             centre += reinterpret_cast<const D3DXVECTOR3 &>(effect->position);
             vtx->pos = reinterpret_cast<const Float3 &>(centre);
             vtx->pos.x = g_GameManager.TransformPopupX(vtx->pos.x);
@@ -148,11 +148,11 @@ int __fastcall EffectDrawCallbackType29(Effect *effect)
         }
         {
             float step = 6.2831855f / (n - 1);
-            float angle = effect->angle80;
+            float angle = effect->angle;
             D3DXVECTOR3 centre(0.0f, 0.0f, 0.0f);
             angle = AddNormalizeAngle(angle, 3.1415927f);
             fan = vtx;
-            SetPolar2D(reinterpret_cast<Float2 *>(&centre), angle, effect->radius7C + 24.0f);
+            SetPolar2D(reinterpret_cast<Float2 *>(&centre), angle, effect->radius + 24.0f);
             centre += reinterpret_cast<const D3DXVECTOR3 &>(effect->position);
             vtx->pos = reinterpret_cast<const Float3 &>(centre);
             vtx->pos.x = g_GameManager.TransformPopupX(vtx->pos.x);
@@ -180,11 +180,11 @@ int __fastcall EffectDrawCallbackType29(Effect *effect)
         }
         {
             float step = 6.2831855f / (n - 1);
-            float angle = effect->angle80;
+            float angle = effect->angle;
             D3DXVECTOR3 centre(0.0f, 0.0f, 0.0f);
             angle = AddNormalizeAngle(angle, 4.1887903f);
             fan = vtx;
-            SetPolar2D(reinterpret_cast<Float2 *>(&centre), angle, effect->radius7C + 24.0f);
+            SetPolar2D(reinterpret_cast<Float2 *>(&centre), angle, effect->radius + 24.0f);
             centre += reinterpret_cast<const D3DXVECTOR3 &>(effect->position);
             vtx->pos = reinterpret_cast<const Float3 &>(centre);
             vtx->pos.x = g_GameManager.TransformPopupX(vtx->pos.x);
@@ -212,11 +212,11 @@ int __fastcall EffectDrawCallbackType29(Effect *effect)
         }
         {
             float step = 6.2831855f / (n - 1);
-            float angle = effect->angle80;
+            float angle = effect->angle;
             D3DXVECTOR3 centre(0.0f, 0.0f, 0.0f);
             angle = AddNormalizeAngle(angle, 5.2359877f);
             fan = vtx;
-            SetPolar2D(reinterpret_cast<Float2 *>(&centre), angle, effect->radius7C + 24.0f);
+            SetPolar2D(reinterpret_cast<Float2 *>(&centre), angle, effect->radius + 24.0f);
             centre += reinterpret_cast<const D3DXVECTOR3 &>(effect->position);
             vtx->pos = reinterpret_cast<const Float3 &>(centre);
             vtx->pos.x = g_GameManager.TransformPopupX(vtx->pos.x);

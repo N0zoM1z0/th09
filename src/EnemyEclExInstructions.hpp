@@ -2,7 +2,7 @@
 
 #include <stddef.h>
 
-struct EnemyView;
+struct Enemy;
 // Only the +0x10 integer operand is observed by slot1; this is a bounded
 // instruction prefix, not the complete variable-length ECL instruction type.
 struct EnemyEclExInstructionView
@@ -19,32 +19,32 @@ typedef char EnemyEclExInstructionPrefixSize14[
 // Unused instruction arguments do not establish a different member ABI.
 // These are target-facing callback contracts, not original class/name claims.
 typedef void (__fastcall *EnemyEclExInstruction)(
-    EnemyView *enemy, EnemyEclExInstructionView *instruction);
+    Enemy *enemy, EnemyEclExInstructionView *instruction);
 
 void __fastcall EnemyEclExInstruction0(
-    EnemyView *enemy, EnemyEclExInstructionView *instruction);
+    Enemy *enemy, EnemyEclExInstructionView *instruction);
 void __fastcall EnemyEclExInstruction1(
-    EnemyView *enemy, EnemyEclExInstructionView *instruction);
+    Enemy *enemy, EnemyEclExInstructionView *instruction);
 void __fastcall EnemyEclExInstruction2(
-    EnemyView *enemy, EnemyEclExInstructionView *instruction);
+    Enemy *enemy, EnemyEclExInstructionView *instruction);
 void __fastcall EnemyEclExInstruction3(
-    EnemyView *enemy, EnemyEclExInstructionView *instruction);
+    Enemy *enemy, EnemyEclExInstructionView *instruction);
 void __fastcall EnemyEclExInstruction4(
-    EnemyView *enemy, EnemyEclExInstructionView *instruction);
+    Enemy *enemy, EnemyEclExInstructionView *instruction);
 void __fastcall EnemyEclExInstruction5(
-    EnemyView *enemy, EnemyEclExInstructionView *instruction);
+    Enemy *enemy, EnemyEclExInstructionView *instruction);
 void __fastcall EnemyEclExInstruction6(
-    EnemyView *enemy, EnemyEclExInstructionView *instruction);
+    Enemy *enemy, EnemyEclExInstructionView *instruction);
 void __fastcall EnemyEclExInstruction7(
-    EnemyView *enemy, EnemyEclExInstructionView *instruction);
+    Enemy *enemy, EnemyEclExInstructionView *instruction);
 void __fastcall EnemyEclExInstruction8(
-    EnemyView *enemy, EnemyEclExInstructionView *instruction);
+    Enemy *enemy, EnemyEclExInstructionView *instruction);
 void __fastcall EnemyEclExInstruction9(
-    EnemyView *enemy, EnemyEclExInstructionView *instruction);
+    Enemy *enemy, EnemyEclExInstructionView *instruction);
 void __fastcall EnemyEclExInstruction10(
-    EnemyView *enemy, EnemyEclExInstructionView *instruction);
+    Enemy *enemy, EnemyEclExInstructionView *instruction);
 void __fastcall EnemyEclExInstruction11(
-    EnemyView *enemy, EnemyEclExInstructionView *instruction);
+    Enemy *enemy, EnemyEclExInstructionView *instruction);
 
 // Twelve reviewed callable slots at 0x004A0B14. The following zero DWORD's
 // ownership (sentinel, padding or adjacent object) remains unknown.

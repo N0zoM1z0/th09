@@ -2,6 +2,7 @@
 #define TH09_ANM_CAMERA_PROJECTION_VIEWS_HPP
 
 #include "AnmManager.hpp"
+#include "Supervisor.hpp"
 #include <stddef.h>
 #include <windows.h>
 #include <d3d8.h>
@@ -15,10 +16,18 @@ typedef char AnmSdkMatrixSizeIs40[(sizeof(D3DXMATRIX)==0x40)?1:-1];
 long double __stdcall AnmProjectionAbs(float value);
 D3DXVECTOR3 *WINAPI D3DXVec3Project(D3DXVECTOR3 *out, const D3DXVECTOR3 *vector, const D3DVIEWPORT8 *viewport, const D3DXMATRIX *projection, const D3DXMATRIX *view, const D3DXMATRIX *world);
 struct AnmProjectionContextView {
-    unsigned char unknown000[0x30]; Float3 cameraRight; unsigned char unknown03C[0x10];
-    D3DXMATRIX viewMatrix; D3DXMATRIX projectionMatrix; D3DVIEWPORT8 viewport;
+    Float3 cameraPosition;
+    Float3 cameraLookAt0C;
+    Float3 cameraUp;
+    Float3 cameraForward;
+    Float3 cameraRight;
+    Float3 cameraPositionOffset;
+    float fieldOfView;
+    D3DXMATRIX viewMatrix;
+    D3DXMATRIX projectionMatrix;
+    D3DVIEWPORT8 viewport;
 };
-extern AnmProjectionContextView *g_AnmProjectionContext;
+#define g_AnmProjectionContext (g_Supervisor.anmProjectionContext)
 struct AnmVmProjectionView {
     Float3 rotation; unsigned char unknown00C[0x0C]; Float2 scale; unsigned char unknown020[0x08]; Float2 spriteSize;
     unsigned char unknown030[0x100]; D3DXMATRIX matrix1; D3DXMATRIX matrix2; unsigned char unknown1B0[0x48];

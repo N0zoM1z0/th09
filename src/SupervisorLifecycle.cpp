@@ -5,5 +5,5 @@
 Supervisor::Supervisor()
 {
     memset(this, 0, sizeof(*this));
-    this->flags5D4 |= 0x140;
+    this->volatileFlags |= 0x140;
 }

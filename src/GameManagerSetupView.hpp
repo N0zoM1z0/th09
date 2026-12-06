@@ -7,11 +7,10 @@
 // Setup resets three physical 0x38-byte records but creates player-side
 // controllers only for records 0/1. Record 2 carries the shared EffectManager.
 // The unused third-record members have no asserted gameplay role.
-struct ReplayManagerView;
-struct ReplayStageDispatchView;
+struct ReplayManager;
 struct PlayerSharedRuntimeView;
 struct FrontFactoryConstructView;
-typedef AsciiGameManagerSideView SetupSideState;
+typedef GameManagerSide SetupSideState;
 typedef char SetupSideStateSizeCheck[(sizeof(SetupSideState) == 0x38) ? 1 : -1];
 
 struct GameManagerSetupLayout
@@ -20,41 +19,41 @@ struct GameManagerSetupLayout
     // includes one additional physical record for the shared EffectManager.
     enum
     {
-        SideRecordCount = sizeof(((AsciiGameManagerView *)0)->sides) /
-                          sizeof(((AsciiGameManagerView *)0)->sides[0]) + 1
+        SideRecordCount = sizeof(((GameManager *)0)->sides) /
+                          sizeof(((GameManager *)0)->sides[0]) + 1
     };
     SetupSideState sides[SideRecordCount];
     // The +0xA8 gameplay subsystem is the exact native Front allocation
     // returned by CreateGameSubsystem. Its other receiver projection still
     // shares this physical pointer cell for the update path.
-    union { FrontFactoryConstructView *gameSubsystem; PlayerSharedRuntimeView *playerSharedRuntimeA8; };
+    union { FrontFactoryConstructView *gameSubsystem; PlayerSharedRuntimeView *playerSharedRuntime; };
     void *secondarySubsystem;
-    unsigned int valueB0;
-    int limitB4;
-    int valueB8;
+    unsigned int rankElapsedFrames;
+    int rankLevel;
+    int rankTier;
     int valueBC;
-    unsigned int valueC0;
-    unsigned int valueC4;
-    int valueC8;
-    int valueCC;
-    int valueD0;
-    union { void *stageObject; ReplayManagerView *replayManagerD4; ReplayStageDispatchView *replayDispatchD4; };
-    unsigned char clearD8[0x10];
-    GameConfiguration *configurationE8;
-    float speedEC;
+    unsigned int rankTierFrames;
+    unsigned int rankStepInterval;
+    int rankMax;
+    int exGaugeBonus;
+    int activeFrames;
+    union { void *stageObject; ReplayManager *replayManager; };
+    unsigned char usedCharacters[0x10];
+    GameConfiguration *configuration;
+    float speed;
     unsigned char unknown_F0[4];
     int valueF4;
     int valueF8;
-    int counterFC;
-    int value100;
-    int value104;
-    int value108;
-    int value10C;
+    int stageNumber;
+    int rankMin;
+    int roundsToWin;
+    int side0WinCount;
+    int side1WinCount;
     int value110;
     unsigned char unknown114[4];
     int gameMode;
     int setupMode;
-    unsigned int instructionMask120;
+    unsigned int instructionMask;
     int gameplaySetupState;
     int gameplaySetupWaitFrames;
     int playtimeFrames;
@@ -62,18 +61,18 @@ struct GameManagerSetupLayout
     unsigned int flags;
     unsigned char unknown_138[4];
     unsigned char inGameMenu;
-    unsigned char menuBlock13D;
-    unsigned char menuBlock13E;
+    unsigned char menuState97C8Active;
+    unsigned char menuStateA7A8Active;
     unsigned char unknown_13F;
     int demoFrameCount;
     unsigned char unknown_144;
-    unsigned char modeByte145;
-    unsigned short seed146;
+    unsigned char modeByte;
+    unsigned short seed;
     unsigned char unknown_148[0x1FE];
-    unsigned short seedCopy346;
-    int value348;
+    unsigned short seedCopy;
+    int stageFrameCount;
     unsigned char unknown_34C[0x28];
-    int value374;
+    int lastSpawnLane;
     unsigned char unknown_378[0x14];
     int stageStartupMode;
 
@@ -91,11 +90,11 @@ struct GameManagerSetupLayout
 typedef char SetupThirdRecordNativeFields[
     (sizeof(GameManagerSetupLayout) == 0x390 &&
      offsetof(GameManagerSetupLayout, sides) + 2 * sizeof(SetupSideState) +
-         offsetof(SetupSideState, effectManager0C) == 0x7C &&
+         offsetof(SetupSideState, effectManager) == 0x7C &&
      offsetof(GameManagerSetupLayout, sides) + 2 * sizeof(SetupSideState) +
          offsetof(SetupSideState, flags) == 0xA4 &&
      offsetof(GameManagerSetupLayout, gameSubsystem) == 0xA8 &&
-     offsetof(GameManagerSetupLayout, playerSharedRuntimeA8) == 0xA8 &&
+     offsetof(GameManagerSetupLayout, playerSharedRuntime) == 0xA8 &&
      offsetof(GameManagerSetupLayout, secondarySubsystem) == 0xAC) ? 1 : -1];
 
 // Reset clears these original dwords independently of the adjacent rank
@@ -109,7 +108,7 @@ typedef char SetupResetNativeWords[
 // Setup allocates/copies the configuration in the same +0xE8 pointer cell
 // read by Replay, then releases it from the deleted callback.
 typedef char SetupNativeConfigurationAtE8[
-    (offsetof(GameManagerSetupLayout, configurationE8) == 0xE8 &&
-     offsetof(GameManagerSetupLayout, configurationE8) ==
-         offsetof(AsciiGameManagerView, configurationE8) &&
-     sizeof(((GameManagerSetupLayout *)0)->configurationE8) == 4) ? 1 : -1];
+    (offsetof(GameManagerSetupLayout, configuration) == 0xE8 &&
+     offsetof(GameManagerSetupLayout, configuration) ==
+         offsetof(GameManager, configuration) &&
+     sizeof(((GameManagerSetupLayout *)0)->configuration) == 4) ? 1 : -1];

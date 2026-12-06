@@ -48,7 +48,7 @@ struct MusicRoomTrackDescriptor
 typedef char MusicRoomTrackDescriptorSizeIs292[
     (sizeof(MusicRoomTrackDescriptor) == 0x292) ? 1 : -1];
 
-struct TitleScreenView {
+struct TitleScreen {
     i32 keyboardSelection;                    // +0x00000
     i32 replayNameCursor;                     // +0x00004
     i32 nameBankIndex;                        // +0x00008
@@ -110,9 +110,9 @@ struct TitleScreenView {
 
     static void __cdecl TitleSetupThread(void *unused);
     int ActualAddedCallback();
-    static int AddedCallback(TitleScreenView *titleScreen);
+    static int AddedCallback(TitleScreen *titleScreen);
     int Release();
-    static int DeletedCallback(TitleScreenView *titleScreen);
+    static int DeletedCallback(TitleScreen *titleScreen);
 
     int OnUpdateResult();
     int OnUpdateMusicRoom();
@@ -165,42 +165,42 @@ struct TitleScreenView {
 // byte coordinates. A different local overlay may not silently reinterpret
 // either the 0x1EC-byte serialized replay entries or the 0x200-byte paths.
 typedef char TitleReplaySharedCoordinates[
-    (offsetof(TitleScreenView, replayNameCursor) == 0x04 &&
-     offsetof(TitleScreenView, replaySaveState) == 0x28 &&
-     offsetof(TitleScreenView, currentScreenState) == 0x28 &&
-     offsetof(TitleScreenView, stateTimer) == 0x2C &&
-     offsetof(TitleScreenView, replayName) == 0x8C &&
-     offsetof(TitleScreenView, replayPaths) == 0x28C &&
-     sizeof(((TitleScreenView *)0)->replayPaths[0]) == 0x200 &&
-     offsetof(TitleScreenView, replays) == 0x68E4 &&
-     sizeof(((TitleScreenView *)0)->replays[0]) == 0x1EC &&
-     offsetof(TitleScreenView, selectedReplay) == 0xC908 &&
-     offsetof(TitleScreenView, stateTimer2) == 0x1B230 &&
-     sizeof(TitleScreenView) == 0x1B388) ? 1 : -1];
+    (offsetof(TitleScreen, replayNameCursor) == 0x04 &&
+     offsetof(TitleScreen, replaySaveState) == 0x28 &&
+     offsetof(TitleScreen, currentScreenState) == 0x28 &&
+     offsetof(TitleScreen, stateTimer) == 0x2C &&
+     offsetof(TitleScreen, replayName) == 0x8C &&
+     offsetof(TitleScreen, replayPaths) == 0x28C &&
+     sizeof(((TitleScreen *)0)->replayPaths[0]) == 0x200 &&
+     offsetof(TitleScreen, replays) == 0x68E4 &&
+     sizeof(((TitleScreen *)0)->replays[0]) == 0x1EC &&
+     offsetof(TitleScreen, selectedReplay) == 0xC908 &&
+     offsetof(TitleScreen, stateTimer2) == 0x1B230 &&
+     sizeof(TitleScreen) == 0x1B388) ? 1 : -1];
 
 // Complete Player/Menu/Replay/VM/Game config physical Title owner extent.
 typedef char TitleNativeOptionsSnapshotFields[
     (sizeof(TitleConfigSnapshotView) == 0xCC &&
      offsetof(TitleConfigSnapshotView, valueAD) == 0xAD &&
      offsetof(TitleConfigSnapshotView, windowed) == 0xB1 &&
-     offsetof(TitleScreenView, optionsFrameCounter) == 0xC910 &&
-     offsetof(TitleScreenView, optionsUiReady) == 0xC918) ? 1 : -1];
+     offsetof(TitleScreen, optionsFrameCounter) == 0xC910 &&
+     offsetof(TitleScreen, optionsUiReady) == 0xC918) ? 1 : -1];
 
 typedef char TitleMusicRoomNativeFields[
-    (offsetof(TitleScreenView, musicTracks) == 0xC934 &&
-     sizeof(((TitleScreenView *)0)->musicTracks) == 0x5240 &&
-     offsetof(TitleScreenView, musicSelectedSongIndex) == 0x11B74 &&
-     offsetof(TitleScreenView, musicTrackCount) == 0x11B78 &&
-     offsetof(TitleScreenView, musicListingOffset) == 0x11B7C &&
-     offsetof(TitleScreenView, musicPaused) == 0x11B80 &&
-     offsetof(TitleScreenView, titleAnm) == 0x11B90) ? 1 : -1];
+    (offsetof(TitleScreen, musicTracks) == 0xC934 &&
+     sizeof(((TitleScreen *)0)->musicTracks) == 0x5240 &&
+     offsetof(TitleScreen, musicSelectedSongIndex) == 0x11B74 &&
+     offsetof(TitleScreen, musicTrackCount) == 0x11B78 &&
+     offsetof(TitleScreen, musicListingOffset) == 0x11B7C &&
+     offsetof(TitleScreen, musicPaused) == 0x11B80 &&
+     offsetof(TitleScreen, titleAnm) == 0x11B90) ? 1 : -1];
 
 typedef char TitleReplayNativeFullOwnerExtent[
-    (sizeof(TitleScreenView) == 0x1B388 &&
-     offsetof(TitleScreenView, replayAllocations) == 0x681C &&
-     offsetof(TitleScreenView, replays) == 0x68E4 &&
-     offsetof(TitleScreenView, currentReplay) == 0xC8FC &&
-     offsetof(TitleScreenView, selectedReplay) == 0xC908 &&
-     offsetof(TitleScreenView, embeddedVms) == 0x11BA0 &&
-     offsetof(TitleScreenView, stateTimer2) == 0x1B230 &&
-     offsetof(TitleScreenView, configSnapshot) == 0x1B2BC) ? 1 : -1];
+    (sizeof(TitleScreen) == 0x1B388 &&
+     offsetof(TitleScreen, replayAllocations) == 0x681C &&
+     offsetof(TitleScreen, replays) == 0x68E4 &&
+     offsetof(TitleScreen, currentReplay) == 0xC8FC &&
+     offsetof(TitleScreen, selectedReplay) == 0xC908 &&
+     offsetof(TitleScreen, embeddedVms) == 0x11BA0 &&
+     offsetof(TitleScreen, stateTimer2) == 0x1B230 &&
+     offsetof(TitleScreen, configSnapshot) == 0x1B2BC) ? 1 : -1];

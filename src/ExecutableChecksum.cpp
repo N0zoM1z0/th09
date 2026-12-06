@@ -1,17 +1,9 @@
 #include "FileSystem.hpp"
+#include "Supervisor.hpp"
 #include "ZunMemory.hpp"
 
 #include <windows.h>
 #include <string.h>
-
-struct SupervisorExecutableIdentityView
-{
-    unsigned char unknown000[0x7A0];
-    int exeChecksum7A0;
-    int exeSize7A4;
-};
-
-extern SupervisorExecutableIdentityView g_Supervisor;
 
 int ComputeExecutableChecksum()
 {
@@ -48,8 +40,8 @@ int ComputeExecutableChecksum()
         }
 
         g_ZunMemory.Free(allocation);
-        g_Supervisor.exeSize7A4 = fileSize;
-        g_Supervisor.exeChecksum7A0 = checksum;
+        g_Supervisor.exeSize = fileSize;
+        g_Supervisor.exeChecksum = checksum;
         return checksum;
     }
 

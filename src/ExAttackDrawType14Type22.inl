@@ -24,7 +24,7 @@ typedef char ExAttackDrawVmColorAt1F0[
 
 static __inline IDirect3DDevice8 *ExAttackDrawDevice()
 {
-    return g_Supervisor.d3dDevice08;
+    return g_Supervisor.d3dDevice;
 }
 
 int __fastcall ExAttackDrawCallbackType14_22(ExAttackRecord *base)
@@ -72,15 +72,15 @@ int __fastcall ExAttackDrawCallbackType14_22(ExAttackRecord *base)
             vtx++;
             angle += 0.2026834f;
         }
-        attack->dynamicData1C->color1 = 0xffffffff;
-        g_AnmManager->DrawTriangleFan(attack->dynamicData1C, reinterpret_cast<VertexDiffuseXyzrhw *>(data->centerFan54), 0x21);
+        attack->dynamicData->color1 = 0xffffffff;
+        g_AnmManager->DrawTriangleFan(attack->dynamicData, reinterpret_cast<VertexDiffuseXyzrhw *>(data->centerFan54), 0x21);
         g_AnmManager->FlushVertexBuffer();
-        g_Supervisor.d3dDevice08->SetTextureStageState(0, D3DTSS_ALPHAOP, D3DTOP_SELECTARG1);
-        g_Supervisor.d3dDevice08->SetTextureStageState(0, D3DTSS_COLOROP, D3DTOP_SELECTARG1);
-        g_Supervisor.d3dDevice08->SetTextureStageState(0, D3DTSS_ALPHAARG1, D3DTA_DIFFUSE);
-        g_Supervisor.d3dDevice08->SetTextureStageState(0, D3DTSS_COLORARG1, D3DTA_DIFFUSE);
-        g_Supervisor.d3dDevice08->SetRenderState(D3DRS_ZWRITEENABLE, FALSE);
-        g_Supervisor.d3dDevice08->SetRenderState(D3DRS_DESTBLEND, D3DBLEND_INVSRCALPHA);
+        g_Supervisor.d3dDevice->SetTextureStageState(0, D3DTSS_ALPHAOP, D3DTOP_SELECTARG1);
+        g_Supervisor.d3dDevice->SetTextureStageState(0, D3DTSS_COLOROP, D3DTOP_SELECTARG1);
+        g_Supervisor.d3dDevice->SetTextureStageState(0, D3DTSS_ALPHAARG1, D3DTA_DIFFUSE);
+        g_Supervisor.d3dDevice->SetTextureStageState(0, D3DTSS_COLORARG1, D3DTA_DIFFUSE);
+        g_Supervisor.d3dDevice->SetRenderState(D3DRS_ZWRITEENABLE, FALSE);
+        g_Supervisor.d3dDevice->SetRenderState(D3DRS_DESTBLEND, D3DBLEND_INVSRCALPHA);
         for (i = 0; i < 4; i++)
         {
             vtx = data->fanGroups2E8[i];
@@ -100,8 +100,8 @@ int __fastcall ExAttackDrawCallbackType14_22(ExAttackRecord *base)
                 vtx++;
                 angle += 0.2026834f;
             }
-            g_Supervisor.d3dDevice08->SetVertexShader(D3DFVF_XYZRHW | D3DFVF_DIFFUSE);
-            g_Supervisor.d3dDevice08->DrawPrimitiveUP(D3DPT_LINESTRIP, 0x1f, data->fanGroups2E8[i], sizeof(ExAttackType1422DrawVertex));
+            g_Supervisor.d3dDevice->SetVertexShader(D3DFVF_XYZRHW | D3DFVF_DIFFUSE);
+            g_Supervisor.d3dDevice->DrawPrimitiveUP(D3DPT_LINESTRIP, 0x1f, data->fanGroups2E8[i], sizeof(ExAttackType1422DrawVertex));
             if (data->state00 == 1)
             {
                 break;
@@ -114,10 +114,10 @@ int __fastcall ExAttackDrawCallbackType14_22(ExAttackRecord *base)
         g_AnmManager->ClearColorOp();
         g_AnmManager->ClearBlendMode();
         g_AnmManager->ClearZWrite();
-        g_Supervisor.d3dDevice08->SetTextureStageState(0, D3DTSS_ALPHAOP, D3DTOP_MODULATE);
-        g_Supervisor.d3dDevice08->SetTextureStageState(0, D3DTSS_COLOROP, D3DTOP_MODULATE);
-        g_Supervisor.d3dDevice08->SetTextureStageState(0, D3DTSS_ALPHAARG1, D3DTA_TEXTURE);
-        g_Supervisor.d3dDevice08->SetTextureStageState(0, D3DTSS_COLORARG1, D3DTA_TEXTURE);
+        g_Supervisor.d3dDevice->SetTextureStageState(0, D3DTSS_ALPHAOP, D3DTOP_MODULATE);
+        g_Supervisor.d3dDevice->SetTextureStageState(0, D3DTSS_COLOROP, D3DTOP_MODULATE);
+        g_Supervisor.d3dDevice->SetTextureStageState(0, D3DTSS_ALPHAARG1, D3DTA_TEXTURE);
+        g_Supervisor.d3dDevice->SetTextureStageState(0, D3DTSS_COLORARG1, D3DTA_TEXTURE);
     }
     data->drawPending4C = 0;
     return 0;

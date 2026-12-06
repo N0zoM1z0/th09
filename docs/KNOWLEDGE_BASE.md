@@ -1714,6 +1714,59 @@ explicit early configuration MOV is not sufficient by itself. Defining
 `ReplayInputState::IsHeld` in the carrier inlines all nine calls and
 grows the owner to 1,916 bytes.
 
+### 2026-12-06 local cursor jump and rematerialization mechanism
+
+Further `c2.dll` inspection and diagnostic probes on the pinned VC7.1
+`PlayerMovement.cpp` carrier established the exact allocator path that
+reproduces the entire `+0x006..+0x19F` prefix—including both loads at
+`0x0041C296`, SIB `0x08`, the `+0x156` flag delta in EDX, `+0x15C` old
+flags in ECX, and `+0x189` effect receiver in EAX—and narrowed why
+ordinary source under the retail profile does not enter it.
+
+- **Single-step cursor jump in `FUN_10775acc`.** The local scratch cursor
+  at `0x108A7D0C` resets to EAX (`0x108A9738`) per function at
+  `0x10775844`. When a virtual configuration load precedes a globally
+  allocated `EAX` side load, `FUN_10775acc` checks EAX interference in
+  `(&DAT_108A73C8)[1]`, skips EAX, selects ECX, and advances the cursor
+  directly from `0x108A9738` (EAX) to `0x108A9740` (EDX) in one request.
+  The scheduler (`0x107B5084` / `0x107B7396`) and post-schedule peephole
+  (`0x107B7D09`) do not swap equal-priority loads in this four-instruction
+  block, so global-allocator exit (`0x1077C0FA`) must already place a
+  virtual configuration MOV ahead of a global-EAX side MOV.
+- **Diagnostic `/Oa` rematerialization control.** Compiling the maintained
+  source with `/Oa` reproduces every byte of `+0x006..+0x19F` (zero
+  differences across `+0x126`, `+0x12C`, `+0x12F`, `+0x156`, `+0x15C`,
+  `+0x183`, and `+0x189`). GDB traces show that `/Oa` sets both no-alias
+  globals (`0x108A91FC = 1`, `0x108A9200 = 1`), letting `0x1076946F` /
+  `0x10769549` preserve `player->sideIndex` (`[esi+8]`) across the
+  opaque `IsHeld` calls as a rematerializable CSE temporary. At
+  `0x1075F09C`, C2 inserts the local configuration reload first; then the
+  rematerialization loop (`0x1078BD48` -> `0x107258A0`) inserts the
+  global-EAX `mov eax, [esi+8]` immediately before the compare (after the
+  configuration load), triggering the `FUN_10775acc` cursor jump to EDX.
+- **Why retail did not use `/Oa` or co-visible `IsHeld`.** Under `/Oa`,
+  738 bytes still differ (`+0x005` grows the frame from `0x18` to `0x1C`,
+  `+0x1A0` reschedules around the effect store, all 16 switch cases hoist
+  `fld [edx+0x18]` ahead of `mov [esi+0x1CD8], 0`, and `+0x4D0..+0x6EE`
+  diverge). `/Ow` (`0x108A9214 = 1`, `0x108A9200 = 0`), `/Ob0`, `/Ob2`,
+  `/G5`, `/G6`, `/Ox`, `/Og /Ot`, `/GR`, `/Gd`, and omitting `/Oi`,
+  `/EHsc`, `/Gy`, `/GF`, or `/Zi` all retain the exact eight-byte
+  residual; `/G7`, `/Op`, `/Os`, and `/O1` diverge broadly. Under `/Ob0`
+  with a co-visible `ReplayInputState::IsHeld` definition, C2 also sees
+  that `IsHeld` preserves EDX and rewrites `+0x027` (`mov ebx, [esi+8];
+  imul edx, ...`), confirming `IsHeld` is opaque in this carrier.
+- **Additional negative source controls.** Reusing `inputSide` at the
+  focus lookup spills it to `[ebp-0x0C]` (reversing the two loads but
+  emitting `[ebp-0x0C]` instead of `[esi+8]`). Making `sideIndex` a
+  `const` member, removing the `ReplayInputState *input` pointer,
+  binding references to `sideFocusMode` or `sideFocusMode[0]`, passing
+  arguments through inline helpers, and `FocusModesForSide`-style
+  aggregates all keep the side-first order or promote the configuration
+  local to a global register (`+12`/`+16` weight). A full scan of all
+  1,036 matched extents plus the movement frontier confirmed that
+  `0x0041C296` is the only unscaled straight-line absolute-before-base
+  indexed load pair in the tracked image.
+
 ### Retained compiler controls
 
 The ignored `.analysis/movement-focus/` directory keeps the merged
@@ -4474,3 +4527,31 @@ high-base reordered checks rejected cleared data write permission,
 an executable read-only contribution, a shortened schedule object,
 an overlapping schedule symbol and a one-byte short allocation for
 each of the three declared buffer extents. All checks ran headlessly.
+
+## 2026-11-26 native C++ global data ownership closure
+
+All `479` blocks / `612` labels previously emitted into `ProductData.asm` across
+`CONST` (`.rdata`), `_DATA` (`.data`), and `_BSS` (`.bss`) were migrated into
+natural C++ definitions across their owning `src/*.cpp` carriers and
+`product/ProductStaticInit.cpp` (Batches 5.1–5.6 on `semantic/readability`):
+
+- `_DATA` (`64` blocks) and `CONST` (`128` named blocks + `236` anonymous
+  string/table targets) reached `0` blocks in Batches 5.1–5.3; four Win32 COM
+  GUIDs resolve directly from Platform SDK `uuid.lib`.
+- All standalone POD `_BSS` globals, small multi-label pairs, and interior-offset
+  aliases of `g_AsciiManager`, `g_GameWindow`, `g_PlayStatsRecord`,
+  `g_ReplayInputStates`, `g_Supervisor` (`26`), and `g_GameManager` (`59`) were
+  retired in Batches 5.4–5.5b2.
+- `AsciiGameManagerView g_GameManager` was defined in `src/GameManagerSetup.cpp`,
+  and the `16` statically constructed C++ global objects replaced the
+  placement-`new` / manual `Destroy*` glue in `product/ProductStaticInit.cpp`
+  in exact retail `.CRT$XCU` construction and `atexit()` teardown order.
+- `scripts/product-data.py` now emits `blocks 0, labels 0, bytes 0x0` (retaining
+  only `ProductResources.res` extraction). All six PI layouts (`trial`,
+  `trial-reversed`, and `0x00400000`/`0x00600000` relocatable bases) pass
+  `scripts/verify-trial-layouts.py --verify-bases` (`1,085/1,085` code units
+  moved, `585/585` C++ data globals moved, `14,274` `HIGHLOW` relocations),
+  `1,036/1,037` exact functions and `player-movement` frontier (`4` recorded
+  bytes) remain unchanged, and 300-frame Wine replay (`demorpy0.rpy`) is
+  bit-for-bit identical across `retail`, `trial-playable.exe`, and
+  `trial-reversed-playable.exe`.

@@ -1,5 +1,6 @@
 #include "Controller.hpp"
 #include "GameConfiguration.hpp"
+#include "GameWindow.hpp"
 #include "ReplayInputState.hpp"
 #include "Supervisor.hpp"
 
@@ -9,6 +10,17 @@
 
 typedef unsigned char u8;
 typedef unsigned short u16;
+
+// Per-side input device assignment (GameConfiguration::valueB7 / valueB8),
+// backed by g_TitleKeyConfigHelpText[1] ("PAD1,2 / Full,Left,Right").
+enum InputDeviceMode
+{
+    INPUT_DEVICE_PAD1 = 0,
+    INPUT_DEVICE_PAD2 = 1,
+    INPUT_DEVICE_KEYBOARD_FULL = 2,
+    INPUT_DEVICE_KEYBOARD_LEFT = 3,
+    INPUT_DEVICE_KEYBOARD_RIGHT = 4,
+};
 
 enum TouhouButton
 {
@@ -47,12 +59,11 @@ typedef char SampleNetworkNativeReplayInput[
 // established by exact DirectInput setup and controller poll source.
 typedef char SampleNetworkNativeSupervisorOwner[
     (sizeof(Supervisor) == 0x7B0 &&
-     offsetof(Supervisor, keyboard10) == 0x10 &&
-     offsetof(Supervisor, config388) == 0x388 &&
-     offsetof(Supervisor, config388) + offsetof(GameConfiguration, valueB7) == 0x43F &&
-     offsetof(Supervisor, config388) + offsetof(GameConfiguration, valueB8) == 0x440) ? 1 : -1];
+     offsetof(Supervisor, keyboard) == 0x10 &&
+     offsetof(Supervisor, cfg) == 0x388 &&
+     offsetof(Supervisor, cfg) + offsetof(GameConfiguration, valueB7) == 0x43F &&
+     offsetof(Supervisor, cfg) + offsetof(GameConfiguration, valueB8) == 0x440) ? 1 : -1];
 
-extern int g_WindowActivateWParam;
 
 // WinMM and DirectInput write the real 256-byte keyboard buffer. The
 // two adjacent controller assignments are bytes in the real Supervisor
@@ -69,11 +80,11 @@ short __fastcall SampleNetworkInput(int side)
     ReplayInputState *inputState = &g_ReplayInputStates[side];
     // Walk the actual GameConfiguration object representation. No mode
     // value is cached across the original keyboard/controller callbacks.
-    const u8 *configBytes = reinterpret_cast<const u8 *>(&g_Supervisor.config388);
+    const u8 *configBytes = reinterpret_cast<const u8 *>(&g_Supervisor.cfg);
 
-    if (g_WindowActivateWParam != 0)
+    if (g_GameWindow.isActive08 != 0)
     {
-        if (g_Supervisor.keyboard10 == NULL)
+        if (g_Supervisor.keyboard == NULL)
         {
             GetKeyboardState(keyboardState);
 
@@ -99,7 +110,7 @@ short __fastcall SampleNetworkInput(int side)
             {
                 switch (configBytes[offsetof(GameConfiguration, valueB7) + side])
                 {
-                    case 2:
+                    case INPUT_DEVICE_KEYBOARD_FULL:
                         buttons |= KEYBOARD_KEY_PRESSED(TH_BUTTON_SHOOT, 'Z');
                         buttons |= KEYBOARD_KEY_PRESSED(TH_BUTTON_BOMB, 'X');
                         buttons |= KEYBOARD_KEY_PRESSED(TH_BUTTON_FOCUS, VK_SHIFT);
@@ -116,7 +127,7 @@ short __fastcall SampleNetworkInput(int side)
                         buttons |= KEYBOARD_KEY_PRESSED(TH_BUTTON_DOWN_LEFT, VK_NUMPAD1);
                         buttons |= KEYBOARD_KEY_PRESSED(TH_BUTTON_DOWN_RIGHT, VK_NUMPAD3);
                         break;
-                    case 3:
+                    case INPUT_DEVICE_KEYBOARD_LEFT:
                         buttons |= KEYBOARD_KEY_PRESSED(TH_BUTTON_SHOOT, 'Z');
                         buttons |= KEYBOARD_KEY_PRESSED(TH_BUTTON_BOMB, 'X');
                         buttons |= KEYBOARD_KEY_PRESSED(TH_BUTTON_FOCUS, VK_SHIFT);
@@ -129,7 +140,7 @@ short __fastcall SampleNetworkInput(int side)
                         buttons |= KEYBOARD_KEY_PRESSED(TH_BUTTON_DOWN_LEFT, 'V');
                         buttons |= KEYBOARD_KEY_PRESSED(TH_BUTTON_DOWN_RIGHT, 'N');
                         break;
-                    case 4:
+                    case INPUT_DEVICE_KEYBOARD_RIGHT:
                         buttons |= KEYBOARD_KEY_PRESSED(TH_BUTTON_SHOOT, VK_DOWN);
                         buttons |= KEYBOARD_KEY_PRESSED(TH_BUTTON_BOMB, VK_RIGHT);
                         buttons |= KEYBOARD_KEY_PRESSED(TH_BUTTON_FOCUS, VK_LEFT);
@@ -158,17 +169,17 @@ short __fastcall SampleNetworkInput(int side)
         else
         {
             HRESULT inputResult =
-                g_Supervisor.keyboard10->GetDeviceState(
+                g_Supervisor.keyboard->GetDeviceState(
                     sizeof(keyboardState), keyboardState);
             buttons = 0;
 
             if (inputResult == DIERR_INPUTLOST)
             {
-                g_Supervisor.keyboard10->Acquire();
+                g_Supervisor.keyboard->Acquire();
             }
             else if (inputResult != DI_OK)
             {
-                g_Supervisor.keyboard10->Acquire();
+                g_Supervisor.keyboard->Acquire();
             }
             else
             {
@@ -194,7 +205,7 @@ short __fastcall SampleNetworkInput(int side)
                 {
                     switch (configBytes[offsetof(GameConfiguration, valueB7) + side])
                     {
-                        case 2:
+                        case INPUT_DEVICE_KEYBOARD_FULL:
                             buttons |= KEYBOARD_KEY_PRESSED(TH_BUTTON_SHOOT, DIK_Z);
                             buttons |= KEYBOARD_KEY_PRESSED(TH_BUTTON_BOMB, DIK_X);
                             buttons |= KEYBOARD_KEY_PRESSED(TH_BUTTON_FOCUS, DIK_LSHIFT);
@@ -211,7 +222,7 @@ short __fastcall SampleNetworkInput(int side)
                             buttons |= KEYBOARD_KEY_PRESSED(TH_BUTTON_DOWN_LEFT, DIK_NUMPAD1);
                             buttons |= KEYBOARD_KEY_PRESSED(TH_BUTTON_DOWN_RIGHT, DIK_NUMPAD3);
                             break;
-                        case 3:
+                        case INPUT_DEVICE_KEYBOARD_LEFT:
                             buttons |= KEYBOARD_KEY_PRESSED(TH_BUTTON_SHOOT, DIK_Z);
                             buttons |= KEYBOARD_KEY_PRESSED(TH_BUTTON_BOMB, DIK_X);
                             buttons |= KEYBOARD_KEY_PRESSED(TH_BUTTON_FOCUS, DIK_LSHIFT);
@@ -224,7 +235,7 @@ short __fastcall SampleNetworkInput(int side)
                             buttons |= KEYBOARD_KEY_PRESSED(TH_BUTTON_DOWN_LEFT, DIK_V);
                             buttons |= KEYBOARD_KEY_PRESSED(TH_BUTTON_DOWN_RIGHT, DIK_N);
                             break;
-                        case 4:
+                        case INPUT_DEVICE_KEYBOARD_RIGHT:
                             buttons |= KEYBOARD_KEY_PRESSED(TH_BUTTON_SHOOT, DIK_DOWN);
                             buttons |= KEYBOARD_KEY_PRESSED(TH_BUTTON_BOMB, DIK_RIGHT);
                             buttons |= KEYBOARD_KEY_PRESSED(TH_BUTTON_FOCUS, DIK_LEFT);
@@ -255,11 +266,11 @@ short __fastcall SampleNetworkInput(int side)
 
     if (side >= 2)
     {
-        u8 assignment = g_Supervisor.config388.valueB7;
+        u8 assignment = g_Supervisor.cfg.valueB7;
         if (assignment == 0 || assignment == 1)
             buttons = Controller::GetControllerInput(0, assignment != 0, buttons);
 
-        assignment = g_Supervisor.config388.valueB8;
+        assignment = g_Supervisor.cfg.valueB8;
         if (assignment == 0 || assignment == 1)
             buttons = Controller::GetControllerInput(1, assignment != 0, buttons);
     }

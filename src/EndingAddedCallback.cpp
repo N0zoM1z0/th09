@@ -12,30 +12,45 @@
 
 // The text ANM pointer belongs to the actual Supervisor at +0x5CC.
 typedef char EndingSupervisorNativeTextOwner[
-    (offsetof(Supervisor, textAnm5CC) == 0x5CC) ? 1 : -1];
+    (offsetof(Supervisor, textAnm) == 0x5CC) ? 1 : -1];
 
-extern unsigned int g_EndingLifecycleFlags;
-extern int g_EndingActive;
-extern ScreenEffect *g_TitleFadeReleaseEffect;
-extern const char *g_EndingFilePaths[16];
+ScreenEffect *g_TitleFadeReleaseEffect = NULL;
+const char *g_EndingFilePaths[16] = {
+    "end00.end",
+    "end01.end",
+    "end02.end",
+    "end03.end",
+    "end04.end",
+    "end05.end",
+    "end06.end",
+    "end07.end",
+    "end08.end",
+    "end09.end",
+    "end10.end",
+    "end11.end",
+    "end12.end",
+    "end13.end",
+    NULL,
+    NULL,
+};
 
 // Ending scripts select the actual sixteen-element global path table.
 // Keep the original live character selector without caching the table row.
 
 int Ending::AddedCallback(Ending *ending)
 {
-    g_EndingLifecycleFlags |= 0x400u;
+    g_Supervisor.flags |= 0x400u;
     g_AnmManager->ClearTexture();
     g_AnmManager->ClearSprite();
     g_AnmManager->ClearBlendMode();
     g_AnmManager->ClearVertexShader();
     ScreenEffect::Clear(0xFFFFFFFFu);
-    g_EndingActive = 1;
+    g_Supervisor.suppressFpsDisplay = 1;
 
     Supervisor *supervisor = &g_Supervisor;
     for (int i = 0; i < 15; i++)
     {
-        reinterpret_cast<AnmLoaded *>(supervisor->textAnm5CC)->ExecuteAnmIdx(
+        reinterpret_cast<AnmLoaded *>(supervisor->textAnm)->ExecuteAnmIdx(
             &TH09_ENDING_NATIVE_VM(ending, i), i + 14);
         TH09_ENDING_NATIVE_VM(ending, i).pos =
             Float3(64.0f, i * 16.0f + 400.0f, 0.0f);
@@ -44,12 +59,12 @@ int Ending::AddedCallback(Ending *ending)
     if (g_GameManager.IsGameMode0())
     {
         g_PlayStatsRecord.IncrementCharacterStat(
-            (char)g_GameManager.sides[0].character20, g_GameManager.difficulty);
+            (char)g_GameManager.sides[0].characterId, g_GameManager.difficulty);
     }
     else if (g_GameManager.IsGameMode1())
     {
         g_PlayStatsRecord.IncrementCharacterStat(
-            (char)g_GameManager.sides[0].character20, g_GameManager.difficulty);
+            (char)g_GameManager.sides[0].characterId, g_GameManager.difficulty);
     }
 
     int completed = 0;
@@ -121,7 +136,7 @@ int Ending::AddedCallback(Ending *ending)
     }
 
     ending->hasSeenEnding = 1;
-    if (ending->LoadEndingScript(g_EndingFilePaths[g_GameManager.sides[0].character20]) != 0)
+    if (ending->LoadEndingScript(g_EndingFilePaths[g_GameManager.sides[0].characterId]) != 0)
         return -1;
 
     if (g_TitleFadeReleaseEffect != 0)

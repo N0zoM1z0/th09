@@ -5,7 +5,7 @@
 
 typedef char Float3PointerStartsAtObject[(offsetof(Float3, x) == 0) ? 1 : -1];
 typedef char PlayerPositionPointerStartsAtObject[
-    (offsetof(PlayerPositionView, x) == 0) ? 1 : -1];
+    (offsetof(PlayerPosition, x) == 0) ? 1 : -1];
 
 // These existing logical interfaces share a physical identity body in TH09.
 // Complete byte equality does not identify the original class or the origin
@@ -15,7 +15,7 @@ Float3::operator float *()
     return &x;
 }
 
-PlayerPositionView::operator float *()
+PlayerPosition::operator float *()
 {
     return &x;
 }
@@ -24,10 +24,10 @@ PlayerPositionView::operator float *()
 // These empty native constructors share the target's three-byte
 // mov eax, ecx; ret body with the existing pointer-conversion leaves.
 // Their original explicit-vs-implicit authorship remains unproved.
-PlayerConstructedVector3View::PlayerConstructedVector3View()
+PlayerVector3::PlayerVector3()
 {
 }
 
-PlayerCollisionQueryRecordView::PlayerCollisionQueryRecordView()
+PlayerCollisionQueryRecord::PlayerCollisionQueryRecord()
 {
 }

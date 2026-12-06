@@ -8,6 +8,7 @@
 #include "Supervisor.hpp"
 #include "SoundPlayer.hpp"
 #include "TitleInputView.hpp"
+#include "TitleScreenStates.hpp"
 
 #include <stddef.h>
 #include <string.h>
@@ -37,7 +38,7 @@ typedef char TitleKeyNativeManagerStorage[
 // Key/controller configuration reads the real Supervisor's native
 // GameConfiguration at physical offset +0x388, not a separate prefix view.
 typedef char TitleKeyNativeSupervisorConfiguration[
-    (offsetof(Supervisor, config388) == 0x388) ? 1 : -1];
+    (offsetof(Supervisor, cfg) == 0x388) ? 1 : -1];
 
 struct TitleKeySideMapping
 {
@@ -54,8 +55,19 @@ union TitleKeyMapping
 };
 typedef char TitleKeyMappingSizeIs6C[(sizeof(TitleKeyMapping) == 0x6C) ? 1 : -1];
 
-extern const char *g_TitleKeyConfigHelpText[10];
-extern short g_TitleLastControllerButton;
+const char *g_TitleKeyConfigHelpText[10] = {
+    "\x82\x50\x82\x6F\x81\x41\x82\x51\x82\x6F\x82\xF0\x91\x49\x91\xF0\x82\xB5\x82\xDC\x82\xB7", // [0] １Ｐ、２Ｐを選択します
+    "PAD1,2:\x83\x70\x83\x62\x83\x68\x8E\x67\x97\x70\x81\x41" "Full,Left,Right:\x83\x4C\x81\x5B\x83\x7B\x81\x5B\x83\x68\x8E\x67\x97\x70", // [1] PAD1,2:パッド使用、Full,Left,Right:キーボード使用
+    "\x83\x60\x83\x83\x81\x5B\x83\x57\x83\x7B\x83\x5E\x83\x93\x82\xCC\x93\xAE\x8D\xEC\x81\x41Slow:\x92\xE1\x91\xAC\x88\xDA\x93\xAE\x81\x41" "Charge:\x83\x60\x83\x83\x81\x5B\x83\x57", // [2] チャージボタンの動作、Slow:低速移動、Charge:チャージ
+    "\x83\x56\x83\x87\x83\x62\x83\x67\x83\x7B\x83\x5E\x83\x93\x82\xF0\x90\xDD\x92\xE8\x82\xB5\x82\xDC\x82\xB7", // [3] ショットボタンを設定します
+    "\x83\x7B\x83\x80\x83\x7B\x83\x5E\x83\x93\x82\xF0\x90\xDD\x92\xE8\x82\xB5\x82\xDC\x82\xB7", // [4] ボムボタンを設定します
+    "\x92\xE1\x91\xAC\x81\x41\x8B\x79\x82\xD1\x83\x60\x83\x83\x81\x5B\x83\x57\x83\x7B\x83\x5E\x83\x93\x82\xF0\x90\xDD\x92\xE8\x82\xB5\x82\xDC\x82\xB7", // [5] 低速、及びチャージボタンを設定します
+    "\x83\x81\x83\x62\x83\x5A\x81\x5B\x83\x57\x83\x58\x83\x4C\x83\x62\x83\x76\x83\x7B\x83\x5E\x83\x93\x82\xF0\x90\xDD\x92\xE8\x82\xB5\x82\xDC\x82\xB7", // [6] メッセージスキップボタンを設定します
+    "\x83\x7C\x81\x5B\x83\x59\x83\x7B\x83\x5E\x83\x93\x82\xF0\x90\xDD\x92\xE8\x82\xB5\x82\xDC\x82\xB7", // [7] ポーズボタンを設定します
+    "\x8F\x89\x8A\xFA\x90\xDD\x92\xE8\x82\xC9\x96\xDF\x82\xB5\x82\xDC\x82\xB7", // [8] 初期設定に戻します
+    "\x82\xA8\x82\xA8\x82\xE6\x82\xBB\x8F\x49\x97\xB9\x82\xB5\x82\xDC\x82\xB7", // [9] おおよそ終了します
+};
+short g_TitleLastControllerButton = 32;
 
 namespace Controller
 {
@@ -69,7 +81,7 @@ extern void __cdecl DrawTitleHelpText(
     i32 width,
     const char *text);
 
-struct TitleScreenView
+struct TitleScreen
 {
     i32 keyboardSelection;
     u8 unknown004[0x20];
@@ -114,16 +126,16 @@ struct TitleScreenView
 };
 
 typedef char KeyConfigSideAtC920[
-    (offsetof(TitleScreenView, keyConfigSide) == 0xC920) ? 1 : -1];
+    (offsetof(TitleScreen, keyConfigSide) == 0xC920) ? 1 : -1];
 typedef char KeyConfigVmsAt11B98[
-    (offsetof(TitleScreenView, vms) == 0x11B98) ? 1 : -1];
+    (offsetof(TitleScreen, vms) == 0x11B98) ? 1 : -1];
 typedef char KeyConfigHelpAt11BA0[
-    (offsetof(TitleScreenView, helpTextVms) == 0x11BA0) ? 1 : -1];
+    (offsetof(TitleScreen, helpTextVms) == 0x11BA0) ? 1 : -1];
 typedef char KeyConfigMappingAt1B250[
-    (offsetof(TitleScreenView, keyMapping) == 0x1B250) ? 1 : -1];
+    (offsetof(TitleScreen, keyMapping) == 0x1B250) ? 1 : -1];
 
 
-short *TitleScreenView::SwapDuplicateCharacterIndex(
+short *TitleScreen::SwapDuplicateCharacterIndex(
     short *slots, short incoming, short replacement, int unusedMode)
 {
     if (slots[0] == incoming)
@@ -159,7 +171,7 @@ short *TitleScreenView::SwapDuplicateCharacterIndex(
 // Native help-text VMs, controller state bytes, help strings, and
 // the two serialized input-mapping rows are real C++ arrays.
 
-i32 TitleScreenView::OnUpdateKeyConfig()
+i32 TitleScreen::OnUpdateKeyConfig()
 {
     AnmVmView *vmPair;
     i32 i;
@@ -169,7 +181,7 @@ i32 TitleScreenView::OnUpdateKeyConfig()
 
     switch (currentScreenState)
     {
-    case 0:
+    case TITLE_KEYCONFIG_STATE_INIT:
         if (stateTimer2 == 0)
         {
             g_AnmManager->SetInterruptArray(vms, vmCount, 4);
@@ -177,19 +189,19 @@ i32 TitleScreenView::OnUpdateKeyConfig()
             menuVmStart = 37;
             menuItemCount = 10;
             UpdateMenuSelection();
-            currentScreenState = 0;
+            currentScreenState = TITLE_KEYCONFIG_STATE_INIT;
             stateTimer = 0;
             keyConfigUiReady = 1;
             memcpy(
                 &keyMapping.serialized,
-                &g_Supervisor.config388.controllerMapping,
+                &g_Supervisor.cfg.controllerMapping,
                 sizeof(keyMapping.serialized));
 
             SetIndexedSpriteChoice(keyConfigSide, 47);
             SetIndexedSpriteChoice(
-                TH09_KEY_NATIVE_BYTE(&g_Supervisor.config388.valueB7, keyConfigSide), 48);
+                TH09_KEY_NATIVE_BYTE(&g_Supervisor.cfg.valueB7, keyConfigSide), 48);
             SetIndexedSpriteChoice(
-                g_Supervisor.config388.sideFocusMode[keyConfigSide], 49);
+                g_Supervisor.cfg.sideFocusMode[keyConfigSide], 49);
 
             vmPair = &vms[50];
             SetTwoDigitVmValue(vmPair, keyMapping.sides[keyConfigSide].keys[0]);
@@ -204,7 +216,7 @@ i32 TitleScreenView::OnUpdateKeyConfig()
             previousCursor = -1;
         }
 
-        currentScreenState = 1;
+        currentScreenState = TITLE_KEYCONFIG_STATE_ACTIVE;
         for (helpIndex = 0; helpIndex < 10; ++helpIndex)
         {
             DrawTitleHelpText(
@@ -214,11 +226,11 @@ i32 TitleScreenView::OnUpdateKeyConfig()
                 0x300000,
                 g_TitleKeyConfigHelpText[helpIndex]);
         }
-    case 1:
+    case TITLE_KEYCONFIG_STATE_ACTIVE:
         i = MoveCursorVertical(10);
     if (i != 0)
     {
-        if (TH09_KEY_NATIVE_BYTE(&g_Supervisor.config388.valueB7, keyConfigSide) >= 2)
+        if (TH09_KEY_NATIVE_BYTE(&g_Supervisor.cfg.valueB7, keyConfigSide) >= 2)
         {
             while (keyboardSelection >= 3 && keyboardSelection <= 7)
                 keyboardSelection += i;
@@ -244,10 +256,10 @@ i32 TitleScreenView::OnUpdateKeyConfig()
     vmPair += 2;
     SetTwoDigitVmValue(vmPair, keyMapping.sides[keyConfigSide].keys[3]);
 
-    if (TH09_KEY_NATIVE_BYTE(&g_Supervisor.config388.valueB7, keyConfigSide) < 2)
+    if (TH09_KEY_NATIVE_BYTE(&g_Supervisor.cfg.valueB7, keyConfigSide) < 2)
     {
         controllerState = Controller::GetControllerState(
-            TH09_KEY_NATIVE_BYTE(&g_Supervisor.config388.valueB7, keyConfigSide));
+            TH09_KEY_NATIVE_BYTE(&g_Supervisor.cfg.valueB7, keyConfigSide));
 
         for (keyToChange = 0; keyToChange < 32; ++keyToChange)
         {
@@ -259,7 +271,7 @@ i32 TitleScreenView::OnUpdateKeyConfig()
         {
             switch (keyboardSelection)
             {
-            case 3:
+            case TITLE_KEYCONFIG_ITEM_SHOT:
                 SwapDuplicateCharacterIndex(
                     keyMapping.sides[keyConfigSide].keys,
                     keyToChange,
@@ -267,7 +279,7 @@ i32 TitleScreenView::OnUpdateKeyConfig()
                     1);
                 keyMapping.sides[keyConfigSide].keys[0] = keyToChange;
                 break;
-            case 4:
+            case TITLE_KEYCONFIG_ITEM_BOMB:
                 SwapDuplicateCharacterIndex(
                     keyMapping.sides[keyConfigSide].keys,
                     keyToChange,
@@ -275,7 +287,7 @@ i32 TitleScreenView::OnUpdateKeyConfig()
                     0);
                 keyMapping.sides[keyConfigSide].keys[1] = keyToChange;
                 break;
-            case 5:
+            case TITLE_KEYCONFIG_ITEM_SLOW_OR_CHARGE:
                 SwapDuplicateCharacterIndex(
                     keyMapping.sides[keyConfigSide].keys,
                     keyToChange,
@@ -283,7 +295,7 @@ i32 TitleScreenView::OnUpdateKeyConfig()
                     1);
                 keyMapping.sides[keyConfigSide].keys[2] = keyToChange;
                 break;
-            case 6:
+            case TITLE_KEYCONFIG_ITEM_MESSAGE_SKIP:
                 SwapDuplicateCharacterIndex(
                     keyMapping.sides[keyConfigSide].keys,
                     keyToChange,
@@ -291,7 +303,7 @@ i32 TitleScreenView::OnUpdateKeyConfig()
                     0);
                 keyMapping.sides[keyConfigSide].keys[8] = keyToChange;
                 break;
-            case 7:
+            case TITLE_KEYCONFIG_ITEM_PAUSE:
                 SwapDuplicateCharacterIndex(
                     keyMapping.sides[keyConfigSide].keys,
                     keyToChange,
@@ -302,7 +314,7 @@ i32 TitleScreenView::OnUpdateKeyConfig()
             default:
                 goto afterControllerBinding;
             }
-            PlayMenuSound(10, 0);
+            PlayMenuSound(SOUND_SELECT, 0);
         }
 afterControllerBinding:
         g_TitleLastControllerButton = keyToChange;
@@ -315,16 +327,16 @@ afterControllerBinding:
     {
         switch (keyboardSelection)
         {
-        case 0:
+        case TITLE_KEYCONFIG_ITEM_PLAYER_SIDE:
             keyConfigSide = static_cast<int>(1u - static_cast<u32>(keyConfigSide));
             SetIndexedSpriteChoice(keyConfigSide, 47);
             SetIndexedSpriteChoice(
-                g_Supervisor.config388.sideFocusMode[keyConfigSide], 49);
+                g_Supervisor.cfg.sideFocusMode[keyConfigSide], 49);
             SetIndexedSpriteChoice(
-                TH09_KEY_NATIVE_BYTE(&g_Supervisor.config388.valueB7, keyConfigSide), 48);
+                TH09_KEY_NATIVE_BYTE(&g_Supervisor.cfg.valueB7, keyConfigSide), 48);
             SetIndexedSpriteChoice(
-                g_Supervisor.config388.sideFocusMode[keyConfigSide], 42);
-            if (TH09_KEY_NATIVE_BYTE(&g_Supervisor.config388.valueB7, keyConfigSide) >= 2)
+                g_Supervisor.cfg.sideFocusMode[keyConfigSide], 42);
+            if (TH09_KEY_NATIVE_BYTE(&g_Supervisor.cfg.valueB7, keyConfigSide) >= 2)
             {
                 for (i = 0; i < 5; ++i)
                     vms[i + 40].color1Script.d3dColor = 0xFF606060u;
@@ -338,34 +350,34 @@ afterControllerBinding:
                 for (i = 0; i < 10; ++i)
                     vms[i + 50].color1Script.d3dColor = 0xFFFFFFFFu;
             }
-            g_SoundPlayer.PlaySoundByIdx(12, 0);
+            g_SoundPlayer.PlaySoundByIdx(SOUND_MOVE_MENU, 0);
             break;
-        case 1:
+        case TITLE_KEYCONFIG_ITEM_INPUT_DEVICE:
             do
             {
-                if (TH09_KEY_NATIVE_BYTE(&g_Supervisor.config388.valueB7, keyConfigSide) <= 0)
-                    TH09_KEY_NATIVE_BYTE(&g_Supervisor.config388.valueB7, keyConfigSide) += 5;
-                --TH09_KEY_NATIVE_BYTE(&g_Supervisor.config388.valueB7, keyConfigSide);
+                if (TH09_KEY_NATIVE_BYTE(&g_Supervisor.cfg.valueB7, keyConfigSide) <= 0)
+                    TH09_KEY_NATIVE_BYTE(&g_Supervisor.cfg.valueB7, keyConfigSide) += 5;
+                --TH09_KEY_NATIVE_BYTE(&g_Supervisor.cfg.valueB7, keyConfigSide);
             }
             while (
-                ((TH09_KEY_NATIVE_BYTE(&g_Supervisor.config388.valueB7, static_cast<int>(1u - keyConfigSide)) == 1) &&
-                 (TH09_KEY_NATIVE_BYTE(&g_Supervisor.config388.valueB7, keyConfigSide) == 1)) ||
-                ((TH09_KEY_NATIVE_BYTE(&g_Supervisor.config388.valueB7, static_cast<int>(1u - keyConfigSide)) == 0) &&
-                 (TH09_KEY_NATIVE_BYTE(&g_Supervisor.config388.valueB7, keyConfigSide) == 0)) ||
-                ((TH09_KEY_NATIVE_BYTE(&g_Supervisor.config388.valueB7, static_cast<int>(1u - keyConfigSide)) == 2) &&
-                 ((TH09_KEY_NATIVE_BYTE(&g_Supervisor.config388.valueB7, keyConfigSide) == 2) ||
-                  (TH09_KEY_NATIVE_BYTE(&g_Supervisor.config388.valueB7, keyConfigSide) == 3) ||
-                  (TH09_KEY_NATIVE_BYTE(&g_Supervisor.config388.valueB7, keyConfigSide) == 4))) ||
-                ((TH09_KEY_NATIVE_BYTE(&g_Supervisor.config388.valueB7, static_cast<int>(1u - keyConfigSide)) == 3) &&
-                 ((TH09_KEY_NATIVE_BYTE(&g_Supervisor.config388.valueB7, keyConfigSide) == 2) ||
-                  (TH09_KEY_NATIVE_BYTE(&g_Supervisor.config388.valueB7, keyConfigSide) == 3))) ||
-                ((TH09_KEY_NATIVE_BYTE(&g_Supervisor.config388.valueB7, static_cast<int>(1u - keyConfigSide)) == 4) &&
-                 ((TH09_KEY_NATIVE_BYTE(&g_Supervisor.config388.valueB7, keyConfigSide) == 2) ||
-                  (TH09_KEY_NATIVE_BYTE(&g_Supervisor.config388.valueB7, keyConfigSide) == 4))));
+                ((TH09_KEY_NATIVE_BYTE(&g_Supervisor.cfg.valueB7, static_cast<int>(1u - keyConfigSide)) == 1) &&
+                 (TH09_KEY_NATIVE_BYTE(&g_Supervisor.cfg.valueB7, keyConfigSide) == 1)) ||
+                ((TH09_KEY_NATIVE_BYTE(&g_Supervisor.cfg.valueB7, static_cast<int>(1u - keyConfigSide)) == 0) &&
+                 (TH09_KEY_NATIVE_BYTE(&g_Supervisor.cfg.valueB7, keyConfigSide) == 0)) ||
+                ((TH09_KEY_NATIVE_BYTE(&g_Supervisor.cfg.valueB7, static_cast<int>(1u - keyConfigSide)) == 2) &&
+                 ((TH09_KEY_NATIVE_BYTE(&g_Supervisor.cfg.valueB7, keyConfigSide) == 2) ||
+                  (TH09_KEY_NATIVE_BYTE(&g_Supervisor.cfg.valueB7, keyConfigSide) == 3) ||
+                  (TH09_KEY_NATIVE_BYTE(&g_Supervisor.cfg.valueB7, keyConfigSide) == 4))) ||
+                ((TH09_KEY_NATIVE_BYTE(&g_Supervisor.cfg.valueB7, static_cast<int>(1u - keyConfigSide)) == 3) &&
+                 ((TH09_KEY_NATIVE_BYTE(&g_Supervisor.cfg.valueB7, keyConfigSide) == 2) ||
+                  (TH09_KEY_NATIVE_BYTE(&g_Supervisor.cfg.valueB7, keyConfigSide) == 3))) ||
+                ((TH09_KEY_NATIVE_BYTE(&g_Supervisor.cfg.valueB7, static_cast<int>(1u - keyConfigSide)) == 4) &&
+                 ((TH09_KEY_NATIVE_BYTE(&g_Supervisor.cfg.valueB7, keyConfigSide) == 2) ||
+                  (TH09_KEY_NATIVE_BYTE(&g_Supervisor.cfg.valueB7, keyConfigSide) == 4))));
 
             SetIndexedSpriteChoice(
-                TH09_KEY_NATIVE_BYTE(&g_Supervisor.config388.valueB7, keyConfigSide), 48);
-            if (TH09_KEY_NATIVE_BYTE(&g_Supervisor.config388.valueB7, keyConfigSide) >= 2)
+                TH09_KEY_NATIVE_BYTE(&g_Supervisor.cfg.valueB7, keyConfigSide), 48);
+            if (TH09_KEY_NATIVE_BYTE(&g_Supervisor.cfg.valueB7, keyConfigSide) >= 2)
             {
                 for (i = 0; i < 5; ++i)
                     vms[i + 40].color1Script.d3dColor = 0xFF606060u;
@@ -379,17 +391,17 @@ afterControllerBinding:
                 for (i = 0; i < 10; ++i)
                     vms[i + 50].color1Script.d3dColor = 0xFFFFFFFFu;
             }
-            g_SoundPlayer.PlaySoundByIdx(12, 0);
+            g_SoundPlayer.PlaySoundByIdx(SOUND_MOVE_MENU, 0);
             break;
-        case 2:
-            if (g_Supervisor.config388.sideFocusMode[keyConfigSide] <= 0)
-                g_Supervisor.config388.sideFocusMode[keyConfigSide] += 2;
-            --g_Supervisor.config388.sideFocusMode[keyConfigSide];
+        case TITLE_KEYCONFIG_ITEM_CHARGE_MODE:
+            if (g_Supervisor.cfg.sideFocusMode[keyConfigSide] <= 0)
+                g_Supervisor.cfg.sideFocusMode[keyConfigSide] += 2;
+            --g_Supervisor.cfg.sideFocusMode[keyConfigSide];
             SetIndexedSpriteChoice(
-                g_Supervisor.config388.sideFocusMode[keyConfigSide], 49);
+                g_Supervisor.cfg.sideFocusMode[keyConfigSide], 49);
             SetIndexedSpriteChoice(
-                g_Supervisor.config388.sideFocusMode[keyConfigSide], 42);
-            g_SoundPlayer.PlaySoundByIdx(12, 0);
+                g_Supervisor.cfg.sideFocusMode[keyConfigSide], 42);
+            g_SoundPlayer.PlaySoundByIdx(SOUND_MOVE_MENU, 0);
             break;
         default:
             break;
@@ -400,16 +412,16 @@ afterControllerBinding:
     {
         switch (keyboardSelection)
         {
-        case 0:
+        case TITLE_KEYCONFIG_ITEM_PLAYER_SIDE:
             keyConfigSide = static_cast<int>(1u - static_cast<u32>(keyConfigSide));
             SetIndexedSpriteChoice(keyConfigSide, 47);
             SetIndexedSpriteChoice(
-                g_Supervisor.config388.sideFocusMode[keyConfigSide], 49);
+                g_Supervisor.cfg.sideFocusMode[keyConfigSide], 49);
             SetIndexedSpriteChoice(
-                TH09_KEY_NATIVE_BYTE(&g_Supervisor.config388.valueB7, keyConfigSide), 48);
+                TH09_KEY_NATIVE_BYTE(&g_Supervisor.cfg.valueB7, keyConfigSide), 48);
             SetIndexedSpriteChoice(
-                g_Supervisor.config388.sideFocusMode[keyConfigSide], 42);
-            if (TH09_KEY_NATIVE_BYTE(&g_Supervisor.config388.valueB7, keyConfigSide) >= 2)
+                g_Supervisor.cfg.sideFocusMode[keyConfigSide], 42);
+            if (TH09_KEY_NATIVE_BYTE(&g_Supervisor.cfg.valueB7, keyConfigSide) >= 2)
             {
                 for (i = 0; i < 5; ++i)
                     vms[i + 40].color1Script.d3dColor = 0xFF606060u;
@@ -423,34 +435,34 @@ afterControllerBinding:
                 for (i = 0; i < 10; ++i)
                     vms[i + 50].color1Script.d3dColor = 0xFFFFFFFFu;
             }
-            g_SoundPlayer.PlaySoundByIdx(12, 0);
+            g_SoundPlayer.PlaySoundByIdx(SOUND_MOVE_MENU, 0);
             break;
-        case 1:
+        case TITLE_KEYCONFIG_ITEM_INPUT_DEVICE:
             do
             {
-                ++TH09_KEY_NATIVE_BYTE(&g_Supervisor.config388.valueB7, keyConfigSide);
-                if (TH09_KEY_NATIVE_BYTE(&g_Supervisor.config388.valueB7, keyConfigSide) >= 5)
-                    TH09_KEY_NATIVE_BYTE(&g_Supervisor.config388.valueB7, keyConfigSide) -= 5;
+                ++TH09_KEY_NATIVE_BYTE(&g_Supervisor.cfg.valueB7, keyConfigSide);
+                if (TH09_KEY_NATIVE_BYTE(&g_Supervisor.cfg.valueB7, keyConfigSide) >= 5)
+                    TH09_KEY_NATIVE_BYTE(&g_Supervisor.cfg.valueB7, keyConfigSide) -= 5;
             }
             while (
-                ((TH09_KEY_NATIVE_BYTE(&g_Supervisor.config388.valueB7, static_cast<int>(1u - keyConfigSide)) == 1) &&
-                 (TH09_KEY_NATIVE_BYTE(&g_Supervisor.config388.valueB7, keyConfigSide) == 1)) ||
-                ((TH09_KEY_NATIVE_BYTE(&g_Supervisor.config388.valueB7, static_cast<int>(1u - keyConfigSide)) == 0) &&
-                 (TH09_KEY_NATIVE_BYTE(&g_Supervisor.config388.valueB7, keyConfigSide) == 0)) ||
-                ((TH09_KEY_NATIVE_BYTE(&g_Supervisor.config388.valueB7, static_cast<int>(1u - keyConfigSide)) == 2) &&
-                 ((TH09_KEY_NATIVE_BYTE(&g_Supervisor.config388.valueB7, keyConfigSide) == 2) ||
-                  (TH09_KEY_NATIVE_BYTE(&g_Supervisor.config388.valueB7, keyConfigSide) == 3) ||
-                  (TH09_KEY_NATIVE_BYTE(&g_Supervisor.config388.valueB7, keyConfigSide) == 4))) ||
-                ((TH09_KEY_NATIVE_BYTE(&g_Supervisor.config388.valueB7, static_cast<int>(1u - keyConfigSide)) == 3) &&
-                 ((TH09_KEY_NATIVE_BYTE(&g_Supervisor.config388.valueB7, keyConfigSide) == 2) ||
-                  (TH09_KEY_NATIVE_BYTE(&g_Supervisor.config388.valueB7, keyConfigSide) == 3))) ||
-                ((TH09_KEY_NATIVE_BYTE(&g_Supervisor.config388.valueB7, static_cast<int>(1u - keyConfigSide)) == 4) &&
-                 ((TH09_KEY_NATIVE_BYTE(&g_Supervisor.config388.valueB7, keyConfigSide) == 2) ||
-                  (TH09_KEY_NATIVE_BYTE(&g_Supervisor.config388.valueB7, keyConfigSide) == 4))));
+                ((TH09_KEY_NATIVE_BYTE(&g_Supervisor.cfg.valueB7, static_cast<int>(1u - keyConfigSide)) == 1) &&
+                 (TH09_KEY_NATIVE_BYTE(&g_Supervisor.cfg.valueB7, keyConfigSide) == 1)) ||
+                ((TH09_KEY_NATIVE_BYTE(&g_Supervisor.cfg.valueB7, static_cast<int>(1u - keyConfigSide)) == 0) &&
+                 (TH09_KEY_NATIVE_BYTE(&g_Supervisor.cfg.valueB7, keyConfigSide) == 0)) ||
+                ((TH09_KEY_NATIVE_BYTE(&g_Supervisor.cfg.valueB7, static_cast<int>(1u - keyConfigSide)) == 2) &&
+                 ((TH09_KEY_NATIVE_BYTE(&g_Supervisor.cfg.valueB7, keyConfigSide) == 2) ||
+                  (TH09_KEY_NATIVE_BYTE(&g_Supervisor.cfg.valueB7, keyConfigSide) == 3) ||
+                  (TH09_KEY_NATIVE_BYTE(&g_Supervisor.cfg.valueB7, keyConfigSide) == 4))) ||
+                ((TH09_KEY_NATIVE_BYTE(&g_Supervisor.cfg.valueB7, static_cast<int>(1u - keyConfigSide)) == 3) &&
+                 ((TH09_KEY_NATIVE_BYTE(&g_Supervisor.cfg.valueB7, keyConfigSide) == 2) ||
+                  (TH09_KEY_NATIVE_BYTE(&g_Supervisor.cfg.valueB7, keyConfigSide) == 3))) ||
+                ((TH09_KEY_NATIVE_BYTE(&g_Supervisor.cfg.valueB7, static_cast<int>(1u - keyConfigSide)) == 4) &&
+                 ((TH09_KEY_NATIVE_BYTE(&g_Supervisor.cfg.valueB7, keyConfigSide) == 2) ||
+                  (TH09_KEY_NATIVE_BYTE(&g_Supervisor.cfg.valueB7, keyConfigSide) == 4))));
 
             SetIndexedSpriteChoice(
-                TH09_KEY_NATIVE_BYTE(&g_Supervisor.config388.valueB7, keyConfigSide), 48);
-            if (TH09_KEY_NATIVE_BYTE(&g_Supervisor.config388.valueB7, keyConfigSide) >= 2)
+                TH09_KEY_NATIVE_BYTE(&g_Supervisor.cfg.valueB7, keyConfigSide), 48);
+            if (TH09_KEY_NATIVE_BYTE(&g_Supervisor.cfg.valueB7, keyConfigSide) >= 2)
             {
                 for (i = 0; i < 5; ++i)
                     vms[i + 40].color1Script.d3dColor = 0xFF606060u;
@@ -464,17 +476,17 @@ afterControllerBinding:
                 for (i = 0; i < 10; ++i)
                     vms[i + 50].color1Script.d3dColor = 0xFFFFFFFFu;
             }
-            g_SoundPlayer.PlaySoundByIdx(12, 0);
+            g_SoundPlayer.PlaySoundByIdx(SOUND_MOVE_MENU, 0);
             break;
-        case 2:
-            ++g_Supervisor.config388.sideFocusMode[keyConfigSide];
-            if (g_Supervisor.config388.sideFocusMode[keyConfigSide] >= 2)
-                g_Supervisor.config388.sideFocusMode[keyConfigSide] -= 2;
+        case TITLE_KEYCONFIG_ITEM_CHARGE_MODE:
+            ++g_Supervisor.cfg.sideFocusMode[keyConfigSide];
+            if (g_Supervisor.cfg.sideFocusMode[keyConfigSide] >= 2)
+                g_Supervisor.cfg.sideFocusMode[keyConfigSide] -= 2;
             SetIndexedSpriteChoice(
-                g_Supervisor.config388.sideFocusMode[keyConfigSide], 49);
+                g_Supervisor.cfg.sideFocusMode[keyConfigSide], 49);
             SetIndexedSpriteChoice(
-                g_Supervisor.config388.sideFocusMode[keyConfigSide], 42);
-            g_SoundPlayer.PlaySoundByIdx(12, 0);
+                g_Supervisor.cfg.sideFocusMode[keyConfigSide], 42);
+            g_SoundPlayer.PlaySoundByIdx(SOUND_MOVE_MENU, 0);
             break;
         default:
             break;
@@ -485,40 +497,40 @@ afterControllerBinding:
     {
         switch (keyboardSelection)
         {
-        case 9:
+        case TITLE_KEYCONFIG_ITEM_QUIT:
         {
-            PlayMenuSound(11, 0);
-            ChangeCurrentScreen(9);
+            PlayMenuSound(SOUND_BACK, 0);
+            ChangeCurrentScreen(TITLE_SCREEN_OPTIONS);
             memcpy(
-                &g_Supervisor.config388.controllerMapping,
+                &g_Supervisor.cfg.controllerMapping,
                 &keyMapping.serialized,
                 sizeof(keyMapping.serialized));
             g_ControllerMapping.primaryBindings[0] =
-                g_Supervisor.config388.controllerMapping.bindings[0];
+                g_Supervisor.cfg.controllerMapping.bindings[0];
             g_ControllerMapping.secondaryBindings[0] =
-                g_Supervisor.config388.controllerMapping.bindings[3];
-            keyboardSelection = 7;
+                g_Supervisor.cfg.controllerMapping.bindings[3];
+            keyboardSelection = TITLE_OPTIONS_ITEM_KEY_CONFIG;
             return 1;
         }
-        case 8:
+        case TITLE_KEYCONFIG_ITEM_RESET_DEFAULTS:
         {
-            PlayMenuSound(10, 0);
+            PlayMenuSound(SOUND_SELECT, 0);
             memcpy(
                 &keyMapping.serialized,
-                &g_Supervisor.config388.controllerMapping,
+                &g_Supervisor.cfg.controllerMapping,
                 sizeof(keyMapping.serialized));
-            g_Supervisor.config388.sideFocusMode[keyConfigSide] = 0;
-            TH09_KEY_NATIVE_BYTE(&g_Supervisor.config388.valueB7, keyConfigSide) =
+            g_Supervisor.cfg.sideFocusMode[keyConfigSide] = 0;
+            TH09_KEY_NATIVE_BYTE(&g_Supervisor.cfg.valueB7, keyConfigSide) =
                 (u8)keyConfigSide;
             SetIndexedSpriteChoice(keyConfigSide, 47);
             SetIndexedSpriteChoice(
-                g_Supervisor.config388.sideFocusMode[keyConfigSide], 49);
+                g_Supervisor.cfg.sideFocusMode[keyConfigSide], 49);
             SetIndexedSpriteChoice(
-                TH09_KEY_NATIVE_BYTE(&g_Supervisor.config388.valueB7, keyConfigSide), 48);
+                TH09_KEY_NATIVE_BYTE(&g_Supervisor.cfg.valueB7, keyConfigSide), 48);
             SetIndexedSpriteChoice(
-                g_Supervisor.config388.sideFocusMode[keyConfigSide], 42);
+                g_Supervisor.cfg.sideFocusMode[keyConfigSide], 42);
 
-            if (TH09_KEY_NATIVE_BYTE(&g_Supervisor.config388.valueB7, keyConfigSide) >= 2)
+            if (TH09_KEY_NATIVE_BYTE(&g_Supervisor.cfg.valueB7, keyConfigSide) >= 2)
             {
                 for (i = 0; i < 5; ++i)
                     vms[i + 40].color1Script.d3dColor = 0xFF606060u;

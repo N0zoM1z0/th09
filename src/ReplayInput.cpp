@@ -1,6 +1,3 @@
-// Target-bound replay/input reconstruction views. Original C++ type names,
-// source ownership, and translation-unit partition remain unresolved.
-
 #include <stddef.h>
 #include <string.h>
 #include <new>
@@ -16,47 +13,62 @@
 #include "ReplayInputState.hpp"
 #include "GameManagerRuntimeView.hpp"
 #include "GameConfiguration.hpp"
+#include "ReplayManagerRuntimeView.hpp"
+#include "ReplayNativeStageRoots.hpp"
+#include "ReplayNativeInputGateCapacity.hpp"
+#include "TitleScoreRecordView.hpp"
+#include "ReplayDataOriginalView.hpp"
+#include "AsciiGameManagerView.hpp"
+#include "FrontFactoryConstructView.hpp"
+
+// --- Merged from src/ReplayInput.cpp ---
+
+// Target-bound replay/input reconstruction views. Original C++ type names,
+// source ownership, and translation-unit partition remain unresolved.
+
+
+struct SupervisorVersionView
+{
+    int CheckVersion(const char *version, int exeSize, int exeChecksum);
+};
 
 typedef unsigned char u8;
 typedef unsigned short u16;
 typedef unsigned int u32;
 typedef int i32;
 
-#include "ReplayManagerRuntimeView.hpp"
-#include "ReplayNativeStageRoots.hpp"
 
-#include "ReplayNativeInputGateCapacity.hpp"
 
 // Replay side pointers at 0x4A7DAC/0x4A7DE4 alias the true
 // GameManager.sides[0/1].runtime fields (+0x1C per 0x38-byte side).
 // Their pointee is the native 0xA0-byte side score/phase buffer.
 typedef char ReplayNativeSideRuntimeFields[
-    (sizeof(AsciiGameSideRuntimeView) == 0xA0 &&
-     offsetof(AsciiGameSideRuntimeView, value00) == 0x00 &&
-     offsetof(AsciiGameSideRuntimeView, value04) == 0x04 &&
-     offsetof(AsciiGameSideRuntimeView, value08) == 0x08 &&
-     offsetof(AsciiGameSideRuntimeView, phase10) == 0x10 &&
-     offsetof(AsciiGameManagerSideView, runtime) == 0x1C) ? 1 : -1];
+    (sizeof(GameSideRuntime) == 0xA0 &&
+     offsetof(GameSideRuntime, value00) == 0x00 &&
+     offsetof(GameSideRuntime, value04) == 0x04 &&
+     offsetof(GameSideRuntime, value08) == 0x08 &&
+     offsetof(GameSideRuntime, phase) == 0x10 &&
+     offsetof(GameManagerSide, runtime) == 0x1C) ? 1 : -1];
 
 // The native GameManager +0xE8 configuration pointer is the same original
 // owner used for the complete snapshot and the two input-mode bytes at +0xB4.
 typedef char ReplayNativeInputGateConfigModes[
-    (offsetof(AsciiGameManagerView, replayInputGateE8) == 0xE8 &&
+    (offsetof(GameManager, replayInputGate) == 0xE8 &&
      offsetof(GameConfiguration, sideFocusMode) == 0xB4) ? 1 : -1];
 
 // The two 0x38-byte side records, +0xE8 input gate and +0x114/+0x118
 // replay mode fields are actually part of the original-bound GameManager.
 // Do not create another unrelated manager ABI in the replay interpreter.
 typedef char ReplayNativeSideAndGateOffsets[
-    (sizeof(AsciiGameManagerSideView) == 0x38 &&
-     offsetof(AsciiGameManagerSideView, character20) == 0x20 &&
-     offsetof(AsciiGameManagerSideView, replaySelector28) == 0x28 &&
-     offsetof(AsciiGameManagerView, replayInputGateE8) == 0xE8 &&
-     offsetof(AsciiGameManagerView, replayMode114) == 0x114 &&
-     offsetof(AsciiGameManagerView, gameMode) == 0x118 &&
-     offsetof(AsciiGameManagerView, difficulty) == 0x11C &&
-     offsetof(AsciiGameManagerView, replayPauseRecorded130) == 0x130 &&
-     offsetof(AsciiGameManagerView, flags) == 0x134) ? 1 : -1];
+    (sizeof(GameManagerSide) == 0x38 &&
+     offsetof(GameManagerSide, characterId) == 0x20 &&
+     offsetof(GameManagerSide, replaySelector) == 0x28 &&
+     offsetof(GameManager, replayInputGate) == 0xE8 &&
+     offsetof(GameManager, replayMode) == 0x114 &&
+     offsetof(GameManager, gameMode) == 0x118 &&
+     offsetof(GameManager, difficulty) == 0x11C &&
+     offsetof(GameManager, replayPauseRecorded) == 0x130 &&
+     offsetof(GameManager, flags) == 0x134) ? 1 : -1];
 
 struct ReplayUserDataHeaderView
 {
@@ -83,7 +95,7 @@ typedef char ReplaySaveHeaderCodecSpans[
 // object as the live runtime. Record and restore are ordinary value copies.
 typedef char ReplayNativeConfigurationSnapshotIdentity[
     (sizeof(((ReplayDataView *)0)->configSnapshot) == sizeof(GameConfiguration) &&
-     sizeof(*((AsciiGameManagerView *)0)->configurationE8) == sizeof(GameConfiguration) &&
+     sizeof(*((GameManager *)0)->configuration) == sizeof(GameConfiguration) &&
      sizeof(GameConfiguration) == 0xCC &&
      offsetof(ReplayDataView, configSnapshot) == 0xDC) ? 1 : -1];
 
@@ -109,23 +121,19 @@ typedef char ReplayNativePlaybackFrameRowAddress[
          ReplayRecordingCapacity::InputStreamCount * 0x28) ? 1 : -1];
 
 typedef char ReplayNativeRestoredStateOffsets[
-    (offsetof(AsciiGameManagerSideView, value2C) == 0x2C &&
-     offsetof(AsciiGameManagerSideView, value30) == 0x30 &&
-     offsetof(AsciiGameManagerView, clearD8) == 0xD8 &&
-     offsetof(AsciiGameManagerView, configurationE8) == 0xE8 &&
-     offsetof(AsciiGameManagerView, valueF4) == 0xF4 &&
-     offsetof(AsciiGameManagerView, field0FC) == 0xFC &&
-     offsetof(AsciiGameManagerView, value138) == 0x138 &&
-     offsetof(AsciiGameManagerView, seedCopy346) == 0x346) ? 1 : -1];
+    (offsetof(GameManagerSide, selectedParameterU32) == 0x2C &&
+     offsetof(GameManagerSide, auxPathIndexU32) == 0x30 &&
+     offsetof(GameManager, usedCharacters) == 0xD8 &&
+     offsetof(GameManager, configuration) == 0xE8 &&
+     offsetof(GameManager, valueF4) == 0xF4 &&
+     offsetof(GameManager, stageNumber) == 0xFC &&
+     offsetof(GameManager, selectedStage) == 0x138 &&
+     offsetof(GameManager, seedCopy) == 0x346) ? 1 : -1];
 
 extern Chain g_Chain;
 // The seed methods and the shared generator project the same eight-byte state.
 extern RngRuntimeView g_ReplayRng;
-extern SupervisorReplayView g_Supervisor;
-extern u32 g_ReplayHeaderValue1D4;
-extern u32 g_ReplayHeaderValue1D8;
 
-extern char g_ReplayPlayTimeText[];
 
 // Names written to the Shift-JIS replay USER section.
 const char *g_ReplayCharacterNames[16] =
@@ -173,7 +181,7 @@ unsigned char *OpenFile(const char *path, int *fileSize, int isExternalResource)
 }
 
 
-int ReplayManagerView::PlaybackInputAndFps(ReplayManagerView *replayManager)
+int ReplayManager::PlaybackInputAndFps(ReplayManager *replayManager)
 {
     if ((g_GameManager.flags & 4) != 0 && (g_GameManager.flags & 0x200) == 0)
     {
@@ -192,7 +200,7 @@ int ReplayManagerView::PlaybackInputAndFps(ReplayManagerView *replayManager)
         g_ReplayInputStates[ReplayNativeInputGateCapacity::SharedInputStateIndex].Update();
 
         // Both sides use the real 0x8E-byte ReplayInputState records.
-        u8 *sideMode = g_GameManager.configurationE8->sideFocusMode;
+        u8 *sideMode = g_GameManager.configuration->sideFocusMode;
         for (int side = 0; side < ReplayNativeInputGateCapacity::SideCount;
              side++,
              ++sideMode)
@@ -230,7 +238,7 @@ int ReplayManagerView::PlaybackInputAndFps(ReplayManagerView *replayManager)
     return 1;
 }
 
-ReplayDataView *ReplayManagerView::LoadReplayData(ReplayDataView *data, i32 fileSize)
+ReplayDataView *ReplayManager::LoadReplayData(ReplayDataView *data, i32 fileSize)
 {
     u8 *obfuscateByte;
     u8 obfuscateOffset;
@@ -294,7 +302,7 @@ ReplayDataView *ReplayManagerView::LoadReplayData(ReplayDataView *data, i32 file
         reinterpret_cast<u8 *>(replayData) + static_cast<u32>(replayData->fileSize),
         static_cast<u32>(fileSize) - static_cast<u32>(replayData->fileSize));
 
-    if (g_Supervisor.CheckVersion(
+    if (reinterpret_cast<SupervisorVersionView *>(&g_Supervisor)->CheckVersion(
             decodedReplay->exeVersion, decodedReplay->value1D4, decodedReplay->value1D8))
         goto err2;
 
@@ -373,7 +381,7 @@ void ReplayInputState::Update()
         (this->historyCurrent ^ this->historyPrevious) & ~this->historyCurrent;
 }
 
-int ReplayManagerView::RecordInputAndFps(ReplayManagerView *replayManager)
+int ReplayManager::RecordInputAndFps(ReplayManager *replayManager)
 {
     u32 flags = g_GameManager.flags;
 
@@ -386,9 +394,9 @@ int ReplayManagerView::RecordInputAndFps(ReplayManagerView *replayManager)
             ++replayManager->inputDelay;
         }
 
-        if (g_GameManager.sides[0].replaySelector28 == 0)
+        if (g_GameManager.sides[0].replaySelector == 0)
             *replayManager->inputCursors[0] = g_ReplayInputStates[0].historyCurrent;
-        if (g_GameManager.sides[1].replaySelector28 == 0)
+        if (g_GameManager.sides[1].replaySelector == 0)
             *replayManager->inputCursors[1] = g_ReplayInputStates[1].historyCurrent;
         *replayManager->inputCursors[2] =
             g_ReplayInputStates[ReplayNativeInputGateCapacity::SharedInputStateIndex].historyCurrent;
@@ -438,7 +446,7 @@ int ReplayManagerView::RecordInputAndFps(ReplayManagerView *replayManager)
     return 1;
 }
 
-int ReplayManagerView::BeginRecordingStage(ReplayManagerView *replayManager)
+int ReplayManager::BeginRecordingStage(ReplayManager *replayManager)
 {
     ReplayDataView *replayData = replayManager->replayData;
     replayManager->frameCounter = 0;
@@ -456,17 +464,17 @@ int ReplayManagerView::BeginRecordingStage(ReplayManagerView *replayManager)
         replayData->value0C2 = 0x150;
         replayData->value0C1 = 0x61;
         strcpy(replayData->exeVersion, "0150a");
-        replayData->value1D4 = g_ReplayHeaderValue1D4;
-        replayData->value1D8 = g_ReplayHeaderValue1D8;
+        replayData->value1D4 = g_Supervisor.exeSize;
+        replayData->value1D8 = g_Supervisor.exeChecksum;
         replayData->value0D7 = g_GameManager.difficulty;
         replayData->value1E4 = g_GameManager.gameMode;
-        replayData->value1E5 = g_GameManager.replayMode114;
-        replayData->value1E6 = g_GameManager.value378;
-        replayData->value1E7 = g_GameManager.value37C;
-        replayManager->replayData->value1E8 = g_GameManager.sides[0].value30;
-        replayManager->replayData->value1E9 = g_GameManager.sides[1].value30;
+        replayData->value1E5 = g_GameManager.replayMode;
+        replayData->value1E6 = g_GameManager.side0LifeSetting;
+        replayData->value1E7 = g_GameManager.side1LifeSetting;
+        replayManager->replayData->value1E8 = g_GameManager.sides[0].auxPathIndexU32;
+        replayManager->replayData->value1E9 = g_GameManager.sides[1].auxPathIndexU32;
         memcpy(replayData->playerName, "NO NAME", 4);
-        replayData->configSnapshot = *g_GameManager.configurationE8;
+        replayData->configSnapshot = *g_GameManager.configuration;
         for (int i = 0; i < ReplayRecordingCapacity::StageCount; i++)
         {
             replayData->frameStart[0][i] = NULL;
@@ -479,7 +487,7 @@ int ReplayManagerView::BeginRecordingStage(ReplayManagerView *replayManager)
     // The stage index selects the real native three-row frame table and FPS
     // pointer table. Keep independent field reads across each Free call: the
     // original code does not cache these pointers or add a bounds check.
-    int stage = g_GameManager.field0FC;
+    int stage = g_GameManager.stageNumber;
     if (replayData->frameStart[0][stage] != NULL)
         g_ZunMemory.Free(replayData->frameStart[0][stage]);
     if (replayData->frameStart[1][stage] != NULL)
@@ -510,22 +518,22 @@ int ReplayManagerView::BeginRecordingStage(ReplayManagerView *replayManager)
     memset(frame2, 0, sizeof(ReplayFrameDataStartView));
     *fpsStart = 0;
 
-    frame2->stageSeed = g_GameManager.seedCopy346;
-    frame1->stageSeed = g_GameManager.seedCopy346;
-    frame0->stageSeed = g_GameManager.seedCopy346;
-    frame0->value06 = g_GameManager.sides[0].character20;
-    frame1->value06 = g_GameManager.sides[1].character20;
-    frame0->value07 = g_GameManager.sides[0].replaySelector28;
-    frame1->value07 = g_GameManager.sides[1].replaySelector28;
-    frame0->value0A = g_GameManager.sides[0].value2C;
-    frame1->value0A = g_GameManager.sides[1].value2C;
+    frame2->stageSeed = g_GameManager.seedCopy;
+    frame1->stageSeed = g_GameManager.seedCopy;
+    frame0->stageSeed = g_GameManager.seedCopy;
+    frame0->value06 = g_GameManager.sides[0].characterId;
+    frame1->value06 = g_GameManager.sides[1].characterId;
+    frame0->value07 = g_GameManager.sides[0].replaySelector;
+    frame1->value07 = g_GameManager.sides[1].replaySelector;
+    frame0->value0A = g_GameManager.sides[0].selectedParameterU32;
+    frame1->value0A = g_GameManager.sides[1].selectedParameterU32;
     frame0->value08 = (u8)g_GameManager.sides[0].runtime->value00;
     frame1->value08 = (u8)g_GameManager.sides[1].runtime->value00;
     frame0->value00 = g_GameManager.sides[0].runtime->value08;
     frame1->value00 = g_GameManager.sides[1].runtime->value08;
     frame0->value0C = g_GameManager.valueF4;
-    frame0->value09 = g_GameManager.value138;
-    frame0->value10 = g_GameManager.sides[0].runtime->phase10;
+    frame0->value09 = g_GameManager.selectedStage;
+    frame0->value10 = g_GameManager.sides[0].runtime->phase;
 
     replayManager->inputCursors[0] = (u16 *)g_ZunMemory.Alloc(ReplayRecordingCapacity::InputStreamBytes, "rep data");
     replayManager->inputCursors[1] = (u16 *)g_ZunMemory.Alloc(ReplayRecordingCapacity::InputStreamBytes, "rep data");
@@ -575,7 +583,7 @@ void RngRuntimeView::SetSeed(unsigned short newSeed)
     this->seed = restored;
 }
 
-int ReplayManagerView::BeginPlaybackStage(ReplayManagerView *replayManager)
+int ReplayManager::BeginPlaybackStage(ReplayManager *replayManager)
 {
     i32 fileSize;
     i32 stage;
@@ -595,7 +603,7 @@ int ReplayManagerView::BeginPlaybackStage(ReplayManagerView *replayManager)
             return -1;
         replayManager->unknown110 = 0;
     }
-    stage = g_GameManager.field0FC;
+    stage = g_GameManager.stageNumber;
     // The original tests the row address using 32-bit address arithmetic.
     const u32 frameTableOffset = static_cast<u32>(offsetof(ReplayDataView, frameStart)) +
         static_cast<u32>(stage) * sizeof(replayManager->replayData->frameStart[0]);
@@ -604,59 +612,59 @@ int ReplayManagerView::BeginPlaybackStage(ReplayManagerView *replayManager)
     if ((g_GameManager.IsGameMode0() || g_GameManager.IsGameMode1()) && stage > 0)
     {
         for (i = 0; i < stage; i++)
-            g_GameManager.clearD8[replayManager->replayData->frameStart[1][i]->value06] = 1;
+            g_GameManager.usedCharacters[replayManager->replayData->frameStart[1][i]->value06] = 1;
     }
     frame1 = replayManager->replayData->frameStart[1][stage];
     frame0 = replayManager->replayData->frameStart[0][stage];
     frame2 = replayManager->replayData->frameStart[2][stage];
     fpsStart = replayManager->replayData->fpsStart[stage];
-    g_GameManager.sides[0].character20 = frame0->value06;
-    g_GameManager.sides[1].character20 = frame1->value06;
-    g_GameManager.sides[0].replaySelector28 = frame0->value07;
-    g_GameManager.sides[1].replaySelector28 = frame1->value07;
-    g_GameManager.sides[0].value2C = frame0->value0A;
-    g_GameManager.sides[1].value2C = frame1->value0A;
+    g_GameManager.sides[0].characterId = frame0->value06;
+    g_GameManager.sides[1].characterId = frame1->value06;
+    g_GameManager.sides[0].replaySelector = frame0->value07;
+    g_GameManager.sides[1].replaySelector = frame1->value07;
+    g_GameManager.sides[0].selectedParameterU32 = frame0->value0A;
+    g_GameManager.sides[1].selectedParameterU32 = frame1->value0A;
     g_GameManager.valueF4 = frame0->value0C;
-    g_GameManager.value138 = static_cast<signed char>(frame0->value09);
+    g_GameManager.selectedStage = static_cast<signed char>(frame0->value09);
     g_GameManager.difficulty = replayManager->replayData->value0D7;
-    g_GameManager.value378 = replayManager->replayData->value1E6;
-    g_GameManager.value37C = replayManager->replayData->value1E7;
+    g_GameManager.side0LifeSetting = replayManager->replayData->value1E6;
+    g_GameManager.side1LifeSetting = replayManager->replayData->value1E7;
     const u8 side0Value30 = replayManager->replayData->value1E8;
-    AsciiGameSideRuntimeView *side0Runtime = g_GameManager.sides[0].runtime;
-    g_GameManager.sides[0].value30 = side0Value30;
-    g_GameManager.sides[1].value30 = replayManager->replayData->value1E9;
+    GameSideRuntime *side0Runtime = g_GameManager.sides[0].runtime;
+    g_GameManager.sides[0].auxPathIndexU32 = side0Value30;
+    g_GameManager.sides[1].auxPathIndexU32 = replayManager->replayData->value1E9;
     side0Runtime->value08 = frame0->value00;
     g_GameManager.sides[1].runtime->value08 = frame1->value00;
     g_GameManager.sides[0].runtime->value04 = frame0->value00;
     g_GameManager.sides[1].runtime->value04 = frame1->value00;
     g_GameManager.sides[0].runtime->value00 = static_cast<float>(frame0->value08);
     g_GameManager.sides[1].runtime->value00 = static_cast<float>(frame1->value08);
-    g_GameManager.sides[0].runtime->phase10 = frame0->value10;
+    g_GameManager.sides[0].runtime->phase = frame0->value10;
     replayManager->inputCursors[0] = reinterpret_cast<u16 *>(frame0 + 1);
     replayManager->inputCursors[1] = reinterpret_cast<u16 *>(frame1 + 1);
     replayManager->inputCursors[2] = reinterpret_cast<u16 *>(frame2 + 1);
     replayManager->fpsCursor = fpsStart;
     // The recorded configuration is a native 0xCC-byte GameConfiguration
     // object. Restore the live object by value, as recording does in reverse.
-    *g_GameManager.configurationE8 = replayManager->replayData->configSnapshot;
+    *g_GameManager.configuration = replayManager->replayData->configSnapshot;
     g_ReplayRng.SetSeed(frame0->stageSeed);
     replayManager->inputDelay = 0;
     return 0;
 }
 
-int ReplayManagerView::CaptureFrameSyncState(ReplayManagerView *replayManager)
+int ReplayManager::CaptureFrameSyncState(ReplayManager *replayManager)
 {
     replayManager->frameEventFlags = 0;
     replayManager->frameRngSeed = g_ReplayRng.GetSeed();
     g_ReplayRng.ResetGenerationCount();
 
-    if (g_GameManager.replayPauseRecorded130 != 0)
+    if (g_GameManager.replayPauseRecorded != 0)
         replayManager->frameEventFlags |= 0x100;
 
     g_ReplayInputStates[0].historyPrevious = g_ReplayInputStates[0].historyCurrent;
     g_ReplayInputStates[0].historyCurrent = g_ReplayInputStates[0].currentInput;
     g_ReplayInputStates[1].historyPrevious = g_ReplayInputStates[1].historyCurrent;
-    g_GameManager.replayPauseRecorded130 = 0;
+    g_GameManager.replayPauseRecorded = 0;
     g_ReplayInputStates[1].historyCurrent = g_ReplayInputStates[1].currentInput;
     g_ReplayInputStates[ReplayNativeInputGateCapacity::SharedInputStateIndex].historyPrevious =
         g_ReplayInputStates[ReplayNativeInputGateCapacity::SharedInputStateIndex].historyCurrent;
@@ -671,7 +679,7 @@ int ReplayManagerView::CaptureFrameSyncState(ReplayManagerView *replayManager)
     int side = 0;
     // Use the actual GameConfiguration side-focus array at +0xB4.
     // The original live unsigned index and condition remain unguarded.
-    GameConfiguration *inputGate = g_GameManager.configurationE8;
+    GameConfiguration *inputGate = g_GameManager.configuration;
     for (; side < ReplayNativeInputGateCapacity::SideCount; side++)
     {
         if (inputGate != NULL && inputGate->sideFocusMode[static_cast<unsigned int>(side)] == 1)
@@ -694,11 +702,11 @@ int ReplayManagerView::CaptureFrameSyncState(ReplayManagerView *replayManager)
 }
 
 
-ReplayManagerView *ReplayManagerView::Create(i32 replayMode, const char *replayPath)
+ReplayManager *ReplayManager::Create(i32 replayMode, const char *replayPath)
 {
-    ReplayManagerView *replayManager = (ReplayManagerView *)g_ZunMemory.AddToRegistry(
-        new ReplayManagerView, sizeof(ReplayManagerView), "ReplayInf");
-    memset(replayManager, 0, sizeof(ReplayManagerView));
+    ReplayManager *replayManager = (ReplayManager *)g_ZunMemory.AddToRegistry(
+        new ReplayManager, sizeof(ReplayManager), "ReplayInf");
+    memset(replayManager, 0, sizeof(ReplayManager));
     replayManager->replayMode = replayMode;
     replayManager->replayData = NULL;
 
@@ -738,7 +746,7 @@ ReplayManagerView *ReplayManagerView::Create(i32 replayMode, const char *replayP
 }
 
 
-static int ReleaseReplayManagerCore(ReplayManagerView *replayManager)
+static int ReleaseReplayManagerCore(ReplayManager *replayManager)
 {
     if (replayManager->playbackControlChain != NULL)
     {
@@ -756,7 +764,7 @@ static int ReleaseReplayManagerCore(ReplayManagerView *replayManager)
     return 0;
 }
 
-void ReplayManagerView::Release()
+void ReplayManager::Release()
 {
     if (this == NULL)
         return;
@@ -807,7 +815,7 @@ void ReplayManagerView::Release()
 
 void __fastcall ReleaseStageObject(void *object)
 {
-    ReplayManagerView *replayManager = static_cast<ReplayManagerView *>(object);
+    ReplayManager *replayManager = static_cast<ReplayManager *>(object);
     if (replayManager != NULL)
     {
         ReleaseReplayManagerCore(replayManager);
@@ -835,7 +843,7 @@ static inline void CopyReplayPayloadAtFileOffset(u8 *payload, unsigned int fileO
     memcpy(payload + fileOffset - sizeof(ReplayHeaderView), source, length);
 }
 
-int ReplayManagerView::SaveReplay(ReplayManagerView *replayManager, const char *replayPath, const char *replayName)
+int ReplayManager::SaveReplay(ReplayManager *replayManager, const char *replayPath, const char *replayName)
 {
     if (replayManager == NULL || replayPath == NULL)
         return 0;
@@ -923,28 +931,28 @@ int ReplayManagerView::SaveReplay(ReplayManagerView *replayManager, const char *
     infoCursor = AppendReplayFormat(infoCursor,
         "\x83\x76\x83\x8c\x83\x43\x83\x84\x81\x5b\x96\xbc\t%s\r\n", replayName);
     infoCursor = AppendReplayFormat(infoCursor,
-        "\x83\x76\x83\x8c\x83\x43\x8e\x9e\x8d\x8f\t%s\r\n", g_ReplayPlayTimeText);
+        "\x83\x76\x83\x8c\x83\x43\x8e\x9e\x8d\x8f\t%s\r\n", g_TitleScoreRecord.date);
     infoCursor = AppendReplayFormat(infoCursor,
         "\x93\xef\x88\xd5\x93\x78\t\t%s\r\n", g_ReplayDifficultyNames[g_GameManager.difficulty]);
     int mode = g_GameManager.gameMode;
     if (mode == 2)
         // Retail adds to a native DWORD before indexing the replay mode names.
         mode = static_cast<int>(
-            static_cast<unsigned int>(g_GameManager.replayMode114) + 2u);
+            static_cast<unsigned int>(g_GameManager.replayMode) + 2u);
     infoCursor = AppendReplayFormat(infoCursor, "\x83\x82\x81\x5b\x83\x68\t\t%s\r\n", g_ReplayModeNames[mode]);
     if (!g_GameManager.IsGameMode2())
     {
         infoCursor = AppendReplayFormat(infoCursor, "\x8e\x67\x97\x70\x83\x4c\x83\x83\x83\x89\t\t%s\r\n",
-            g_ReplayCharacterNames[g_GameManager.sides[0].character20]);
+            g_ReplayCharacterNames[g_GameManager.sides[0].characterId]);
     }
     else
     {
         infoCursor = AppendReplayFormat(infoCursor, "\x91\xce\x90\xed\x83\x4c\x83\x83\x83\x89\t\t%s vs %s\r\n",
-            g_ReplayCharacterNames[g_GameManager.sides[0].character20],
-            g_ReplayCharacterNames[g_GameManager.sides[1].character20]);
+            g_ReplayCharacterNames[g_GameManager.sides[0].characterId],
+            g_ReplayCharacterNames[g_GameManager.sides[1].characterId]);
     }
     infoCursor = AppendReplayFormat(infoCursor, "\x8f\x89\x8a\xfa\x91\xcc\x97\xcd\t\t%1.1f vs %1.1f\r\n",
-        g_GameManager.value378 * 0.5f, g_GameManager.value37C * 0.5f);
+        g_GameManager.side0LifeSetting * 0.5f, g_GameManager.side1LifeSetting * 0.5f);
     infoCursor = AppendReplayFormat(infoCursor,
         "\x83\x51\x81\x5b\x83\x80\x82\xcc\x83\x6f\x81\x5b\x83\x57\x83\x87\x83\x93\t%s\r\n",
         "\x93\x8c\x95\xfb\x89\xd4\x89\x66\x92\xcb ver 1.50a");
@@ -960,7 +968,7 @@ int ReplayManagerView::SaveReplay(ReplayManagerView *replayManager, const char *
 
     replayCopy.value07 = 1;
     strcpy(replayCopy.playerName, replayName);
-    strcpy(replayCopy.playTime, g_ReplayPlayTimeText);
+    strcpy(replayCopy.playTime, g_TitleScoreRecord.date);
     replayCopy.obfuscationKey = (u8)(g_ReplayRng.GetRandomU16InRange(0x80) + 0x40);
     replayCopy.value1D0 = ReplayRecordingCapacity::FramesPerFpsSample;
     replayCopy.randomPayloadByte = (u8)g_ReplayRng.GetRandomU16InRange(0x100);
@@ -1058,4 +1066,39 @@ ReplayInputState::ReplayInputState()
     keyCodes58[24] = 0xCB;
     keyCodes58[25] = 0xCD;
     keyCodes58[26] = 0x1D;
+}
+
+// --- Merged from src/ReplayDataConstructors.cpp ---
+
+// The native payload constructor initializes its configuration subobject at
+// payload +0x1C through the ordinary GameConfiguration constructor. Spell the
+// member initialization explicitly so the maintained object relationship is
+// visible here; this does not claim that retail authored either constructor.
+ReplayPayloadView::ReplayPayloadView()
+    : configSnapshot()
+{
+}
+
+// ReplayDataView's second native subobject begins at +0xC0. Its constructor
+// delegates to the payload constructor with that exact base receiver; the
+// header subobject remains the ordinary implicit trivial initialization.
+ReplayDataView::ReplayDataView()
+{
+}
+
+// --- Merged from src/ReplayPlaybackFrameAdvance.cpp ---
+
+// Original replay Chain control callback. Return 6 restarts the calc chain.
+
+
+int __fastcall ReplayManager::ControlPlaybackFrameAdvance(ReplayManager *replayManager)
+{
+    if ((g_GameManager.flags & 4) != 0 &&
+        (g_GameManager.flags & 0x200) == 0 &&
+        g_GameManager.frontFactory->IsBlocked())
+    {
+        if (replayManager->frameCounter % 3 != 2)
+            return 6;
+    }
+    return 1;
 }

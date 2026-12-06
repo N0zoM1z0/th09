@@ -1,13 +1,17 @@
+#include "EclManager.hpp"
+#include "SoundIds.hpp"
+#include "ExAttackType8GameManagerView.hpp"
+#include "GameManagerRuntimeView.hpp"
+#include <string.h>
+#include <d3dx8math.h>
+
+// --- Merged from src/EclManager.cpp ---
+
 // SPDX-License-Identifier: GPL-3.0-only
 // Includes the Cirno-Labs/th09 d7653152-adapted Type14/22 draw owner;
 // original MIT portions retain their grant in LICENSE. See THIRD_PARTY_NOTICES.md.
-#include "EclManager.hpp"
 #include "EclRunLate.inl"
-#include "ExAttackType8GameManagerView.hpp"
-#include "GameManagerRuntimeView.hpp"
 
-#include <string.h>
-#include <d3dx8math.h>
 
 // The SDK coordinate conversion and native Enemy position share one storage ABI.
 typedef char EclSdkPositionStorageMatchesNative[
@@ -16,8 +20,8 @@ typedef char EclSdkPositionStorageMatchesNative[
      offsetof(D3DXVECTOR3, y) == offsetof(EnemyFloat3, y) &&
      offsetof(D3DXVECTOR3, z) == offsetof(EnemyFloat3, z)) ? 1 : -1];
 
-static void EnemyPostEclUpdateMovement(EnemyView *enemy);
-static void EnemyPostEclUpdateShotAndAnm(EnemyView *enemy);
+static void EnemyPostEclUpdateMovement(Enemy *enemy);
+static void EnemyPostEclUpdateShotAndAnm(Enemy *enemy);
 
 // Maintained non-exact reconstruction of the complete TH09 v1.50a enemy ECL
 // interpreter owner at 0x004086C0.  The six lexical fragments preserve the
@@ -28,30 +32,30 @@ static void EnemyPostEclUpdateShotAndAnm(EnemyView *enemy);
 namespace Th09EclRunControl
 {
 
-static int PopContext(EnemyView *enemy)
+static int PopContext(Enemy *enemy)
 {
     // The original DEC WORD wraps the native signed call-stack depth at 16 bits.
-    enemy->activeCallDepth2D2A = static_cast<short>(
-        static_cast<unsigned short>(enemy->activeCallDepth2D2A) - 1u);
-    if (enemy->activeCallDepth2D2A < 0)
+    enemy->activeCallDepth = static_cast<short>(
+        static_cast<unsigned short>(enemy->activeCallDepth) - 1u);
+    if (enemy->activeCallDepth < 0)
     {
         // Child ordinal subtraction is the original i386 native DWORD decrement.
         int childIndex = static_cast<int>(
-            static_cast<unsigned int>(enemy->activeContext2CE0->contextOrdinal224) - 1u);
+            static_cast<unsigned int>(enemy->activeContext->contextOrdinal) - 1u);
         // Retail addresses child slots using the signed ordinal as a native
         // 32-bit 4-byte stride and rereads each original lvalue on demand.
         if (Th09EclRunState::ChildSlotRef(enemy, childIndex) != NULL)
             g_ZunMemory.Free(Th09EclRunState::ChildSlotRef(enemy, childIndex));
         Th09EclRunState::ChildSlotRef(enemy, childIndex) = NULL;
-        enemy->activeCallStack2CE4 = enemy->mainCallStack0A20;
-        enemy->activeContext2CE0 = &enemy->mainContext07F4;
-        enemy->activeCallDepth2D2A = enemy->mainCallDepth2D28;
+        enemy->activeCallStack = enemy->mainCallStack;
+        enemy->activeContext = &enemy->mainContext;
+        enemy->activeCallDepth = enemy->mainCallDepth;
         return 1;
     }
     // The active stack already points to native 0x22C-byte context records;
     // the signed depth selects one real element without a new range gate.
-    *enemy->activeContext2CE0 =
-        enemy->activeCallStack2CE4[enemy->activeCallDepth2D2A];
+    *enemy->activeContext =
+        enemy->activeCallStack[enemy->activeCallDepth];
     return 0;
 }
 
@@ -63,8 +67,8 @@ namespace Th09EclRunMovement
 // The encoded instruction length, not a fabricated fixed array extent,
 // determines which operands each opcode actually uses.
 static void SetPrimaryAnmScripts(
-    EnemyView *enemy,
-    Th09EclRawInstructionHeaderView *,
+    Enemy *enemy,
+    EclInstruction *,
     int script0,
     int script1,
     int script2,
@@ -73,47 +77,47 @@ static void SetPrimaryAnmScripts(
     int specialScript)
 {
     EnemyMovementView *view = View(enemy);
-    view->primaryAnmScript0338A = static_cast<short>(script0);
-    view->primaryAnmScript13390 = static_cast<short>(script1);
-    view->primaryAnmScript23392 = static_cast<short>(script2);
-    view->primaryAnmScript3338C = static_cast<short>(script3);
-    view->primaryAnmScript4338E = static_cast<short>(script4);
-    view->specialAnmScript3394 = static_cast<short>(specialScript);
-    view->anmDirection3386 = -1;
+    view->idleInitialAnm = static_cast<short>(script0);
+    view->moveLeftAnm = static_cast<short>(script1);
+    view->moveRightAnm = static_cast<short>(script2);
+    view->idleFromLeftAnm = static_cast<short>(script3);
+    view->idleFromRightAnm = static_cast<short>(script4);
+    view->specialAnmScript = static_cast<short>(specialScript);
+    view->anmDirection = -1;
 }
 
 static void ConfigurePolarMotion(
-    EnemyView *enemy,
-    Th09EclRawInstructionHeaderView *instruction)
+    Enemy *enemy,
+    EclInstruction *instruction)
 {
     EnemyMovementView *view = View(enemy);
     float angle = Th09EclRunControl::AddNormalizeAngle(
         Th09EclRunControl::ReadFloat(enemy, instruction, 2), 0.0f);
 
-    view->movementDelta2E10.x =
+    view->movementDelta.x =
         Th09EclRunControl::Cos(angle) *
         Th09EclRunControl::ReadFloat(enemy, instruction, 3) *
         Th09EclRunControl::ReadInt(enemy, instruction, 0);
-    view->movementDelta2E10.y =
+    view->movementDelta.y =
         Th09EclRunControl::Sin(angle) *
         Th09EclRunControl::ReadFloat(enemy, instruction, 3) *
         Th09EclRunControl::ReadInt(enemy, instruction, 0);
-    view->movementDelta2E10.z = 0.0f;
-    view->movementOrigin2E1C = view->worldPosition2DD4;
+    view->movementDelta.z = 0.0f;
+    view->movementOrigin = view->worldPosition;
 
     int duration = Th09EclRunControl::ReadInt(enemy, instruction, 0);
-    view->movementDuration2E34 = duration;
-    view->movementTimer2E28 = duration;
+    view->movementDuration = duration;
+    view->movementTimer = duration;
     const int easing = Th09EclRunControl::ReadInt(enemy, instruction, 1);
-    view->primaryFlagBits337C.movementEasing11_13 = easing;
-    view->primaryFlagBits337C.movementMode09_10 = 2;
-    if (view->primaryFlagBits337C.mirrorMovementX15 != 0)
-        view->movementDelta2E10.x = -view->movementDelta2E10.x;
+    view->primaryFlagBits.movementEasing11_13 = easing;
+    view->primaryFlagBits.movementMode09_10 = 2;
+    if (view->primaryFlagBits.mirrorMovementX15 != 0)
+        view->movementDelta.x = -view->movementDelta.x;
 }
 
 static void ConfigureRelativeMotion(
-    EnemyView *enemy,
-    Th09EclRawInstructionHeaderView *instruction)
+    Enemy *enemy,
+    EclInstruction *instruction)
 {
     EnemyMovementView *view = View(enemy);
     EnemyFloat3 target;
@@ -121,27 +125,27 @@ static void ConfigureRelativeMotion(
     target.y = Th09EclRunControl::ReadFloat(enemy, instruction, 3);
     target.z = 0.0f;
 
-    *reinterpret_cast<Float3 *>(&view->movementDelta2E10) =
+    *reinterpret_cast<Float3 *>(&view->movementDelta) =
         *reinterpret_cast<Float3 *>(&target) -
-        *reinterpret_cast<Float3 *>(&view->worldPosition2DD4);
-    view->movementOrigin2E1C = view->position2D74;
+        *reinterpret_cast<Float3 *>(&view->worldPosition);
+    view->movementOrigin = view->position;
 
     int duration = Th09EclRunControl::ReadInt(enemy, instruction, 0);
-    view->movementDuration2E34 = duration;
-    view->movementTimer2E28 = duration;
+    view->movementDuration = duration;
+    view->movementTimer = duration;
     const int easing = Th09EclRunControl::ReadInt(enemy, instruction, 1);
-    view->primaryFlagBits337C.movementEasing11_13 = easing;
-    view->primaryFlagBits337C.movementMode09_10 = 2;
+    view->primaryFlagBits.movementEasing11_13 = easing;
+    view->primaryFlagBits.movementMode09_10 = 2;
 
-    *reinterpret_cast<Float3 *>(&view->velocity2D8C) =
+    *reinterpret_cast<Float3 *>(&view->velocity) =
         Float3(0.0f, 0.0f, 0.0f);
-    if (view->primaryFlagBits337C.mirrorMovementX15 != 0)
-        view->movementDelta2E10.x = -view->movementDelta2E10.x;
+    if (view->primaryFlagBits.mirrorMovementX15 != 0)
+        view->movementDelta.x = -view->movementDelta.x;
 }
 
 static void StartTimedPolarDisplacement(
-    EnemyView *enemy,
-    Th09EclRawInstructionHeaderView *instruction,
+    Enemy *enemy,
+    EclInstruction *instruction,
     float angle)
 {
     EnemyMovementView *view = enemy;
@@ -150,51 +154,51 @@ static void StartTimedPolarDisplacement(
     float (*cosineOperation)(float) = ::cosf;
     float (*sineOperation)(float) = ::sinf;
 
-    view->movementDelta2E10.x =
+    view->movementDelta.x =
         cosineOperation(angle) *
-        ((instruction->parameterMask0A & 4U)
+        ((instruction->parameterMask & 4U)
              ? enemy->ResolveFloat(wireArgs[2].real)
              : wireArgs[2].real) *
-        ((instruction->parameterMask0A & 1U)
+        ((instruction->parameterMask & 1U)
              ? Th09EclRunControl::ResolveInt(enemy, wireArgs[0].integer)
              : wireArgs[0].integer);
-    view->movementDelta2E10.y =
+    view->movementDelta.y =
         sineOperation(angle) *
-        ((instruction->parameterMask0A & 4U)
+        ((instruction->parameterMask & 4U)
              ? enemy->ResolveFloat(wireArgs[2].real)
              : wireArgs[2].real) *
-        ((instruction->parameterMask0A & 1U)
+        ((instruction->parameterMask & 1U)
              ? Th09EclRunControl::ResolveInt(enemy, wireArgs[0].integer)
              : wireArgs[0].integer);
-    view->movementDelta2E10.z = 0.0f;
-    view->movementOrigin2E1C = view->worldPosition2DD4;
+    view->movementDelta.z = 0.0f;
+    view->movementOrigin = view->worldPosition;
 
-    int duration = ((instruction->parameterMask0A & 1U)
+    int duration = ((instruction->parameterMask & 1U)
              ? Th09EclRunControl::ResolveInt(enemy, wireArgs[0].integer)
              : wireArgs[0].integer);
-    view->movementDuration2E34 = duration;
-    view->movementTimer2E28 = duration;
-    const int easing = ((instruction->parameterMask0A & 2U)
+    view->movementDuration = duration;
+    view->movementTimer = duration;
+    const int easing = ((instruction->parameterMask & 2U)
              ? Th09EclRunControl::ResolveInt(enemy, wireArgs[1].integer)
              : wireArgs[1].integer);
-    view->primaryFlagBits337C.movementEasing11_13 = easing;
-    view->primaryFlagBits337C.movementMode09_10 = 2;
+    view->primaryFlagBits.movementEasing11_13 = easing;
+    view->primaryFlagBits.movementMode09_10 = 2;
 }
 
 static void BeginBoundaryAwareMove(
-    EnemyView *enemy,
-    Th09EclRawInstructionHeaderView *instruction)
+    Enemy *enemy,
+    EclInstruction *instruction)
 {
     EnemyMovementView *view = View(enemy);
     EnemyRewardPlayerView *player = Player(enemy);
     float angle;
-    if (player->position1B88.x < view->position2D74.x)
+    if (player->position.x < view->position.x)
         angle = Th09EclRunControl::AddNormalizeAngle(
-            Th09EclRunControl::g_Rng.GetRandomF32InRange(1.5707964f) +
+            Th09EclRunControl::g_ReplayRng.GetRandomF32InRange(1.5707964f) +
                 2.3561945f,
             0.0f);
     else
-        angle = Th09EclRunControl::g_Rng.GetRandomF32InRange(1.5707964f) -
+        angle = Th09EclRunControl::g_ReplayRng.GetRandomF32InRange(1.5707964f) -
                 0.78539819f;
 
     // Retain the original independent Float3::operator float*() call.
@@ -202,38 +206,38 @@ static void BeginBoundaryAwareMove(
     // x/y members must be read as one Float3, not as a guessed float array
     // extending beyond the first member subobject.
     float *positionWords =
-        reinterpret_cast<Float3 *>(&view->position2D74)->operator float *();
+        reinterpret_cast<Float3 *>(&view->position)->operator float *();
     const Float3 &position = *reinterpret_cast<const Float3 *>(positionWords);
 
-    if (position.x < view->movementLowerBounds3398.x + 96.0f)
+    if (position.x < view->movementLowerBounds.x + 96.0f)
     {
         if (angle > 1.5707964f)
             angle = 3.1415927f - angle;
         else if (angle < -1.5707964f)
             angle = -3.1415927f - angle;
     }
-    if (position.x > view->movementUpperBounds33A0.x - 96.0f)
+    if (position.x > view->movementUpperBounds.x - 96.0f)
     {
         if (angle < 1.5707964f && angle >= 0.0f)
-            angle = 3.1415927f - view->movementAngle2DE0;
+            angle = 3.1415927f - view->movementAngle;
         else if (angle > -1.5707964f && angle <= 0.0f)
             angle = -3.1415927f - angle;
     }
-    if (position.y < view->movementLowerBounds3398.y + 48.0f &&
+    if (position.y < view->movementLowerBounds.y + 48.0f &&
         angle < 0.0f)
         angle = -angle;
-    if (position.y > view->movementUpperBounds33A0.y - 48.0f &&
+    if (position.y > view->movementUpperBounds.y - 48.0f &&
         angle > 0.0f)
         angle = -angle;
 
     if (Th09EclRunControl::ReadInt(enemy, instruction, 0) <= 0)
     {
-        view->movementAngle2DE0 = angle;
-        view->speed2DF4 =
+        view->movementAngle = angle;
+        view->speed =
             Th09EclRunControl::ReadFloat(enemy, instruction, 2);
-        view->primaryFlagBits337C.movementMode09_10 = 1;
-        view->movementDuration2E34 = 0;
-        view->movementTimer2E28 = 0;
+        view->primaryFlagBits.movementMode09_10 = 1;
+        view->movementDuration = 0;
+        view->movementTimer = 0;
     }
     else
     {
@@ -249,8 +253,8 @@ namespace Th09EclRunLate
 // Preserve the out-of-line calls while sharing this carrier with RunEcl.
 #pragma inline_depth(0)
 static void MoveRandomBiased(
-    EnemyView *enemy,
-    Th09EclRawInstructionHeaderView *instruction)
+    Enemy *enemy,
+    EclInstruction *instruction)
 {
     Th09EclRunMovement::EnemyMovementView *view =
         enemy;
@@ -258,44 +262,44 @@ static void MoveRandomBiased(
     const Th09EclWireArgument *const wireArgs = instruction->arguments;
     float angle;
 
-    if (Th09EclRunControl::g_Rng.GetRandomU32InRange(4) != 0)
+    if (Th09EclRunControl::g_ReplayRng.GetRandomU32InRange(4) != 0)
     {
-        if (enemy->manager00->sideState320->rewardPlayer04->position1B88.x < view->position2D74.x)
+        if (enemy->manager->sideState->rewardPlayer->position.x < view->position.x)
         {
-            if (view->position2D74.x -
-                    enemy->manager00->sideState320->rewardPlayer04->position1B88.x <
-                enemy->manager00->sideState320->rewardPlayer04->position1B88.x +
-                    384.0f - view->position2D74.x)
+            if (view->position.x -
+                    enemy->manager->sideState->rewardPlayer->position.x <
+                enemy->manager->sideState->rewardPlayer->position.x +
+                    384.0f - view->position.x)
             {
                 angle = Th09EclRunControl::AddNormalizeAngle(
-                    Th09EclRunControl::g_Rng.GetRandomF32InRange(1.5707964f) +
+                    Th09EclRunControl::g_ReplayRng.GetRandomF32InRange(1.5707964f) +
                         2.3561945f,
                     0.0f);
             }
             else
             {
                 angle = Th09EclRunControl::AddNormalizeAngle(
-                    Th09EclRunControl::g_Rng.GetRandomF32InRange(1.5707964f) -
+                    Th09EclRunControl::g_ReplayRng.GetRandomF32InRange(1.5707964f) -
                         0.78539819f,
                     0.0f);
             }
         }
         else
         {
-            if (enemy->manager00->sideState320->rewardPlayer04->position1B88.x -
-                    view->position2D74.x <
-                view->position2D74.x -
-                    (enemy->manager00->sideState320->rewardPlayer04->position1B88.x -
+            if (enemy->manager->sideState->rewardPlayer->position.x -
+                    view->position.x <
+                view->position.x -
+                    (enemy->manager->sideState->rewardPlayer->position.x -
                      384.0f))
             {
                 angle =
-                    Th09EclRunControl::g_Rng.GetRandomF32InRange(1.5707964f) -
+                    Th09EclRunControl::g_ReplayRng.GetRandomF32InRange(1.5707964f) -
                     0.78539819f;
             }
             else
             {
                 angle = Th09EclRunControl::AddNormalizeAngle(
-                    Th09EclRunControl::g_Rng.GetRandomF32InRange(1.5707964f) +
+                    Th09EclRunControl::g_ReplayRng.GetRandomF32InRange(1.5707964f) +
                         2.3561945f,
                     0.0f);
             }
@@ -304,28 +308,28 @@ static void MoveRandomBiased(
     else
     {
         angle =
-            Th09EclRunControl::g_Rng.GetRandomF32SignedInRange(3.1415927f);
+            Th09EclRunControl::g_ReplayRng.GetRandomF32SignedInRange(3.1415927f);
     }
 
-    if (reinterpret_cast<D3DXVECTOR3 &>(view->position2D74)[1] <
-            view->movementLowerBounds3398.y + 48.0f && angle < 0.0f)
+    if (reinterpret_cast<D3DXVECTOR3 &>(view->position)[1] <
+            view->movementLowerBounds.y + 48.0f && angle < 0.0f)
         angle = -angle;
-    if (reinterpret_cast<D3DXVECTOR3 &>(view->position2D74)[1] >
-            view->movementUpperBounds33A0.y - 48.0f && angle > 0.0f)
+    if (reinterpret_cast<D3DXVECTOR3 &>(view->position)[1] >
+            view->movementUpperBounds.y - 48.0f && angle > 0.0f)
         angle = -angle;
 
-    if (((instruction->parameterMask0A & 1U)
+    if (((instruction->parameterMask & 1U)
              ? Th09EclRunControl::ResolveInt(enemy, wireArgs[0].integer)
              : wireArgs[0].integer) <= 0)
     {
-        view->movementAngle2DE0 = angle;
-        view->speed2DF4 =
-            ((instruction->parameterMask0A & 4U)
+        view->movementAngle = angle;
+        view->speed =
+            ((instruction->parameterMask & 4U)
              ? enemy->ResolveFloat(wireArgs[2].real)
              : wireArgs[2].real);
-        view->primaryFlagBits337C.movementMode09_10 = 1;
-        view->movementDuration2E34 = 0;
-        view->movementTimer2E28 = 0;
+        view->primaryFlagBits.movementMode09_10 = 1;
+        view->movementDuration = 0;
+        view->movementTimer = 0;
     }
     else
     {
@@ -342,8 +346,8 @@ namespace Th09EclRunMovement
 {
 
 static void SetExtraAnmScript(
-    EnemyView *enemy,
-    Th09EclRawInstructionHeaderView *instruction)
+    Enemy *enemy,
+    EclInstruction *instruction)
 {
     // Retail ECL takes the signed VM slot word without a bounds check and
     // scales it as a native DWORD from the actual secondary-VM storage.
@@ -352,7 +356,7 @@ static void SetExtraAnmScript(
 
     if (script >= 0)
     {
-        if (enemy->primaryFlagBits337C.alternateAnmBank31 != 0)
+        if (enemy->primaryFlagBits.alternateAnmBank31 != 0)
         {
             reinterpret_cast<AnmLoaded *>(AlternateAnm(enemy))->
                 SetAndExecuteScriptIdx(
@@ -382,11 +386,11 @@ static void SetExtraAnmScript(
 namespace Th09EclRunControl
 {
 
-static Th09EclRawInstructionHeaderView *CompareOperands(
-    EnemyView *enemy,
-    Th09EclRawInstructionHeaderView *instruction)
+static EclInstruction *CompareOperands(
+    Enemy *enemy,
+    EclInstruction *instruction)
 {
-    short opcode = static_cast<short>(instruction->opcode04);
+    short opcode = static_cast<short>(instruction->opcode);
     switch (opcode)
     {
     case TH09_ECL_OPCODE_JUMP_IF_INT_EQUAL:
@@ -442,18 +446,18 @@ static Th09EclRawInstructionHeaderView *CompareOperands(
     }
 
 comparison_succeeded:
-    enemy->activeContext2CE0->time008.current =
+    enemy->activeContext->time.current =
         RawInt(instruction, 2);
     // The ECL jump displacement is signed, but the target i386 ADD wraps
     // the instruction address as a native 32-bit word (including back-jumps).
-    return reinterpret_cast<Th09EclRawInstructionHeaderView *>(
+    return reinterpret_cast<EclInstruction *>(
         reinterpret_cast<unsigned char *>(instruction) +
         static_cast<unsigned int>(RawInt(instruction, 3)));
 }
 
 static void ApplyInterpolationOperation(
-    EnemyView *enemy,
-    Th09EclRawInstructionHeaderView *instruction)
+    Enemy *enemy,
+    EclInstruction *instruction)
 {
     float delta = ReadFloat(enemy, instruction, 1) -
                   ReadFloat(enemy, instruction, 2);
@@ -465,76 +469,76 @@ static void ApplyInterpolationOperation(
 // The ECL context owns eight native 0x30-byte interpolation records;
 // insertion and RunEcl walk the same actual contiguous slot array.
 static void InstallInterpolationSlot(
-    EnemyView *enemy,
-    Th09EclRawInstructionHeaderView *instruction)
+    Enemy *enemy,
+    EclInstruction *instruction)
 {
-    Th09EclInterpolationSlotView *slot =
-        enemy->activeContext2CE0->interpolationSlots0A0;
+    EclInterpolationSlot *slot =
+        enemy->activeContext->interpolationSlots;
     for (int index = 0; index < TH09_ECL_INTERPOLATION_SLOT_COUNT;
          ++index, ++slot)
     {
-        if (slot->callback00 != NULL &&
-            slot->affectedVariable2C != RawFloat(instruction, 0))
+        if (slot->callback != NULL &&
+            slot->affectedVariable != RawFloat(instruction, 0))
             continue;
 
-        slot->timer04 = 0;
-        slot->affectedVariable2C = RawFloat(instruction, 0);
-        slot->duration10 = ReadInt(enemy, instruction, 1);
-        slot->callbackIndex14 = ReadInt(enemy, instruction, 2);
-        slot->easing18 = ReadInt(enemy, instruction, 3);
+        slot->timer = 0;
+        slot->affectedVariable = RawFloat(instruction, 0);
+        slot->duration = ReadInt(enemy, instruction, 1);
+        slot->callbackIndex = ReadInt(enemy, instruction, 2);
+        slot->easing = ReadInt(enemy, instruction, 3);
         // The native eight-element EX interpolation callback table is
         // indexed by the live callback index, with no new bounds gate.
-        slot->callback00 =
-            g_EclInterpolationCallbacks[static_cast<unsigned int>(slot->callbackIndex14)];
-        slot->parameters1C[0] =
+        slot->callback =
+            g_EclInterpolationCallbacks[static_cast<unsigned int>(slot->callbackIndex)];
+        slot->parameters[0] =
             ReadFloat(enemy, instruction, 4);
-        slot->parameters1C[1] =
+        slot->parameters[1] =
             ReadFloat(enemy, instruction, 5);
-        slot->parameters1C[2] =
+        slot->parameters[2] =
             ReadFloat(enemy, instruction, 6);
-        slot->parameters1C[3] =
+        slot->parameters[3] =
             ReadFloat(enemy, instruction, 7);
         break;
     }
 }
 
 static void CallSubroutine(
-    EnemyView *enemy,
-    Th09EclRawInstructionHeaderView *instruction,
+    Enemy *enemy,
+    EclInstruction *instruction,
     int rawSubroutineId)
 {
-    enemy->activeContext2CE0->currentInstruction004 =
-        reinterpret_cast<Th09EclRawInstructionHeaderView *>(
+    enemy->activeContext->currentInstruction =
+        reinterpret_cast<EclInstruction *>(
             reinterpret_cast<unsigned char *>(instruction) +
-            static_cast<unsigned int>(static_cast<short>(instruction->nextOffset06)));
+            static_cast<unsigned int>(static_cast<short>(instruction->nextOffset)));
 
-    if (enemy->primaryFlagBits337C.callStackDisabled23 == 0)
-        enemy->activeCallStack2CE4[enemy->activeCallDepth2D2A] =
-            *enemy->activeContext2CE0;
+    if (enemy->primaryFlagBits.callStackDisabled23 == 0)
+        enemy->activeCallStack[enemy->activeCallDepth] =
+            *enemy->activeContext;
 
-    enemy->activeContext2CE0->selectedManager000->InitializeSubroutine(
-            enemy->activeContext2CE0,
+    enemy->activeContext->selectedManager->InitializeSubroutine(
+            enemy->activeContext,
             static_cast<short>(rawSubroutineId));
 
-    memcpy(&enemy->activeContext2CE0->intVariables74[0],
-           &enemy->activeContext2CE0->selectedManager000->timelineState08.sharedInts160[0],
+    memcpy(&enemy->activeContext->intVariables74[0],
+           &enemy->activeContext->selectedManager->timelineState.sharedInts[0],
            0x20);
 
-    if (enemy->primaryFlagBits337C.callStackDisabled23 == 0 &&
-        enemy->activeCallDepth2D2A < TH09_ECL_MAIN_CALL_STACK_CAPACITY - 1)
-        enemy->activeCallDepth2D2A = static_cast<short>(
-            static_cast<unsigned short>(enemy->activeCallDepth2D2A) + 1u);
+    if (enemy->primaryFlagBits.callStackDisabled23 == 0 &&
+        enemy->activeCallDepth < TH09_ECL_MAIN_CALL_STACK_CAPACITY - 1)
+        enemy->activeCallDepth = static_cast<short>(
+            static_cast<unsigned short>(enemy->activeCallDepth) + 1u);
 }
 
 } // namespace Th09EclRunControl
 
-int EclManager::RunEcl(EnemyView *enemy)
+int EclManager::RunEcl(Enemy *enemy)
 {
-    Th09EclContextView *savedMainContext;
-    Th09EclContextView *savedMainCallStack;
-    Th09EclRawInstructionHeaderView *instruction;
+    EclContext *savedMainContext;
+    EclContext *savedMainCallStack;
+    EclInstruction *instruction;
     Th09EclRunState::ChildEclBlock *child;
-    Th09EclInterpolationSlotView *slot;
+    EclInterpolationSlot *slot;
     Float3 *position;
     Float3 *positionOffset;
     EnemyEclExInstruction perFrameCallback;
@@ -550,79 +554,79 @@ int EclManager::RunEcl(EnemyView *enemy)
     float deltaX;
     float deltaY;
 
-    savedMainCallStack = enemy->mainCallStack0A20;
-    enemy->activeCallStack2CE4 = savedMainCallStack;
-    savedMainContext = &enemy->mainContext07F4;
-    enemy->activeContext2CE0 = savedMainContext;
+    savedMainCallStack = enemy->mainCallStack;
+    enemy->activeCallStack = savedMainCallStack;
+    savedMainContext = &enemy->mainContext;
+    enemy->activeContext = savedMainContext;
     childIndex = -1;
-    enemy->activeCallDepth2D2A = enemy->mainCallDepth2D28;
+    enemy->activeCallDepth = enemy->mainCallDepth;
 
 th09_ecl_restart_context:
-    instruction = enemy->activeContext2CE0->currentInstruction004;
-    if (enemy->pendingSubroutineId2D70 >= 0)
+    instruction = enemy->activeContext->currentInstruction;
+    if (enemy->pendingSubroutineId >= 0)
         goto th09_ecl_enter_pending_subroutine;
-    positionOffset = reinterpret_cast<Float3 *>(&enemy->positionOffset2D80);
-    position = reinterpret_cast<Float3 *>(&enemy->position2D74);
+    positionOffset = reinterpret_cast<Float3 *>(&enemy->positionOffset);
+    position = reinterpret_cast<Float3 *>(&enemy->position);
     goto th09_ecl_instruction_loop;
 
 th09_ecl_enter_pending_subroutine:
-    enemy->activeContext2CE0->currentInstruction004 =
-        reinterpret_cast<Th09EclRawInstructionHeaderView *>(
+    enemy->activeContext->currentInstruction =
+        reinterpret_cast<EclInstruction *>(
             reinterpret_cast<unsigned char *>(instruction) +
-            static_cast<unsigned int>(static_cast<short>(instruction->nextOffset06)));
+            static_cast<unsigned int>(static_cast<short>(instruction->nextOffset)));
 
-    if (enemy->primaryFlagBits337C.callStackDisabled23 == 0)
+    if (enemy->primaryFlagBits.callStackDisabled23 == 0)
     {
         memcpy(
-            &enemy->activeCallStack2CE4[enemy->activeCallDepth2D2A],
+            &enemy->activeCallStack[enemy->activeCallDepth],
             savedMainContext,
-            sizeof(Th09EclContextView));
+            sizeof(EclContext));
     }
 
-    enemy->manager00->primaryEclManager000.InitializeSubroutine(
+    enemy->manager->primaryEclManager.InitializeSubroutine(
         savedMainContext,
         // Read the signed pending slot as a native 0x02-byte stride from the
         // actual Enemy subroutine table, without an array-bounds guard.
         Th09EclRunState::SubroutineSlot(
-            enemy, enemy->pendingSubroutineId2D70));
-    if (enemy->activeCallDepth2D2A <
+            enemy, enemy->pendingSubroutineId));
+    if (enemy->activeCallDepth <
         TH09_ECL_MAIN_CALL_STACK_CAPACITY - 1)
     {
-        enemy->activeCallDepth2D2A = static_cast<short>(
-            static_cast<unsigned short>(enemy->activeCallDepth2D2A) + 1u);
+        enemy->activeCallDepth = static_cast<short>(
+            static_cast<unsigned short>(enemy->activeCallDepth) + 1u);
     }
-    enemy->pendingSubroutineId2D70 = -1;
+    enemy->pendingSubroutineId = -1;
     goto th09_ecl_restart_context;
 
 th09_ecl_instruction_loop:
-    reinterpret_cast<Float3 &>(enemy->worldPosition2DD4) = *position + *positionOffset;
+    reinterpret_cast<Float3 &>(enemy->worldPosition) = *position + *positionOffset;
 
     for (;;)
     {
         Th09EclTimerStorageView *secondaryTimer =
-            &enemy->activeContext2CE0->secondaryTime094;
+            &enemy->activeContext->secondaryTime;
         if (static_cast<int>(*secondaryTimer) > 0)
         {
             (*secondaryTimer)--;
-            enemy->activeContext2CE0->time008--;
+            enemy->activeContext->time--;
             break;
         }
 
         // Bind the time field for the immediate by-value comparison.
-        const int &instructionTime = instruction->time00;
-        Th09EclContextView *comparisonContext =
-            enemy->activeContext2CE0;
-        if (comparisonContext->time008 == instructionTime)
+        const int &instructionTime = instruction->time;
+        EclContext *comparisonContext =
+            enemy->activeContext;
+        if (comparisonContext->time == instructionTime)
         {
-            executionMask = g_GameManager.instructionMask120 |
-                            enemy->difficultyOverride3388;
-            if ((instruction->difficultyMask09 & executionMask) != executionMask)
+            executionMask = g_GameManager.instructionMask |
+                            enemy->difficultyOverride;
+            if ((instruction->difficultyMask & executionMask) != executionMask)
                 goto th09_ecl_advance_instruction;
 
 #define TH09_ECL_RUN_SHARED_SWITCH
-            switch (instruction->opcode04)
+            switch (instruction->opcode)
             {
-#define context (enemy->activeContext2CE0)
+#define context (enemy->activeContext)
 #define TH09_ECL_RUN_CONTROL_BODY
 #include "EclRunControl.inl"
 #undef TH09_ECL_RUN_CONTROL_BODY
@@ -648,9 +652,9 @@ th09_ecl_instruction_loop:
 #undef TH09_ECL_RUN_SHARED_SWITCH
 
 th09_ecl_advance_instruction:
-            instruction = reinterpret_cast<Th09EclRawInstructionHeaderView *>(
+            instruction = reinterpret_cast<EclInstruction *>(
                 reinterpret_cast<unsigned char *>(instruction) +
-                static_cast<unsigned int>(static_cast<short>(instruction->nextOffset06)));
+                static_cast<unsigned int>(static_cast<short>(instruction->nextOffset)));
 
 th09_ecl_redispatch_instruction:
             goto th09_ecl_instruction_loop;
@@ -660,12 +664,12 @@ th09_ecl_redispatch_instruction:
     }
 
 th09_ecl_after_dispatch:
-    if (enemy->life2E48 > 0)
+    if (enemy->life > 0)
     {
         perFrameCallback =
             reinterpret_cast<EnemyEclCallbackContextView *>(
-                enemy->activeContext2CE0)->callback014;
-        slot = &enemy->activeContext2CE0->interpolationSlots0A0[0];
+                enemy->activeContext)->callback014;
+        slot = &enemy->activeContext->interpolationSlots[0];
 
         positionInterpolated = false;
         Float3 positionBeforeCallbacks = *position;
@@ -675,22 +679,22 @@ th09_ecl_after_dispatch:
             perFrameCallback(
                 enemy,
                 reinterpret_cast<EnemyEclCallbackContextView *>(
-                    enemy->activeContext2CE0)->instruction018);
+                    enemy->activeContext)->instruction018);
         }
 
         for (interpolationIndex = TH09_ECL_INTERPOLATION_SLOT_COUNT;
              interpolationIndex > 0;
              --interpolationIndex, ++slot)
         {
-            if (slot->callback00 == NULL)
+            if (slot->callback == NULL)
                 continue;
 
-            slot->timer04 += g_GameManager.speedEC;
-            if (slot->timer04 >= slot->duration10)
-                slot->timer04 = slot->duration10;
+            slot->timer += g_GameManager.speed;
+            if (slot->timer >= slot->duration)
+                slot->timer = slot->duration;
 
-            progress = static_cast<float>(slot->timer04) / slot->duration10;
-            switch (slot->easing18)
+            progress = static_cast<float>(slot->timer) / slot->duration;
+            switch (slot->easing)
             {
             case 1:
                 progress = progress * progress;
@@ -719,14 +723,14 @@ th09_ecl_after_dispatch:
             default:
                 break;
             }
-            interpolationCallback = slot->callback00;
+            interpolationCallback = slot->callback;
             interpolationCallback(enemy, slot, progress);
 
-            if (slot->timer04 >= slot->duration10)
-                slot->callback00 = NULL;
+            if (slot->timer >= slot->duration)
+                slot->callback = NULL;
 
             affectedVariableBits =
-                *reinterpret_cast<unsigned int *>(&slot->affectedVariable2C);
+                *reinterpret_cast<unsigned int *>(&slot->affectedVariable);
             if (affectedVariableBits == 0x461CE800U ||
                 affectedVariableBits == 0x461CEC00U ||
                 affectedVariableBits == 0x461CF000U)
@@ -738,11 +742,11 @@ th09_ecl_after_dispatch:
         if (positionInterpolated)
         {
             deltaX = position->x - positionBeforeCallbacks.x;
-            enemy->velocity2D8C.x = deltaX;
+            enemy->velocity.x = deltaX;
             deltaY =
-                enemy->position2D74.y - positionBeforeCallbacks.y;
-            enemy->velocity2D8C.y = deltaY;
-            enemy->movementAngle2DE0 =
+                enemy->position.y - positionBeforeCallbacks.y;
+            enemy->velocity.y = deltaY;
+            enemy->movementAngle =
                 Th09EclRunControl::VectorAngle(deltaY, deltaX);
             position->x = positionBeforeCallbacks.x;
             position->y = positionBeforeCallbacks.y;
@@ -752,21 +756,21 @@ th09_ecl_after_dispatch:
 
     if (childIndex == -1)
     {
-        enemy->mainCallDepth2D28 = enemy->activeCallDepth2D2A;
+        enemy->mainCallDepth = enemy->activeCallDepth;
     }
     else
     {
         child = reinterpret_cast<Th09EclRunState::ChildEclBlock *>(
             Th09EclRunState::ChildSlotRef(enemy, childIndex));
-        child->callStackDepth06 = enemy->activeCallDepth2D2A;
+        child->callStackDepth06 = enemy->activeCallDepth;
     }
 
-    enemy->activeContext2CE0->currentInstruction004 = instruction;
-    enemy->activeContext2CE0->time008 += g_GameManager.speedEC;
+    enemy->activeContext->currentInstruction = instruction;
+    enemy->activeContext->time += g_GameManager.speed;
 
 th09_ecl_select_next_context:
     // The child iterator starts from an original DWORD increment; all child
-    // block reads use the same live EnemyView allocation as PopContext.
+    // block reads use the same live Enemy allocation as PopContext.
     for (int next = static_cast<int>(static_cast<unsigned int>(childIndex) + 1u);
          next < TH09_ECL_CHILD_CONTEXT_COUNT;
          ++next)
@@ -775,18 +779,18 @@ th09_ecl_select_next_context:
         {
             child = reinterpret_cast<Th09EclRunState::ChildEclBlock *>(
                 Th09EclRunState::ChildSlotRef(enemy, next));
-            enemy->activeCallStack2CE4 = child->callStack0234;
-            enemy->activeContext2CE0 = &child->context08;
-            instruction = enemy->activeContext2CE0->currentInstruction004;
-            enemy->activeContext2CE0->contextOrdinal224 = static_cast<int>(static_cast<unsigned int>(next) + 1u);
-            enemy->activeCallDepth2D2A = child->callStackDepth06;
+            enemy->activeCallStack = child->callStack0234;
+            enemy->activeContext = &child->context08;
+            instruction = enemy->activeContext->currentInstruction;
+            enemy->activeContext->contextOrdinal = static_cast<int>(static_cast<unsigned int>(next) + 1u);
+            enemy->activeCallDepth = child->callStackDepth06;
             childIndex = next;
             goto th09_ecl_instruction_loop;
         }
     }
 
-    enemy->activeCallStack2CE4 = savedMainCallStack;
-    enemy->activeContext2CE0 = savedMainContext;
+    enemy->activeCallStack = savedMainCallStack;
+    enemy->activeContext = savedMainContext;
     EnemyPostEclUpdateMovement(enemy);
     EnemyPostEclUpdateShotAndAnm(enemy);
     return 0;
@@ -831,3 +835,27 @@ th09_ecl_select_next_context:
 #include "EffectDrawType29.inl"
 
 #include "ExAttackDrawType14Type22.inl"
+
+// --- Merged from src/EclInitializeSubroutine.cpp ---
+
+#include "EclRunState.inl"
+
+// The relocated runtime subroutine table uses native 32-bit pointer
+// addresses even when a script supplies an extreme signed short index.
+int EclManager::InitializeSubroutine(
+    EclContext *context, short subroutineId)
+{
+    if (subroutineId >= 0)
+    {
+        context->currentInstruction =
+            *reinterpret_cast<EclInstruction *const *>(
+                reinterpret_cast<unsigned int>(subroutineTable) +
+                static_cast<unsigned int>(static_cast<int>(subroutineId)) *
+                sizeof(subroutineTable[0]));
+        context->time = 0;
+        context->secondaryTime = 0;
+        context->subroutineId = subroutineId;
+        context->selectedManager = this;
+    }
+    return 0;
+}

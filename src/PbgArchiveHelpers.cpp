@@ -1,8 +1,9 @@
 #include "PbgArchive.hpp"
 #include "PbgFileBackend.hpp"
-
 #include <string.h>
 #include <windows.h>
+
+// --- Merged from src/PbgArchiveHelpers.cpp ---
 
 PbgArchiveEntry::PbgArchiveEntry()
 {
@@ -98,4 +99,11 @@ void PbgArchive::Release()
         file = NULL;
     }
     entryCount = 0;
+}
+
+// --- Merged from src/PbgFileBackendReadInt.cpp ---
+
+DWORD PbgFileBackend::ReadInt(int *outData)
+{
+    return Read(outData, 4);
 }

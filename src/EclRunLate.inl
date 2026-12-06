@@ -42,7 +42,7 @@ typedef char Th09EclLateBackgroundVmsAtCE0[
 // reconstruction of +0x1B88 and +0x303F4.
 typedef ::EnemyCorePlayerView PlayerLateView;
 typedef char Th09EclLatePlayerPositionAt1B88[
-    (offsetof(PlayerLateView, position1B88) == 0x1B88) ? 1 : -1];
+    (offsetof(PlayerLateView, position) == 0x1B88) ? 1 : -1];
 typedef char Th09EclLatePlayerTableAt303F4[
     (offsetof(PlayerLateView, tableValue303F4) == 0x303F4) ? 1 : -1];
 
@@ -57,68 +57,68 @@ typedef ::EnemyCoreSideStateView SideStateView;
 typedef char Th09EclLateSideSizeIs38[
     (sizeof(SideStateView) == 0x38) ? 1 : -1];
 typedef char Th09EclLateSideBulletAt08[
-    (offsetof(SideStateView, etama08) == 0x08) ? 1 : -1];
+    (offsetof(SideStateView, etama) == 0x08) ? 1 : -1];
 typedef char Th09EclLateSideOwnerAt14[
-    (offsetof(SideStateView, owner14) == 0x14) ? 1 : -1];
+    (offsetof(SideStateView, cardAttack) == 0x14) ? 1 : -1];
 // The late-opcode side/controller access is the same concrete 0x38-byte
 // object used by the native EnemyManager and all other ECL families.  The
 // private Core view is kept only where its wider Player semantics are needed.
 typedef char Th09EclLateSharedNativeSideLayout[
-    (offsetof(EnemySideStateView, background00) ==
-         offsetof(SideStateView, background00) &&
-     offsetof(EnemySideStateView, rewardPlayer04) ==
-         offsetof(SideStateView, rewardPlayer04) &&
-     offsetof(EnemySideStateView, etama08) ==
-         offsetof(SideStateView, etama08) &&
-     offsetof(EnemySideStateView, owner14) ==
-         offsetof(SideStateView, owner14) &&
-     offsetof(EnemySideStateView, flags34) ==
-         offsetof(SideStateView, flags34)) ? 1 : -1];
+    (offsetof(GameManagerSide, background) ==
+         offsetof(SideStateView, background) &&
+     offsetof(GameManagerSide, rewardPlayer) ==
+         offsetof(SideStateView, rewardPlayer) &&
+     offsetof(GameManagerSide, etama) ==
+         offsetof(SideStateView, etama) &&
+     offsetof(GameManagerSide, cardAttack) ==
+         offsetof(SideStateView, cardAttack) &&
+     offsetof(GameManagerSide, flags) ==
+         offsetof(SideStateView, flags)) ? 1 : -1];
 typedef char Th09EclLateSharedPlayerWindow[
-    (offsetof(EnemyRewardPlayerView, position1B88) ==
-         offsetof(PlayerLateView, position1B88) &&
+    (offsetof(EnemyRewardPlayerView, position) ==
+         offsetof(PlayerLateView, position) &&
      offsetof(EnemyRewardPlayerView, tableValue303F4) ==
          offsetof(PlayerLateView, tableValue303F4)) ? 1 : -1];
 
 // The late opcode family runs against the same actual Enemy manager record as
 // EnemyManager::OnUpdate. Its two side protocol fields now live in that
 // shared record rather than in a second almost-empty 2.8 MiB overlay.
-typedef ::EnemyManagerView ManagerLateView;
+typedef ::EnemyManager ManagerLateView;
 typedef char Th09EclLateManagerProtocolAt2AC3DC[
-    (offsetof(ManagerLateView, protocolValue2AC3DC) == 0x2AC3DC) ? 1 : -1];
+    (offsetof(ManagerLateView, protocolValue) == 0x2AC3DC) ? 1 : -1];
 typedef char Th09EclLateManagerTimelineAt2AC440[
-    (offsetof(ManagerLateView, timelineSpawnsSuppressed2AC440) == 0x2AC440)
+    (offsetof(ManagerLateView, timelineSpawnsSuppressed) == 0x2AC440)
         ? 1
         : -1];
 typedef char Th09EclLateSharedNativeManagerFields[
     (sizeof(ManagerLateView) == 0x2AC450 &&
-     offsetof(ManagerLateView, sideState320) == 0x320 &&
-     offsetof(ManagerLateView, protocolValue2AC3DC) == 0x2AC3DC &&
-     offsetof(ManagerLateView, timelineSpawnsSuppressed2AC440) == 0x2AC440)
+     offsetof(ManagerLateView, sideState) == 0x320 &&
+     offsetof(ManagerLateView, protocolValue) == 0x2AC3DC &&
+     offsetof(ManagerLateView, timelineSpawnsSuppressed) == 0x2AC440)
         ? 1 : -1];
 
-inline ManagerLateView *Manager(EnemyView *enemy)
+inline ManagerLateView *Manager(Enemy *enemy)
 {
-    return enemy->manager00;
+    return enemy->manager;
 }
 
-inline EtamaController *BulletController(EnemyView *enemy)
+inline EtamaController *BulletController(Enemy *enemy)
 {
-    return Manager(enemy)->sideState320->etama08;
+    return Manager(enemy)->sideState->etama;
 }
 
 typedef char Th09EclLateMainVmRotationAt10[
-    (offsetof(EnemyView, primaryAnmVm0008) +
+    (offsetof(Enemy, primaryAnmVm) +
      offsetof(AnmVm, rotation) + offsetof(Float3, z) == 0x0010) ? 1 : -1];
 
-inline float &MainAnmRotation(EnemyView *enemy)
+inline float &MainAnmRotation(Enemy *enemy)
 {
-    return enemy->primaryAnmVm0008.rotation.z;
+    return enemy->primaryAnmVm.rotation.z;
 }
 
 static void MoveRandomBiased(
-    EnemyView *enemy,
-    Th09EclRawInstructionHeaderView *instruction);
+    Enemy *enemy,
+    EclInstruction *instruction);
 
 } // namespace Th09EclRunLate
 
@@ -140,7 +140,7 @@ static void MoveRandomBiased(
     Laser *lateLaser;
 
     case TH09_ECL_OPCODE_SET_DAMAGE_REDUCTION_TIMER:
-        enemy->damageReductionTimer53A8 =
+        enemy->damageReductionTimer =
             Th09EclRunControl::ReadInt(enemy, instruction, 0);
         break;
 
@@ -148,7 +148,7 @@ static void MoveRandomBiased(
         lateMagnitude = Th09EclRunControl::ReadFloat(enemy, instruction, 0);
         Th09EclRunLate::BulletController(enemy)->RemoveBulletsInRadius(
             reinterpret_cast<const Float3 *>(
-                &enemy->worldPosition2DD4),
+                &enemy->worldPosition),
             lateMagnitude);
         break;
 
@@ -173,18 +173,18 @@ static void MoveRandomBiased(
         break;
 
     case TH09_ECL_OPCODE_RANDOM_HORIZONTAL_ANGLE:
-        if ((enemy->manager00->sideState320->
-                 rewardPlayer04->position1B88.x <
-                 enemy->position2D74.x &&
-             enemy->position2D74.x > 96.0f) ||
-            enemy->position2D74.x > 288.0f)
+        if ((enemy->manager->sideState->
+                 rewardPlayer->position.x <
+                 enemy->position.x &&
+             enemy->position.x > 96.0f) ||
+            enemy->position.x > 288.0f)
         {
             lateFloatResult = Th09EclRunControl::WriteFloat(
                 enemy,
                 instruction,
                 0);
             *lateFloatResult = Th09EclRunControl::AddNormalizeAngle(
-                Th09EclRunControl::g_Rng.GetRandomF32InRange(1.5707964f) +
+                Th09EclRunControl::g_ReplayRng.GetRandomF32InRange(1.5707964f) +
                     2.3561945f,
                 0.0f);
         }
@@ -195,73 +195,73 @@ static void MoveRandomBiased(
                 instruction,
                 0);
             *lateFloatResult =
-                Th09EclRunControl::g_Rng.GetRandomF32InRange(1.5707964f) -
+                Th09EclRunControl::g_ReplayRng.GetRandomF32InRange(1.5707964f) -
                 0.78539819f;
         }
         break;
 
     case TH09_ECL_OPCODE_SET_TIMER_PAUSED:
         lateInt = Th09EclRunControl::ReadInt(enemy, instruction, 0);
-        enemy->primaryFlagBits337C.pauseWithPlayer27 = lateInt;
+        enemy->primaryFlagBits.pauseWithPlayer27 = lateInt;
         break;
 
     case TH09_ECL_OPCODE_SET_NO_DAMAGE_DURING_STOP:
         lateInt = Th09EclRunControl::ReadInt(enemy, instruction, 0);
-        enemy->primaryFlagBits337C.noDamageDuringStop28 = lateInt;
+        enemy->primaryFlagBits.noDamageDuringStop28 = lateInt;
         break;
 
     case TH09_ECL_OPCODE_SET_MINIMUM_PLAYER_DISTANCE:
         lateMagnitude = Th09EclRunControl::ReadFloat(enemy, instruction, 0);
-        Th09EclRunMovement::View(enemy)->minimumPlayerDistanceSquared33A8 =
+        Th09EclRunMovement::View(enemy)->minimumPlayerDistanceSquared =
             lateMagnitude * lateMagnitude;
         break;
 
     case TH09_ECL_OPCODE_SET_TIMELINE_SPAWNS_SUPPRESSED:
-        enemy->manager00->timelineSpawnsSuppressed2AC440 =
+        enemy->manager->timelineSpawnsSuppressed =
             Th09EclRunControl::ReadInt(enemy, instruction, 0);
         break;
 
     case TH09_ECL_OPCODE_SET_PHASE_STARTING_LIFE:
-        enemy->phaseStartingLife2E50 =
+        enemy->phaseStartingLife =
             Th09EclRunControl::ReadInt(enemy, instruction, 0);
         break;
 
     case TH09_ECL_OPCODE_SET_EXTRA_ANM_FIXED_OFFSET:
         lateInt = Th09EclRunControl::ReadInt(enemy, instruction, 0);
-        enemy->secondaryFlagBits3380.movement.extraAnmFixedOffset05 = lateInt;
+        enemy->secondaryFlagBits.movement.extraAnmFixedOffset05 = lateInt;
         break;
 
     case TH09_ECL_OPCODE_SET_SIDE_CATEGORY:
         lateInt = Th09EclRunControl::ReadInt(enemy, instruction, 0);
-        enemy->secondaryFlagBits3380.category.sideCategory10_11 = lateInt;
+        enemy->secondaryFlagBits.category.sideCategory10_11 = lateInt;
         break;
 
     case TH09_ECL_OPCODE_TRIGGER_SIDE_OWNER_STATE:
         lateCategory =
-            enemy->secondaryFlagBits3380.category.sideCategory10_11;
+            enemy->secondaryFlagBits.category.sideCategory10_11;
         if (lateCategory < 3)
         {
-            if (enemy->manager00->sideState320->
-                    owner14->primaryPresentationCounterA4 == 0)
+            if (enemy->manager->sideState->
+                    cardAttack->primaryPresentationCounterA4 == 0)
                 break;
-            enemy->manager00->sideState320->
-                owner14->primaryPresentationCounterA4 = 2;
+            enemy->manager->sideState->
+                cardAttack->primaryPresentationCounterA4 = 2;
         }
         else if (lateCategory == 3)
         {
-            if (enemy->manager00->sideState320->
-                    owner14->secondaryPresentationCounterA8 == 0)
+            if (enemy->manager->sideState->
+                    cardAttack->secondaryPresentationCounterA8 == 0)
                 break;
-            enemy->manager00->sideState320->
-                owner14->secondaryPresentationCounterA8 = 2;
-            enemy->manager00->sideState320->background00->BeginSpellBackground();
+            enemy->manager->sideState->
+                cardAttack->secondaryPresentationCounterA8 = 2;
+            enemy->manager->sideState->background->BeginSpellBackground();
             // The original spell VM loop advances its signed index as an
             // i386 DWORD and addresses the real 32-entry VM allocation by
             // a native 0x2A4-byte stride without changing the count gate.
             for (lateIndex = 0;
                  lateIndex <
-                     enemy->manager00->sideState320->
-                         background00->spellVmCount;
+                     enemy->manager->sideState->
+                         background->spellVmCount;
                  lateIndex = static_cast<int>(static_cast<unsigned int>(lateIndex) + 1u))
             {
                 // These three native signed DWORD sources add modulo 2^32
@@ -269,18 +269,18 @@ static void MoveRandomBiased(
                 lateScript = static_cast<int>(
                     static_cast<unsigned int>(lateIndex) +
                     static_cast<unsigned int>(
-                        enemy->manager00->opposingSideState324->
-                            background00->spellVmScriptBase) +
+                        enemy->manager->opposingSideState->
+                            background->spellVmScriptBase) +
                     static_cast<unsigned int>(
-                        enemy->manager00->opposingSideState324->
-                            rewardPlayer04->tableValue303F4));
+                        enemy->manager->opposingSideState->
+                            rewardPlayer->tableValue303F4));
                 Th09EclRunMovement::SetAndExecuteAnmScript(
-                    enemy->manager00->opposingSideState324->
-                        background00->sideAnm,
+                    enemy->manager->opposingSideState->
+                        background->sideAnm,
                     reinterpret_cast<AnmVm *>(
                         reinterpret_cast<unsigned int>(
-                            &enemy->manager00->sideState320->
-                                background00->spellVms[0]) +
+                            &enemy->manager->sideState->
+                                background->spellVms[0]) +
                         static_cast<unsigned int>(lateIndex) *
                             sizeof(AnmVm)),
                     lateScript);
@@ -290,7 +290,7 @@ static void MoveRandomBiased(
 
     case TH09_ECL_OPCODE_SET_SECONDARY_FLAG_4000:
         lateInt = Th09EclRunControl::ReadInt(enemy, instruction, 0);
-        enemy->secondaryFlagBits3380.movement.secondaryFlag4000_14 = lateInt;
+        enemy->secondaryFlagBits.movement.secondaryFlag4000_14 = lateInt;
         break;
 
 #endif // TH09_ECL_RUN_LATE_BODY

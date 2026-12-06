@@ -9,17 +9,17 @@
 
 class AnmLoaded;
 class Background;
-typedef AsciiGameManagerSideView CardAttackStartSideView;
+typedef GameManagerSide CardAttackStartSideView;
 
 // Target-facing reconstruction of the TH09 per-side CardAttack owner.  The
 // semantic name comes from the target registry tag "CardAttackInf"; it is not
 // a claim about an original source identifier.
 // The native 0x38-byte GameManager side record is the same object held by
 // CardAttack. The background pointer remains anchored at physical offset 0.
-typedef AsciiGameManagerSideView CardAttackSideStateView;
+typedef GameManagerSide CardAttackSideStateView;
 typedef char CardAttackSideStateSizeIs38[
     (sizeof(CardAttackSideStateView) == 0x38 &&
-     offsetof(CardAttackSideStateView, background00) == 0x00) ? 1 : -1];
+     offsetof(CardAttackSideStateView, background) == 0x00) ? 1 : -1];
 
 // CardAttack's main and secondary draw owners use the actual AnmVm arrays,
 // whose scalar, color, flags and coordinate offsets are independently exact.

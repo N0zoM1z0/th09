@@ -1,0 +1,121 @@
+#pragma once
+
+// TH09 v1.50a Title screen state IDs recovered from TitleCalcCallback,
+// TitleDrawCallback, and TitleScreen*.cpp.
+enum TitleScreenId
+{
+    TITLE_SCREEN_START_MENU = 1,
+    TITLE_SCREEN_DIFFICULTY_STORY = 2,
+    TITLE_SCREEN_CHARACTER_STORY = 3,
+    TITLE_SCREEN_DIFFICULTY_EXTRA = 4,
+    TITLE_SCREEN_CHARACTER_EXTRA = 5,
+    TITLE_SCREEN_MODE_SELECT = 6,
+    TITLE_SCREEN_DIFFICULTY_MATCH = 7,
+    TITLE_SCREEN_MATCH_CHARACTER_SELECT = 8,
+    TITLE_SCREEN_OPTIONS = 9,
+    TITLE_SCREEN_KEY_CONFIG = 10,
+    TITLE_SCREEN_REPLAY_MENU = 11,
+    TITLE_SCREEN_MUSIC_ROOM = 12,
+    TITLE_SCREEN_RESULT_VIEW = 13,
+    TITLE_SCREEN_RESULT_NAME_ENTRY = 14,
+    TITLE_SCREEN_REPLAY_SAVE = 15,
+    TITLE_SCREEN_NETWORK_LOBBY = 16
+};
+
+// Mode selector stored in g_GameManager.replayMode when currentScreen == 8.
+enum TitleMatchSubmode
+{
+    TITLE_MATCH_MODE_STORY_VS_CPU = 0,
+    TITLE_MATCH_MODE_P1_VS_P2 = 1,
+    TITLE_MATCH_MODE_P1_VS_CPU = 2,
+    TITLE_MATCH_MODE_CPU_VS_CPU = 3,
+    TITLE_MATCH_MODE_EXTRA = 4
+};
+
+// Start menu entries (backed by g_TitleHelpText[8] @ 0x004A1E3C).
+enum TitleStartMenuItem
+{
+    TITLE_START_MENU_STORY = 0,
+    TITLE_START_MENU_EXTRA = 1,
+    TITLE_START_MENU_MATCH = 2,
+    TITLE_START_MENU_REPLAY = 3,
+    TITLE_START_MENU_PLAYER_DATA = 4,
+    TITLE_START_MENU_MUSIC_ROOM = 5,
+    TITLE_START_MENU_OPTIONS = 6,
+    TITLE_START_MENU_QUIT = 7
+};
+
+// Options screen state and menu items (backed by g_TitleOptionsHelpText[9] @ 0x004A1DDC).
+enum TitleOptionsScreenState
+{
+    TITLE_OPTIONS_STATE_INIT = 0,
+    TITLE_OPTIONS_STATE_ACTIVE = 1
+};
+
+enum TitleOptionsMenuItem
+{
+    TITLE_OPTIONS_ITEM_STARTING_LIVES = 0,
+    TITLE_OPTIONS_ITEM_COLOR_DEPTH = 1,
+    TITLE_OPTIONS_ITEM_BGM_MODE = 2,
+    TITLE_OPTIONS_ITEM_BGM_VOLUME = 3,
+    TITLE_OPTIONS_ITEM_SFX_VOLUME = 4,
+    TITLE_OPTIONS_ITEM_WINDOW_MODE = 5,
+    TITLE_OPTIONS_ITEM_RESET_DEFAULTS = 6,
+    TITLE_OPTIONS_ITEM_KEY_CONFIG = 7,
+    TITLE_OPTIONS_ITEM_QUIT = 8
+};
+
+// Key-config screen state and menu items (backed by g_TitleKeyConfigHelpText[10] @ 0x004A1E04).
+enum TitleKeyConfigScreenState
+{
+    TITLE_KEYCONFIG_STATE_INIT = 0,
+    TITLE_KEYCONFIG_STATE_ACTIVE = 1
+};
+
+enum TitleKeyConfigMenuItem
+{
+    TITLE_KEYCONFIG_ITEM_PLAYER_SIDE = 0,
+    TITLE_KEYCONFIG_ITEM_INPUT_DEVICE = 1,
+    TITLE_KEYCONFIG_ITEM_CHARGE_MODE = 2,
+    TITLE_KEYCONFIG_ITEM_SHOT = 3,
+    TITLE_KEYCONFIG_ITEM_BOMB = 4,
+    TITLE_KEYCONFIG_ITEM_SLOW_OR_CHARGE = 5,
+    TITLE_KEYCONFIG_ITEM_MESSAGE_SKIP = 6,
+    TITLE_KEYCONFIG_ITEM_PAUSE = 7,
+    TITLE_KEYCONFIG_ITEM_RESET_DEFAULTS = 8,
+    TITLE_KEYCONFIG_ITEM_QUIT = 9
+};
+
+// Title entry registration context passed to RegisterTitleScreen().
+enum TitleRegistrationContext
+{
+    TITLE_ENTRY_NORMAL = 0,
+    TITLE_ENTRY_RESULT_NAME_ENTRY = 1
+};
+
+// Shared sub-screen lifecycle phases across TitleScreen handlers.
+enum TitleSubscreenState
+{
+    TITLE_SUBSCREEN_STATE_INIT = 0,
+    TITLE_SUBSCREEN_STATE_ACTIVE = 1,
+    TITLE_SUBSCREEN_STATE_EXIT_QUIT = 2,
+    TITLE_SUBSCREEN_STATE_EXIT_TRANSITION = 3
+};
+
+// Replay menu phases (OnUpdateReplayMenu).
+enum TitleReplayMenuState
+{
+    TITLE_REPLAY_MENU_INIT = 0,
+    TITLE_REPLAY_MENU_SELECT_FILE = 1,
+    TITLE_REPLAY_MENU_SELECT_STAGE = 2
+};
+
+// Replay save phases (UpdateReplaySave).
+enum TitleReplaySaveState
+{
+    TITLE_REPLAY_SAVE_INIT = 0,
+    TITLE_REPLAY_SAVE_PROMPT_YES_NO = 1,
+    TITLE_REPLAY_SAVE_SELECT_SLOT = 2,
+    TITLE_REPLAY_SAVE_CONFIRM_OVERWRITE = 3,
+    TITLE_REPLAY_SAVE_ENTER_NAME = 4
+};
