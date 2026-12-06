@@ -1126,8 +1126,8 @@ size = 0x14
 relocations = []
 
 [units.supervisor-tick-timer]
-source = "src/SupervisorTimer.cpp"
-object = "build/matching/SupervisorTimer.obj"
+source = "src/SupervisorRuntime.cpp"
+object = "build/matching/SupervisorRuntime.obj"
 profile = ["/MT", "/EHsc", "/Gs", "/DNDEBUG", "/Zi", "/Gy", "/GF", "/Oi", "/Gr", "/O2", "/Ob1", "/Oy-", "/I", "src"]
 functions = ["Supervisor::TickTimer"]
 symbol = "?TickTimer@Supervisor@@QAEXPAHPAM@Z"
@@ -1212,8 +1212,8 @@ relocations = [
 ]
 
 [units.supervisor-take-snapshot]
-source = "src/SupervisorSnapshot.cpp"
-object = "build/matching/SupervisorSnapshot.obj"
+source = "src/SupervisorRuntime.cpp"
+object = "build/matching/SupervisorRuntime.obj"
 profile = ["/MT", "/EHsc", "/Gs", "/DNDEBUG", "/Zi", "/Gy", "/GF", "/Oi", "/Gr", "/O2", "/Ob1", "/Oy-", "/I", "src"]
 functions = ["Supervisor::TakeSnapshot"]
 symbol = "?TakeSnapshot@Supervisor@@QAEHPBD@Z"
@@ -1246,8 +1246,8 @@ relocations = [
 ]
 
 [units.supervisor-load-config]
-source = "src/SupervisorConfig.cpp"
-object = "build/matching/SupervisorConfig.obj"
+source = "src/SupervisorRuntime.cpp"
+object = "build/matching/SupervisorRuntime.obj"
 profile = ["/MT", "/EHsc", "/Gs", "/DNDEBUG", "/Zi", "/Gy", "/GF", "/Oi", "/Gr", "/O2", "/Ob1", "/Oy-", "/I", "src"]
 functions = ["Supervisor::LoadConfig"]
 symbol = "?LoadConfig@Supervisor@@QAEHPAD@Z"
@@ -1671,8 +1671,8 @@ relocations = [
 ]
 
 [units.supervisor-added-callback]
-source = "src/SupervisorAddedCallback.cpp"
-object = "build/matching/SupervisorAddedCallback.obj"
+source = "src/SupervisorRuntime.cpp"
+object = "build/matching/SupervisorRuntime.obj"
 profile = ["/MT", "/EHsc", "/Gs", "/DNDEBUG", "/Zi", "/Gy", "/GF", "/Oi", "/Gr", "/O2", "/Ob1", "/Oy-", "/I", "src"]
 functions = ["Supervisor::AddedCallback"]
 symbol = "?AddedCallback@Supervisor@@SIHPAV1@@Z"
@@ -1709,8 +1709,8 @@ relocations = [
 ]
 
 [units.supervisor-check-fps]
-source = "src/SupervisorCheckFps.cpp"
-object = "build/matching/SupervisorCheckFps.obj"
+source = "src/SupervisorRuntime.cpp"
+object = "build/matching/SupervisorRuntime.obj"
 profile = ["/MT", "/EHsc", "/Gs", "/DNDEBUG", "/Zi", "/Gy", "/GF", "/Oi", "/Gr", "/O2", "/Ob1", "/Oy-", "/I", "src"]
 functions = ["SupervisorCheckFps"]
 symbol = "?SupervisorCheckFps@@YIHXZ"
@@ -1754,8 +1754,8 @@ relocations = [
 ]
 
 [units.supervisor-register-chain]
-source = "src/SupervisorRegisterChain.cpp"
-object = "build/matching/SupervisorRegisterChain.obj"
+source = "src/SupervisorThreads.cpp"
+object = "build/matching/SupervisorThreads.obj"
 profile = ["/MT", "/EHsc", "/Gs", "/DNDEBUG", "/Zi", "/Gy", "/GF", "/Oi", "/Gr", "/O2", "/Ob1", "/Oy-", "/I", "src"]
 functions = ["SupervisorRegisterChain"]
 symbol = "?SupervisorRegisterChain@@YIHXZ"
@@ -1791,8 +1791,8 @@ relocations = [
 ]
 
 [units.supervisor-deleted-callback]
-source = "src/SupervisorDeletedCallback.cpp"
-object = "build/matching/SupervisorDeletedCallback.obj"
+source = "src/SupervisorViewport.cpp"
+object = "build/matching/SupervisorViewport.obj"
 profile = ["/MT", "/EHsc", "/Gs", "/DNDEBUG", "/Zi", "/Gy", "/GF", "/Oi", "/Gr", "/O2", "/Ob0", "/Oy-", "/I", "src"]
 functions = ["SupervisorDeletedCallback"]
 symbol = "?SupervisorDeletedCallback@@YIHPAVSupervisor@@@Z"
@@ -1828,7 +1828,7 @@ relocations = [
   { offset = 0xB6, type = "REL32", symbol = "?QueueCommand@SoundPlayer@@QAEXHHPAD@Z", target = 0x0043EE40 },
   { offset = 0xBC, type = "DIR32", symbol = "?g_Supervisor@@3VSupervisor@@A", target = 0x004B3100 },
   { offset = 0xC5, type = "DIR32", symbol = "?g_Supervisor@@3VSupervisor@@A", target = 0x004B3100 },
-  { offset = 0xD0, type = "REL32", symbol = "?PlayFile@DeletedMidiOutputView@?A0x4471bc32@@QAEXH@Z", target = 0x00423361 },
+  { offset = 0xD0, type = "REL32", symbol = "?PlayFile@DeletedMidiOutputView@?A0x34e06f79@@QAEXH@Z", target = 0x00423361 },
   { offset = 0xD6, type = "DIR32", symbol = "?g_GameManager@@3UGameManager@@A", target = 0x004A7D90 },
   { offset = 0xDB, type = "REL32", symbol = "?Release@ReplayManager@@QAEXXZ", target = 0x00420AD0 },
   { offset = 0xE1, type = "DIR32", symbol = "?g_GameManager@@3UGameManager@@A", target = 0x004A7D90 },
@@ -1846,8 +1846,8 @@ relocations = [
 ]
 
 [units.supervisor-draw-fps]
-source = "src/SupervisorDrawFps.cpp"
-object = "build/matching/SupervisorDrawFps.obj"
+source = "src/SupervisorThreads.cpp"
+object = "build/matching/SupervisorThreads.obj"
 profile = ["/MT", "/EHsc", "/Gs", "/DNDEBUG", "/Zi", "/Gy", "/GF", "/Oi", "/Gr", "/O2", "/Ob1", "/Oy-", "/I", "src"]
 functions = ["SupervisorDrawFps"]
 symbol = "?SupervisorDrawFps@@YIHPAVSupervisor@@@Z"
@@ -1895,8 +1895,8 @@ relocations = [
 ]
 
 [units.supervisor-draw-loading]
-source = "src/SupervisorDrawLoading.cpp"
-object = "build/matching/SupervisorDrawLoading.obj"
+source = "src/SupervisorThreads.cpp"
+object = "build/matching/SupervisorThreads.obj"
 profile = ["/MT", "/EHsc", "/Gs", "/DNDEBUG", "/Zi", "/Gy", "/GF", "/Oi", "/Gr", "/O2", "/Ob1", "/Oy-", "/I", "src"]
 functions = ["SupervisorDrawLoading"]
 symbol = "?SupervisorDrawLoading@@YIHPAVSupervisor@@@Z"
@@ -1911,8 +1911,8 @@ relocations = [
 ]
 
 [units.supervisor-calculate-fps]
-source = "src/SupervisorCalculateFps.cpp"
-object = "build/matching/SupervisorCalculateFps.obj"
+source = "src/SupervisorRuntime.cpp"
+object = "build/matching/SupervisorRuntime.obj"
 profile = ["/MT", "/EHsc", "/Gs", "/DNDEBUG", "/Zi", "/Gy", "/GF", "/Oi", "/Gr", "/O2", "/Ob1", "/Oy-", "/I", "src"]
 functions = ["SupervisorCalculateFps"]
 symbol = "?SupervisorCalculateFps@@YIXH@Z"
@@ -2031,8 +2031,8 @@ relocations = [
 ]
 
 [units.supervisor-enum-controllers]
-source = "src/SupervisorEnumControllers.cpp"
-object = "build/matching/SupervisorEnumControllers.obj"
+source = "src/SupervisorRuntime.cpp"
+object = "build/matching/SupervisorRuntime.obj"
 profile = ["/MT", "/EHsc", "/Gs", "/DNDEBUG", "/Zi", "/Gy", "/GF", "/Oi", "/Gr", "/O2", "/Ob1", "/Oy-", "/I", "src"]
 functions = ["StartupEnumControllers"]
 symbol = "?StartupEnumControllers@@YGHPBUDIDEVICEINSTANCEA@@PAX@Z"
@@ -2048,8 +2048,8 @@ relocations = [
 ]
 
 [units.supervisor-enum-objects0]
-source = "src/SupervisorEnumControllers.cpp"
-object = "build/matching/SupervisorEnumControllers.obj"
+source = "src/SupervisorRuntime.cpp"
+object = "build/matching/SupervisorRuntime.obj"
 profile = ["/MT", "/EHsc", "/Gs", "/DNDEBUG", "/Zi", "/Gy", "/GF", "/Oi", "/Gr", "/O2", "/Ob1", "/Oy-", "/I", "src"]
 functions = ["StartupEnumObjects0"]
 symbol = "?StartupEnumObjects0@@YGHPBUDIDEVICEOBJECTINSTANCEA@@PAX@Z"
@@ -2060,8 +2060,8 @@ relocations = [
 ]
 
 [units.supervisor-enum-objects1]
-source = "src/SupervisorEnumControllers.cpp"
-object = "build/matching/SupervisorEnumControllers.obj"
+source = "src/SupervisorRuntime.cpp"
+object = "build/matching/SupervisorRuntime.obj"
 profile = ["/MT", "/EHsc", "/Gs", "/DNDEBUG", "/Zi", "/Gy", "/GF", "/Oi", "/Gr", "/O2", "/Ob1", "/Oy-", "/I", "src"]
 functions = ["StartupEnumObjects1"]
 symbol = "?StartupEnumObjects1@@YGHPBUDIDEVICEOBJECTINSTANCEA@@PAX@Z"
@@ -3591,8 +3591,8 @@ relocations = [
 ]
 
 [units.supervisor-is-fog-disabled]
-source = "src/SupervisorRenderState.cpp"
-object = "build/matching/SupervisorRenderState.obj"
+source = "src/SupervisorRuntime.cpp"
+object = "build/matching/SupervisorRuntime.obj"
 profile = ["/MT", "/EHsc", "/Gs", "/DNDEBUG", "/Zi", "/Gy", "/GF", "/Oi", "/Gr", "/O2", "/Ob1", "/Oy-", "/I", "src"]
 functions = ["Supervisor::IsFogDisabled"]
 symbol = "?IsFogDisabled@Supervisor@@QAEHXZ"
@@ -3602,8 +3602,8 @@ relocations = [
 ]
 
 [units.supervisor-disable-fog]
-source = "src/SupervisorRenderState.cpp"
-object = "build/matching/SupervisorRenderState.obj"
+source = "src/SupervisorRuntime.cpp"
+object = "build/matching/SupervisorRuntime.obj"
 profile = ["/MT", "/EHsc", "/Gs", "/DNDEBUG", "/Zi", "/Gy", "/GF", "/Oi", "/Gr", "/O2", "/Ob1", "/Oy-", "/I", "src"]
 functions = ["Supervisor::DisableFog"]
 symbol = "?DisableFog@Supervisor@@QAEHXZ"
@@ -3615,8 +3615,8 @@ relocations = [
 ]
 
 [units.supervisor-set-render-state]
-source = "src/SupervisorRenderState.cpp"
-object = "build/matching/SupervisorRenderState.obj"
+source = "src/SupervisorRuntime.cpp"
+object = "build/matching/SupervisorRuntime.obj"
 profile = ["/MT", "/EHsc", "/Gs", "/DNDEBUG", "/Zi", "/Gy", "/GF", "/Oi", "/Gr", "/O2", "/Ob1", "/Oy-", "/I", "src"]
 functions = ["Supervisor::SetRenderState"]
 symbol = "?SetRenderState@Supervisor@@QAEXHH@Z"
@@ -4091,24 +4091,24 @@ relocations = [
 ]
 
 [units.supervisor-play-music]
-source = "src/SupervisorAudio.cpp"
-object = "build/matching/SupervisorAudio.obj"
+source = "src/SupervisorRuntime.cpp"
+object = "build/matching/SupervisorRuntime.obj"
 profile = ["/MT", "/EHsc", "/Gs", "/DNDEBUG", "/Zi", "/Gy", "/GF", "/Oi", "/Gr", "/O2", "/Ob1", "/Oy-", "/I", "src"]
 functions = ["Supervisor::PlayMusic"]
 symbol = "?PlayMusic@Supervisor@@QAEHHH@Z"
 target_address = 0x00431930
 size = 0xFE
 relocations = [
-  { offset = 0x9, type = "DIR32", symbol = "?g_SupervisorMusicTracks@@3PAUSupervisorMusicTrackRecord@?A0xfb5c156d@@A", target = 0x004A21D0 },
+  { offset = 0x9, type = "DIR32", symbol = "?g_SupervisorMusicTracks@@3PAUSupervisorMusicTrackRecord@?A0x57311dbd@@A", target = 0x004A21D0 },
   { offset = 0x3C, type = "DIR32", symbol = "?g_Supervisor@@3VSupervisor@@A", target = 0x004B3100, addend = 0x436 },
-  { offset = 0x45, type = "DIR32", symbol = "?g_SupervisorMusicTracks@@3PAUSupervisorMusicTrackRecord@?A0xfb5c156d@@A", target = 0x004A21D0, addend = 0xC },
-  { offset = 0x4C, type = "DIR32", symbol = "?g_SupervisorMusicTracks@@3PAUSupervisorMusicTrackRecord@?A0xfb5c156d@@A", target = 0x004A21D0 },
+  { offset = 0x45, type = "DIR32", symbol = "?g_SupervisorMusicTracks@@3PAUSupervisorMusicTrackRecord@?A0x57311dbd@@A", target = 0x004A21D0, addend = 0xC },
+  { offset = 0x4C, type = "DIR32", symbol = "?g_SupervisorMusicTracks@@3PAUSupervisorMusicTrackRecord@?A0x57311dbd@@A", target = 0x004A21D0 },
   { offset = 0x54, type = "DIR32", symbol = "?g_Supervisor@@3VSupervisor@@A", target = 0x004B3100, addend = 0x5BC },
-  { offset = 0x5E, type = "REL32", symbol = "?PlayTrack@SupervisorAudioMidiPlayTrackView@?A0xfb5c156d@@QAEXH@Z", target = 0x00423361 },
+  { offset = 0x5E, type = "REL32", symbol = "?PlayTrack@SupervisorAudioMidiPlayTrackView@?A0x57311dbd@@QAEXH@Z", target = 0x00423361 },
   { offset = 0x63, type = "DIR32", symbol = "?g_GameManager@@3UGameManager@@A", target = 0x004A7D90 },
   { offset = 0x68, type = "REL32", symbol = "?IsReplayNeutral@GameManager@@QAEHXZ", target = 0x00415D20 },
   { offset = 0x75, type = "DIR32", symbol = "?g_GameManager@@3UGameManager@@A", target = 0x004A7D90 },
-  { offset = 0x7A, type = "REL32", symbol = "?HasFlagBit1@SupervisorAudioGameManagerView@?A0xfb5c156d@@QAEHXZ", target = 0x0041A9AC },
+  { offset = 0x7A, type = "REL32", symbol = "?HasFlagBit1@SupervisorAudioGameManagerView@?A0x57311dbd@@QAEHXZ", target = 0x0041A9AC },
   { offset = 0x85, type = "DIR32", symbol = "?g_PlayStatsRecord@@3UPlayStatsRecordView@@A", target = 0x004A8180 },
   { offset = 0x95, type = "DIR32", symbol = "?g_Supervisor@@3VSupervisor@@A", target = 0x004B3100 },
   { offset = 0x9A, type = "REL32", symbol = "?IsMusicPreloaded@Supervisor@@QAEHXZ", target = 0x0042ED40 },
@@ -4121,15 +4121,15 @@ relocations = [
   { offset = 0xC8, type = "DIR32", symbol = "?g_GameManager@@3UGameManager@@A", target = 0x004A7D90 },
   { offset = 0xCD, type = "REL32", symbol = "?IsReplayNeutral@GameManager@@QAEHXZ", target = 0x00415D20 },
   { offset = 0xD6, type = "DIR32", symbol = "?g_GameManager@@3UGameManager@@A", target = 0x004A7D90 },
-  { offset = 0xDB, type = "REL32", symbol = "?HasFlagBit1@SupervisorAudioGameManagerView@?A0xfb5c156d@@QAEHXZ", target = 0x0041A9AC },
+  { offset = 0xDB, type = "REL32", symbol = "?HasFlagBit1@SupervisorAudioGameManagerView@?A0x57311dbd@@QAEHXZ", target = 0x0041A9AC },
   { offset = 0xE5, type = "DIR32", symbol = "?g_PlayStatsRecord@@3UPlayStatsRecordView@@A", target = 0x004A8180 },
-  { offset = 0xEC, type = "DIR32", symbol = "?g_SupervisorMusicTracks@@3PAUSupervisorMusicTrackRecord@?A0xfb5c156d@@A", target = 0x004A21D0, addend = 0x8 },
+  { offset = 0xEC, type = "DIR32", symbol = "?g_SupervisorMusicTracks@@3PAUSupervisorMusicTrackRecord@?A0x57311dbd@@A", target = 0x004A21D0, addend = 0x8 },
   { offset = 0xF1, type = "DIR32", symbol = "?g_SoundPlayerBgmValue@@3HA", target = 0x004DC690 },
 ]
 
 [units.supervisor-play-audio]
-source = "src/SupervisorAudio.cpp"
-object = "build/matching/SupervisorAudio.obj"
+source = "src/SupervisorRuntime.cpp"
+object = "build/matching/SupervisorRuntime.obj"
 profile = ["/MT", "/EHsc", "/Gs", "/DNDEBUG", "/Zi", "/Gy", "/GF", "/Oi", "/Gr", "/O2", "/Ob1", "/Oy-", "/I", "src"]
 functions = ["Supervisor::PlayAudio"]
 symbol = "?PlayAudio@Supervisor@@QAEHPADH@Z"
@@ -4145,13 +4145,13 @@ relocations = [
   { offset = 0x73, type = "DIR32", symbol = "?g_GameManager@@3UGameManager@@A", target = 0x004A7D90 },
   { offset = 0x78, type = "REL32", symbol = "?IsReplayNeutral@GameManager@@QAEHXZ", target = 0x00415D20 },
   { offset = 0x81, type = "DIR32", symbol = "?g_GameManager@@3UGameManager@@A", target = 0x004A7D90 },
-  { offset = 0x86, type = "REL32", symbol = "?HasFlagBit1@SupervisorAudioGameManagerView@?A0xfb5c156d@@QAEHXZ", target = 0x0041A9AC },
+  { offset = 0x86, type = "REL32", symbol = "?HasFlagBit1@SupervisorAudioGameManagerView@?A0x57311dbd@@QAEHXZ", target = 0x0041A9AC },
   { offset = 0x93, type = "DIR32", symbol = "?g_PlayStatsRecord@@3UPlayStatsRecordView@@A", target = 0x004A8180 },
 ]
 
 [units.supervisor-is-music-preloaded]
-source = "src/SupervisorRenderState.cpp"
-object = "build/matching/SupervisorRenderState.obj"
+source = "src/SupervisorRuntime.cpp"
+object = "build/matching/SupervisorRuntime.obj"
 profile = ["/MT", "/EHsc", "/Gs", "/DNDEBUG", "/Zi", "/Gy", "/GF", "/Oi", "/Gr", "/O2", "/Ob1", "/Oy-", "/I", "src"]
 functions = ["Supervisor::IsMusicPreloaded"]
 symbol = "?IsMusicPreloaded@Supervisor@@QAEHXZ"
@@ -4161,30 +4161,30 @@ relocations = [
 ]
 
 [units.supervisor-load-music]
-source = "src/SupervisorAudio.cpp"
-object = "build/matching/SupervisorAudio.obj"
+source = "src/SupervisorRuntime.cpp"
+object = "build/matching/SupervisorRuntime.obj"
 profile = ["/MT", "/EHsc", "/Gs", "/DNDEBUG", "/Zi", "/Gy", "/GF", "/Oi", "/Gr", "/O2", "/Ob1", "/Oy-", "/I", "src"]
 functions = ["Supervisor::LoadMusic"]
 symbol = "?LoadMusic@Supervisor@@QAEHH@Z"
 target_address = 0x0042FC20
 size = 0xCF
 relocations = [
-  { offset = 0xF, type = "DIR32", symbol = "?g_SupervisorMusicTracks@@3PAUSupervisorMusicTrackRecord@?A0xfb5c156d@@A", target = 0x004A21D0 },
+  { offset = 0xF, type = "DIR32", symbol = "?g_SupervisorMusicTracks@@3PAUSupervisorMusicTrackRecord@?A0x57311dbd@@A", target = 0x004A21D0 },
   { offset = 0x38, type = "DIR32", symbol = "?g_Supervisor@@3VSupervisor@@A", target = 0x004B3100, addend = 0x436 },
   { offset = 0x43, type = "DIR32", symbol = "?g_Supervisor@@3VSupervisor@@A", target = 0x004B3100, addend = 0x5BC },
-  { offset = 0x50, type = "DIR32", symbol = "?g_SupervisorMusicTracks@@3PAUSupervisorMusicTrackRecord@?A0xfb5c156d@@A", target = 0x004A21D0, addend = 0x4 },
-  { offset = 0x56, type = "DIR32", symbol = "?g_SupervisorMusicTracks@@3PAUSupervisorMusicTrackRecord@?A0xfb5c156d@@A", target = 0x004A21D0 },
+  { offset = 0x50, type = "DIR32", symbol = "?g_SupervisorMusicTracks@@3PAUSupervisorMusicTrackRecord@?A0x57311dbd@@A", target = 0x004A21D0, addend = 0x4 },
+  { offset = 0x56, type = "DIR32", symbol = "?g_SupervisorMusicTracks@@3PAUSupervisorMusicTrackRecord@?A0x57311dbd@@A", target = 0x004A21D0 },
   { offset = 0x5D, type = "REL32", symbol = "?ReadFileData@MidiOutput@@QAE?AW4ZunResult@@HPBD@Z", target = 0x0043E0D0 },
-  { offset = 0x76, type = "DIR32", symbol = "?g_SupervisorMusicTracks@@3PAUSupervisorMusicTrackRecord@?A0xfb5c156d@@A", target = 0x004A21D0, addend = 0x4 },
+  { offset = 0x76, type = "DIR32", symbol = "?g_SupervisorMusicTracks@@3PAUSupervisorMusicTrackRecord@?A0x57311dbd@@A", target = 0x004A21D0, addend = 0x4 },
   { offset = 0x96, type = "REL32", symbol = "_strrchr", target = 0x0047CAF0 },
-  { offset = 0xB1, type = "DIR32", symbol = "?g_SupervisorMusicTracks@@3PAUSupervisorMusicTrackRecord@?A0xfb5c156d@@A", target = 0x004A21D0 },
+  { offset = 0xB1, type = "DIR32", symbol = "?g_SupervisorMusicTracks@@3PAUSupervisorMusicTrackRecord@?A0x57311dbd@@A", target = 0x004A21D0 },
   { offset = 0xBA, type = "DIR32", symbol = "?g_SoundPlayer@@3VSoundPlayer@@A", target = 0x004DC698 },
   { offset = 0xBF, type = "REL32", symbol = "?QueueCommand@SoundPlayer@@QAEXHHPAD@Z", target = 0x0043EE40 },
 ]
 
 [units.supervisor-start-loaded-music]
-source = "src/SupervisorAudio.cpp"
-object = "build/matching/SupervisorAudio.obj"
+source = "src/SupervisorRuntime.cpp"
+object = "build/matching/SupervisorRuntime.obj"
 profile = ["/MT", "/EHsc", "/Gs", "/DNDEBUG", "/Zi", "/Gy", "/GF", "/Oi", "/Gr", "/O2", "/Ob1", "/Oy-", "/I", "src"]
 functions = ["Supervisor::StartLoadedMusic"]
 symbol = "?StartLoadedMusic@Supervisor@@QAEHXZ"
@@ -4200,17 +4200,17 @@ relocations = [
 ]
 
 [units.supervisor-release-music]
-source = "src/SupervisorAudio.cpp"
-object = "build/matching/SupervisorAudio.obj"
+source = "src/SupervisorRuntime.cpp"
+object = "build/matching/SupervisorRuntime.obj"
 profile = ["/MT", "/EHsc", "/Gs", "/DNDEBUG", "/Zi", "/Gy", "/GF", "/Oi", "/Gr", "/O2", "/Ob1", "/Oy-", "/I", "src"]
 functions = ["Supervisor::ReleaseMusic"]
 symbol = "?ReleaseMusic@Supervisor@@QAEHH@Z"
 target_address = 0x0042FD90
 size = 0x82
 relocations = [
-  { offset = 0x9, type = "DIR32", symbol = "?g_SupervisorMusicTracks@@3PAUSupervisorMusicTrackRecord@?A0xfb5c156d@@A", target = 0x004A21D0 },
+  { offset = 0x9, type = "DIR32", symbol = "?g_SupervisorMusicTracks@@3PAUSupervisorMusicTrackRecord@?A0x57311dbd@@A", target = 0x004A21D0 },
   { offset = 0x36, type = "DIR32", symbol = "?g_Supervisor@@3VSupervisor@@A", target = 0x004B3100, addend = 0x436 },
-  { offset = 0x42, type = "DIR32", symbol = "?g_SupervisorMusicTracks@@3PAUSupervisorMusicTrackRecord@?A0xfb5c156d@@A", target = 0x004A21D0 },
+  { offset = 0x42, type = "DIR32", symbol = "?g_SupervisorMusicTracks@@3PAUSupervisorMusicTrackRecord@?A0x57311dbd@@A", target = 0x004A21D0 },
   { offset = 0x4A, type = "DIR32", symbol = "?g_Supervisor@@3VSupervisor@@A", target = 0x004B3100, addend = 0x5BC },
   { offset = 0x54, type = "REL32", symbol = "?ReleaseFileData@MidiOutput@@QAEXH@Z", target = 0x0043D550 },
   { offset = 0x64, type = "DIR32", symbol = "??_C@_05JLNEMJLN@dummy?$AA@", target = 0x00490A70 },
@@ -4219,8 +4219,8 @@ relocations = [
 ]
 
 [units.supervisor-stop-audio]
-source = "src/SupervisorAudio.cpp"
-object = "build/matching/SupervisorAudio.obj"
+source = "src/SupervisorRuntime.cpp"
+object = "build/matching/SupervisorRuntime.obj"
 profile = ["/MT", "/EHsc", "/Gs", "/DNDEBUG", "/Zi", "/Gy", "/GF", "/Oi", "/Gr", "/O2", "/Ob1", "/Oy-", "/I", "src"]
 functions = ["Supervisor::StopAudio"]
 symbol = "?StopAudio@Supervisor@@QAEHXZ"
@@ -4239,8 +4239,8 @@ relocations = [
 ]
 
 [units.supervisor-fade-out-music]
-source = "src/SupervisorAudio.cpp"
-object = "build/matching/SupervisorAudio.obj"
+source = "src/SupervisorRuntime.cpp"
+object = "build/matching/SupervisorRuntime.obj"
 profile = ["/MT", "/EHsc", "/Gs", "/DNDEBUG", "/Zi", "/Gy", "/GF", "/Oi", "/Gr", "/O2", "/Ob1", "/Oy-", "/I", "src"]
 functions = ["Supervisor::FadeOutMusic"]
 symbol = "?FadeOutMusic@Supervisor@@QAEHM@Z"
@@ -8301,8 +8301,8 @@ relocations = [
 ]
 
 [units.supervisor-enable-fog]
-source = "src/SupervisorRenderState.cpp"
-object = "build/matching/SupervisorRenderState.obj"
+source = "src/SupervisorRuntime.cpp"
+object = "build/matching/SupervisorRuntime.obj"
 profile = ["/MT", "/EHsc", "/Gs", "/DNDEBUG", "/Zi", "/Gy", "/GF", "/Oi", "/Gr", "/O2", "/Ob1", "/Oy-", "/I", "src"]
 functions = ["Supervisor::EnableFog"]
 symbol = "?EnableFog@Supervisor@@QAEHXZ"
@@ -10653,8 +10653,8 @@ relocations = [
 ]
 
 [units.supervisor-is-16bit-textures-forced]
-source = "src/SupervisorRenderState.cpp"
-object = "build/matching/SupervisorRenderState.obj"
+source = "src/SupervisorRuntime.cpp"
+object = "build/matching/SupervisorRuntime.obj"
 profile = ["/MT", "/EHsc", "/Gs", "/DNDEBUG", "/Zi", "/Gy", "/GF", "/Oi", "/Gr", "/O2", "/Ob1", "/Oy-", "/I", "src"]
 functions = ["Supervisor::Is16BitTexturesForced"]
 symbol = "?Is16BitTexturesForced@Supervisor@@QAEHXZ"
@@ -10663,8 +10663,8 @@ size = 0xA
 relocations = []
 
 [units.supervisor-is-windowed]
-source = "src/SupervisorRenderState.cpp"
-object = "build/matching/SupervisorRenderState.obj"
+source = "src/SupervisorRuntime.cpp"
+object = "build/matching/SupervisorRuntime.obj"
 profile = ["/MT", "/EHsc", "/Gs", "/DNDEBUG", "/Zi", "/Gy", "/GF", "/Oi", "/Gr", "/O2", "/Ob1", "/Oy-", "/I", "src"]
 functions = ["Supervisor::IsWindowed"]
 symbol = "?IsWindowed@Supervisor@@QAEHXZ"
@@ -10673,8 +10673,8 @@ size = 0x8
 relocations = []
 
 [units.supervisor-is-reference-rasterizer-forced]
-source = "src/SupervisorRenderState.cpp"
-object = "build/matching/SupervisorRenderState.obj"
+source = "src/SupervisorRuntime.cpp"
+object = "build/matching/SupervisorRuntime.obj"
 profile = ["/MT", "/EHsc", "/Gs", "/DNDEBUG", "/Zi", "/Gy", "/GF", "/Oi", "/Gr", "/O2", "/Ob1", "/Oy-", "/I", "src"]
 functions = ["Supervisor::IsReferenceRasterizerForced"]
 symbol = "?IsReferenceRasterizerForced@Supervisor@@QAEHXZ"
@@ -10683,8 +10683,8 @@ size = 0xC
 relocations = []
 
 [units.supervisor-is-direct-input-disabled]
-source = "src/SupervisorRenderState.cpp"
-object = "build/matching/SupervisorRenderState.obj"
+source = "src/SupervisorRuntime.cpp"
+object = "build/matching/SupervisorRuntime.obj"
 profile = ["/MT", "/EHsc", "/Gs", "/DNDEBUG", "/Zi", "/Gy", "/GF", "/Oi", "/Gr", "/O2", "/Ob1", "/Oy-", "/I", "src"]
 functions = ["Supervisor::IsDirectInputDisabled"]
 symbol = "?IsDirectInputDisabled@Supervisor@@QAEHXZ"
@@ -10693,8 +10693,8 @@ size = 0xD
 relocations = []
 
 [units.supervisor-is-vsync-disabled]
-source = "src/SupervisorRenderState.cpp"
-object = "build/matching/SupervisorRenderState.obj"
+source = "src/SupervisorRuntime.cpp"
+object = "build/matching/SupervisorRuntime.obj"
 profile = ["/MT", "/EHsc", "/Gs", "/DNDEBUG", "/Zi", "/Gy", "/GF", "/Oi", "/Gr", "/O2", "/Ob1", "/Oy-", "/I", "src"]
 functions = ["Supervisor::IsVsyncDisabled"]
 symbol = "?IsVsyncDisabled@Supervisor@@QAEHXZ"
@@ -10703,8 +10703,8 @@ size = 0xD
 relocations = []
 
 [units.supervisor-is-text-background-detection-disabled]
-source = "src/SupervisorRenderState.cpp"
-object = "build/matching/SupervisorRenderState.obj"
+source = "src/SupervisorRuntime.cpp"
+object = "build/matching/SupervisorRuntime.obj"
 profile = ["/MT", "/EHsc", "/Gs", "/DNDEBUG", "/Zi", "/Gy", "/GF", "/Oi", "/Gr", "/O2", "/Ob1", "/Oy-", "/I", "src"]
 functions = ["Supervisor::IsTextBackgroundDetectionDisabled"]
 symbol = "?IsTextBackgroundDetectionDisabled@Supervisor@@QAEHXZ"
@@ -10733,8 +10733,8 @@ size = 0x8
 relocations = []
 
 [units.supervisor-subthread-is-running]
-source = "src/SupervisorSubthread.cpp"
-object = "build/matching/SupervisorSubthread.obj"
+source = "src/SupervisorThreads.cpp"
+object = "build/matching/SupervisorThreads.obj"
 profile = ["/MT", "/EHsc", "/Gs", "/DNDEBUG", "/Zi", "/Gy", "/GF", "/Oi", "/Gr", "/O2", "/Ob1", "/Oy-", "/I", "src"]
 functions = ["SupervisorSubthreadIsRunning"]
 symbol = "?SupervisorSubthreadIsRunning@@YIHPAVSupervisor@@@Z"
@@ -10763,8 +10763,8 @@ relocations = [
 ]
 
 [units.supervisor-network-mark-active]
-source = "src/SupervisorNetworkStateLeaves.cpp"
-object = "build/matching/SupervisorNetworkStateLeaves.obj"
+source = "src/SupervisorNetwork.cpp"
+object = "build/matching/SupervisorNetwork.obj"
 profile = ["/MT", "/EHsc", "/Gs", "/DNDEBUG", "/Zi", "/Gy", "/GF", "/Oi", "/Gr", "/O2", "/Ob1", "/Oy-", "/I", "src"]
 functions = ["SupervisorNetworkMarkActive"]
 symbol = "?SupervisorNetworkMarkActive@@YIXPAX@Z"
@@ -10773,8 +10773,8 @@ size = 0x0B
 relocations = []
 
 [units.supervisor-network-mark-inactive]
-source = "src/SupervisorNetworkStateLeaves.cpp"
-object = "build/matching/SupervisorNetworkStateLeaves.obj"
+source = "src/SupervisorNetwork.cpp"
+object = "build/matching/SupervisorNetwork.obj"
 profile = ["/MT", "/EHsc", "/Gs", "/DNDEBUG", "/Zi", "/Gy", "/GF", "/Oi", "/Gr", "/O2", "/Ob1", "/Oy-", "/I", "src"]
 functions = ["SupervisorNetworkMarkInactive"]
 symbol = "?SupervisorNetworkMarkInactive@@YIXPAX@Z"
@@ -10783,8 +10783,8 @@ size = 0x0B
 relocations = []
 
 [units.reset-supervisor-service-channels]
-source = "src/SupervisorServiceChannels.cpp"
-object = "build/matching/SupervisorServiceChannels.obj"
+source = "src/SupervisorRuntime.cpp"
+object = "build/matching/SupervisorRuntime.obj"
 profile = ["/MT", "/EHsc", "/Gs", "/DNDEBUG", "/Zi", "/Gy", "/GF", "/Oi", "/Gr", "/O2", "/Ob1", "/Oy-", "/I", "src"]
 functions = ["ResetSupervisorServiceChannels"]
 symbol = "?ResetSupervisorServiceChannels@@YIXXZ"
@@ -10873,8 +10873,8 @@ relocations = [
 ]
 
 [units.supervisor-network-get-remote-peer-id]
-source = "src/SupervisorNetworkStateAccessors.cpp"
-object = "build/matching/SupervisorNetworkStateAccessors.obj"
+source = "src/SupervisorViewportMath.cpp"
+object = "build/matching/SupervisorViewportMath.obj"
 profile = ["/MT", "/EHsc", "/Gs", "/DNDEBUG", "/Zi", "/Gy", "/GF", "/Gr", "/O2", "/Ob1", "/Oy-", "/I", "src"]
 functions = ["SupervisorNetworkState::GetRemotePeerId"]
 symbol = "?GetRemotePeerId@SupervisorNetworkState@@QAEHXZ"
@@ -11005,18 +11005,18 @@ size = 0x14
 relocations = []
 
 [units.supervisor-audio-has-flag-bit1]
-source = "src/SupervisorAudio.cpp"
-object = "build/matching/SupervisorAudio.obj"
+source = "src/SupervisorRuntime.cpp"
+object = "build/matching/SupervisorRuntime.obj"
 profile = ["/MT", "/EHsc", "/Gs", "/DNDEBUG", "/Zi", "/Gy", "/GF", "/Oi", "/Gr", "/O2", "/Ob1", "/Oy-", "/I", "src"]
 functions = ["SupervisorAudioGameManagerView::HasFlagBit1"]
-symbol = "?HasFlagBit1@SupervisorAudioGameManagerView@?A0xfb5c156d@@QAEHXZ"
+symbol = "?HasFlagBit1@SupervisorAudioGameManagerView@?A0x57311dbd@@QAEHXZ"
 target_address = 0x0041A9AC
 size = 0x0C
 relocations = []
 
 [units.supervisor-draw-get-surface]
-source = "src/SupervisorDrawMainLeaves.cpp"
-object = "build/matching/SupervisorDrawMainLeaves.obj"
+source = "src/SupervisorThreads.cpp"
+object = "build/matching/SupervisorThreads.obj"
 profile = ["/MT", "/EHsc", "/Gs", "/DNDEBUG", "/Zi", "/Gy", "/GF", "/Oi", "/Gr", "/O2", "/Ob1", "/Oy-", "/I", "src"]
 functions = ["SupervisorDrawMainAnmManagerView::GetSurface"]
 symbol = "?GetSurface@SupervisorDrawMainAnmManagerView@@QAEPAXH@Z"
@@ -11025,8 +11025,8 @@ size = 0x11
 relocations = []
 
 [units.supervisor-draw-set-alpha]
-source = "src/SupervisorDrawMainLeaves.cpp"
-object = "build/matching/SupervisorDrawMainLeaves.obj"
+source = "src/SupervisorThreads.cpp"
+object = "build/matching/SupervisorThreads.obj"
 profile = ["/MT", "/EHsc", "/Gs", "/DNDEBUG", "/Zi", "/Gy", "/GF", "/Oi", "/Gr", "/O2", "/Ob1", "/Oy-", "/I", "src"]
 functions = ["SupervisorDrawMainAsciiManagerView::SetAlpha"]
 symbol = "?SetAlpha@SupervisorDrawMainAsciiManagerView@@QAEXH@Z"
@@ -11035,8 +11035,8 @@ size = 0x10
 relocations = []
 
 [units.supervisor-draw-reset-state]
-source = "src/SupervisorDrawMainLeaves.cpp"
-object = "build/matching/SupervisorDrawMainLeaves.obj"
+source = "src/SupervisorThreads.cpp"
+object = "build/matching/SupervisorThreads.obj"
 profile = ["/MT", "/EHsc", "/Gs", "/DNDEBUG", "/Zi", "/Gy", "/GF", "/Oi", "/Gr", "/O2", "/Ob1", "/Oy-", "/I", "src"]
 functions = ["SupervisorDrawMainAnmManagerView::ResetDrawState"]
 symbol = "?ResetDrawState@SupervisorDrawMainAnmManagerView@@QAEXXZ"
@@ -11140,8 +11140,8 @@ relocations = [
 ]
 
 [units.supervisor-start-effect-leaf]
-source = "src/SupervisorEffectLeaf.cpp"
-object = "build/matching/SupervisorEffectLeaf.obj"
+source = "src/SupervisorThreads.cpp"
+object = "build/matching/SupervisorThreads.obj"
 profile = ["/MT", "/EHsc", "/Gs", "/DNDEBUG", "/Zi", "/Gy", "/GF", "/Oi", "/Gr", "/O2", "/Ob1", "/Oy-", "/I", "src"]
 functions = ["SupervisorStartEffectView::StartEffect"]
 symbol = "?StartEffect@SupervisorStartEffectView@@QAEXH@Z"
@@ -11196,8 +11196,8 @@ target_address = 0x00422F39
 size = 0x2E
 
 [units.supervisor-thread-start-leaf]
-source = "src/SupervisorThreadStart.cpp"
-object = "build/matching/SupervisorThreadStart.obj"
+source = "src/SupervisorThreads.cpp"
+object = "build/matching/SupervisorThreads.obj"
 profile = ["/MT", "/EHsc", "/Gs", "/DNDEBUG", "/Zi", "/Gy", "/GF", "/Oi", "/Gr", "/O2", "/Ob1", "/Oy-", "/I", "src"]
 functions = ["SupervisorThreadStartView::ThreadStart"]
 symbol = "?ThreadStart@SupervisorThreadStartView@@QAEHP6GKPAX@Z0@Z"
@@ -11319,8 +11319,8 @@ relocations = [
 ]
 
 [units.supervisor-thread-close]
-source = "src/SupervisorThreadClose.cpp"
-object = "build/matching/SupervisorThreadClose.obj"
+source = "src/SupervisorThreads.cpp"
+object = "build/matching/SupervisorThreads.obj"
 profile = ["/MT", "/EHsc", "/Gs", "/DNDEBUG", "/Zi", "/Gy", "/GF", "/Oi", "/Gr", "/O2", "/Ob1", "/Oy-", "/I", "src"]
 functions = ["SupervisorThreadCloseView::ThreadClose"]
 symbol = "?ThreadClose@SupervisorThreadCloseView@@QAEXXZ"
@@ -11359,8 +11359,8 @@ relocations = [
 ]
 
 [units.supervisor-thread-join-close]
-source = "src/SupervisorThreadStart.cpp"
-object = "build/matching/SupervisorThreadStart.obj"
+source = "src/SupervisorThreads.cpp"
+object = "build/matching/SupervisorThreads.obj"
 profile = ["/MT", "/EHsc", "/Gs", "/DNDEBUG", "/Zi", "/Gy", "/GF", "/Oi", "/Gr", "/O2", "/Ob1", "/Oy-", "/I", "src"]
 functions = ["SupervisorThreadStartView::ThreadClose"]
 symbol = "?ThreadClose@SupervisorThreadStartView@@QAEXXZ"
@@ -11504,8 +11504,8 @@ size = 0x28
 relocations = []
 
 [units.supervisor-setup-loading-vms]
-source = "src/SupervisorLoadingVms.cpp"
-object = "build/matching/SupervisorLoadingVms.obj"
+source = "src/SupervisorThreads.cpp"
+object = "build/matching/SupervisorThreads.obj"
 profile = ["/MT", "/EHsc", "/Gs", "/DNDEBUG", "/Zi", "/Gy", "/GF", "/Oi", "/Gr", "/O2", "/Ob1", "/Oy-", "/I", "src"]
 functions = ["SupervisorLoadingSetupView::SetupLoadingVms"]
 symbol = "?SetupLoadingVms@SupervisorLoadingSetupView@@QAEXPAUFloat3@@@Z"
@@ -12371,8 +12371,8 @@ relocations = [
 ]
 
 [units.supervisor-network-frame-queues-synchronized]
-source = "src/SupervisorNetworkQueue.cpp"
-object = "build/matching/SupervisorNetworkQueue.obj"
+source = "src/SupervisorNetwork.cpp"
+object = "build/matching/SupervisorNetwork.obj"
 profile = ["/MT", "/EHsc", "/Gs", "/DNDEBUG", "/Zi", "/Gy", "/GF", "/Oi", "/Gr", "/O2", "/Ob1", "/Oy-", "/I", "src"]
 functions = ["Supervisor::AreFrameQueuesSynchronized"]
 symbol = "?AreFrameQueuesSynchronized@Supervisor@@QAEHH@Z"
@@ -12391,8 +12391,8 @@ size = 0x1C
 relocations = []
 
 [units.supervisor-reset-title-mode4]
-source = "src/SupervisorMode4Reset.cpp"
-object = "build/matching/SupervisorMode4Reset.obj"
+source = "src/SupervisorThreads.cpp"
+object = "build/matching/SupervisorThreads.obj"
 profile = ["/MT", "/EHsc", "/Gs", "/DNDEBUG", "/Zi", "/Gy", "/GF", "/Oi", "/Gr", "/O2", "/Ob1", "/Oy-", "/I", "src"]
 functions = ["ResetTitleMode4Supervisor"]
 symbol = "?ResetTitleMode4Supervisor@@YIXPAVSupervisor@@@Z"
@@ -12659,8 +12659,8 @@ size = 0x65
 relocations = []
 
 [units.supervisor-setup-loading-vms-and-capture]
-source = "src/SupervisorLoadingTransitions.cpp"
-object = "build/matching/SupervisorLoadingTransitions.obj"
+source = "src/SupervisorThreads.cpp"
+object = "build/matching/SupervisorThreads.obj"
 profile = ["/MT", "/EHsc", "/Gs", "/DNDEBUG", "/Zi", "/Gy", "/GF", "/Oi", "/Gr", "/O2", "/Ob1", "/Oy-", "/I", "src"]
 functions = ["SupervisorSetupLayout::SetupLoadingVmsAndInitCapture"]
 symbol = "?SetupLoadingVmsAndInitCapture@SupervisorSetupLayout@@QAEXPAUSetupLoadingPosition@@@Z"
@@ -12687,8 +12687,8 @@ relocations = [
 ]
 
 [units.supervisor-hide-loading-vms]
-source = "src/SupervisorLoadingTransitions.cpp"
-object = "build/matching/SupervisorLoadingTransitions.obj"
+source = "src/SupervisorThreads.cpp"
+object = "build/matching/SupervisorThreads.obj"
 profile = ["/MT", "/EHsc", "/Gs", "/DNDEBUG", "/Zi", "/Gy", "/GF", "/Oi", "/Gr", "/O2", "/Ob1", "/Oy-", "/I", "src"]
 functions = ["Supervisor::HideLoadingVms"]
 symbol = "?HideLoadingVms@Supervisor@@QAEXXZ"
@@ -12707,8 +12707,8 @@ relocations = [
 ]
 
 [units.supervisor-finish-loading]
-source = "src/SupervisorLoadingTransitions.cpp"
-object = "build/matching/SupervisorLoadingTransitions.obj"
+source = "src/SupervisorThreads.cpp"
+object = "build/matching/SupervisorThreads.obj"
 profile = ["/MT", "/EHsc", "/Gs", "/DNDEBUG", "/Zi", "/Gy", "/GF", "/Oi", "/Gr", "/O2", "/Ob1", "/Oy-", "/I", "src"]
 functions = ["FinishLoading"]
 symbol = "?FinishLoading@@YIXPAVSupervisor@@@Z"
@@ -12727,8 +12727,8 @@ relocations = [
 ]
 
 [units.supervisor-initialize-critical-sections]
-source = "src/SupervisorCriticalSectionLifecycle.cpp"
-object = "build/matching/SupervisorCriticalSectionLifecycle.obj"
+source = "src/SupervisorThreads.cpp"
+object = "build/matching/SupervisorThreads.obj"
 profile = ["/MT", "/EHsc", "/Gs", "/DNDEBUG", "/Zi", "/Gy", "/GF", "/Oi", "/Gr", "/O2", "/Ob1", "/Oy-", "/I", "src"]
 functions = ["Supervisor::InitializeCriticalSections"]
 symbol = "?InitializeCriticalSections@Supervisor@@QAEXXZ"
@@ -12739,8 +12739,8 @@ relocations = [
 ]
 
 [units.supervisor-delete-critical-sections]
-source = "src/SupervisorCriticalSectionLifecycle.cpp"
-object = "build/matching/SupervisorCriticalSectionLifecycle.obj"
+source = "src/SupervisorThreads.cpp"
+object = "build/matching/SupervisorThreads.obj"
 profile = ["/MT", "/EHsc", "/Gs", "/DNDEBUG", "/Zi", "/Gy", "/GF", "/Oi", "/Gr", "/O2", "/Ob1", "/Oy-", "/I", "src"]
 functions = ["Supervisor::DeleteCriticalSections"]
 symbol = "?DeleteCriticalSections@Supervisor@@QAEXXZ"
@@ -13631,8 +13631,8 @@ size = 0x21
 relocations = []
 
 [units.supervisor-network-message-thunk]
-source = "src/SupervisorNetworkMessageThunk.cpp"
-object = "build/matching/SupervisorNetworkMessageThunk.obj"
+source = "src/SupervisorNetwork.cpp"
+object = "build/matching/SupervisorNetwork.obj"
 profile = ["/MT", "/EHsc", "/Gs", "/DNDEBUG", "/Zi", "/Gy", "/GF", "/Oi", "/Gr", "/O2", "/Ob1", "/Oy-", "/I", "src"]
 functions = ["SupervisorNetworkMessageThunk"]
 symbol = "?SupervisorNetworkMessageThunk@@YGHPAXK0@Z"
@@ -13659,8 +13659,8 @@ relocations = [
 ]
 
 [units.supervisor-network-state-constructor]
-source = "src/SupervisorNetworkStateCtor.cpp"
-object = "build/matching/SupervisorNetworkStateCtor.obj"
+source = "src/SupervisorNetwork.cpp"
+object = "build/matching/SupervisorNetwork.obj"
 profile = ["/MT", "/EHsc", "/Gs", "/DNDEBUG", "/Zi", "/Gy", "/GF", "/Oi", "/Gr", "/O2", "/Ob1", "/Oy-", "/I", "src"]
 functions = ["SupervisorNetworkState::SupervisorNetworkState"]
 symbol = "??0SupervisorNetworkState@@QAE@XZ"
@@ -13669,8 +13669,8 @@ size = 0x19
 relocations = []
 
 [units.supervisor-initialize-d3d]
-source = "src/SupervisorInitializeD3D.cpp"
-object = "build/matching/SupervisorInitializeD3D.obj"
+source = "src/SupervisorRuntime.cpp"
+object = "build/matching/SupervisorRuntime.obj"
 profile = ["/MT", "/EHsc", "/Gs", "/DNDEBUG", "/Zi", "/Gy", "/GF", "/Oi", "/Gr", "/O2", "/Ob1", "/Oy-", "/I", "src"]
 functions = ["SupervisorInitializeD3D"]
 symbol = "?SupervisorInitializeD3D@@YIHXZ"
@@ -14114,8 +14114,8 @@ relocations = [
 ]
 
 [units.supervisor-network-send-packet]
-source = "src/SupervisorNetworkSend.cpp"
-object = "build/matching/SupervisorNetworkSend.obj"
+source = "src/SupervisorNetwork.cpp"
+object = "build/matching/SupervisorNetwork.obj"
 profile = ["/MT", "/EHsc", "/Gs", "/DNDEBUG", "/Zi", "/Gy", "/GF", "/Oi", "/Gr", "/O2", "/Ob1", "/Oy-", "/I", "src"]
 functions = ["SupervisorNetworkState::SendPacket"]
 symbol = "?SendPacket@SupervisorNetworkState@@QAEHPAXH@Z"
@@ -14124,8 +14124,8 @@ size = 0x5F
 relocations = []
 
 [units.supervisor-network-release-resources]
-source = "src/SupervisorNetworkRelease.cpp"
-object = "build/matching/SupervisorNetworkRelease.obj"
+source = "src/SupervisorNetwork.cpp"
+object = "build/matching/SupervisorNetwork.obj"
 profile = ["/MT", "/EHsc", "/Gs", "/DNDEBUG", "/Zi", "/Gy", "/GF", "/Oi", "/Gr", "/O2", "/Ob1", "/Oy-", "/I", "src"]
 functions = ["SupervisorNetworkState::ReleaseDirectPlayResources"]
 symbol = "?ReleaseDirectPlayResources@SupervisorNetworkState@@QAEXXZ"
@@ -14172,8 +14172,8 @@ relocations = [
 ]
 
 [units.supervisor-network-report-error]
-source = "src/SupervisorNetworkError.cpp"
-object = "build/matching/SupervisorNetworkError.obj"
+source = "src/SupervisorNetwork.cpp"
+object = "build/matching/SupervisorNetwork.obj"
 profile = ["/MT", "/EHsc", "/Gs", "/DNDEBUG", "/Zi", "/Gy", "/GF", "/Oi", "/Gr", "/O2", "/Ob1", "/Oy-", "/I", "src"]
 functions = ["ReportDirectPlayError"]
 symbol = "?ReportDirectPlayError@@YIXJ@Z"
@@ -14192,8 +14192,8 @@ relocations = [
 ]
 
 [units.supervisor-network-reset-session]
-source = "src/SupervisorNetworkReset.cpp"
-object = "build/matching/SupervisorNetworkReset.obj"
+source = "src/SupervisorNetwork.cpp"
+object = "build/matching/SupervisorNetwork.obj"
 profile = ["/MT", "/EHsc", "/Gs", "/DNDEBUG", "/Zi", "/Gy", "/GF", "/Oi", "/Gr", "/O2", "/Ob1", "/Oy-", "/I", "src"]
 functions = ["SupervisorNetworkState::ResetSession"]
 symbol = "?ResetSession@SupervisorNetworkState@@QAEHXZ"
@@ -14255,8 +14255,8 @@ relocations = [
 ]
 
 [units.supervisor-network-create-device-address]
-source = "src/SupervisorNetworkCreateDevice.cpp"
-object = "build/matching/SupervisorNetworkCreateDevice.obj"
+source = "src/SupervisorNetwork.cpp"
+object = "build/matching/SupervisorNetwork.obj"
 profile = ["/MT", "/EHsc", "/Gs", "/DNDEBUG", "/Zi", "/Gy", "/GF", "/Oi", "/Gr", "/O2", "/Ob1", "/Oy-", "/I", "src"]
 functions = ["SupervisorNetworkState::CreateDeviceAddress"]
 symbol = "?CreateDeviceAddress@SupervisorNetworkState@@QAEHXZ"
@@ -14280,8 +14280,8 @@ relocations = [
 ]
 
 [units.supervisor-network-create-host-address]
-source = "src/SupervisorNetworkCreateHost.cpp"
-object = "build/matching/SupervisorNetworkCreateHost.obj"
+source = "src/SupervisorNetwork.cpp"
+object = "build/matching/SupervisorNetwork.obj"
 profile = ["/MT", "/EHsc", "/Gs", "/DNDEBUG", "/Zi", "/Gy", "/GF", "/Oi", "/Gr", "/O2", "/Ob1", "/Oy-", "/I", "src"]
 functions = ["SupervisorNetworkState::CreateHostAddress"]
 symbol = "?CreateHostAddress@SupervisorNetworkState@@QAEHXZ"
@@ -14311,8 +14311,8 @@ relocations = [
 ]
 
 [units.supervisor-network-host-session]
-source = "src/SupervisorNetworkSessions.cpp"
-object = "build/matching/SupervisorNetworkSessions.obj"
+source = "src/SupervisorNetwork.cpp"
+object = "build/matching/SupervisorNetwork.obj"
 profile = ["/MT", "/EHsc", "/Gs", "/DNDEBUG", "/Zi", "/Gy", "/GF", "/Oi", "/Gr", "/O2", "/Ob1", "/Oy-", "/I", "src"]
 functions = ["SupervisorNetworkState::HostSession"]
 symbol = "?HostSession@SupervisorNetworkState@@QAEIXZ"
@@ -14332,8 +14332,8 @@ relocations = [
 ]
 
 [units.supervisor-network-connect-session]
-source = "src/SupervisorNetworkSessions.cpp"
-object = "build/matching/SupervisorNetworkSessions.obj"
+source = "src/SupervisorNetwork.cpp"
+object = "build/matching/SupervisorNetwork.obj"
 profile = ["/MT", "/EHsc", "/Gs", "/DNDEBUG", "/Zi", "/Gy", "/GF", "/Oi", "/Gr", "/O2", "/Ob1", "/Oy-", "/I", "src"]
 functions = ["SupervisorNetworkState::ConnectSession"]
 symbol = "?ConnectSession@SupervisorNetworkState@@QAEIXZ"
@@ -14350,8 +14350,8 @@ relocations = [
 ]
 
 [units.supervisor-network-initialize-peer]
-source = "src/SupervisorNetworkInitializePeer.cpp"
-object = "build/matching/SupervisorNetworkInitializePeer.obj"
+source = "src/SupervisorNetwork.cpp"
+object = "build/matching/SupervisorNetwork.obj"
 profile = ["/MT", "/EHsc", "/Gs", "/DNDEBUG", "/Zi", "/Gy", "/GF", "/Oi", "/Gr", "/O2", "/Ob1", "/Oy-", "/I", "src"]
 functions = ["SupervisorNetworkState::InitializePeer"]
 symbol = "?InitializePeer@SupervisorNetworkState@@QAEHXZ"
@@ -16144,8 +16144,8 @@ relocations = [
 ]
 
 [units.supervisor-network-config]
-source = "src/SupervisorNetworkConfig.cpp"
-object = "build/matching/SupervisorNetworkConfig.obj"
+source = "src/SupervisorNetwork.cpp"
+object = "build/matching/SupervisorNetwork.obj"
 profile = ["/MT", "/EHsc", "/Gs", "/DNDEBUG", "/Zi", "/Gy", "/GF", "/Oi", "/Gr", "/O2", "/Ob1", "/Oy-", "/I", "src"]
 functions = ["PrepareTitleMode4Network"]
 symbol = "?PrepareTitleMode4Network@@YIXPAX@Z"
@@ -18285,8 +18285,8 @@ relocations = [
 ]
 
 [units.supervisor-frame-queue-pop-frame]
-source = "src/SupervisorFrameQueueOps.cpp"
-object = "build/matching/SupervisorFrameQueuePopFrame.obj"
+source = "src/SupervisorNetwork.cpp"
+object = "build/matching/SupervisorNetwork.obj"
 profile = ["/MT", "/EHsc", "/Gs", "/DNDEBUG", "/Zi", "/Gy", "/GF", "/Oi", "/Gr", "/O2", "/Ob1", "/Oy-", "/I", "src"]
 functions = ["Supervisor::PopFrame"]
 symbol = "?PopFrame@Supervisor@@QAEGHPAGPAI@Z"
@@ -18329,8 +18329,8 @@ relocations = [
 ]
 
 [units.supervisor-frame-queue-insert-predicted]
-source = "src/SupervisorFrameQueueOps.cpp"
-object = "build/matching/SupervisorFrameQueueInsertPredicted.obj"
+source = "src/SupervisorNetwork.cpp"
+object = "build/matching/SupervisorNetwork.obj"
 profile = ["/MT", "/EHsc", "/Gs", "/DNDEBUG", "/Zi", "/Gy", "/GF", "/Oi", "/Gr", "/O2", "/Ob1", "/Oy-", "/I", "src"]
 functions = ["Supervisor::InsertPredictedFrame"]
 symbol = "?InsertPredictedFrame@Supervisor@@QAEXHHF@Z"
@@ -18352,8 +18352,8 @@ relocations = [
 ]
 
 [units.supervisor-network-service-provider-available]
-source = "src/SupervisorNetworkServiceProvider.cpp"
-object = "build/matching/SupervisorNetworkServiceProvider.obj"
+source = "src/SupervisorNetwork.cpp"
+object = "build/matching/SupervisorNetwork.obj"
 profile = ["/MT", "/EHsc", "/Gs", "/DNDEBUG", "/Zi", "/Gy", "/GF", "/Oi", "/Gr", "/O2", "/Ob1", "/Oy-", "/I", "src"]
 functions = ["SupervisorNetworkState::IsServiceProviderAvailable"]
 symbol = "?IsServiceProviderAvailable@SupervisorNetworkState@@QAEHPBX@Z"
@@ -25495,8 +25495,8 @@ size = 3
 relocations = []
 
 [units.supervisor-network-config-parser]
-source = "src/SupervisorNetworkConfig.cpp"
-object = "build/matching/SupervisorNetworkConfig.obj"
+source = "src/SupervisorNetwork.cpp"
+object = "build/matching/SupervisorNetwork.obj"
 profile = ["/MT", "/EHsc", "/Gs", "/DNDEBUG", "/Zi", "/Gy", "/GF", "/Oi", "/Gr", "/O2", "/Ob1", "/Oy-", "/I", "src"]
 functions = ["ParseNetworkConfigValue"]
 symbol = "?ParseNetworkConfigValue@@YIPBDPBDPAH0PAD@Z"
@@ -25733,8 +25733,8 @@ relocations = [
 ]
 
 [units.supervisor-frame-queue-insert-received]
-source = "src/SupervisorFrameQueueInsert.cpp"
-object = "build/matching/SupervisorFrameQueueInsert.obj"
+source = "src/SupervisorNetwork.cpp"
+object = "build/matching/SupervisorNetwork.obj"
 profile = ["/MT", "/EHsc", "/Gs", "/DNDEBUG", "/Zi", "/Gy", "/GF", "/Oi", "/Gr", "/O2", "/Ob1", "/Oy-", "/I", "src"]
 functions = ["Supervisor::InsertReceivedFrame"]
 symbol = "?InsertReceivedFrame@Supervisor@@QAEXHHGF@Z"
@@ -26490,8 +26490,8 @@ relocations = [
 ]
 
 [units.supervisor-network-message-handler]
-source = "src/SupervisorNetworkMessageHandler.cpp"
-object = "build/matching/SupervisorNetworkMessageHandler.obj"
+source = "src/SupervisorNetwork.cpp"
+object = "build/matching/SupervisorNetwork.obj"
 profile = ["/MT", "/EHsc", "/Gs", "/DNDEBUG", "/Zi", "/Gy", "/GF", "/Oi", "/Gr", "/O2", "/Ob1", "/Oy-", "/I", "src"]
 functions = ["SupervisorNetworkMessageView::HandleMessage"]
 symbol = "?HandleMessage@SupervisorNetworkMessageView@@QAEHPAXK0@Z"
