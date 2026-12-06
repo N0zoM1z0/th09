@@ -1,13 +1,88 @@
+#include "PlayerLifecycleView.hpp"
+#include "PlayerCollisionQueryCapacity.hpp"
+#include <stddef.h>
 #include "SoundPlayer.hpp"
 #include "Supervisor.hpp"
 #include "AsciiGameManagerView.hpp"
-#include "PlayerLifecycleView.hpp"
 #include "BulletManager.hpp"
 #include "EffectManager.hpp"
 #include "RngRuntimeLeaves.hpp"
 #include "ZunTimer.hpp"
 #include "PlayerCollisionRegionCreate.hpp"
 #include "GameplaySetupNativeSides.hpp"
+
+// --- Merged from src/PlayerCollisionAppend.cpp ---
+
+void PlayerCollisionQueryState::AppendLaserRecord(
+    const PlayerPosition *position,
+    const PlayerPosition *size,
+    const PlayerPosition *origin,
+    float angle,
+    int unknown)
+{
+    if (this->count >= PlayerCollisionQueryCapacity::RecordCount)
+        return;
+
+    // The original 0x30-byte collision records are addressed with a live
+    // signed DWORD count and native modulo-32 byte strides, not by C++
+    // out-of-bounds array subscripting. Preserve each distinct live read.
+
+    (*reinterpret_cast<PlayerCollisionQueryRecord *>(
+        reinterpret_cast<unsigned int>(&this->records[0]) +
+        static_cast<unsigned int>(this->count) * sizeof(records[0]))).position00 = *position;
+    (*reinterpret_cast<PlayerCollisionQueryRecord *>(
+        reinterpret_cast<unsigned int>(&this->records[0]) +
+        static_cast<unsigned int>(this->count) * sizeof(records[0]))).origin = *origin;
+    (*reinterpret_cast<PlayerCollisionQueryRecord *>(
+        reinterpret_cast<unsigned int>(&this->records[0]) +
+        static_cast<unsigned int>(this->count) * sizeof(records[0]))).halfSize = *size;
+    (*reinterpret_cast<PlayerCollisionQueryRecord *>(
+        reinterpret_cast<unsigned int>(&this->records[0]) +
+        static_cast<unsigned int>(this->count) * sizeof(records[0]))).halfSize.x *= 0.5f;
+    (*reinterpret_cast<PlayerCollisionQueryRecord *>(
+        reinterpret_cast<unsigned int>(&this->records[0]) +
+        static_cast<unsigned int>(this->count) * sizeof(records[0]))).halfSize.y *= 0.5f;
+    (*reinterpret_cast<PlayerCollisionQueryRecord *>(
+        reinterpret_cast<unsigned int>(&this->records[0]) +
+        static_cast<unsigned int>(this->count) * sizeof(records[0]))).radius = 0.0f;
+    (*reinterpret_cast<PlayerCollisionQueryRecord *>(
+        reinterpret_cast<unsigned int>(&this->records[0]) +
+        static_cast<unsigned int>(this->count) * sizeof(records[0]))).angle = angle;
+    (*reinterpret_cast<PlayerCollisionQueryRecord *>(
+        reinterpret_cast<unsigned int>(&this->records[0]) +
+        static_cast<unsigned int>(this->count) * sizeof(records[0]))).unknown2C = unknown;
+    // Final native INC DWORD preserves modulo-32 counter state.
+    this->count = static_cast<int>(static_cast<unsigned int>(this->count) + 1u);
+}
+
+// --- Merged from src/PlayerCollisionAppendCircle.cpp ---
+
+void PlayerCollisionQueryState::AppendCircleRecord(
+    const PlayerPosition *position,
+    float radius,
+    int unknown)
+{
+    if (count >= PlayerCollisionQueryCapacity::RecordCount)
+        return;
+
+    // The original 0x30-byte collision records are addressed with a live
+    // signed DWORD count and native modulo-32 byte strides, not by C++
+    // out-of-bounds array subscripting. Preserve each distinct live read.
+
+    (*reinterpret_cast<PlayerCollisionQueryRecord *>(
+        reinterpret_cast<unsigned int>(&records[0]) +
+        static_cast<unsigned int>(count) * sizeof(records[0]))).position00 = *position;
+    (*reinterpret_cast<PlayerCollisionQueryRecord *>(
+        reinterpret_cast<unsigned int>(&records[0]) +
+        static_cast<unsigned int>(count) * sizeof(records[0]))).radius = radius;
+    (*reinterpret_cast<PlayerCollisionQueryRecord *>(
+        reinterpret_cast<unsigned int>(&records[0]) +
+        static_cast<unsigned int>(count) * sizeof(records[0]))).unknown2C = unknown;
+    // Final native INC DWORD preserves modulo-32 counter state.
+    count = static_cast<int>(static_cast<unsigned int>(count) + 1u);
+}
+
+// --- Merged from src/PlayerCollisionHelpers.cpp ---
 
 void __fastcall RotatePlayerCollisionVector(
     PlayerPosition *outVector,
@@ -361,4 +436,213 @@ int Player::CalcItemCollectionCollision(
         itemBoundsMax.y < itemMin.y)
         return 0;
     return 1;
+}
+
+// --- Merged from src/PlayerCollisionQuery.cpp ---
+
+PlayerCollisionQueryRecord *PlayerCollisionQueryState::FindCollision(
+    const PlayerPosition &center,
+    const PlayerPosition &halfSize,
+    float extraRadius)
+{
+    Player *player = ownerPlayer;
+    if (player->GetUpdateState() != 0)
+        return NULL;
+    if (player->stateTimer > 0)
+        return NULL;
+
+    PlayerCollisionQueryRecord *record = records;
+    PlayerPosition *position = &player->position;
+    PlayerPosition previousPosition = *position;
+    PlayerHalfSizeView previousHalfSize = player->hurtboxHalfSize;
+
+    *position = center;
+    ownerPlayer->collisionBoundsMin = center - halfSize;
+    ownerPlayer->collisionBoundsMax = center + halfSize;
+    ownerPlayer->hurtboxHalfSize = halfSize;
+
+    for (int i = 0; i < count; ++i, ++record)
+    {
+        if (record->radius == 0.0f)
+        {
+            if (record->angle == 0.0f)
+            {
+                if (ownerPlayer->CalcItemBoxCollision(&record->position00, &record->halfSize))
+                {
+                    ownerPlayer->position = previousPosition;
+                    ownerPlayer->hurtboxHalfSize = previousHalfSize;
+                    return record;
+                }
+            }
+            else if (ownerPlayer->CalcLaserHitbox(
+                         &record->position00,
+                         &record->halfSize,
+                         &record->origin,
+                         record->angle,
+                         0))
+            {
+                ownerPlayer->position = previousPosition;
+                ownerPlayer->hurtboxHalfSize = previousHalfSize;
+                return record;
+            }
+        }
+        else if (ownerPlayer->CalcCircleCollision(
+                     &record->position00, extraRadius + record->radius))
+        {
+            ownerPlayer->position = previousPosition;
+            ownerPlayer->hurtboxHalfSize = previousHalfSize;
+            return record;
+        }
+    }
+
+    ownerPlayer->position = previousPosition;
+    ownerPlayer->hurtboxHalfSize = previousHalfSize;
+    return NULL;
+}
+
+int Player::CalcItemBoxCollision(
+    PlayerPosition *position,
+    PlayerPosition *halfSize)
+{
+    PlayerPosition incomingMin;
+    PlayerPosition incomingMax;
+
+    incomingMin.x = position->x - halfSize->x;
+    incomingMin.y = position->y - halfSize->y;
+    incomingMax.x = position->x + halfSize->x;
+    incomingMax.y = position->y + halfSize->y;
+
+    if (collisionBoundsMin.x > incomingMax.x ||
+        collisionBoundsMin.y > incomingMax.y ||
+        collisionBoundsMax.x < incomingMin.x ||
+        collisionBoundsMax.y < incomingMin.y)
+        return 0;
+    return 1;
+}
+
+// --- Merged from src/PlayerCollisionRegionCreate.cpp ---
+
+PlayerCollisionRegionCreateRegionView *
+Player::AllocateCollisionRegion(
+    const PlayerRegionPointView *center, int lifetime, int delay)
+{
+    PlayerCollisionRegionCreateRegionView *region;
+    if (collisionRegionReleasedCount <= 1)
+    {
+        region = &collisionRegionSentinel;
+    }
+    else
+    {
+        // Recycle the last released region through the original Player-owned
+        // pointer arrays; there is no secondary pool or shadow allocation.
+        --collisionRegionReleasedCount;
+        region = releasedB908[collisionRegionReleasedCount];
+        releasedB908[collisionRegionReleasedCount] = NULL;
+        activeB100[collisionRegionActiveCount] = region;
+        ++collisionRegionActiveCount;
+    }
+
+    region->Reset();
+    region->active3C = 1;
+    region->centerX00 = center->x;
+    region->centerY04 = center->y;
+    region->lifetime24 = lifetime;
+    region->collisionDelay40 = delay;
+    return region;
+}
+
+PlayerCollisionRegionCreateRegionView *
+Player::CreateRectType1(
+    const PlayerRegionPointView *center, float width, float height,
+    int lifetime, int delay)
+{
+    PlayerCollisionRegionCreateRegionView *region =
+        AllocateCollisionRegion(center, lifetime, delay);
+    region->halfWidth10 = width * 0.5f;
+    region->halfHeight14 = height * 0.5f;
+    region->type38 = 1;
+    return region;
+}
+
+PlayerCollisionRegionCreateRegionView *
+Player::CreateCircleType1(
+    const PlayerRegionPointView *center, float radius, float radiusGrowth,
+    int lifetime, int delay)
+{
+    PlayerCollisionRegionCreateRegionView *region =
+        AllocateCollisionRegion(center, lifetime, delay);
+    region->radius08 = radius;
+    region->radiusGrowth0C = radiusGrowth;
+    region->type38 = 1;
+    return region;
+}
+
+PlayerCollisionRegionCreateRegionView *
+Player::CreateRectType0(
+    const PlayerRegionPointView *center, float width, float height,
+    int value, int lifetime, int delay)
+{
+    PlayerCollisionRegionCreateRegionView *region =
+        AllocateCollisionRegion(center, lifetime, delay);
+    region->value28 = value;
+    region->type38 = 0;
+    region->halfWidth10 = width * 0.5f;
+    region->halfHeight14 = height * 0.5f;
+    return region;
+}
+
+PlayerCollisionRegionCreateRegionView *
+Player::CreateCircleType0(
+    const PlayerRegionPointView *center, float radius, float radiusGrowth,
+    int value, int lifetime, int delay)
+{
+    PlayerCollisionRegionCreateRegionView *region =
+        AllocateCollisionRegion(center, lifetime, delay);
+    region->radius08 = radius;
+    region->radiusGrowth0C = radiusGrowth;
+    region->value28 = value;
+    region->type38 = 0;
+    return region;
+}
+
+PlayerCollisionRegionCreateRegionView *
+Player::CreateRectType4(
+    const PlayerRegionPointView *center, float width, float height,
+    int value, int lifetime, int delay)
+{
+    PlayerCollisionRegionCreateRegionView *region =
+        AllocateCollisionRegion(center, lifetime, delay);
+    region->value28 = value;
+    region->type38 = 4;
+    region->halfWidth10 = width * 0.5f;
+    region->halfHeight14 = height * 0.5f;
+    return region;
+}
+
+PlayerCollisionRegionCreateRegionView *
+Player::CreateCircleType4(
+    const PlayerRegionPointView *center, float radius, float radiusGrowth,
+    int value, int lifetime, int delay)
+{
+    PlayerCollisionRegionCreateRegionView *region =
+        AllocateCollisionRegion(center, lifetime, delay);
+    region->radius08 = radius;
+    region->radiusGrowth0C = radiusGrowth;
+    region->value28 = value;
+    region->type38 = 4;
+    return region;
+}
+
+PlayerCollisionRegionCreateRegionView *
+Player::CreateCircleType2(
+    const PlayerRegionPointView *center, float radius, float radiusGrowth,
+    int value, int lifetime, int delay)
+{
+    PlayerCollisionRegionCreateRegionView *region =
+        AllocateCollisionRegion(center, lifetime, delay);
+    region->radius08 = radius;
+    region->radiusGrowth0C = radiusGrowth;
+    region->value28 = value;
+    region->type38 = 2;
+    return region;
 }

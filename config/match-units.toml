@@ -7567,8 +7567,8 @@ relocations = [
 ]
 
 [units.player-register-chain]
-source = "src/PlayerLifecycle.cpp"
-object = "build/matching/PlayerLifecycle.obj"
+source = "src/PlayerCore.cpp"
+object = "build/matching/PlayerCore.obj"
 profile = ["/MT", "/EHsc", "/Gs", "/DNDEBUG", "/Zi", "/Gy", "/GF", "/Oi", "/Gr", "/O2", "/Ob1", "/Oy-", "/I", "src"]
 functions = ["PlayerRegisterChain"]
 symbol = "?PlayerRegisterChain@@YIPAUPlayer@@HHH@Z"
@@ -7608,8 +7608,8 @@ relocations = [
 
 
 [units.player-release]
-source = "src/PlayerLifecycle.cpp"
-object = "build/matching/PlayerLifecycle.obj"
+source = "src/PlayerCore.cpp"
+object = "build/matching/PlayerCore.obj"
 profile = ["/MT", "/EHsc", "/Gs", "/DNDEBUG", "/Zi", "/Gy", "/GF", "/Oi", "/Gr", "/O2", "/Ob1", "/Oy-", "/I", "src"]
 functions = ["PlayerRelease"]
 symbol = "?PlayerRelease@@YIXPAUPlayer@@@Z"
@@ -7809,8 +7809,8 @@ relocations = [
 ]
 
 [units.player-release-owned-resources]
-source = "src/PlayerLifecycle.cpp"
-object = "build/matching/PlayerLifecycleCleanup.obj"
+source = "src/PlayerCore.cpp"
+object = "build/matching/PlayerCore.obj"
 profile = ["/MT", "/EHsc", "/Gs", "/DNDEBUG", "/Zi", "/Gy", "/GF", "/Oi", "/Gr", "/O2", "/Ob1", "/Oy-", "/I", "src"]
 functions = ["ReleasePlayerOwnedResources"]
 symbol = "?ReleasePlayerOwnedResources@@YIHPAUPlayer@@@Z"
@@ -7864,8 +7864,8 @@ relocations = [
 ]
 
 [units.player-header-constructor]
-source = "src/PlayerHeaderConstructor.cpp"
-object = "build/matching/PlayerHeaderConstructor.obj"
+source = "src/PlayerShotsOb0.cpp"
+object = "build/matching/PlayerShotsOb0.obj"
 profile = ["/MT", "/EHsc", "/Gs", "/DNDEBUG", "/Zi", "/Gy", "/GF", "/Oi", "/Gr", "/O2", "/Ob0", "/Oy-", "/I", "src"]
 functions = ["PlayerHeaderState::PlayerHeaderState"]
 symbol = "??0PlayerHeaderState@@QAE@XZ"
@@ -7878,8 +7878,8 @@ relocations = [
 ]
 
 [units.player-owner-state-constructor]
-source = "src/PlayerOwnerStateConstructor.cpp"
-object = "build/matching/PlayerOwnerStateConstructor.obj"
+source = "src/PlayerShotsOb0.cpp"
+object = "build/matching/PlayerShotsOb0.obj"
 profile = ["/MT", "/EHsc", "/Gs", "/DNDEBUG", "/Zi", "/Gy", "/GF", "/Oi", "/Gr", "/O2", "/Ob0", "/Oy-", "/I", "src"]
 functions = ["PlayerOwnerState::PlayerOwnerState"]
 symbol = "??0PlayerOwnerState@@QAE@XZ"
@@ -7891,8 +7891,8 @@ relocations = [
 ]
 
 [units.player-state3031c-constructor]
-source = "src/PlayerState3031CConstructor.cpp"
-object = "build/matching/PlayerState3031CConstructor.obj"
+source = "src/PlayerShotsOb0.cpp"
+object = "build/matching/PlayerShotsOb0.obj"
 profile = ["/MT", "/EHsc", "/Gs", "/DNDEBUG", "/Zi", "/Gy", "/GF", "/Oi", "/Gr", "/O2", "/Ob0", "/Oy-", "/I", "src"]
 functions = ["PlayerTransitionState::PlayerTransitionState"]
 symbol = "??0PlayerTransitionState@@QAE@XZ"
@@ -8008,8 +8008,8 @@ relocations = [
 ]
 
 [units.player-check-bullet-collision]
-source = "src/PlayerCollisionHelpers.cpp"
-object = "build/matching/PlayerCollisionHelpers.obj"
+source = "src/PlayerCollision.cpp"
+object = "build/matching/PlayerCollision.obj"
 profile = ["/MT", "/EHsc", "/Gs", "/DNDEBUG", "/Zi", "/Gy", "/GF", "/Oi", "/Gr", "/O2", "/Ob1", "/Oy-", "/I", "src"]
 functions = ["Player::CheckBulletCollision"]
 symbol = "?CheckBulletCollision@Player@@QAEHPAUPlayerPosition@@0PAUBullet@@@Z"
@@ -8045,8 +8045,8 @@ relocations = [
 ]
 
 [units.player-check-graze-collision]
-source = "src/PlayerCollisionHelpers.cpp"
-object = "build/matching/PlayerCollisionHelpers.obj"
+source = "src/PlayerCollision.cpp"
+object = "build/matching/PlayerCollision.obj"
 profile = ["/MT", "/EHsc", "/Gs", "/DNDEBUG", "/Zi", "/Gy", "/GF", "/Oi", "/Gr", "/O2", "/Ob1", "/Oy-", "/I", "src"]
 functions = ["Player::CheckGrazeCollision"]
 symbol = "?CheckGrazeCollision@Player@@QAEHPAUPlayerPosition@@0PAUBullet@@@Z"
@@ -8063,8 +8063,8 @@ relocations = [
 ]
 
 [units.player-calc-item-box-collision]
-source = "src/PlayerCollisionQuery.cpp"
-object = "build/matching/PlayerCollisionQuery.obj"
+source = "src/PlayerCollision.cpp"
+object = "build/matching/PlayerCollision.obj"
 profile = ["/MT", "/EHsc", "/Gs", "/DNDEBUG", "/Zi", "/Gy", "/GF", "/Oi", "/Gr", "/O2", "/Ob1", "/Oy-", "/I", "src"]
 functions = ["Player::CalcItemBoxCollision"]
 symbol = "?CalcItemBoxCollision@Player@@QAEHPAUPlayerPosition@@0@Z"
@@ -8073,8 +8073,8 @@ size = 0x79
 relocations = []
 
 [units.player-calc-laser-hitbox]
-source = "src/PlayerCollisionHelpers.cpp"
-object = "build/matching/PlayerCollisionHelpers.obj"
+source = "src/PlayerCollision.cpp"
+object = "build/matching/PlayerCollision.obj"
 profile = ["/MT", "/EHsc", "/Gs", "/DNDEBUG", "/Zi", "/Gy", "/GF", "/Oi", "/Gr", "/O2", "/Ob1", "/Oy-", "/I", "src"]
 functions = ["Player::CalcLaserHitbox"]
 symbol = "?CalcLaserHitbox@Player@@QAEHPAUPlayerPosition@@00MH@Z"
@@ -10365,8 +10365,8 @@ size = 0xE
 relocations = []
 
 [units.player-anm-vm-set-z-rotation]
-source = "src/PlayerAnmVmRuntime.cpp"
-object = "build/matching/PlayerAnmVmRuntime.obj"
+source = "src/PlayerCore.cpp"
+object = "build/matching/PlayerCore.obj"
 profile = ["/MT", "/EHsc", "/Gs", "/DNDEBUG", "/Zi", "/Gy", "/GF", "/Oi", "/Gr", "/O2", "/Ob1", "/Oy-", "/I", "src"]
 functions = ["PlayerAnmVm::SetZRotation"]
 symbol = "?SetZRotation@PlayerAnmVm@@QAEXM@Z"
@@ -10587,8 +10587,8 @@ size = 0x5F
 relocations = []
 
 [units.player-collision-append-laser-record]
-source = "src/PlayerCollisionAppend.cpp"
-object = "build/matching/PlayerCollisionAppend.obj"
+source = "src/PlayerCollision.cpp"
+object = "build/matching/PlayerCollision.obj"
 profile = ["/MT", "/EHsc", "/Gs", "/DNDEBUG", "/Zi", "/Gy", "/GF", "/Oi", "/Gr", "/O2", "/Ob1", "/Oy-", "/I", "src"]
 functions = ["PlayerCollisionQueryState::AppendLaserRecord"]
 symbol = "?AppendLaserRecord@PlayerCollisionQueryState@@QAEXPBUPlayerPosition@@00MH@Z"
@@ -11045,8 +11045,8 @@ size = 0x1D
 relocations = []
 
 [units.player-shared-is-blocked]
-source = "src/PlayerSharedRuntimeLeaves.cpp"
-object = "build/matching/PlayerSharedRuntimeLeaves.obj"
+source = "src/PlayerCore.cpp"
+object = "build/matching/PlayerCore.obj"
 profile = ["/MT", "/EHsc", "/Gs", "/DNDEBUG", "/Zi", "/Gy", "/GF", "/Oi", "/Gr", "/O2", "/Ob1", "/Oy-", "/I", "src"]
 functions = ["FrontFactoryConstructView::IsBlocked"]
 symbol = "?IsBlocked@FrontFactoryConstructView@@QAEHXZ"
@@ -11055,8 +11055,8 @@ size = 0x18
 relocations = []
 
 [units.player-lifecycle-initialize-type]
-source = "src/PlayerLifecycleType.cpp"
-object = "build/matching/PlayerLifecycleType.obj"
+source = "src/PlayerCore.cpp"
+object = "build/matching/PlayerCore.obj"
 profile = ["/MT", "/EHsc", "/Gs", "/DNDEBUG", "/Zi", "/Gy", "/GF", "/Oi", "/Gr", "/O2", "/Ob1", "/Oy-", "/I", "src"]
 functions = ["Player::InitializeType"]
 symbol = "?InitializeType@Player@@QAEXE@Z"
@@ -11413,8 +11413,8 @@ size = 0x21
 relocations = []
 
 [units.player-owner-state-prepare-reset]
-source = "src/PlayerOwnerStateReset.cpp"
-object = "build/matching/PlayerOwnerStateReset.obj"
+source = "src/PlayerCore.cpp"
+object = "build/matching/PlayerCore.obj"
 profile = ["/MT", "/EHsc", "/Gs", "/DNDEBUG", "/Zi", "/Gy", "/GF", "/Oi", "/Gr", "/O2", "/Ob1", "/Oy-", "/I", "src"]
 functions = ["PlayerOwnerState::PrepareReset"]
 symbol = "?PrepareReset@PlayerOwnerState@@QAEXXZ"
@@ -11452,8 +11452,8 @@ relocations = [
 ]
 
 [units.player-angle-to-point]
-source = "src/PlayerAngleToPoint.cpp"
-object = "build/matching/PlayerAngleToPoint.obj"
+source = "src/PlayerCore.cpp"
+object = "build/matching/PlayerCore.obj"
 profile = ["/MT", "/EHsc", "/Gs", "/DNDEBUG", "/Zi", "/Gy", "/GF", "/Oi", "/Gr", "/O2", "/Ob1", "/Oy-", "/I", "src"]
 functions = ["PlayerAngleView::AngleToPoint"]
 symbol = "?AngleToPoint@PlayerAngleView@@QAEMPAUPlayerAngleFloat3View@@@Z"
@@ -11666,8 +11666,8 @@ relocations = [
 ]
 
 [units.player-calc-item-collection-collision]
-source = "src/PlayerCollisionHelpers.cpp"
-object = "build/matching/PlayerCollisionHelpers.obj"
+source = "src/PlayerCollision.cpp"
+object = "build/matching/PlayerCollision.obj"
 profile = ["/MT", "/EHsc", "/Gs", "/DNDEBUG", "/Zi", "/Gy", "/GF", "/Oi", "/Gr", "/O2", "/Ob1", "/Oy-", "/I", "src"]
 functions = ["Player::CalcItemCollectionCollision"]
 symbol = "?CalcItemCollectionCollision@Player@@QAEHPAUPlayerPosition@@0@Z"
@@ -11759,8 +11759,8 @@ relocations = [
   { offset = 0x350, type = "DIR32", symbol = "$L65836", target = 0x0041DE59 },
 ]
 [units.player-set-blend-additive]
-source = "src/PlayerShortLeaves.cpp"
-object = "build/matching/PlayerShortLeaves.obj"
+source = "src/PlayerCore.cpp"
+object = "build/matching/PlayerCore.obj"
 profile = ["/MT", "/EHsc", "/Gs", "/DNDEBUG", "/Zi", "/Gy", "/GF", "/Oi", "/Gr", "/O2", "/Ob1", "/Oy-", "/I", "src"]
 functions = ["PlayerAnmVm::SetBlendModeAdditive"]
 symbol = "?SetBlendModeAdditive@PlayerAnmVm@@QAEXXZ"
@@ -11769,8 +11769,8 @@ size = 0x13
 relocations = []
 
 [units.player-set-blend-normal]
-source = "src/PlayerShortLeaves.cpp"
-object = "build/matching/PlayerShortLeaves.obj"
+source = "src/PlayerCore.cpp"
+object = "build/matching/PlayerCore.obj"
 profile = ["/MT", "/EHsc", "/Gs", "/DNDEBUG", "/Zi", "/Gy", "/GF", "/Oi", "/Gr", "/O2", "/Ob1", "/Oy-", "/I", "src"]
 functions = ["PlayerAnmVm::SetBlendModeNormal"]
 symbol = "?SetBlendModeNormal@PlayerAnmVm@@QAEXXZ"
@@ -11779,8 +11779,8 @@ size = 0x08
 relocations = []
 
 [units.player-get-anm-raw-data]
-source = "src/PlayerShortLeaves.cpp"
-object = "build/matching/PlayerShortLeaves.obj"
+source = "src/PlayerCore.cpp"
+object = "build/matching/PlayerCore.obj"
 profile = ["/MT", "/EHsc", "/Gs", "/DNDEBUG", "/Zi", "/Gy", "/GF", "/Oi", "/Gr", "/O2", "/Ob1", "/Oy-", "/I", "src"]
 functions = ["PlayerAnmManagerRawView::GetAnmRawData"]
 symbol = "?GetAnmRawData@PlayerAnmManagerRawView@@QAEPAXH@Z"
@@ -11791,8 +11791,8 @@ relocations = [
 ]
 
 [units.player-collision-region-deactivate]
-source = "src/PlayerShortLeaves.cpp"
-object = "build/matching/PlayerShortLeaves.obj"
+source = "src/PlayerCore.cpp"
+object = "build/matching/PlayerCore.obj"
 profile = ["/MT", "/EHsc", "/Gs", "/DNDEBUG", "/Zi", "/Gy", "/GF", "/Oi", "/Gr", "/O2", "/Ob1", "/Oy-", "/I", "src"]
 functions = ["PlayerCollisionRegionCreateRegionView::Deactivate"]
 symbol = "?Deactivate@PlayerCollisionRegionCreateRegionView@@QAEXXZ"
@@ -11801,8 +11801,8 @@ size = 0x05
 relocations = []
 
 [units.player-preload-anm-resources]
-source = "src/PlayerResourcePreload.cpp"
-object = "build/matching/PlayerResourcePreload.obj"
+source = "src/PlayerCore.cpp"
+object = "build/matching/PlayerCore.obj"
 profile = ["/MT", "/EHsc", "/Gs", "/DNDEBUG", "/Zi", "/Gy", "/GF", "/Oi", "/Gr", "/O2", "/Ob1", "/Oy-", "/I", "src"]
 functions = ["PreloadPlayerAnmResources"]
 symbol = "?PreloadPlayerAnmResources@@YIHXZ"
@@ -11866,8 +11866,8 @@ relocations = [
 ]
 
 [units.player-allocate-collision-region]
-source = "src/PlayerCollisionRegionCreate.cpp"
-object = "build/matching/PlayerCollisionRegionCreate.obj"
+source = "src/PlayerCollision.cpp"
+object = "build/matching/PlayerCollision.obj"
 profile = ["/MT", "/EHsc", "/Gs", "/DNDEBUG", "/Zi", "/Gy", "/GF", "/Oi", "/Gr", "/O2", "/Ob1", "/Oy-", "/I", "src"]
 functions = ["Player::AllocateCollisionRegion"]
 symbol = "?AllocateCollisionRegion@Player@@QAEPAUPlayerCollisionRegionCreateRegionView@@PBUPlayerRegionPointView@@HH@Z"
@@ -11878,8 +11878,8 @@ relocations = [
 ]
 
 [units.player-create-rect-type1]
-source = "src/PlayerCollisionRegionCreate.cpp"
-object = "build/matching/PlayerCollisionRegionCreate.obj"
+source = "src/PlayerCollision.cpp"
+object = "build/matching/PlayerCollision.obj"
 profile = ["/MT", "/EHsc", "/Gs", "/DNDEBUG", "/Zi", "/Gy", "/GF", "/Oi", "/Gr", "/O2", "/Ob1", "/Oy-", "/I", "src"]
 functions = ["Player::CreateRectType1"]
 symbol = "?CreateRectType1@Player@@QAEPAUPlayerCollisionRegionCreateRegionView@@PBUPlayerRegionPointView@@MMHH@Z"
@@ -11892,8 +11892,8 @@ relocations = [
 ]
 
 [units.player-create-circle-type1]
-source = "src/PlayerCollisionRegionCreate.cpp"
-object = "build/matching/PlayerCollisionRegionCreate.obj"
+source = "src/PlayerCollision.cpp"
+object = "build/matching/PlayerCollision.obj"
 profile = ["/MT", "/EHsc", "/Gs", "/DNDEBUG", "/Zi", "/Gy", "/GF", "/Oi", "/Gr", "/O2", "/Ob1", "/Oy-", "/I", "src"]
 functions = ["Player::CreateCircleType1"]
 symbol = "?CreateCircleType1@Player@@QAEPAUPlayerCollisionRegionCreateRegionView@@PBUPlayerRegionPointView@@MMHH@Z"
@@ -11904,8 +11904,8 @@ relocations = [
 ]
 
 [units.player-create-rect-type0]
-source = "src/PlayerCollisionRegionCreate.cpp"
-object = "build/matching/PlayerCollisionRegionCreate.obj"
+source = "src/PlayerCollision.cpp"
+object = "build/matching/PlayerCollision.obj"
 profile = ["/MT", "/EHsc", "/Gs", "/DNDEBUG", "/Zi", "/Gy", "/GF", "/Oi", "/Gr", "/O2", "/Ob1", "/Oy-", "/I", "src"]
 functions = ["Player::CreateRectType0"]
 symbol = "?CreateRectType0@Player@@QAEPAUPlayerCollisionRegionCreateRegionView@@PBUPlayerRegionPointView@@MMHHH@Z"
@@ -11918,8 +11918,8 @@ relocations = [
 ]
 
 [units.player-create-circle-type0]
-source = "src/PlayerCollisionRegionCreate.cpp"
-object = "build/matching/PlayerCollisionRegionCreate.obj"
+source = "src/PlayerCollision.cpp"
+object = "build/matching/PlayerCollision.obj"
 profile = ["/MT", "/EHsc", "/Gs", "/DNDEBUG", "/Zi", "/Gy", "/GF", "/Oi", "/Gr", "/O2", "/Ob1", "/Oy-", "/I", "src"]
 functions = ["Player::CreateCircleType0"]
 symbol = "?CreateCircleType0@Player@@QAEPAUPlayerCollisionRegionCreateRegionView@@PBUPlayerRegionPointView@@MMHHH@Z"
@@ -11930,8 +11930,8 @@ relocations = [
 ]
 
 [units.player-create-rect-type4]
-source = "src/PlayerCollisionRegionCreate.cpp"
-object = "build/matching/PlayerCollisionRegionCreate.obj"
+source = "src/PlayerCollision.cpp"
+object = "build/matching/PlayerCollision.obj"
 profile = ["/MT", "/EHsc", "/Gs", "/DNDEBUG", "/Zi", "/Gy", "/GF", "/Oi", "/Gr", "/O2", "/Ob1", "/Oy-", "/I", "src"]
 functions = ["Player::CreateRectType4"]
 symbol = "?CreateRectType4@Player@@QAEPAUPlayerCollisionRegionCreateRegionView@@PBUPlayerRegionPointView@@MMHHH@Z"
@@ -11944,8 +11944,8 @@ relocations = [
 ]
 
 [units.player-create-circle-type4]
-source = "src/PlayerCollisionRegionCreate.cpp"
-object = "build/matching/PlayerCollisionRegionCreate.obj"
+source = "src/PlayerCollision.cpp"
+object = "build/matching/PlayerCollision.obj"
 profile = ["/MT", "/EHsc", "/Gs", "/DNDEBUG", "/Zi", "/Gy", "/GF", "/Oi", "/Gr", "/O2", "/Ob1", "/Oy-", "/I", "src"]
 functions = ["Player::CreateCircleType4"]
 symbol = "?CreateCircleType4@Player@@QAEPAUPlayerCollisionRegionCreateRegionView@@PBUPlayerRegionPointView@@MMHHH@Z"
@@ -11956,8 +11956,8 @@ relocations = [
 ]
 
 [units.player-create-circle-type2]
-source = "src/PlayerCollisionRegionCreate.cpp"
-object = "build/matching/PlayerCollisionRegionCreate.obj"
+source = "src/PlayerCollision.cpp"
+object = "build/matching/PlayerCollision.obj"
 profile = ["/MT", "/EHsc", "/Gs", "/DNDEBUG", "/Zi", "/Gy", "/GF", "/Oi", "/Gr", "/O2", "/Ob1", "/Oy-", "/I", "src"]
 functions = ["Player::CreateCircleType2"]
 symbol = "?CreateCircleType2@Player@@QAEPAUPlayerCollisionRegionCreateRegionView@@PBUPlayerRegionPointView@@MMHHH@Z"
@@ -11981,8 +11981,8 @@ relocations = [
 ]
 
 [units.player-angle-from-player-to-point]
-source = "src/PlayerAngleForward.cpp"
-object = "build/matching/PlayerAngleForward.obj"
+source = "src/PlayerCore.cpp"
+object = "build/matching/PlayerCore.obj"
 profile = ["/MT", "/EHsc", "/Gs", "/DNDEBUG", "/Zi", "/Gy", "/GF", "/Oi", "/Gr", "/O2", "/Ob1", "/Oy-", "/I", "src"]
 functions = ["PlayerForwardAngleView::AngleFromPlayerToPoint"]
 symbol = "?AngleFromPlayerToPoint@PlayerForwardAngleView@@QAEMPAUPlayerForwardAngleFloat3View@@@Z"
@@ -11997,8 +11997,8 @@ relocations = [
 ]
 
 [units.player-build-aabb]
-source = "src/PlayerDamage.cpp"
-object = "build/matching/PlayerDamage.obj"
+source = "src/PlayerCore.cpp"
+object = "build/matching/PlayerCore.obj"
 profile = ["/MT", "/EHsc", "/Gs", "/DNDEBUG", "/Zi", "/Gy", "/GF", "/Oi", "/Gr", "/O2", "/Ob1", "/Oy-", "/I", "src"]
 functions = ["PlayerBuildAabb"]
 symbol = "?PlayerBuildAabb@@YIXPAUPlayerDamageFloat3@@0PBU1@1@Z"
@@ -12074,8 +12074,8 @@ relocations = [
 ]
 
 [units.player-subtract-resource-clamped]
-source = "src/PlayerResourceSubtract.cpp"
-object = "build/matching/PlayerResourceSubtract.obj"
+source = "src/PlayerCore.cpp"
+object = "build/matching/PlayerCore.obj"
 profile = ["/MT", "/EHsc", "/Gs", "/DNDEBUG", "/Zi", "/Gy", "/GF", "/Oi", "/Gr", "/O2", "/Ob1", "/Oy-", "/I", "src"]
 functions = ["Player::SubtractResourceClamped"]
 symbol = "?SubtractResourceClamped@Player@@QAEXM@Z"
@@ -12086,8 +12086,8 @@ relocations = [
 ]
 
 [units.player-spawn-shot-frame-match]
-source = "src/PlayerSpawnFrame.cpp"
-object = "build/matching/PlayerSpawnFrame.obj"
+source = "src/PlayerShots.cpp"
+object = "build/matching/PlayerShots.obj"
 profile = ["/MT", "/EHsc", "/Gs", "/DNDEBUG", "/Zi", "/Gy", "/GF", "/Oi", "/Gr", "/O2", "/Ob1", "/Oy-", "/I", "src"]
 functions = ["PlayerSpawnFrameView::SpawnShotWhenFrameMatches"]
 symbol = "?SpawnShotWhenFrameMatches@PlayerSpawnFrameView@@QAIHPAUPlayerShotInitShotView@@HPAUPlayerShotInitDescriptorView@@@Z"
@@ -12098,8 +12098,8 @@ relocations = [
 ]
 
 [units.player-spawn-shots]
-source = "src/PlayerSpawnShots.cpp"
-object = "build/matching/PlayerSpawnShots.obj"
+source = "src/PlayerShots.cpp"
+object = "build/matching/PlayerShots.obj"
 profile = ["/MT", "/EHsc", "/Gs", "/DNDEBUG", "/Zi", "/Gy", "/GF", "/Oi", "/Gr", "/O2", "/Ob1", "/Oy-", "/I", "src"]
 functions = ["Player::SpawnShots"]
 symbol = "?SpawnShots@Player@@QAIXHH@Z"
@@ -12130,8 +12130,8 @@ size = 0x14
 relocations = []
 
 [units.player-shared-transition-block-flag]
-source = "src/PlayerSharedRewardLeaves.cpp"
-object = "build/matching/PlayerSharedRewardLeaves.obj"
+source = "src/PlayerCore.cpp"
+object = "build/matching/PlayerCore.obj"
 profile = ["/MT", "/EHsc", "/Gs", "/DNDEBUG", "/Zi", "/Gy", "/GF", "/Oi", "/Gr", "/O2", "/Ob1", "/Oy-", "/I", "src"]
 functions = ["FrontFactoryConstructView::GetTransitionBlockFlag"]
 symbol = "?GetTransitionBlockFlag@FrontFactoryConstructView@@QAEHXZ"
@@ -12140,8 +12140,8 @@ size = 0x07
 relocations = []
 
 [units.player-owner-reward-state-advance]
-source = "src/PlayerSharedRewardLeaves.cpp"
-object = "build/matching/PlayerSharedRewardLeaves.obj"
+source = "src/PlayerCore.cpp"
+object = "build/matching/PlayerCore.obj"
 profile = ["/MT", "/EHsc", "/Gs", "/DNDEBUG", "/Zi", "/Gy", "/GF", "/Oi", "/Gr", "/O2", "/Ob1", "/Oy-", "/I", "src"]
 functions = ["PlayerOwnerState::ApplyRewardWithStateAdvance"]
 symbol = "?ApplyRewardWithStateAdvance@PlayerOwnerState@@QAEXPAUPlayerPosition@@HHHH@Z"
@@ -12256,8 +12256,8 @@ relocations = [
 
 
 [units.player-set-update-state]
-source = "src/PlayerSetUpdateState.cpp"
-object = "build/matching/PlayerSetUpdateState.obj"
+source = "src/PlayerCore.cpp"
+object = "build/matching/PlayerCore.obj"
 profile = ["/MT", "/EHsc", "/Gs", "/DNDEBUG", "/Zi", "/Gy", "/GF", "/Oi", "/Gr", "/O2", "/Ob1", "/Oy-", "/I", "src"]
 functions = ["Player::SetUpdateState"]
 symbol = "?SetUpdateState@Player@@QAEXH@Z"
@@ -12936,8 +12936,8 @@ size = 0x15
 relocations = []
 
 [units.player-invoke-position-callback]
-source = "src/PlayerPositionCallback.cpp"
-object = "build/matching/PlayerPositionCallback.obj"
+source = "src/PlayerCallbacks.cpp"
+object = "build/matching/PlayerCallbacks.obj"
 profile = ["/MT", "/EHsc", "/Gs", "/DNDEBUG", "/Zi", "/Gy", "/GF", "/Oi", "/Gr", "/O2", "/Ob1", "/Oy-", "/I", "src"]
 functions = ["PlayerPositionCallbackView::InvokePositionCallback"]
 symbol = "?InvokePositionCallback@PlayerPositionCallbackView@@QAEHPAUPlayerPosition@@@Z"
@@ -13041,8 +13041,8 @@ relocations = [
 ]
 
 [units.player-shot-collision-callback-type1]
-source = "src/PlayerShotCollisionCallbacks.cpp"
-object = "build/matching/PlayerShotCollisionCallbacks.obj"
+source = "src/PlayerShots.cpp"
+object = "build/matching/PlayerShots.obj"
 profile = ["/MT", "/EHsc", "/Gs", "/DNDEBUG", "/Zi", "/Gy", "/GF", "/Oi", "/Gr", "/O2", "/Ob1", "/Oy-", "/I", "src"]
 functions = ["PlayerShotCollisionCallbackType1"]
 symbol = "?PlayerShotCollisionCallbackType1@@YIHPAUPlayerShotCallbackPlayerView@@PAXPAUPlayerShotCallbackPositionView@@@Z"
@@ -13051,8 +13051,8 @@ size = 0x0B
 relocations = []
 
 [units.player-shot-collision-callback-type2]
-source = "src/PlayerShotCollisionCallbacks.cpp"
-object = "build/matching/PlayerShotCollisionCallbacks.obj"
+source = "src/PlayerShots.cpp"
+object = "build/matching/PlayerShots.obj"
 profile = ["/MT", "/EHsc", "/Gs", "/DNDEBUG", "/Zi", "/Gy", "/GF", "/Oi", "/Gr", "/O2", "/Ob1", "/Oy-", "/I", "src"]
 functions = ["PlayerShotCollisionCallbackType2"]
 symbol = "?PlayerShotCollisionCallbackType2@@YIHPAUPlayerShotCallbackPlayerView@@PAXPAUPlayerShotCallbackPositionView@@@Z"
@@ -13071,8 +13071,8 @@ size = 0x1A
 relocations = []
 
 [units.player-shot-spawn-callback-type2]
-source = "src/PlayerShotSpawnCallbacks.cpp"
-object = "build/matching/PlayerShotSpawnCallbacks.obj"
+source = "src/PlayerShots.cpp"
+object = "build/matching/PlayerShots.obj"
 profile = ["/MT", "/EHsc", "/Gs", "/DNDEBUG", "/Zi", "/Gy", "/GF", "/Oi", "/Gr", "/O2", "/Ob1", "/Oy-", "/I", "src"]
 functions = ["PlayerShotSpawnCallbackType2"]
 symbol = "?PlayerShotSpawnCallbackType2@@YIHPAUPlayerShotSpawnPlayerView@@PAUPlayerShotSpawnShotView@@HPAUPlayerShotSpawnDescriptorView@@@Z"
@@ -13083,8 +13083,8 @@ relocations = [
 ]
 
 [units.player-shot-spawn-callback-type4]
-source = "src/PlayerShotSpawnCallbacks.cpp"
-object = "build/matching/PlayerShotSpawnCallbacks.obj"
+source = "src/PlayerShots.cpp"
+object = "build/matching/PlayerShots.obj"
 profile = ["/MT", "/EHsc", "/Gs", "/DNDEBUG", "/Zi", "/Gy", "/GF", "/Oi", "/Gr", "/O2", "/Ob1", "/Oy-", "/I", "src"]
 functions = ["PlayerShotSpawnCallbackType4"]
 symbol = "?PlayerShotSpawnCallbackType4@@YIHPAUPlayerShotSpawnPlayerView@@PAUPlayerShotSpawnShotView@@HPAUPlayerShotSpawnDescriptorView@@@Z"
@@ -13095,8 +13095,8 @@ relocations = [
 ]
 
 [units.player-shot-spawn-callback-type5]
-source = "src/PlayerShotSpawnCallbacks.cpp"
-object = "build/matching/PlayerShotSpawnCallbacks.obj"
+source = "src/PlayerShots.cpp"
+object = "build/matching/PlayerShots.obj"
 profile = ["/MT", "/EHsc", "/Gs", "/DNDEBUG", "/Zi", "/Gy", "/GF", "/Oi", "/Gr", "/O2", "/Ob1", "/Oy-", "/I", "src"]
 functions = ["PlayerShotSpawnCallbackType5"]
 symbol = "?PlayerShotSpawnCallbackType5@@YIHPAUPlayerShotSpawnPlayerView@@PAUPlayerShotSpawnShotView@@HPAUPlayerShotSpawnDescriptorView@@@Z"
@@ -13108,8 +13108,8 @@ relocations = [
 ]
 
 [units.player-shot-update-callback-type5]
-source = "src/PlayerShotUpdateCallbacks.cpp"
-object = "build/matching/PlayerShotUpdateCallbacks.obj"
+source = "src/PlayerShots.cpp"
+object = "build/matching/PlayerShots.obj"
 profile = ["/MT", "/EHsc", "/Gs", "/DNDEBUG", "/Zi", "/Gy", "/GF", "/Oi", "/Gr", "/O2", "/Ob1", "/Oy-", "/I", "src"]
 functions = ["PlayerShotUpdateCallbackType5"]
 symbol = "?PlayerShotUpdateCallbackType5@@YIHPAUPlayerShotUpdate5PlayerView@@PAUPlayerShotUpdate5ShotView@@@Z"
@@ -13120,8 +13120,8 @@ relocations = [
 ]
 
 [units.player-shot-update-callback-type6]
-source = "src/PlayerShotUpdateCallbacks67.cpp"
-object = "build/matching/PlayerShotUpdateCallbacks67.obj"
+source = "src/PlayerShotsOb0.cpp"
+object = "build/matching/PlayerShotsOb0.obj"
 profile = ["/MT", "/EHsc", "/Gs", "/DNDEBUG", "/Zi", "/Gy", "/GF", "/Oi", "/Gr", "/O2", "/Ob0", "/Oy-", "/I", "src"]
 functions = ["PlayerShotUpdateCallbackType6"]
 symbol = "?PlayerShotUpdateCallbackType6@@YIHPAUPlayerShotUpdate67PlayerView@@PAUPlayerShotUpdate67ShotView@@@Z"
@@ -13135,8 +13135,8 @@ relocations = [
 ]
 
 [units.player-shot-update-callback-type7]
-source = "src/PlayerShotUpdateCallbacks67.cpp"
-object = "build/matching/PlayerShotUpdateCallbacks67.obj"
+source = "src/PlayerShotsOb0.cpp"
+object = "build/matching/PlayerShotsOb0.obj"
 profile = ["/MT", "/EHsc", "/Gs", "/DNDEBUG", "/Zi", "/Gy", "/GF", "/Oi", "/Gr", "/O2", "/Ob0", "/Oy-", "/I", "src"]
 functions = ["PlayerShotUpdateCallbackType7"]
 symbol = "?PlayerShotUpdateCallbackType7@@YIHPAUPlayerShotUpdate67PlayerView@@PAUPlayerShotUpdate67ShotView@@@Z"
@@ -13150,8 +13150,8 @@ relocations = [
 ]
 
 [units.player-shot-spawn-callback-type3]
-source = "src/PlayerShotSpawnCallback3.cpp"
-object = "build/matching/PlayerShotSpawnCallback3.obj"
+source = "src/PlayerShots.cpp"
+object = "build/matching/PlayerShots.obj"
 profile = ["/MT", "/EHsc", "/Gs", "/DNDEBUG", "/Zi", "/Gy", "/GF", "/Oi", "/Gr", "/O2", "/Ob1", "/Oy-", "/I", "src"]
 functions = ["PlayerShotSpawnCallbackType3"]
 symbol = "?PlayerShotSpawnCallbackType3@@YIHPAUPlayerShotSpawn3PlayerView@@PAUPlayerShotSpawn3ShotView@@HPAUPlayerShotSpawn3DescriptorView@@@Z"
@@ -13162,8 +13162,8 @@ relocations = [
 ]
 
 [units.player-shot-spawn-callback-type6]
-source = "src/PlayerShotSpawnCallback6.cpp"
-object = "build/matching/PlayerShotSpawnCallback6.obj"
+source = "src/PlayerShots.cpp"
+object = "build/matching/PlayerShots.obj"
 profile = ["/MT", "/EHsc", "/Gs", "/DNDEBUG", "/Zi", "/Gy", "/GF", "/Oi", "/Gr", "/O2", "/Ob1", "/Oy-", "/I", "src"]
 functions = ["PlayerShotSpawnCallbackType6"]
 symbol = "?PlayerShotSpawnCallbackType6@@YIHPAUPlayerShotSpawn6PlayerView@@PAUPlayerShotSpawn6ShotView@@HPAUPlayerShotSpawn6DescriptorView@@@Z"
@@ -13175,8 +13175,8 @@ relocations = [
 ]
 
 [units.player-shot-spawn-callback-type7]
-source = "src/PlayerShotSpawnCallback7.cpp"
-object = "build/matching/PlayerShotSpawnCallback7.obj"
+source = "src/PlayerShotsOb0.cpp"
+object = "build/matching/PlayerShotsOb0.obj"
 profile = ["/MT", "/EHsc", "/Gs", "/DNDEBUG", "/Zi", "/Gy", "/GF", "/Oi", "/Gr", "/O2", "/Ob0", "/Oy-", "/I", "src"]
 functions = ["PlayerShotSpawnCallbackType7"]
 symbol = "?PlayerShotSpawnCallbackType7@@YIHPAUPlayer@@PAUPlayerShot@@HPAUPlayerShtDescriptor@@@Z"
@@ -13191,8 +13191,8 @@ relocations = [
 ]
 
 [units.player-shot-spawn-callback-type1]
-source = "src/PlayerShotSpawnCallback1.cpp"
-object = "build/matching/PlayerShotSpawnCallback1.obj"
+source = "src/PlayerShots.cpp"
+object = "build/matching/PlayerShots.obj"
 profile = ["/MT", "/EHsc", "/Gs", "/DNDEBUG", "/Zi", "/Gy", "/GF", "/Oi", "/Gr", "/O2", "/Ob1", "/Oy-", "/I", "src"]
 functions = ["PlayerShotSpawnCallbackType1"]
 symbol = "?PlayerShotSpawnCallbackType1@@YIHPAUPlayer@@PAUPlayerShot@@HPAUPlayerShtDescriptor@@@Z"
@@ -13204,8 +13204,8 @@ relocations = [
 ]
 
 [units.player-shot-update-callback-type3]
-source = "src/PlayerShotUpdateCallback3.cpp"
-object = "build/matching/PlayerShotUpdateCallback3.obj"
+source = "src/PlayerShotsOb0.cpp"
+object = "build/matching/PlayerShotsOb0.obj"
 profile = ["/MT", "/EHsc", "/Gs", "/DNDEBUG", "/Zi", "/Gy", "/GF", "/Oi", "/Gr", "/O2", "/Ob0", "/Oy-", "/I", "src"]
 functions = ["PlayerShotUpdateCallbackType3"]
 symbol = "?PlayerShotUpdateCallbackType3@@YIHPAUPlayer@@PAUPlayerShot@@@Z"
@@ -13408,8 +13408,8 @@ relocations = [
 ]
 
 [units.player-collision-append-circle]
-source = "src/PlayerCollisionAppendCircle.cpp"
-object = "build/matching/PlayerCollisionAppendCircle.obj"
+source = "src/PlayerCollision.cpp"
+object = "build/matching/PlayerCollision.obj"
 profile = ["/MT", "/EHsc", "/Gs", "/DNDEBUG", "/Zi", "/Gy", "/GF", "/Oi", "/Gr", "/O2", "/Ob1", "/Oy-", "/I", "src"]
 functions = ["PlayerCollisionQueryState::AppendCircleRecord"]
 symbol = "?AppendCircleRecord@PlayerCollisionQueryState@@QAEXPBUPlayerPosition@@MH@Z"
@@ -13418,8 +13418,8 @@ size = 0x5F
 relocations = []
 
 [units.player-position-callback-within-range]
-source = "src/PlayerPositionRangeCallback.cpp"
-object = "build/matching/PlayerPositionRangeCallback.obj"
+source = "src/PlayerCallbacks.cpp"
+object = "build/matching/PlayerCallbacks.obj"
 profile = ["/MT", "/EHsc", "/Gs", "/DNDEBUG", "/Zi", "/Gy", "/GF", "/Oi", "/Gr", "/O2", "/Ob1", "/Oy-", "/I", "src"]
 functions = ["PlayerPositionCallbackWithinRange"]
 symbol = "?PlayerPositionCallbackWithinRange@@YIHPAUPlayerPositionRangeCallbackView@@PBUPlayerPosition@@@Z"
@@ -13430,8 +13430,8 @@ relocations = [
 ]
 
 [units.player-enemy-callback30408-default]
-source = "src/PlayerEnemyCallbacks30408.cpp"
-object = "build/matching/PlayerEnemyCallbacks30408.obj"
+source = "src/PlayerCallbacks.cpp"
+object = "build/matching/PlayerCallbacks.obj"
 profile = ["/MT", "/EHsc", "/Gs", "/DNDEBUG", "/Zi", "/Gy", "/GF", "/Oi", "/Gr", "/O2", "/Ob1", "/Oy-", "/I", "src"]
 functions = ["PlayerEnemyCallback30408Default"]
 symbol = "?PlayerEnemyCallback30408Default@@YIHPAUPlayer@@PAUPlayerEnemyCallback30408EnemyView@@@Z"
@@ -13448,8 +13448,8 @@ relocations = [
 ]
 
 [units.player-enemy-callback30408-type2]
-source = "src/PlayerEnemyCallbacks30408.cpp"
-object = "build/matching/PlayerEnemyCallbacks30408.obj"
+source = "src/PlayerCallbacks.cpp"
+object = "build/matching/PlayerCallbacks.obj"
 profile = ["/MT", "/EHsc", "/Gs", "/DNDEBUG", "/Zi", "/Gy", "/GF", "/Oi", "/Gr", "/O2", "/Ob1", "/Oy-", "/I", "src"]
 functions = ["PlayerEnemyCallback30408Type2"]
 symbol = "?PlayerEnemyCallback30408Type2@@YIHPAUPlayer@@PAUPlayerEnemyCallback30408EnemyView@@@Z"
@@ -13460,8 +13460,8 @@ relocations = [
 ]
 
 [units.player-enemy-callback30408-type4]
-source = "src/PlayerEnemyCallbacks30408.cpp"
-object = "build/matching/PlayerEnemyCallbacks30408.obj"
+source = "src/PlayerCallbacks.cpp"
+object = "build/matching/PlayerCallbacks.obj"
 profile = ["/MT", "/EHsc", "/Gs", "/DNDEBUG", "/Zi", "/Gy", "/GF", "/Oi", "/Gr", "/O2", "/Ob1", "/Oy-", "/I", "src"]
 functions = ["PlayerEnemyCallback30408Type4"]
 symbol = "?PlayerEnemyCallback30408Type4@@YIHPAUPlayer@@PAUPlayerEnemyCallback30408EnemyView@@@Z"
@@ -13478,8 +13478,8 @@ relocations = [
 ]
 
 [units.player-position-callback30404-type6]
-source = "src/PlayerPositionPredicates30404.cpp"
-object = "build/matching/PlayerPositionPredicates30404.obj"
+source = "src/PlayerCallbacks.cpp"
+object = "build/matching/PlayerCallbacks.obj"
 profile = ["/MT", "/EHsc", "/Gs", "/DNDEBUG", "/Zi", "/Gy", "/GF", "/Oi", "/Gr", "/O2", "/Ob1", "/Oy-", "/I", "src"]
 functions = ["PlayerPositionCallback30404Type6"]
 symbol = "?PlayerPositionCallback30404Type6@@YIHPAUPlayerPositionPredicateView@@PBUPlayerPosition@@@Z"
@@ -13490,8 +13490,8 @@ relocations = [
 ]
 
 [units.player-position-callback30404-type7]
-source = "src/PlayerPositionPredicates30404.cpp"
-object = "build/matching/PlayerPositionPredicates30404.obj"
+source = "src/PlayerCallbacks.cpp"
+object = "build/matching/PlayerCallbacks.obj"
 profile = ["/MT", "/EHsc", "/Gs", "/DNDEBUG", "/Zi", "/Gy", "/GF", "/Oi", "/Gr", "/O2", "/Ob1", "/Oy-", "/I", "src"]
 functions = ["PlayerPositionCallback30404Type7"]
 symbol = "?PlayerPositionCallback30404Type7@@YIHPAUPlayerPositionPredicateView@@PBUPlayerPosition@@@Z"
@@ -13503,8 +13503,8 @@ relocations = [
 ]
 
 [units.player-position-callback30404-type9]
-source = "src/PlayerPositionCallback30404Type9.cpp"
-object = "build/matching/PlayerPositionCallback30404Type9.obj"
+source = "src/PlayerCallbacks.cpp"
+object = "build/matching/PlayerCallbacks.obj"
 profile = ["/MT", "/EHsc", "/Gs", "/DNDEBUG", "/Zi", "/Gy", "/GF", "/Oi", "/Gr", "/O2", "/Ob1", "/Oy-", "/I", "src"]
 functions = ["PlayerPositionCallback30404Type9"]
 symbol = "?PlayerPositionCallback30404Type9@@YIHPAUPlayerPositionCallbackType9View@@PBUPlayerPosition@@@Z"
@@ -13551,8 +13551,8 @@ relocations = [
 ]
 
 [units.player-position-callback30404-type14]
-source = "src/PlayerPositionPredicates30404.cpp"
-object = "build/matching/PlayerPositionPredicates30404.obj"
+source = "src/PlayerCallbacks.cpp"
+object = "build/matching/PlayerCallbacks.obj"
 profile = ["/MT", "/EHsc", "/Gs", "/DNDEBUG", "/Zi", "/Gy", "/GF", "/Oi", "/Gr", "/O2", "/Ob1", "/Oy-", "/I", "src"]
 functions = ["PlayerPositionCallback30404Type14"]
 symbol = "?PlayerPositionCallback30404Type14@@YIHPAUPlayerPositionPredicateView@@PBUPlayerPosition@@@Z"
@@ -13563,8 +13563,8 @@ relocations = [
 ]
 
 [units.player-position-callback30404-type15]
-source = "src/PlayerPositionPredicates30404.cpp"
-object = "build/matching/PlayerPositionPredicates30404.obj"
+source = "src/PlayerCallbacks.cpp"
+object = "build/matching/PlayerCallbacks.obj"
 profile = ["/MT", "/EHsc", "/Gs", "/DNDEBUG", "/Zi", "/Gy", "/GF", "/Oi", "/Gr", "/O2", "/Ob1", "/Oy-", "/I", "src"]
 functions = ["PlayerPositionCallback30404Type15"]
 symbol = "?PlayerPositionCallback30404Type15@@YIHPAUPlayerPositionPredicateView@@PBUPlayerPosition@@@Z"
@@ -13575,8 +13575,8 @@ relocations = [
 ]
 
 [units.player-position-callback30404-type1]
-source = "src/PlayerPositionCallback30404Type1.cpp"
-object = "build/matching/PlayerPositionCallback30404Type1.obj"
+source = "src/PlayerCallbacks.cpp"
+object = "build/matching/PlayerCallbacks.obj"
 profile = ["/MT", "/EHsc", "/Gs", "/DNDEBUG", "/Zi", "/Gy", "/GF", "/Oi", "/Gr", "/O2", "/Ob1", "/Oy-", "/I", "src"]
 functions = ["PlayerPositionCallback30404Type1"]
 symbol = "?PlayerPositionCallback30404Type1@@YIHPAUPlayerPositionCallbackType1View@@PBUPlayerPosition@@@Z"
@@ -13591,8 +13591,8 @@ relocations = [
 ]
 
 [units.player-position-callback30404-type2]
-source = "src/PlayerPositionCallback30404Type2.cpp"
-object = "build/matching/PlayerPositionCallback30404Type2.obj"
+source = "src/PlayerCallbacks.cpp"
+object = "build/matching/PlayerCallbacks.obj"
 profile = ["/MT", "/EHsc", "/Gs", "/DNDEBUG", "/Zi", "/Gy", "/GF", "/Oi", "/Gr", "/O2", "/Ob1", "/Oy-", "/I", "src"]
 functions = ["PlayerPositionCallback30404Type2"]
 symbol = "?PlayerPositionCallback30404Type2@@YIHPAUPlayerPositionCallbackType2View@@PBUPlayerPosition@@@Z"
@@ -13754,8 +13754,8 @@ relocations = [
 ]
 
 [units.player-owner-reward-callback-type0]
-source = "src/PlayerOwnerRewardCallbacks.cpp"
-object = "build/matching/PlayerOwnerRewardCallbacks.obj"
+source = "src/PlayerCallbacks.cpp"
+object = "build/matching/PlayerCallbacks.obj"
 profile = ["/MT", "/EHsc", "/Gs", "/DNDEBUG", "/Zi", "/Gy", "/GF", "/Oi", "/Gr", "/O2", "/Ob1", "/Oy-", "/I", "src"]
 functions = ["PlayerOwnerRewardCallbackType0"]
 symbol = "?PlayerOwnerRewardCallbackType0@@YIHPAUPlayerOwnerState@@PAUPlayerPosition@@@Z"
@@ -13770,8 +13770,8 @@ relocations = [
 ]
 
 [units.player-owner-reward-callback-type1]
-source = "src/PlayerOwnerRewardCallbacks.cpp"
-object = "build/matching/PlayerOwnerRewardCallbacks.obj"
+source = "src/PlayerCallbacks.cpp"
+object = "build/matching/PlayerCallbacks.obj"
 profile = ["/MT", "/EHsc", "/Gs", "/DNDEBUG", "/Zi", "/Gy", "/GF", "/Oi", "/Gr", "/O2", "/Ob1", "/Oy-", "/I", "src"]
 functions = ["PlayerOwnerRewardCallbackType1"]
 symbol = "?PlayerOwnerRewardCallbackType1@@YIHPAUPlayerOwnerState@@PAUPlayerPosition@@@Z"
@@ -13787,8 +13787,8 @@ relocations = [
 
 
 [units.player-owner-reward-callback-type2]
-source = "src/PlayerOwnerRewardCallbacks.cpp"
-object = "build/matching/PlayerOwnerRewardCallbacks.obj"
+source = "src/PlayerCallbacks.cpp"
+object = "build/matching/PlayerCallbacks.obj"
 profile = ["/MT", "/EHsc", "/Gs", "/DNDEBUG", "/Zi", "/Gy", "/GF", "/Oi", "/Gr", "/O2", "/Ob1", "/Oy-", "/I", "src"]
 functions = ["PlayerOwnerRewardCallbackType2"]
 symbol = "?PlayerOwnerRewardCallbackType2@@YIHPAUPlayerOwnerState@@PAUPlayerPosition@@@Z"
@@ -13804,8 +13804,8 @@ relocations = [
 
 
 [units.player-owner-reward-callback-type3]
-source = "src/PlayerOwnerRewardCallbacks.cpp"
-object = "build/matching/PlayerOwnerRewardCallbacks.obj"
+source = "src/PlayerCallbacks.cpp"
+object = "build/matching/PlayerCallbacks.obj"
 profile = ["/MT", "/EHsc", "/Gs", "/DNDEBUG", "/Zi", "/Gy", "/GF", "/Oi", "/Gr", "/O2", "/Ob1", "/Oy-", "/I", "src"]
 functions = ["PlayerOwnerRewardCallbackType3"]
 symbol = "?PlayerOwnerRewardCallbackType3@@YIHPAUPlayerOwnerState@@PAUPlayerPosition@@@Z"
@@ -13820,8 +13820,8 @@ relocations = [
 
 
 [units.player-owner-reward-callback-type4]
-source = "src/PlayerOwnerRewardCallbacks.cpp"
-object = "build/matching/PlayerOwnerRewardCallbacks.obj"
+source = "src/PlayerCallbacks.cpp"
+object = "build/matching/PlayerCallbacks.obj"
 profile = ["/MT", "/EHsc", "/Gs", "/DNDEBUG", "/Zi", "/Gy", "/GF", "/Oi", "/Gr", "/O2", "/Ob1", "/Oy-", "/I", "src"]
 functions = ["PlayerOwnerRewardCallbackType4"]
 symbol = "?PlayerOwnerRewardCallbackType4@@YIHPAUPlayerOwnerState@@PAUPlayerPosition@@@Z"
@@ -13837,8 +13837,8 @@ relocations = [
 
 
 [units.player-owner-reward-callback-type5]
-source = "src/PlayerOwnerRewardCallbacks.cpp"
-object = "build/matching/PlayerOwnerRewardCallbacks.obj"
+source = "src/PlayerCallbacks.cpp"
+object = "build/matching/PlayerCallbacks.obj"
 profile = ["/MT", "/EHsc", "/Gs", "/DNDEBUG", "/Zi", "/Gy", "/GF", "/Oi", "/Gr", "/O2", "/Ob1", "/Oy-", "/I", "src"]
 functions = ["PlayerOwnerRewardCallbackType5"]
 symbol = "?PlayerOwnerRewardCallbackType5@@YIHPAUPlayerOwnerState@@PAUPlayerPosition@@@Z"
@@ -13854,8 +13854,8 @@ relocations = [
 
 
 [units.player-owner-reward-callback-type6]
-source = "src/PlayerOwnerRewardCallbacks.cpp"
-object = "build/matching/PlayerOwnerRewardCallbacks.obj"
+source = "src/PlayerCallbacks.cpp"
+object = "build/matching/PlayerCallbacks.obj"
 profile = ["/MT", "/EHsc", "/Gs", "/DNDEBUG", "/Zi", "/Gy", "/GF", "/Oi", "/Gr", "/O2", "/Ob1", "/Oy-", "/I", "src"]
 functions = ["PlayerOwnerRewardCallbackType6"]
 symbol = "?PlayerOwnerRewardCallbackType6@@YIHPAUPlayerOwnerState@@PAUPlayerPosition@@@Z"
@@ -13871,8 +13871,8 @@ relocations = [
 
 
 [units.player-owner-reward-callback-type7]
-source = "src/PlayerOwnerRewardCallbacks.cpp"
-object = "build/matching/PlayerOwnerRewardCallbacks.obj"
+source = "src/PlayerCallbacks.cpp"
+object = "build/matching/PlayerCallbacks.obj"
 profile = ["/MT", "/EHsc", "/Gs", "/DNDEBUG", "/Zi", "/Gy", "/GF", "/Oi", "/Gr", "/O2", "/Ob1", "/Oy-", "/I", "src"]
 functions = ["PlayerOwnerRewardCallbackType7"]
 symbol = "?PlayerOwnerRewardCallbackType7@@YIHPAUPlayerOwnerState@@PAUPlayerPosition@@@Z"
@@ -13888,8 +13888,8 @@ relocations = [
 
 
 [units.player-owner-reward-callback-type8]
-source = "src/PlayerOwnerRewardCallbacks.cpp"
-object = "build/matching/PlayerOwnerRewardCallbacks.obj"
+source = "src/PlayerCallbacks.cpp"
+object = "build/matching/PlayerCallbacks.obj"
 profile = ["/MT", "/EHsc", "/Gs", "/DNDEBUG", "/Zi", "/Gy", "/GF", "/Oi", "/Gr", "/O2", "/Ob1", "/Oy-", "/I", "src"]
 functions = ["PlayerOwnerRewardCallbackType8"]
 symbol = "?PlayerOwnerRewardCallbackType8@@YIHPAUPlayerOwnerState@@PAUPlayerPosition@@@Z"
@@ -13905,8 +13905,8 @@ relocations = [
 
 
 [units.player-owner-reward-callback-type9]
-source = "src/PlayerOwnerRewardCallbacks.cpp"
-object = "build/matching/PlayerOwnerRewardCallbacks.obj"
+source = "src/PlayerCallbacks.cpp"
+object = "build/matching/PlayerCallbacks.obj"
 profile = ["/MT", "/EHsc", "/Gs", "/DNDEBUG", "/Zi", "/Gy", "/GF", "/Oi", "/Gr", "/O2", "/Ob1", "/Oy-", "/I", "src"]
 functions = ["PlayerOwnerRewardCallbackType9"]
 symbol = "?PlayerOwnerRewardCallbackType9@@YIHPAUPlayerOwnerState@@PAUPlayerPosition@@@Z"
@@ -13922,8 +13922,8 @@ relocations = [
 
 
 [units.player-owner-reward-callback-type10]
-source = "src/PlayerOwnerRewardCallbacks.cpp"
-object = "build/matching/PlayerOwnerRewardCallbacks.obj"
+source = "src/PlayerCallbacks.cpp"
+object = "build/matching/PlayerCallbacks.obj"
 profile = ["/MT", "/EHsc", "/Gs", "/DNDEBUG", "/Zi", "/Gy", "/GF", "/Oi", "/Gr", "/O2", "/Ob1", "/Oy-", "/I", "src"]
 functions = ["PlayerOwnerRewardCallbackType10"]
 symbol = "?PlayerOwnerRewardCallbackType10@@YIHPAUPlayerOwnerState@@PAUPlayerPosition@@@Z"
@@ -13939,8 +13939,8 @@ relocations = [
 
 
 [units.player-owner-reward-callback-type11]
-source = "src/PlayerOwnerRewardCallbacks.cpp"
-object = "build/matching/PlayerOwnerRewardCallbacks.obj"
+source = "src/PlayerCallbacks.cpp"
+object = "build/matching/PlayerCallbacks.obj"
 profile = ["/MT", "/EHsc", "/Gs", "/DNDEBUG", "/Zi", "/Gy", "/GF", "/Oi", "/Gr", "/O2", "/Ob1", "/Oy-", "/I", "src"]
 functions = ["PlayerOwnerRewardCallbackType11"]
 symbol = "?PlayerOwnerRewardCallbackType11@@YIHPAUPlayerOwnerState@@PAUPlayerPosition@@@Z"
@@ -13956,8 +13956,8 @@ relocations = [
 
 
 [units.player-owner-reward-callback-type12]
-source = "src/PlayerOwnerRewardCallbacks.cpp"
-object = "build/matching/PlayerOwnerRewardCallbacks.obj"
+source = "src/PlayerCallbacks.cpp"
+object = "build/matching/PlayerCallbacks.obj"
 profile = ["/MT", "/EHsc", "/Gs", "/DNDEBUG", "/Zi", "/Gy", "/GF", "/Oi", "/Gr", "/O2", "/Ob1", "/Oy-", "/I", "src"]
 functions = ["PlayerOwnerRewardCallbackType12"]
 symbol = "?PlayerOwnerRewardCallbackType12@@YIHPAUPlayerOwnerState@@PAUPlayerPosition@@@Z"
@@ -13973,8 +13973,8 @@ relocations = [
 
 
 [units.player-owner-reward-callback-type13]
-source = "src/PlayerOwnerRewardCallbacks.cpp"
-object = "build/matching/PlayerOwnerRewardCallbacks.obj"
+source = "src/PlayerCallbacks.cpp"
+object = "build/matching/PlayerCallbacks.obj"
 profile = ["/MT", "/EHsc", "/Gs", "/DNDEBUG", "/Zi", "/Gy", "/GF", "/Oi", "/Gr", "/O2", "/Ob1", "/Oy-", "/I", "src"]
 functions = ["PlayerOwnerRewardCallbackType13"]
 symbol = "?PlayerOwnerRewardCallbackType13@@YIHPAUPlayerOwnerState@@PAUPlayerPosition@@@Z"
@@ -13990,8 +13990,8 @@ relocations = [
 
 
 [units.player-owner-reward-callback-type14]
-source = "src/PlayerOwnerRewardCallbacks.cpp"
-object = "build/matching/PlayerOwnerRewardCallbacks.obj"
+source = "src/PlayerCallbacks.cpp"
+object = "build/matching/PlayerCallbacks.obj"
 profile = ["/MT", "/EHsc", "/Gs", "/DNDEBUG", "/Zi", "/Gy", "/GF", "/Oi", "/Gr", "/O2", "/Ob1", "/Oy-", "/I", "src"]
 functions = ["PlayerOwnerRewardCallbackType14"]
 symbol = "?PlayerOwnerRewardCallbackType14@@YIHPAUPlayerOwnerState@@PAUPlayerPosition@@@Z"
@@ -14007,8 +14007,8 @@ relocations = [
 
 
 [units.player-owner-reward-callback-type15]
-source = "src/PlayerOwnerRewardCallbacks.cpp"
-object = "build/matching/PlayerOwnerRewardCallbacks.obj"
+source = "src/PlayerCallbacks.cpp"
+object = "build/matching/PlayerCallbacks.obj"
 profile = ["/MT", "/EHsc", "/Gs", "/DNDEBUG", "/Zi", "/Gy", "/GF", "/Oi", "/Gr", "/O2", "/Ob1", "/Oy-", "/I", "src"]
 functions = ["PlayerOwnerRewardCallbackType15"]
 symbol = "?PlayerOwnerRewardCallbackType15@@YIHPAUPlayerOwnerState@@PAUPlayerPosition@@@Z"
@@ -14037,8 +14037,8 @@ relocations = [
 
 
 [units.player-state3-effect13]
-source = "src/PlayerState3EffectSetup.cpp"
-object = "build/matching/PlayerState3EffectSetup.obj"
+source = "src/PlayerCore.cpp"
+object = "build/matching/PlayerCore.obj"
 profile = ["/MT", "/EHsc", "/Gs", "/DNDEBUG", "/Zi", "/Gy", "/GF", "/Oi", "/Gr", "/O2", "/Ob1", "/Oy-", "/I", "src"]
 functions = ["Player::ConfigureState3Effect13"]
 symbol = "?ConfigureState3Effect13@Player@@QAEPAUEffect@@XZ"
@@ -14054,8 +14054,8 @@ relocations = [
 
 
 [units.player-state3-effect14]
-source = "src/PlayerState3EffectSetup.cpp"
-object = "build/matching/PlayerState3EffectSetup.obj"
+source = "src/PlayerCore.cpp"
+object = "build/matching/PlayerCore.obj"
 profile = ["/MT", "/EHsc", "/Gs", "/DNDEBUG", "/Zi", "/Gy", "/GF", "/Oi", "/Gr", "/O2", "/Ob1", "/Oy-", "/I", "src"]
 functions = ["Player::ConfigureState3Effect14"]
 symbol = "?ConfigureState3Effect14@Player@@QAEPAUEffect@@XZ"
@@ -14134,8 +14134,8 @@ size = 0x61
 relocations = []
 
 [units.player-state3-effect15]
-source = "src/PlayerState3EffectSetup.cpp"
-object = "build/matching/PlayerState3EffectSetup.obj"
+source = "src/PlayerCore.cpp"
+object = "build/matching/PlayerCore.obj"
 profile = ["/MT", "/EHsc", "/Gs", "/DNDEBUG", "/Zi", "/Gy", "/GF", "/Oi", "/Gr", "/O2", "/Ob1", "/Oy-", "/I", "src"]
 functions = ["Player::ConfigureState3Effect15"]
 symbol = "?ConfigureState3Effect15@Player@@QAEPAUEffect@@XZ"
@@ -16418,8 +16418,8 @@ relocations = [
 ]
 
 [units.player-collision-rotate]
-source = "src/PlayerCollisionRotate.cpp"
-object = "build/matching/PlayerCollisionRotate.obj"
+source = "src/PlayerShotsOb0.cpp"
+object = "build/matching/PlayerShotsOb0.obj"
 profile = ["/MT", "/EHsc", "/Gs", "/DNDEBUG", "/Zi", "/Gy", "/GF", "/Oi", "/Gr", "/O2", "/Ob0", "/Oy-", "/I", "src"]
 functions = ["RotatePlayerCollisionVector"]
 symbol = "?RotatePlayerCollisionVector@@YIXPAUPlayerPosition@@0M@Z"
@@ -17285,8 +17285,8 @@ relocations = [
 ]
 
 [units.player-check-state2]
-source = "src/PlayerCheckState2.cpp"
-object = "build/matching/PlayerCheckState2.obj"
+source = "src/PlayerCore.cpp"
+object = "build/matching/PlayerCore.obj"
 profile = ["/MT", "/EHsc", "/Gs", "/DNDEBUG", "/Zi", "/Gy", "/GF", "/Oi", "/Gr", "/O2", "/Ob1", "/Oy-", "/I", "src"]
 functions = ["PlayerCheckState2"]
 symbol = "?PlayerCheckState2@@YIHXZ"
@@ -18256,8 +18256,8 @@ relocations = [
 ]
 
 [units.player-calc-circle-collision]
-source = "src/PlayerCollisionHelpers.cpp"
-object = "build/matching/PlayerCollisionHelpersCircle.obj"
+source = "src/PlayerCollision.cpp"
+object = "build/matching/PlayerCollision.obj"
 profile = ["/MT", "/EHsc", "/Gs", "/DNDEBUG", "/Zi", "/Gy", "/GF", "/Oi", "/Gr", "/O2", "/Ob1", "/Oy-", "/I", "src"]
 functions = ["Player::CalcCircleCollision"]
 symbol = "?CalcCircleCollision@Player@@QAEHPAUPlayerPosition@@M@Z"
@@ -18404,8 +18404,8 @@ relocations = [
 ]
 
 [units.player-shot-update-callback-type4]
-source = "src/PlayerShotUpdateCallback4.cpp"
-object = "build/matching/PlayerShotUpdateCallback4.obj"
+source = "src/PlayerShots.cpp"
+object = "build/matching/PlayerShots.obj"
 profile = ["/MT", "/EHsc", "/Gs", "/DNDEBUG", "/Zi", "/Gy", "/GF", "/Oi", "/Gr", "/O2", "/Ob1", "/Oy-", "/I", "src"]
 functions = ["PlayerShotUpdateCallbackType4"]
 symbol = "?PlayerShotUpdateCallbackType4@@YIHPAUPlayerShotUpdate4PlayerView@@PAUPlayerShotUpdate4ShotView@@@Z"
@@ -18441,8 +18441,8 @@ relocations = [
 ]
 
 [units.player-find-collision-at-player]
-source = "src/PlayerCollisionHelpers.cpp"
-object = "build/matching/PlayerCollisionHelpersFindAtPlayer.obj"
+source = "src/PlayerCollision.cpp"
+object = "build/matching/PlayerCollision.obj"
 profile = ["/MT", "/EHsc", "/Gs", "/DNDEBUG", "/Zi", "/Gy", "/GF", "/Oi", "/Gr", "/O2", "/Ob1", "/Oy-", "/I", "src"]
 functions = ["PlayerCollisionQueryState::FindCollisionAtPlayer"]
 symbol = "?FindCollisionAtPlayer@PlayerCollisionQueryState@@QAEPAUPlayerCollisionQueryRecord@@XZ"
@@ -18612,8 +18612,8 @@ relocations = [
   { offset = 0x14, type = "REL32", symbol = "?GetBuffer@TextHelper@@QAEPAEXZ", target = 0x00435EB0 },
 ]
 [units.player-enter-death-state]
-source = "src/PlayerDeath.cpp"
-object = "build/matching/PlayerDeathEnterDeathState.obj"
+source = "src/PlayerCore.cpp"
+object = "build/matching/PlayerCore.obj"
 profile = ["/MT", "/EHsc", "/Gs", "/DNDEBUG", "/Zi", "/Gy", "/GF", "/Oi", "/Gr", "/O2", "/Ob1", "/Oy-", "/I", "src"]
 functions = ["Player::EnterDeathState"]
 symbol = "?EnterDeathState@Player@@QAEXXZ"
@@ -19014,8 +19014,8 @@ relocations = [
 
 
 [units.player-initialize-shot]
-source = "src/PlayerInitializeShot.cpp"
-object = "build/matching/PlayerInitializeShot.obj"
+source = "src/PlayerShotsOb0.cpp"
+object = "build/matching/PlayerShotsOb0.obj"
 profile = ["/MT", "/EHsc", "/Gs", "/DNDEBUG", "/Zi", "/Gy", "/GF", "/Oi", "/Gr", "/O2", "/Ob0", "/Oy-", "/I", "src"]
 functions = ["Player::InitializeShot"]
 symbol = "?InitializeShot@Player@@QAIXPAUPlayerShot@@PAUPlayerShtDescriptor@@@Z"
@@ -19054,8 +19054,8 @@ relocations = [
 
 
 [units.player-shot-draw-callback-type2]
-source = "src/PlayerShotDrawCallback2.cpp"
-object = "build/matching/PlayerShotDrawCallback2.obj"
+source = "src/PlayerShots.cpp"
+object = "build/matching/PlayerShots.obj"
 profile = ["/MT", "/EHsc", "/Gs", "/DNDEBUG", "/Zi", "/Gy", "/GF", "/Oi", "/Gr", "/O2", "/Ob1", "/Oy-", "/I", "src"]
 functions = ["PlayerShotDrawCallbackType2"]
 symbol = "?PlayerShotDrawCallbackType2@@YIHPAUPlayerShotDraw2PlayerView@@PAUPlayerShotDraw2ShotView@@@Z"
@@ -19600,8 +19600,8 @@ relocations = [
 
 
 [units.player-shot-update-callback-type1]
-source = "src/PlayerShotUpdateCallback1.cpp"
-object = "build/matching/PlayerShotUpdateCallback1.obj"
+source = "src/PlayerShotsOb0.cpp"
+object = "build/matching/PlayerShotsOb0.obj"
 profile = ["/MT", "/EHsc", "/Gs", "/DNDEBUG", "/Zi", "/Gy", "/GF", "/Oi", "/Gr", "/O2", "/Ob0", "/Oy-", "/I", "src"]
 functions = ["PlayerShotUpdateCallbackType1"]
 symbol = "?PlayerShotUpdateCallbackType1@@YIHPAUPlayer@@PAUPlayerShot@@@Z"
@@ -20175,8 +20175,8 @@ relocations = [
 ]
 
 [units.player-shot-update-callback-type2]
-source = "src/PlayerShotUpdateCallback2.cpp"
-object = "build/matching/PlayerShotUpdateCallback2.obj"
+source = "src/PlayerShots.cpp"
+object = "build/matching/PlayerShots.obj"
 profile = ["/MT", "/EHsc", "/Gs", "/DNDEBUG", "/Zi", "/Gy", "/GF", "/Oi", "/Gr", "/O2", "/Ob1", "/Oy-", "/I", "src"]
 functions = ["PlayerShotUpdateCallbackType2"]
 symbol = "?PlayerShotUpdateCallbackType2@@YIHPAUPlayerShotUpdate2PlayerView@@PAUPlayerShotUpdate2ShotView@@@Z"
@@ -22941,8 +22941,8 @@ relocations = [
 ]
 
 [units.player-calc-damage-to-enemy]
-source = "src/PlayerDamage.cpp"
-object = "build/matching/PlayerDamage.obj"
+source = "src/PlayerCore.cpp"
+object = "build/matching/PlayerCore.obj"
 profile = ["/MT", "/EHsc", "/Gs", "/DNDEBUG", "/Zi", "/Gy", "/GF", "/Oi", "/Gr", "/O2", "/Ob1", "/Oy-", "/I", "src"]
 functions = ["Player::CalcDamageToEnemy"]
 symbol = "?CalcDamageToEnemy@Player@@QAEHPAUPlayerDamageFloat3@@0PAH11@Z"
@@ -23293,8 +23293,8 @@ relocations = [
 ]
 
 [units.player-shot-draw-callback-type1]
-source = "src/PlayerShotDrawCallback1.cpp"
-object = "build/matching/PlayerShotDrawCallback1.obj"
+source = "src/PlayerShots.cpp"
+object = "build/matching/PlayerShots.obj"
 profile = ["/MT", "/EHsc", "/Gs", "/DNDEBUG", "/Zi", "/Gy", "/GF", "/Oi", "/Gr", "/O2", "/Ob1", "/Oy-", "/I", "src"]
 functions = ["PlayerShotDrawCallbackType1"]
 symbol = "?PlayerShotDrawCallbackType1@@YIHPAUPlayerShotDraw1PlayerView@@PAUPlayerShotDraw1ShotView@@@Z"
@@ -23676,8 +23676,8 @@ relocations = [
 ]
 
 [units.player-find-collision]
-source = "src/PlayerCollisionQuery.cpp"
-object = "build/matching/PlayerCollisionQuery.obj"
+source = "src/PlayerCollision.cpp"
+object = "build/matching/PlayerCollision.obj"
 profile = ["/MT", "/EHsc", "/Gs", "/DNDEBUG", "/Zi", "/Gy", "/GF", "/Oi", "/Gr", "/O2", "/Ob1", "/Oy-", "/I", "src"]
 functions = ["PlayerCollisionQueryState::FindCollision"]
 symbol = "?FindCollision@PlayerCollisionQueryState@@QAEPAUPlayerCollisionQueryRecord@@ABUPlayerPosition@@0M@Z"
@@ -25485,8 +25485,8 @@ relocations = []
 # Logical alias byte evidence for shared/folded 0x435EC0. Original origin and
 # unique class ownership remain unknown; no config/matches.csv credit.
 [units.player-get-update-state-alias]
-source = "src/PlayerGetUpdateState.cpp"
-object = "build/matching/PlayerGetUpdateState.obj"
+source = "src/PlayerCore.cpp"
+object = "build/matching/PlayerCore.obj"
 profile = ["/MT", "/EHsc", "/Gs", "/DNDEBUG", "/Zi", "/Gy", "/GF", "/Oi", "/Gr", "/O2", "/Ob1", "/Oy-", "/I", "src"]
 functions = ["Player::GetUpdateState"]
 symbol = "?GetUpdateState@Player@@QAEHXZ"
