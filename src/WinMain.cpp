@@ -49,11 +49,11 @@ typedef char WinMainNativeGameWindowLayout[
 // Real Supervisor source allocation and all member/callee identities are
 // independently shared with D3D startup, network and critical-section owners.
 typedef char WinMainNativeSupervisorView[
-    (offsetof(Supervisor, instance00) == 0x00 &&
-     offsetof(Supervisor, d3d04) == 0x04 &&
-     offsetof(Supervisor, d3dDevice08) == 0x08 &&
-     offsetof(Supervisor, presentParameters350) == 0x350 &&
-     offsetof(Supervisor, config388) == 0x388 &&
+    (offsetof(Supervisor, hInstance) == 0x00 &&
+     offsetof(Supervisor, d3dIface) == 0x04 &&
+     offsetof(Supervisor, d3dDevice) == 0x08 &&
+     offsetof(Supervisor, presentParameters) == 0x350 &&
+     offsetof(Supervisor, cfg) == 0x388 &&
      offsetof(Supervisor, screenTransitionCountdown) == 0x5A4 &&
      offsetof(Supervisor, flags) == 0x5D4) ? 1 : -1];
 
@@ -132,7 +132,7 @@ static int CreateGameWindow(HINSTANCE instance)
     }
 
     g_GameWindow.window00 = window;
-    g_Supervisor.window74 = window;
+    g_Supervisor.hwndGameWindow = window;
     if (window == NULL)
         return 1;
 
@@ -182,7 +182,7 @@ int WINAPI WinMain(
         strcpy(FileSystem::g_ExecutableDirectory, "./");
     }
 
-    g_Supervisor.instance00 = hInstance;
+    g_Supervisor.hInstance = hInstance;
 
     SystemParametersInfoA(
         SPI_GETSCREENSAVEACTIVE, 0, &g_GameWindow.screenSaverActive20, 0);
@@ -270,7 +270,7 @@ restart:
         else
         {
             HRESULT cooperativeResult =
-                g_Supervisor.d3dDevice08->TestCooperativeLevel();
+                g_Supervisor.d3dDevice->TestCooperativeLevel();
 
             if (cooperativeResult == D3D_OK)
             {
@@ -283,8 +283,8 @@ restart:
             else if (cooperativeResult == D3DERR_DEVICENOTRESET)
             {
                 g_AnmManager->ReleaseSurfaces();
-                if (g_Supervisor.d3dDevice08->Reset(
-                        &g_Supervisor.presentParameters350) != D3D_OK)
+                if (g_Supervisor.d3dDevice->Reset(
+                        &g_Supervisor.presentParameters) != D3D_OK)
                     goto release_runtime;
 
                 ResetRenderState();
@@ -310,19 +310,19 @@ stop:
         delete g_AnmManager;
     g_AnmManager = NULL;
 
-    if (g_Supervisor.d3dDevice08 != NULL)
-        g_Supervisor.d3dDevice08->Reset(&g_Supervisor.presentParameters350);
+    if (g_Supervisor.d3dDevice != NULL)
+        g_Supervisor.d3dDevice->Reset(&g_Supervisor.presentParameters);
 
-    if (g_Supervisor.d3dDevice08 != NULL)
+    if (g_Supervisor.d3dDevice != NULL)
     {
-        g_Supervisor.d3dDevice08->Release();
-        g_Supervisor.d3dDevice08 = NULL;
+        g_Supervisor.d3dDevice->Release();
+        g_Supervisor.d3dDevice = NULL;
     }
 
-    if (g_Supervisor.d3d04 != NULL)
+    if (g_Supervisor.d3dIface != NULL)
     {
-        g_Supervisor.d3d04->Release();
-        g_Supervisor.d3d04 = NULL;
+        g_Supervisor.d3dIface->Release();
+        g_Supervisor.d3dIface = NULL;
     }
 
     if (g_SupervisorNetworkState != NULL)
@@ -366,14 +366,14 @@ stop:
     }
 
     FileSystem::WriteDataToFile(
-        "th09.cfg", &g_Supervisor.config388, sizeof(GameConfiguration));
+        "th09.cfg", &g_Supervisor.cfg, sizeof(GameConfiguration));
 
-    if (g_Supervisor.midiOutput5BC != NULL)
+    if (g_Supervisor.midiOutput != NULL)
     {
-        g_Supervisor.midiOutput5BC->StopPlayback();
-        if (g_Supervisor.midiOutput5BC != NULL)
-            delete g_Supervisor.midiOutput5BC;
-        g_Supervisor.midiOutput5BC = NULL;
+        g_Supervisor.midiOutput->StopPlayback();
+        if (g_Supervisor.midiOutput != NULL)
+            delete g_Supervisor.midiOutput;
+        g_Supervisor.midiOutput = NULL;
     }
 
     g_GameErrorContext.Flush();

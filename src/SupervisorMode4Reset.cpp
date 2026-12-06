@@ -13,12 +13,12 @@
 struct TitleSupervisorView : Supervisor {};
 typedef char TitleResetNativeSupervisorState[
     (sizeof(TitleSupervisorView) == sizeof(Supervisor) &&
-     offsetof(TitleSupervisorView, networkTiming458) == 0x458 &&
-     offsetof(TitleSupervisorView, networkBusy478) == 0x478 &&
-     offsetof(TitleSupervisorView, entries47C) == 0x47C &&
-     sizeof(((TitleSupervisorView *)0)->entries47C) == 0xF0 &&
-     offsetof(TitleSupervisorView, lastReceived56C) == 0x56C &&
-     sizeof(((TitleSupervisorView *)0)->lastReceived56C) == 0x18) ? 1 : -1];
+     offsetof(TitleSupervisorView, networkTiming) == 0x458 &&
+     offsetof(TitleSupervisorView, networkBusy) == 0x478 &&
+     offsetof(TitleSupervisorView, frameEntries) == 0x47C &&
+     sizeof(((TitleSupervisorView *)0)->frameEntries) == 0xF0 &&
+     offsetof(TitleSupervisorView, lastReceivedFrames) == 0x56C &&
+     sizeof(((TitleSupervisorView *)0)->lastReceivedFrames) == 0x18) ? 1 : -1];
 
 extern TitleSupervisorView g_TitleSupervisor;
 extern RngRuntimeView g_ReplayRng;
@@ -26,18 +26,18 @@ extern void __fastcall SupervisorNetworkMarkActive(void *state);
 
 void __fastcall ResetTitleMode4Supervisor(TitleSupervisorView *supervisor)
 {
-    supervisor->networkTiming458.frameCounter = 0;
-    supervisor->networkTiming458.confirmedFrame = 0;
-    supervisor->networkTiming458.frameMode = 0;
+    supervisor->networkTiming.frameCounter = 0;
+    supervisor->networkTiming.confirmedFrame = 0;
+    supervisor->networkTiming.frameMode = 0;
 
     unsigned int now = timeGetTime();
-    supervisor->networkTiming458.frameStartTime = now;
-    supervisor->networkTiming458.lastFrameTime = now;
-    supervisor->networkTiming458.connectionTime = now;
-    supervisor->networkBusy478 = 0;
+    supervisor->networkTiming.frameStartTime = now;
+    supervisor->networkTiming.lastFrameTime = now;
+    supervisor->networkTiming.connectionTime = now;
+    supervisor->networkBusy = 0;
 
-    memset(supervisor->entries47C, 0, sizeof(supervisor->entries47C));
-    memset(supervisor->lastReceived56C, 0, sizeof(supervisor->lastReceived56C));
+    memset(supervisor->frameEntries, 0, sizeof(supervisor->frameEntries));
+    memset(supervisor->lastReceivedFrames, 0, sizeof(supervisor->lastReceivedFrames));
 
     // The native title Supervisor owns this queue and these two sentinels.
     g_TitleSupervisor.InsertReceivedFrame(

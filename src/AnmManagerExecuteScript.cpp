@@ -855,19 +855,19 @@ ZunBool AnmManager::ExecuteScript(AnmVm *vm)
 stop:
     if (vm->angleVel.x != 0.0f)
     {
-        vm->rotation.x = AddNormalizeAngle(vm->rotation.x, g_Supervisor.framerateMultiplier5B8 * vm->angleVel.x);
+        vm->rotation.x = AddNormalizeAngle(vm->rotation.x, g_Supervisor.framerateMultiplier * vm->angleVel.x);
         vm->updateRotation = true;
     }
 
     if (vm->angleVel.y != 0.0f)
     {
-        vm->rotation.y = AddNormalizeAngle(vm->rotation.y, g_Supervisor.framerateMultiplier5B8 * vm->angleVel.y);
+        vm->rotation.y = AddNormalizeAngle(vm->rotation.y, g_Supervisor.framerateMultiplier * vm->angleVel.y);
         vm->updateRotation = true;
     }
 
     if (vm->angleVel.z != 0.0f)
     {
-        vm->rotation.z = AddNormalizeAngle(vm->rotation.z, g_Supervisor.framerateMultiplier5B8 * vm->angleVel.z);
+        vm->rotation.z = AddNormalizeAngle(vm->rotation.z, g_Supervisor.framerateMultiplier * vm->angleVel.z);
         vm->updateRotation = true;
     }
 
@@ -971,13 +971,13 @@ stop:
 
     if (vm->scaleGrowth.y != 0.0f)
     {
-        vm->scale.y += g_Supervisor.framerateMultiplier5B8 * vm->scaleGrowth.y;
+        vm->scale.y += g_Supervisor.framerateMultiplier * vm->scaleGrowth.y;
         vm->updateScale = true;
     }
 
     if (vm->scaleGrowth.x != 0.0f)
     {
-        vm->scale.x += g_Supervisor.framerateMultiplier5B8 * vm->scaleGrowth.x;
+        vm->scale.x += g_Supervisor.framerateMultiplier * vm->scaleGrowth.x;
         vm->updateScale = true;
         vm->updateRotation = true;
     }

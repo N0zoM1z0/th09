@@ -15,13 +15,13 @@ typedef char EffectType35NativeVmSlots[
 // instead of defining a second four-byte-prefix/Player side class.
 typedef char EffectType35NativeSidePlayer[
     (sizeof(PlayerSideStateView) == 0x38 &&
-     offsetof(PlayerSideStateView, player04) == 0x04 &&
+     offsetof(PlayerSideStateView, playerLifecycle) == 0x04 &&
      offsetof(PlayerLifecycleView, header24) +
          offsetof(PlayerHeaderStateView, anmFile98) == 0xBC) ? 1 : -1];
 
 int __fastcall EffectInitializeCallbackType35(Effect *effect)
 {
-    reinterpret_cast<PlayerSideStateView *>(effect->manager->sideState)->player04
+    reinterpret_cast<PlayerSideStateView *>(effect->manager->sideState)->playerLifecycle
         ->header24.anmFile98->SetAndExecuteScriptIdx(reinterpret_cast<AnmVm *>(effect->vms), 7);
     reinterpret_cast<AnmVm *>(effect->vms)->flagsWord |= 0x2000;
     reinterpret_cast<AnmVm *>(effect->vms)->pos2.x = 0.0f;
@@ -32,7 +32,7 @@ int __fastcall EffectInitializeCallbackType35(Effect *effect)
 
 int __fastcall EffectUpdateCallbackType35(Effect *effect)
 {
-    reinterpret_cast<PlayerSideStateView *>(effect->manager->sideState)->player04
+    reinterpret_cast<PlayerSideStateView *>(effect->manager->sideState)->playerLifecycle
         ->SpawnShots(effect->timer, 2);
     return 1;
 }

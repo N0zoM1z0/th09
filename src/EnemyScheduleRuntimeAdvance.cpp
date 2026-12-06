@@ -96,7 +96,7 @@ int EnemyScheduleRuntimeView::Run()
 {
     EnemyScheduleRuntimeAdvanceOverlay *runtime =
         reinterpret_cast<EnemyScheduleRuntimeAdvanceOverlay *>(this);
-    if (g_GameManager.frontFactoryA8->IsBlocked())
+    if (g_GameManager.frontFactory->IsBlocked())
         return 0;
 
     if (static_cast<float>(runtime->delayTimer0C) > 0.0f)
@@ -112,12 +112,12 @@ int EnemyScheduleRuntimeView::Run()
 
         if (runtime->timer00 == instructionTime)
         {
-            if ((g_GameManager.instructionMaskLowByte120 & instruction->mask07) != 0)
+            if ((g_GameManager.instructionMaskLowByte & instruction->mask07) != 0)
             {
                 switch (instruction->opcode04)
                 {
                 case ENEMY_TIMELINE_OPCODE_MARK_MODE0_DONE:
-                    g_GameManager.menuBlock13D = 1;
+                    g_GameManager.menuState97C8Active = 1;
                     break;
 
                 case ENEMY_TIMELINE_OPCODE_SPAWN_0:
@@ -333,6 +333,6 @@ finish:
         return 1;
     }
 
-    runtime->timer00 += g_GameManager.speedEC;
+    runtime->timer00 += g_GameManager.speed;
     return 0;
 }

@@ -51,7 +51,7 @@ typedef char FrontMessageFrontSideAuxAtA678[
 // separate 3-method opaque receiver. All original music target VAs remain.
 typedef char FrontMessageNativeSupervisorAudio[
     (sizeof(Supervisor) == 0x7B0 &&
-     offsetof(Supervisor, config388) == 0x388) ? 1 : -1];
+     offsetof(Supervisor, cfg) == 0x388) ? 1 : -1];
 
 typedef char FrontMessageNativeReplayInputSlot[
     (ReplayNativeInputGateCapacity::StateCount == 3 &&
@@ -65,10 +65,10 @@ typedef char FrontMessageNativeGameManagerOwners[
      sizeof(FrontSideAuxView) == 0x558 &&
      sizeof(AsciiGameManagerSideView) == 0x38 &&
      sizeof(((AsciiGameManagerView *)0)->sides) == 0x70 &&
-     offsetof(AsciiGameManagerSideView, background00) == 0x00 &&
-     offsetof(AsciiGameManagerSideView, player04) == 0x04 &&
-     offsetof(AsciiGameManagerSideView, frontSide18) == 0x18 &&
-     offsetof(AsciiGameManagerSideView, shotType20) == 0x20 &&
+     offsetof(AsciiGameManagerSideView, background) == 0x00 &&
+     offsetof(AsciiGameManagerSideView, playerLifecycle) == 0x04 &&
+     offsetof(AsciiGameManagerSideView, frontSide) == 0x18 &&
+     offsetof(AsciiGameManagerSideView, characterId) == 0x20 &&
      offsetof(AsciiGameManagerView, gameMode) == 0x118 &&
      offsetof(Background, pendingStageLabel18) == 0x18 &&
      sizeof(PlayerLifecycleView) == 0x30F70 &&
@@ -162,8 +162,8 @@ int FrontMessageRuntimeView::Update()
 
         case FRONT_MESSAGE_OPCODE_SET_PLAYER_UPDATE_STATE_1:
         {
-            NativeFrontMessageSide(current04->argument04).player04->SetUpdateState(1);
-            NativeFrontMessageSide(current04->argument04).player04->timer303C8 = 0;
+            NativeFrontMessageSide(current04->argument04).playerLifecycle->SetUpdateState(1);
+            NativeFrontMessageSide(current04->argument04).playerLifecycle->timer303C8 = 0;
             break;
         }
 
@@ -200,25 +200,25 @@ int FrontMessageRuntimeView::Update()
 
                 if (instruction->argument08 >= 0)
                 {
-                    NativeFrontMessageSide(mode10).frontSide18->auxA678.sideAnm00
+                    NativeFrontMessageSide(mode10).frontSide->auxA678.sideAnm00
                         ->SetSprite(&this->messageVms14[static_cast<unsigned int>(mode10) * 2u + 0u],
-                        static_cast<int>(static_cast<unsigned int>(NativeFrontMessageSide(mode10).player04->tableValue303FC) +
+                        static_cast<int>(static_cast<unsigned int>(NativeFrontMessageSide(mode10).playerLifecycle->tableValue303FC) +
                         static_cast<unsigned int>(instruction->argument08)));
-                    NativeFrontMessageSide(mode10).frontSide18->auxA678.sideAnm00
+                    NativeFrontMessageSide(mode10).frontSide->auxA678.sideAnm00
                         ->SetSprite(&this->messageVms14[static_cast<unsigned int>(mode10) * 2u + 1u],
-                        static_cast<int>(static_cast<unsigned int>(NativeFrontMessageSide(mode10).player04->tableValue303FC) +
+                        static_cast<int>(static_cast<unsigned int>(NativeFrontMessageSide(mode10).playerLifecycle->tableValue303FC) +
                         static_cast<unsigned int>(instruction->argument08) + 9u));
                 }
 
                 if (instruction->argument0C >= 0)
                 {
-                    NativeFrontMessageSide(static_cast<int>(1u - static_cast<unsigned int>(mode10))).frontSide18->auxA678.sideAnm00
+                    NativeFrontMessageSide(static_cast<int>(1u - static_cast<unsigned int>(mode10))).frontSide->auxA678.sideAnm00
                         ->SetSprite(&this->messageVms14[static_cast<unsigned int>(static_cast<int>(1u - static_cast<unsigned int>(mode10))) * 2u + 0u],
-                        static_cast<int>(static_cast<unsigned int>(NativeFrontMessageSide(static_cast<int>(1u - static_cast<unsigned int>(mode10))).player04->tableValue303FC) +
+                        static_cast<int>(static_cast<unsigned int>(NativeFrontMessageSide(static_cast<int>(1u - static_cast<unsigned int>(mode10))).playerLifecycle->tableValue303FC) +
                         static_cast<unsigned int>(instruction->argument0C)));
-                    NativeFrontMessageSide(static_cast<int>(1u - static_cast<unsigned int>(mode10))).frontSide18->auxA678.sideAnm00
+                    NativeFrontMessageSide(static_cast<int>(1u - static_cast<unsigned int>(mode10))).frontSide->auxA678.sideAnm00
                         ->SetSprite(&this->messageVms14[static_cast<unsigned int>(static_cast<int>(1u - static_cast<unsigned int>(mode10))) * 2u + 1u],
-                        static_cast<int>(static_cast<unsigned int>(NativeFrontMessageSide(static_cast<int>(1u - static_cast<unsigned int>(mode10))).player04->tableValue303FC) +
+                        static_cast<int>(static_cast<unsigned int>(NativeFrontMessageSide(static_cast<int>(1u - static_cast<unsigned int>(mode10))).playerLifecycle->tableValue303FC) +
                         static_cast<unsigned int>(instruction->argument0C) + 9u));
                 }
             }
@@ -270,21 +270,21 @@ int FrontMessageRuntimeView::Update()
             {
                 if (side < 2)
                 {
-                    NativeFrontMessageSide(side).frontSide18->auxA678.sideAnm00
+                    NativeFrontMessageSide(side).frontSide->auxA678.sideAnm00
                         ->SetSprite(&this->messageVms14[static_cast<unsigned int>(side) * 2u + 0u],
-                        static_cast<int>(static_cast<unsigned int>(NativeFrontMessageSide(side).player04->tableValue303FC) +
+                        static_cast<int>(static_cast<unsigned int>(NativeFrontMessageSide(side).playerLifecycle->tableValue303FC) +
                         static_cast<unsigned int>(instruction->argument08)));
-                    NativeFrontMessageSide(side).frontSide18->auxA678.sideAnm00
+                    NativeFrontMessageSide(side).frontSide->auxA678.sideAnm00
                         ->SetSprite(&this->messageVms14[static_cast<unsigned int>(side) * 2u + 1u],
-                        static_cast<int>(static_cast<unsigned int>(NativeFrontMessageSide(side).player04->tableValue303FC) +
+                        static_cast<int>(static_cast<unsigned int>(NativeFrontMessageSide(side).playerLifecycle->tableValue303FC) +
                         static_cast<unsigned int>(instruction->argument08) + 9u));
                 }
                 else
                 {
-                    g_GameManager.sides[0].frontSide18->auxA678.optionalAnm04
+                    g_GameManager.sides[0].frontSide->auxA678.optionalAnm04
                         ->SetSprite(&this->messageVms14[static_cast<unsigned int>(side) * 2u + 0u],
                         instruction->argument08);
-                    g_GameManager.sides[0].frontSide18->auxA678.optionalAnm04
+                    g_GameManager.sides[0].frontSide->auxA678.optionalAnm04
                         ->SetSprite(&this->messageVms14[static_cast<unsigned int>(side) * 2u + 1u],
                         static_cast<int>(static_cast<unsigned int>(instruction->argument08) + 6u));
                 }
@@ -319,27 +319,27 @@ int FrontMessageRuntimeView::Update()
                 int script =
                     static_cast<int>(
                     static_cast<unsigned int>(
-                        NativeFrontMessageSide(side).player04->tableValue303F8) +
+                        NativeFrontMessageSide(side).playerLifecycle->tableValue303F8) +
                     static_cast<unsigned int>(side));
                 AnmLoaded *anm =
-                    NativeFrontMessageSide(side).frontSide18->auxA678.sideAnm00;
+                    NativeFrontMessageSide(side).frontSide->auxA678.sideAnm00;
                 anm->SetAndExecuteScriptIdx(
                     &this->messageVms14[static_cast<unsigned int>(side) * 2u + 0u], script);
                 script = static_cast<int>(
                     static_cast<unsigned int>(
-                        NativeFrontMessageSide(side).player04->tableValue303F8) +
+                        NativeFrontMessageSide(side).playerLifecycle->tableValue303F8) +
                     static_cast<unsigned int>(side) + 4u);
-                anm = NativeFrontMessageSide(side).frontSide18->auxA678.sideAnm00;
+                anm = NativeFrontMessageSide(side).frontSide->auxA678.sideAnm00;
                 anm->SetAndExecuteScriptIdx(
                     &this->messageVms14[static_cast<unsigned int>(side) * 2u + 1u], script);
             }
             else
             {
                 AnmLoaded *anm =
-                    g_GameManager.sides[0].frontSide18->auxA678.optionalAnm04;
+                    g_GameManager.sides[0].frontSide->auxA678.optionalAnm04;
                 anm->SetAndExecuteScriptIdx(
                     &this->messageVms14[static_cast<unsigned int>(portrait) * 2u + 0u], portrait);
-                anm = g_GameManager.sides[0].frontSide18->auxA678.optionalAnm04;
+                anm = g_GameManager.sides[0].frontSide->auxA678.optionalAnm04;
                 anm->SetAndExecuteScriptIdx(
                     &this->messageVms14[static_cast<unsigned int>(portrait) * 2u + 1u],
                     static_cast<int>(static_cast<unsigned int>(portrait) + 4u));
@@ -362,18 +362,18 @@ int FrontMessageRuntimeView::Update()
                 int spriteBase =
                     static_cast<int>(
                         static_cast<unsigned int>(
-                            NativeFrontMessageSide(side).player04->tableValue303FC) +
+                            NativeFrontMessageSide(side).playerLifecycle->tableValue303FC) +
                         static_cast<unsigned int>(sprite));
                 AnmLoaded *anm =
-                    NativeFrontMessageSide(side).frontSide18->auxA678.sideAnm00;
+                    NativeFrontMessageSide(side).frontSide->auxA678.sideAnm00;
                 anm->SetSprite(
                     &this->messageVms14[static_cast<unsigned int>(side) * 2u + 0u], spriteBase);
                 spriteBase =
                     static_cast<int>(
                         static_cast<unsigned int>(
-                            NativeFrontMessageSide(side).player04->tableValue303FC) +
+                            NativeFrontMessageSide(side).playerLifecycle->tableValue303FC) +
                         static_cast<unsigned int>(arguments[1]) + 9u);
-                anm = NativeFrontMessageSide(side).frontSide18->auxA678.sideAnm00;
+                anm = NativeFrontMessageSide(side).frontSide->auxA678.sideAnm00;
                 anm->SetSprite(
                     &this->messageVms14[static_cast<unsigned int>(side) * 2u + 1u], spriteBase);
             }
@@ -381,10 +381,10 @@ int FrontMessageRuntimeView::Update()
             {
                 int portrait = arguments[0];
                 AnmLoaded *anm =
-                    g_GameManager.sides[0].frontSide18->auxA678.optionalAnm04;
+                    g_GameManager.sides[0].frontSide->auxA678.optionalAnm04;
                 anm->SetSprite(
                     &this->messageVms14[static_cast<unsigned int>(portrait) * 2u + 0u], arguments[1]);
-                anm = g_GameManager.sides[0].frontSide18->auxA678.optionalAnm04;
+                anm = g_GameManager.sides[0].frontSide->auxA678.optionalAnm04;
                 anm->SetSprite(
                     &this->messageVms14[static_cast<unsigned int>(portrait) * 2u + 1u], static_cast<int>(static_cast<unsigned int>(arguments[1]) + 6u));
             }
@@ -404,7 +404,7 @@ int FrontMessageRuntimeView::Update()
                     " ");
             }
 
-            g_Supervisor.textAnm5CC->SetAndExecuteScriptIdx(
+            g_Supervisor.textAnm->SetAndExecuteScriptIdx(
                 &textVms1534[arguments[1]], arguments[1]);
             textVms1534[arguments[1]].fontWidth =
                 textVms1534[arguments[1]].fontHeight =
@@ -439,7 +439,7 @@ int FrontMessageRuntimeView::Update()
                 textLineIndex1D66 = 0;
             }
 
-            g_Supervisor.textAnm5CC->SetAndExecuteScriptIdx(
+            g_Supervisor.textAnm->SetAndExecuteScriptIdx(
                 &textVms1534[textLineIndex1D66],
                 textLineIndex1D66);
             textVms1534[textLineIndex1D66].fontWidth =
@@ -514,7 +514,7 @@ int FrontMessageRuntimeView::Update()
                     g_Supervisor.PlayMusic(music, 0);
                 else
                     g_Supervisor.PlayMusic(
-                        g_GameManager.frontMessageNeutralSourceF0->musicId0C, 0);
+                        g_GameManager.frontMessageNeutralSource->musicId0C, 0);
             }
             break;
         }
@@ -526,15 +526,15 @@ int FrontMessageRuntimeView::Update()
             // script offset as a native modulo-32 i386 DWORD before the
             // original ANM call, without any new script bounds gate.
             int script = static_cast<int>(
-                static_cast<unsigned int>(side->player04->tableValue303F0) + 4u);
-            side->frontSide18->auxA678.sideAnm00
+                static_cast<unsigned int>(side->playerLifecycle->tableValue303F0) + 4u);
+            side->frontSide->auxA678.sideAnm00
                 ->SetAndExecuteScriptIdx(&introVm1A7C, script);
             framesElapsed1D4C = 0;
             break;
         }
 
         case FRONT_MESSAGE_OPCODE_INIT_RESULT_BONUS_AND_FADE_MUSIC:
-            g_GameManager.frontFactoryA8->InitializeResultBonus();
+            g_GameManager.frontFactory->InitializeResultBonus();
             // fall through
         case FRONT_MESSAGE_OPCODE_FADE_OUT_MUSIC:
         {
@@ -564,14 +564,14 @@ int FrontMessageRuntimeView::Update()
             break;
 
         case FRONT_MESSAGE_OPCODE_LOAD_BOTH_FRONT_SIDE_SCRIPT_67:
-            g_GameManager.sides[0].frontSide18->LoadScript67();
-            g_GameManager.sides[1].frontSide18->LoadScript67();
+            g_GameManager.sides[0].frontSide->LoadScript67();
+            g_GameManager.sides[1].frontSide->LoadScript67();
             break;
 
         case FRONT_MESSAGE_OPCODE_SET_PENDING_STAGE_LABEL:
-            g_GameManager.sides[0].background00->pendingStageLabel18 =
+            g_GameManager.sides[0].background->pendingStageLabel18 =
                 current04->argument04;
-            g_GameManager.sides[1].background00->pendingStageLabel18 =
+            g_GameManager.sides[1].background->pendingStageLabel18 =
                 current04->argument04;
             break;
 
@@ -584,17 +584,17 @@ int FrontMessageRuntimeView::Update()
             if (g_GameManager.IsGameMode0())
             {
                 if (!mode10)
-                    g_Supervisor.curState590 = 3;
+                    g_Supervisor.curState = 3;
                 else
-                    g_GameManager.menuBlock13D = 1;
+                    g_GameManager.menuState97C8Active = 1;
             }
             else if (g_GameManager.IsGameMode1())
             {
-                g_Supervisor.curState590 = 3;
+                g_Supervisor.curState = 3;
             }
             else
             {
-                g_GameManager.menuBlock13E = 1;
+                g_GameManager.menuStateA7A8Active = 1;
             }
             goto run_scripts;
 

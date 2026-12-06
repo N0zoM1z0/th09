@@ -14,9 +14,9 @@
 
 // The menu updates live state in the shared native Supervisor allocation.
 typedef char AsciiState5NativeSupervisorFields[
-    (offsetof(Supervisor, state590) == 0x590 &&
+    (offsetof(Supervisor, curState) == 0x590 &&
      offsetof(Supervisor, screenTransitionCountdown) == 0x5A4 &&
-     offsetof(Supervisor, framerateMultiplier5B8) == 0x5B8 &&
+     offsetof(Supervisor, framerateMultiplier) == 0x5B8 &&
      offsetof(Supervisor, flags) == 0x5D4 &&
      offsetof(Supervisor, systemTime) == 0x79C) ? 1 : -1];
 
@@ -49,13 +49,13 @@ int AsciiMenuState5::OnUpdate()
 
     if (g_GameManager.IsReplayNeutral()) {
         g_GameManager.menuState97C8Active = 0;
-        g_Supervisor.state590 = 1;
+        g_Supervisor.curState = 1;
         return 1;
     }
 
     if (g_GameManager.sides[0].runtime->counter14 >= 3) {
         g_GameManager.menuState97C8Active = 0;
-        g_Supervisor.state590 = 6;
+        g_Supervisor.curState = 6;
         return 1;
     }
 
@@ -132,7 +132,7 @@ int AsciiMenuState5::OnUpdate()
             this->state = ASCII_GAMEOVER_MENU_INIT;
             this->frames = 0;
             g_GameManager.menuState97C8Active = 0;
-            g_Supervisor.state590 = 6;
+            g_Supervisor.curState = 6;
             for (i = 0; i < 5; i++) {
                 this->menuSprites[i].SetInvisible();
             }
@@ -162,17 +162,17 @@ int AsciiMenuState5::OnUpdate()
                 g_Supervisor.StopAudio();
                 g_Supervisor.StartLoadedMusic();
                 GameManagerSetupLayout::CleanupGameplayState();
-                g_GameManager.field108 = 0;
-                g_GameManager.field10C = 0;
+                g_GameManager.side0WinCount = 0;
+                g_GameManager.side1WinCount = 0;
                 g_GameManager.sides[0].runtime->value00 =
-                    (float)g_GameManager.menuConfigE8[0xAC] + 2.0f;
+                    (float)g_GameManager.configuration->valueAC + 2.0f;
                 g_GameManager.flags |= 0x4000u;
                 return 1;
             } else {
                 this->state = 0;
-                g_Supervisor.state590 = 13;
+                g_Supervisor.curState = 13;
                 this->frames = 0;
-                g_GameManager.field0FC = 0;
+                g_GameManager.stageNumber = 0;
                 g_GameManager.menuState97C8Active = 0;
                 g_Supervisor.systemTime = timeGetTime();
                 return 1;

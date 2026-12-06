@@ -19,7 +19,7 @@ typedef AsciiGameManagerSideView CardAttackStartSideView;
 typedef AsciiGameManagerSideView CardAttackSideStateView;
 typedef char CardAttackSideStateSizeIs38[
     (sizeof(CardAttackSideStateView) == 0x38 &&
-     offsetof(CardAttackSideStateView, background00) == 0x00) ? 1 : -1];
+     offsetof(CardAttackSideStateView, background) == 0x00) ? 1 : -1];
 
 // CardAttack's main and secondary draw owners use the actual AnmVm arrays,
 // whose scalar, color, flags and coordinate offsets are independently exact.

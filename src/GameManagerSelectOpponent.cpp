@@ -473,17 +473,17 @@ void AsciiGameManagerView::SelectOpponentConfiguration()
     if (IsGameMode0() || IsGameMode1())
     {
         OpponentSelectionEntry *entry =
-            (g_OpponentLists[sides[0].value20]);
+            (g_OpponentLists[sides[0].characterId]);
         OpponentSelectionEntry *candidates[16];
         int candidateCount = 0;
         int totalWeight = 0;
 
         // Keep the live candidate list and side index across RNG/stat calls.
-        unsigned char *usedCharacters = usedCharactersD8;
+        unsigned char *usedCharacters = this->usedCharacters;
         short key = entry->key00;
         if (key >= 0)
         {
-            int targetKey = counterFC;
+            int targetKey = stageNumber;
             do
             {
                 if (key == targetKey)
@@ -542,36 +542,36 @@ void AsciiGameManagerView::SelectOpponentConfiguration()
         OpponentSelectionEntry *selected =
             candidates[selectedIndex];
 
-        selectedValueF4 = selected->valueF4_02;
-        sides[1].value20 = selected->character04;
+        valueF4 = selected->valueF4_02;
+        sides[1].characterId = selected->character04;
         g_PlayStatsRecord.IncrementCharacterStat5(
             static_cast<char>(selected->character04));
-        (usedCharacters[sides[1].value20]) = 1;
-        selectedEntryF0 = selected;
+        (usedCharacters[sides[1].characterId]) = 1;
+        selectedEntry = selected;
 
         AsciiGameSideRuntimeView *state = sides[0].state;
         // The target also takes this arm for an unordered float comparison.
         if (state->value14 != 0 || !(state->value00 > 0.0f))
         {
-            int variant = g_GameManager.runtimeValues100[0];
+            int variant = g_GameManager.runtimeValues[0];
             if (variant > 3)
                 variant = 3;
-            int index = counterFC + 9 * setupMode11C;
-            sides[1].selectedParameter2C =
+            int index = stageNumber + 9 * difficulty;
+            sides[1].selectedParameter =
                 g_OpponentParameterTable[5 * index + 1 + variant];
         }
         else
         {
-            int index = counterFC + 9 * setupMode11C;
-            sides[1].selectedParameter2C =
+            int index = stageNumber + 9 * difficulty;
+            sides[1].selectedParameter =
                 g_OpponentParameterTable[5 * index];
         }
 
         return;
     }
 
-    int selector = selector138;
-    counterFC = 9;
+    int selector = selectedStage;
+    stageNumber = 9;
 
     OpponentSelectionEntry *selected = 0;
 
@@ -581,7 +581,7 @@ void AsciiGameManagerView::SelectOpponentConfiguration()
         selected = g_OpponentEntries;
         if (selected->key00 >= 0)
         {
-            int wantedCharacter = sides[randomSide].value20;
+            int wantedCharacter = sides[randomSide].characterId;
             do
             {
                 if (selected->character04 == wantedCharacter)
@@ -686,9 +686,9 @@ void AsciiGameManagerView::SelectOpponentConfiguration()
         selected = g_OpponentEntries;
 
     // Keep the mode snapshot, but reread the table after the first side store.
-    int mode = setupMode11C;
-    sides[0].selectedParameter2C = g_OpponentModeValues[mode];
-    sides[1].selectedParameter2C = g_OpponentModeValues[mode];
-    selectedValueF4 = selected->valueF4_02;
-    selectedEntryF0 = selected;
+    int mode = difficulty;
+    sides[0].selectedParameter = g_OpponentModeValues[mode];
+    sides[1].selectedParameter = g_OpponentModeValues[mode];
+    valueF4 = selected->valueF4_02;
+    selectedEntry = selected;
 }

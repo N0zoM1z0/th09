@@ -29,10 +29,10 @@ typedef char BackgroundRenderContextViewportAtCC[
 
 // Use the constructed Supervisor's real 0xF0-byte viewport array.
 typedef char BackgroundRenderNativeSupervisorCameraAt78[
-    (offsetof(Supervisor, ctorArray078) == 0x78 &&
-     offsetof(SupervisorCtorArrayElement, cameraPosition00) == 0x00 &&
-     offsetof(SupervisorCtorArrayElement, cameraForward24) == 0x24 &&
-     offsetof(SupervisorCtorArrayElement, cameraPositionOffset3C) == 0x3C)
+    (offsetof(Supervisor, cameras) == 0x78 &&
+     offsetof(SupervisorCtorArrayElement, cameraPosition) == 0x00 &&
+     offsetof(SupervisorCtorArrayElement, cameraForward) == 0x24 &&
+     offsetof(SupervisorCtorArrayElement, cameraPositionOffset) == 0x3C)
          ? 1 : -1];
 
 // Borrow the true 0x2A4-byte ANM VM already constructed by ANM.
@@ -163,8 +163,8 @@ int Background::RenderObjects(int mode)
 
             quadPosition =
                 quadPosition -
-                (g_Supervisor.ctorArray078[0].cameraPosition00 +
-                 g_Supervisor.ctorArray078[0].cameraPositionOffset3C);
+                (g_Supervisor.cameras[0].cameraPosition +
+                 g_Supervisor.cameras[0].cameraPositionOffset);
 
             if (D3DXVec3LengthSq(
                     reinterpret_cast<D3DXVECTOR3 *>(&quadPosition)) >
@@ -176,7 +176,7 @@ int Background::RenderObjects(int mode)
             objectDistance = D3DXVec3Dot(
                 reinterpret_cast<D3DXVECTOR3 *>(&quadPosition),
                 reinterpret_cast<D3DXVECTOR3 *>(
-                    &g_Supervisor.ctorArray078[0].cameraForward24));
+                    &g_Supervisor.cameras[0].cameraForward));
             radius =
                 D3DXVec3Length(
                     reinterpret_cast<D3DXVECTOR3 *>(
@@ -270,8 +270,8 @@ int Background::RenderObjects(int mode)
 
                         projectedSecond =
                             quadVm->pos -
-                            (g_AnmProjectionContext->cameraPosition00 +
-                             g_AnmProjectionContext->cameraPositionOffset3C);
+                            (g_AnmProjectionContext->cameraPosition +
+                             g_AnmProjectionContext->cameraPositionOffset);
                         quadWidth = D3DXVec3Length(
                             reinterpret_cast<D3DXVECTOR3 *>(&projectedSecond));
 
@@ -410,8 +410,8 @@ int Background::RenderObjects(int mode)
 
                     projectedSecond =
                         type1World -
-                        (g_AnmProjectionContext->cameraPosition00 +
-                         g_AnmProjectionContext->cameraPositionOffset3C);
+                        (g_AnmProjectionContext->cameraPosition +
+                         g_AnmProjectionContext->cameraPositionOffset);
                     type1Width = D3DXVec3Length(
                         reinterpret_cast<D3DXVECTOR3 *>(&projectedSecond));
 
@@ -511,8 +511,8 @@ int Background::RenderObjects(int mode)
 
                     projectedSecond =
                         type1World -
-                        (g_AnmProjectionContext->cameraPosition00 +
-                         g_AnmProjectionContext->cameraPositionOffset3C);
+                        (g_AnmProjectionContext->cameraPosition +
+                         g_AnmProjectionContext->cameraPositionOffset);
                     type1Width = D3DXVec3Length(
                         reinterpret_cast<D3DXVECTOR3 *>(
                             &projectedSecond));

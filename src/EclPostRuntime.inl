@@ -99,7 +99,7 @@ static __forceinline EnemyEclPlayerView *PostEclPlayer(
     EnemyPostEclRuntimeView *enemy)
 {
     return reinterpret_cast<EnemyEclPlayerView *>(
-        enemy->manager00->sideState320->playerLifecycle04);
+        enemy->manager00->sideState320->playerLifecycle);
 }
 
 enum EnemyPostEclMovementMode
@@ -140,11 +140,11 @@ static void EnemyPostEclUpdateMovement(EnemyView *thisEnemy)
 
         enemy->orbitAngle2DE8 = Th09EclRunControl::AddNormalizeAngle(
             enemy->orbitAngle2DE8,
-            g_Supervisor.framerateMultiplier5B8 *
+            g_Supervisor.framerateMultiplier *
                 enemy->orbitAngularVelocity2DEC);
         enemy->orbitRadius2DFC =
-            g_GameManager.speedEC * enemy->radialVelocity2E00 *
-                g_Supervisor.framerateMultiplier5B8 +
+            g_GameManager.speed * enemy->radialVelocity2E00 *
+                g_Supervisor.framerateMultiplier +
             enemy->orbitRadius2DFC;
         SetPolar2D(reinterpret_cast<Float2 *>(reinterpret_cast<Float3 *>(polarVelocity)),
             enemy->orbitAngle2DE8, enemy->orbitRadius2DFC);
@@ -158,7 +158,7 @@ static void EnemyPostEclUpdateMovement(EnemyView *thisEnemy)
             enemy->velocity2D8C.y, enemy->velocity2D8C.x);
         if (enemy->movementDuration2E34 > 0)
         {
-            enemy->movementTimer2E28 -= g_GameManager.speedEC;
+            enemy->movementTimer2E28 -= g_GameManager.speed;
             if (enemy->movementTimer2E28 <= 0)
                 enemy->primaryFlagBits337C.movementMode09_10 = ENEMY_MOVEMENT_MODE_NONE;
         }
@@ -168,9 +168,9 @@ static void EnemyPostEclUpdateMovement(EnemyView *thisEnemy)
     case ENEMY_MOVEMENT_MODE_POLAR_VELOCITY:
         enemy->movementAngle2DE0 = Th09EclRunControl::AddNormalizeAngle(
             enemy->movementAngle2DE0,
-            g_Supervisor.framerateMultiplier5B8 * enemy->angularVelocity2DE4);
+            g_Supervisor.framerateMultiplier * enemy->angularVelocity2DE4);
         enemy->speed2DF4 =
-            g_Supervisor.framerateMultiplier5B8 * enemy->acceleration2DF8 +
+            g_Supervisor.framerateMultiplier * enemy->acceleration2DF8 +
             enemy->speed2DF4;
         SetPolar2D(reinterpret_cast<Float2 *>(&(reinterpret_cast<Float3 &>(enemy->velocity2D8C))),
             enemy->movementAngle2DE0, enemy->speed2DF4);

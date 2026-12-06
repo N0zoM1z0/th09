@@ -68,7 +68,7 @@ int __fastcall ExAttackUpdateCallbackType6(ExAttackRecord *base)
         if (record->timer10 > 20)
         {
             if (record->timer10.HasTickedEvery(
-                    20 - g_GameManager.valueB4 / 8))
+                    20 - g_GameManager.rankLevel / 8))
             {
                 BulletSpawnDescriptorCtorView storage;
                 BulletSpawnDescriptor *descriptor = &storage.descriptor;
@@ -85,7 +85,7 @@ int __fastcall ExAttackUpdateCallbackType6(ExAttackRecord *base)
                 descriptor->InstallWaitTransform(0, 0, 80);
                 descriptor->InstallVectorAccelerationTransform(
                     1, 0, 120,
-                    g_GameManager.valueB4 * 0.00037878787f +
+                    g_GameManager.rankLevel * 0.00037878787f +
                         0.015833333f,
                     -999.0f);
 
@@ -95,11 +95,11 @@ int __fastcall ExAttackUpdateCallbackType6(ExAttackRecord *base)
                 descriptor->transformFlags = 0x00020014;
 
                 g_GameManager.sides[record->opponentSide04]
-                    .etama08->SpawnBulletPatternPrimary(descriptor);
+                    .etama->SpawnBulletPatternPrimary(descriptor);
             }
 
             if (g_GameManager.sides[record->opponentSide04]
-                    .player04->CheckBulletCollision(
+                    .playerLifecycle->CheckBulletCollision(
                     reinterpret_cast<PlayerPositionView *>(
                         &record->position20),
                     reinterpret_cast<PlayerPositionView *>(
@@ -145,7 +145,7 @@ int __fastcall ExAttackUpdateCallbackType6(ExAttackRecord *base)
         if (record->timer10 > 90)
         {
             g_GameManager.sides[record->side08]
-                .player04->header24.anmFile98->ExecuteAnmIdx(
+                .playerLifecycle->header24.anmFile98->ExecuteAnmIdx(
                     reinterpret_cast<AnmVm *>(record->dynamicData1C),
                     9);
             ++extra->state00;

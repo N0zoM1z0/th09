@@ -34,7 +34,7 @@ int __fastcall EffectUpdateCallbackType27(Effect *effect)
     if (state->radius7C < 16.0f)
         state->radius7C += 0.5f;
     effect->position = *reinterpret_cast<const EffectFloat3 *>(
-        &g_GameManager.sides[effect->manager->sideIndex].player04->position1B88);
+        &g_GameManager.sides[effect->manager->sideIndex].playerLifecycle->position1B88);
     return 1;
 }
 
@@ -45,6 +45,6 @@ int __fastcall EffectUpdateCallbackType36(Effect *effect)
     if (state->radius7C < 24.0f)
         state->radius7C += 0.5f;
     effect->position = *reinterpret_cast<const EffectFloat3 *>(
-        &g_GameManager.sides[effect->manager->sideIndex].player04->position1B88);
+        &g_GameManager.sides[effect->manager->sideIndex].playerLifecycle->position1B88);
     return 1;
 }

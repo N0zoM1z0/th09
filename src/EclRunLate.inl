@@ -57,23 +57,23 @@ typedef ::EnemyCoreSideStateView SideStateView;
 typedef char Th09EclLateSideSizeIs38[
     (sizeof(SideStateView) == 0x38) ? 1 : -1];
 typedef char Th09EclLateSideBulletAt08[
-    (offsetof(SideStateView, etama08) == 0x08) ? 1 : -1];
+    (offsetof(SideStateView, etama) == 0x08) ? 1 : -1];
 typedef char Th09EclLateSideOwnerAt14[
-    (offsetof(SideStateView, owner14) == 0x14) ? 1 : -1];
+    (offsetof(SideStateView, cardAttack) == 0x14) ? 1 : -1];
 // The late-opcode side/controller access is the same concrete 0x38-byte
 // object used by the native EnemyManager and all other ECL families.  The
 // private Core view is kept only where its wider Player semantics are needed.
 typedef char Th09EclLateSharedNativeSideLayout[
-    (offsetof(EnemySideStateView, background00) ==
-         offsetof(SideStateView, background00) &&
-     offsetof(EnemySideStateView, rewardPlayer04) ==
-         offsetof(SideStateView, rewardPlayer04) &&
-     offsetof(EnemySideStateView, etama08) ==
-         offsetof(SideStateView, etama08) &&
-     offsetof(EnemySideStateView, owner14) ==
-         offsetof(SideStateView, owner14) &&
-     offsetof(EnemySideStateView, flags34) ==
-         offsetof(SideStateView, flags34)) ? 1 : -1];
+    (offsetof(EnemySideStateView, background) ==
+         offsetof(SideStateView, background) &&
+     offsetof(EnemySideStateView, rewardPlayer) ==
+         offsetof(SideStateView, rewardPlayer) &&
+     offsetof(EnemySideStateView, etama) ==
+         offsetof(SideStateView, etama) &&
+     offsetof(EnemySideStateView, cardAttack) ==
+         offsetof(SideStateView, cardAttack) &&
+     offsetof(EnemySideStateView, flags) ==
+         offsetof(SideStateView, flags)) ? 1 : -1];
 typedef char Th09EclLateSharedPlayerWindow[
     (offsetof(EnemyRewardPlayerView, position1B88) ==
          offsetof(PlayerLateView, position1B88) &&
@@ -104,7 +104,7 @@ inline ManagerLateView *Manager(EnemyView *enemy)
 
 inline EtamaController *BulletController(EnemyView *enemy)
 {
-    return Manager(enemy)->sideState320->etama08;
+    return Manager(enemy)->sideState320->etama;
 }
 
 typedef char Th09EclLateMainVmRotationAt10[
@@ -174,7 +174,7 @@ static void MoveRandomBiased(
 
     case TH09_ECL_OPCODE_RANDOM_HORIZONTAL_ANGLE:
         if ((enemy->manager00->sideState320->
-                 rewardPlayer04->position1B88.x <
+                 rewardPlayer->position1B88.x <
                  enemy->position2D74.x &&
              enemy->position2D74.x > 96.0f) ||
             enemy->position2D74.x > 288.0f)
@@ -242,26 +242,26 @@ static void MoveRandomBiased(
         if (lateCategory < 3)
         {
             if (enemy->manager00->sideState320->
-                    owner14->primaryPresentationCounterA4 == 0)
+                    cardAttack->primaryPresentationCounterA4 == 0)
                 break;
             enemy->manager00->sideState320->
-                owner14->primaryPresentationCounterA4 = 2;
+                cardAttack->primaryPresentationCounterA4 = 2;
         }
         else if (lateCategory == 3)
         {
             if (enemy->manager00->sideState320->
-                    owner14->secondaryPresentationCounterA8 == 0)
+                    cardAttack->secondaryPresentationCounterA8 == 0)
                 break;
             enemy->manager00->sideState320->
-                owner14->secondaryPresentationCounterA8 = 2;
-            enemy->manager00->sideState320->background00->BeginSpellBackground();
+                cardAttack->secondaryPresentationCounterA8 = 2;
+            enemy->manager00->sideState320->background->BeginSpellBackground();
             // The original spell VM loop advances its signed index as an
             // i386 DWORD and addresses the real 32-entry VM allocation by
             // a native 0x2A4-byte stride without changing the count gate.
             for (lateIndex = 0;
                  lateIndex <
                      enemy->manager00->sideState320->
-                         background00->spellVmCount;
+                         background->spellVmCount;
                  lateIndex = static_cast<int>(static_cast<unsigned int>(lateIndex) + 1u))
             {
                 // These three native signed DWORD sources add modulo 2^32
@@ -270,17 +270,17 @@ static void MoveRandomBiased(
                     static_cast<unsigned int>(lateIndex) +
                     static_cast<unsigned int>(
                         enemy->manager00->opposingSideState324->
-                            background00->spellVmScriptBase) +
+                            background->spellVmScriptBase) +
                     static_cast<unsigned int>(
                         enemy->manager00->opposingSideState324->
-                            rewardPlayer04->tableValue303F4));
+                            rewardPlayer->tableValue303F4));
                 Th09EclRunMovement::SetAndExecuteAnmScript(
                     enemy->manager00->opposingSideState324->
-                        background00->sideAnm,
+                        background->sideAnm,
                     reinterpret_cast<AnmVm *>(
                         reinterpret_cast<unsigned int>(
                             &enemy->manager00->sideState320->
-                                background00->spellVms[0]) +
+                                background->spellVms[0]) +
                         static_cast<unsigned int>(lateIndex) *
                             sizeof(AnmVm)),
                     lateScript);

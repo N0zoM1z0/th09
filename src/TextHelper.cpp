@@ -149,7 +149,7 @@ bool TextHelper::IsAllocated() { return this->gdiObj2 != NULL; }
 
 void TextHelper::CreateTextBuffer()
 {
-    g_Supervisor.d3dDevice08->CreateImageSurface(
+    g_Supervisor.d3dDevice->CreateImageSurface(
         1024, 64, D3DFMT_A1R5G5B5, &g_TextBufferSurface);
 }
 

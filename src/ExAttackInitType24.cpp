@@ -48,7 +48,7 @@ int __fastcall ExAttackInitializeCallbackType24(ExAttackRecord *base)
 
     reinterpret_cast<ExAttackRecordSideView *>(record)
         ->GetSideState()
-        ->effectManager0C
+        ->effectManager
         ->effectAnm
         ->ExecuteAnmIdx(
             reinterpret_cast<AnmVm *>(record->dynamicData1C), 37);

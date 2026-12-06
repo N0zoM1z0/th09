@@ -25,7 +25,7 @@ void PlayerOwnerStateView::ApplyReward(
 {
     PlayerOwnerStateView *state = this;
     int oldValue = state->value0C;
-    int blocked = g_GameManager.frontFactoryA8->GetTransitionBlockFlag();
+    int blocked = g_GameManager.frontFactory->GetTransitionBlockFlag();
     if (blocked)
         return;
 
@@ -42,7 +42,7 @@ void PlayerOwnerStateView::ApplyReward(
         static_cast<unsigned int>(value3) +
         static_cast<unsigned int>(static_cast<int>(
             static_cast<unsigned int>(value3) *
-            static_cast<unsigned int>(g_GameManager.valueB4)) / 10));
+            static_cast<unsigned int>(g_GameManager.rankLevel)) / 10));
     if (state->value0C % 10 != 0)
         state->value0C = static_cast<int>(
             static_cast<unsigned int>(state->value0C) -
@@ -56,18 +56,18 @@ void PlayerOwnerStateView::ApplyReward(
 
     if (state->value0C >= 500000 && oldValue < 500000)
     {
-        state->playerOwner00->opponentState->cardAttack14->StartAttack(1, 1, 0, state->playerOwner00->primaryShtFile->modePath1);
-        if (!state->playerOwner00->opponentState->enemyManager10->FindActiveEnemyBySideCategory(3))
-            state->playerOwner00->opponentState->cardAttack14->StartAttack(2, 2, 0, state->playerOwner00->primaryShtFile->modePath2);
+        state->playerOwner00->opponentState->cardAttack->StartAttack(1, 1, 0, state->playerOwner00->primaryShtFile->modePath1);
+        if (!state->playerOwner00->opponentState->enemyManager->FindActiveEnemyBySideCategory(3))
+            state->playerOwner00->opponentState->cardAttack->StartAttack(2, 2, 0, state->playerOwner00->primaryShtFile->modePath2);
     }
     else if (state->value0C >= 300000 && oldValue < 300000)
     {
-        if (!state->playerOwner00->opponentState->enemyManager10->FindActiveEnemyBySideCategory(3))
-            state->playerOwner00->opponentState->cardAttack14->StartAttack(2, 2, 0, state->playerOwner00->primaryShtFile->modePath2);
+        if (!state->playerOwner00->opponentState->enemyManager->FindActiveEnemyBySideCategory(3))
+            state->playerOwner00->opponentState->cardAttack->StartAttack(2, 2, 0, state->playerOwner00->primaryShtFile->modePath2);
     }
     else if (state->value0C >= 100000 && oldValue < 100000)
     {
-        state->playerOwner00->opponentState->cardAttack14->StartAttack(2, 2, 0, state->playerOwner00->primaryShtFile->modePath2);
+        state->playerOwner00->opponentState->cardAttack->StartAttack(2, 2, 0, state->playerOwner00->primaryShtFile->modePath2);
     }
 
     if (state->value0C >= 999990)
@@ -136,9 +136,9 @@ void PlayerOwnerStateView::ApplyReward(
 
         while (state->spawnCounter30 >=
                static_cast<int>(60u - static_cast<unsigned int>(
-                   static_cast<int>(3u * static_cast<unsigned int>(g_GameManager.valueB4)) / 2)))
+                   static_cast<int>(3u * static_cast<unsigned int>(g_GameManager.rankLevel)) / 2)))
         {
-            if (state->playerOwner00->opponentState->enemyManager10->rewardEnemyCount2AC3B8 < 25)
+            if (state->playerOwner00->opponentState->enemyManager->rewardEnemyCount2AC3B8 < 25)
             {
                 effectPosition.x =
                     g_GameManager.TransformPopupX(position->x) +
@@ -152,12 +152,12 @@ void PlayerOwnerStateView::ApplyReward(
                     1u - static_cast<unsigned int>(state->playerOwner00->sideIndex)));
 
                 velocity.x = g_ReplayRng.GetRandomF32SignedInRange(
-                    g_GameManager.coordinate358 * 0.5f - 8.0f);
+                    g_GameManager.playfieldWidth * 0.5f - 8.0f);
                 velocity.y = g_ReplayRng.GetRandomF32InRange(128.0f);
                 velocity.z = 0.0f;
 
                 Effect *effect =
-                    g_GameManager.sharedEffectManager7C->SpawnEffectWithVelocity(
+                    g_GameManager.sharedEffectManager->SpawnEffectWithVelocity(
                         static_cast<int>(static_cast<unsigned int>(
                             state->playerOwner00->sideIndex) + 3u), &effectPosition, &velocity,
                         1, static_cast<unsigned int>(-1));
@@ -168,13 +168,13 @@ void PlayerOwnerStateView::ApplyReward(
                 effect->playerReward.scale =
                     g_ReplayRng.GetRandomF32InRange(0.5f) *
                         0.016666668f +
-                    g_GameManager.valueB4 * 0.0016666667f;
+                    g_GameManager.rankLevel * 0.0016666667f;
                 effect->playerReward.side = static_cast<short>(state->playerOwner00->sideIndex);
             }
 
             state->spawnCounter30 = static_cast<int>(
                 static_cast<unsigned int>(state->spawnCounter30) +
-                2u * static_cast<unsigned int>(g_GameManager.valueB4) - 60u);
+                2u * static_cast<unsigned int>(g_GameManager.rankLevel) - 60u);
             state->rewardMeter2C = static_cast<int>(
                 static_cast<unsigned int>(state->rewardMeter2C) - 10u);
             if (state->rewardMeter2C < 0)
@@ -182,7 +182,7 @@ void PlayerOwnerStateView::ApplyReward(
         }
 
         while (state->rewardMeter2C >= static_cast<int>(
-            4u * (30u - static_cast<unsigned int>(g_GameManager.valueB4))))
+            4u * (30u - static_cast<unsigned int>(g_GameManager.rankLevel))))
         {
             effectPosition.x =
                 g_GameManager.TransformPopupX(position->x) +
@@ -196,12 +196,12 @@ void PlayerOwnerStateView::ApplyReward(
                 1u - static_cast<unsigned int>(state->playerOwner00->sideIndex)));
 
             velocity.x = g_ReplayRng.GetRandomF32SignedInRange(
-                g_GameManager.coordinate358 * 0.5f - 8.0f);
+                g_GameManager.playfieldWidth * 0.5f - 8.0f);
             velocity.y = g_ReplayRng.GetRandomF32InRange(128.0f);
             velocity.z = 0.0f;
 
             Effect *effect =
-                g_GameManager.sharedEffectManager7C->SpawnEffectWithVelocity(
+                g_GameManager.sharedEffectManager->SpawnEffectWithVelocity(
                     static_cast<int>(static_cast<unsigned int>(
                         state->playerOwner00->sideIndex) + 1u), &effectPosition, &velocity,
                     1, static_cast<unsigned int>(-1));
@@ -214,23 +214,23 @@ void PlayerOwnerStateView::ApplyReward(
             {
             case DIFFICULTY_EASY:
                 effect->playerReward.scale =
-                    g_GameManager.valueB4 * 0.04f + 0.9f;
+                    g_GameManager.rankLevel * 0.04f + 0.9f;
                 break;
             case DIFFICULTY_NORMAL:
                 effect->playerReward.scale =
-                    g_GameManager.valueB4 * 0.05f + 1.1f;
+                    g_GameManager.rankLevel * 0.05f + 1.1f;
                 break;
             case DIFFICULTY_HARD:
                 effect->playerReward.scale =
-                    g_GameManager.valueB4 * 0.08f + 1.3f;
+                    g_GameManager.rankLevel * 0.08f + 1.3f;
                 break;
             case DIFFICULTY_LUNATIC:
                 effect->playerReward.scale =
-                    g_GameManager.valueB4 * 0.11f + 1.3f;
+                    g_GameManager.rankLevel * 0.11f + 1.3f;
                 break;
             case DIFFICULTY_EXTRA:
                 effect->playerReward.scale =
-                    g_GameManager.valueB4 * 0.04f + 1.6f;
+                    g_GameManager.rankLevel * 0.04f + 1.6f;
                 break;
             default:
                 break;
@@ -239,7 +239,7 @@ void PlayerOwnerStateView::ApplyReward(
 
             state->rewardMeter2C = static_cast<int>(
                 static_cast<unsigned int>(state->rewardMeter2C) +
-                4u * static_cast<unsigned int>(g_GameManager.valueB4) - 120u);
+                4u * static_cast<unsigned int>(g_GameManager.rankLevel) - 120u);
         }
     }
 

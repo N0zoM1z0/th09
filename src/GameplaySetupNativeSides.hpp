@@ -35,7 +35,7 @@ typedef char GameplaySetupNativeSidesLayout[
          GameplaySetupNativeSides::SharedEffectIndex * sizeof(SetupSideState) == 0x70 &&
      offsetof(GameManagerSetupLayout, sides) +
          GameplaySetupNativeSides::SharedEffectIndex * sizeof(SetupSideState) +
-         offsetof(SetupSideState, effectManager0C) == 0x7C &&
+         offsetof(SetupSideState, effectManager) == 0x7C &&
      offsetof(GameManagerSetupLayout, gameSubsystem) ==
          offsetof(GameManagerSetupLayout, sides) +
          sizeof(((GameManagerSetupLayout *)0)->sides)) ? 1 : -1];

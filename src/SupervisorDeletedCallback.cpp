@@ -27,21 +27,21 @@ struct DeletedMidiOutputView
 // own the same original Supervisor device, MIDI, startup VM and version
 // fields. Keep the separate non-inline MIDI PlayFile declaration above.
 typedef char DeletedDummyTimerAt384[
-    (offsetof(Supervisor, dummyMidiTimer384) == 0x384) ? 1 : -1];
+    (offsetof(Supervisor, dummyMidiTimer) == 0x384) ? 1 : -1];
 typedef char DeletedMusicModeAt436[
-    (offsetof(Supervisor, config388) +
+    (offsetof(Supervisor, cfg) +
          offsetof(GameConfiguration, musicMode) == 0x436) ? 1 : -1];
 typedef char DeletedStartupVmAt584[
-    (offsetof(Supervisor, startupVm584) == 0x584) ? 1 : -1];
+    (offsetof(Supervisor, networkMessageVm) == 0x584) ? 1 : -1];
 typedef char DeletedMidiAt5BC[
-    (offsetof(Supervisor, midiOutput5BC) == 0x5BC) ? 1 : -1];
+    (offsetof(Supervisor, midiOutput) == 0x5BC) ? 1 : -1];
 typedef char DeletedVersionAt7AC[
-    (offsetof(Supervisor, versionData7AC) == 0x7AC) ? 1 : -1];
+    (offsetof(Supervisor, versionData) == 0x7AC) ? 1 : -1];
 typedef char DeletedDevicesAt0C[
-    (offsetof(Supervisor, directInput0C) == 0x0C &&
-     offsetof(Supervisor, keyboard10) == 0x10 &&
-     offsetof(Supervisor, controller014) == 0x14 &&
-     offsetof(Supervisor, controller118) == 0x18) ? 1 : -1];
+    (offsetof(Supervisor, dinputIface) == 0x0C &&
+     offsetof(Supervisor, keyboard) == 0x10 &&
+     offsetof(Supervisor, controller0) == 0x14 &&
+     offsetof(Supervisor, controller1) == 0x18) ? 1 : -1];
 
 typedef char DeletedGameManagerNativeSideAllocationOffsets[
     (offsetof(AsciiGameManagerSideView, runtime) == 0x1C &&
@@ -60,10 +60,10 @@ int SupervisorDeletedCallback(Supervisor *supervisor)
     Supervisor *callbackSupervisor = supervisor;
     reinterpret_cast<SupervisorThreadStartView *>(&g_Supervisor)->ThreadClose();
 
-    if (globalSupervisor->versionData7AC != NULL)
+    if (globalSupervisor->versionData != NULL)
     {
-        g_ZunMemory.Free(globalSupervisor->versionData7AC);
-        globalSupervisor->versionData7AC = NULL;
+        g_ZunMemory.Free(globalSupervisor->versionData);
+        globalSupervisor->versionData = NULL;
     }
 
     if (g_GameManager.sides[0].runtime != NULL)
@@ -74,10 +74,10 @@ int SupervisorDeletedCallback(Supervisor *supervisor)
         operator delete(g_GameManager.sides[1].runtime);
     g_GameManager.sides[1].runtime = NULL;
 
-    if (globalSupervisor->startupVm584 != NULL)
+    if (globalSupervisor->networkMessageVm != NULL)
     {
-        operator delete(globalSupervisor->startupVm584);
-        globalSupervisor->startupVm584 = NULL;
+        operator delete(globalSupervisor->networkMessageVm);
+        globalSupervisor->networkMessageVm = NULL;
     }
 
     g_AnmManager->ReleaseVertexBuffer();
@@ -88,48 +88,48 @@ int SupervisorDeletedCallback(Supervisor *supervisor)
     AsciiManager::CutChain();
     g_SoundPlayer.QueueCommand(4, 0, "dummy");
 
-    if (globalSupervisor->config388.musicMode == 2 && globalSupervisor->midiOutput5BC != NULL)
-        reinterpret_cast<DeletedMidiOutputView *>(globalSupervisor->midiOutput5BC)->PlayFile(30);
+    if (globalSupervisor->cfg.musicMode == 2 && globalSupervisor->midiOutput != NULL)
+        reinterpret_cast<DeletedMidiOutputView *>(globalSupervisor->midiOutput)->PlayFile(30);
 
-    g_GameManager.replayManagerD4->Release();
-    g_GameManager.replayManagerD4 = NULL;
+    g_GameManager.replayManager->Release();
+    g_GameManager.replayManager = NULL;
     TextHelper::ReleaseTextBuffer();
 
-    if (callbackSupervisor->keyboard10 != NULL)
-        callbackSupervisor->keyboard10->Unacquire();
-    if (callbackSupervisor->keyboard10 != NULL)
+    if (callbackSupervisor->keyboard != NULL)
+        callbackSupervisor->keyboard->Unacquire();
+    if (callbackSupervisor->keyboard != NULL)
     {
-        callbackSupervisor->keyboard10->Release();
-        callbackSupervisor->keyboard10 = NULL;
+        callbackSupervisor->keyboard->Release();
+        callbackSupervisor->keyboard = NULL;
     }
 
-    if (callbackSupervisor->controller014 != NULL)
-        callbackSupervisor->controller014->Unacquire();
-    if (callbackSupervisor->controller118 != NULL)
-        callbackSupervisor->controller118->Unacquire();
-    if (callbackSupervisor->controller014 != NULL)
+    if (callbackSupervisor->controller0 != NULL)
+        callbackSupervisor->controller0->Unacquire();
+    if (callbackSupervisor->controller1 != NULL)
+        callbackSupervisor->controller1->Unacquire();
+    if (callbackSupervisor->controller0 != NULL)
     {
-        callbackSupervisor->controller014->Release();
-        callbackSupervisor->controller014 = NULL;
+        callbackSupervisor->controller0->Release();
+        callbackSupervisor->controller0 = NULL;
     }
-    if (callbackSupervisor->controller118 != NULL)
+    if (callbackSupervisor->controller1 != NULL)
     {
-        callbackSupervisor->controller118->Release();
-        callbackSupervisor->controller118 = NULL;
+        callbackSupervisor->controller1->Release();
+        callbackSupervisor->controller1 = NULL;
     }
-    if (callbackSupervisor->directInput0C != NULL)
+    if (callbackSupervisor->dinputIface != NULL)
     {
-        callbackSupervisor->directInput0C->Release();
-        callbackSupervisor->directInput0C = NULL;
+        callbackSupervisor->dinputIface->Release();
+        callbackSupervisor->dinputIface = NULL;
     }
 
     g_PbgArchive.Release();
 
-    if (globalSupervisor->dummyMidiTimer384 != NULL)
+    if (globalSupervisor->dummyMidiTimer != NULL)
     {
-        globalSupervisor->dummyMidiTimer384->StopTimer();
-        delete globalSupervisor->dummyMidiTimer384;
-        globalSupervisor->dummyMidiTimer384 = NULL;
+        globalSupervisor->dummyMidiTimer->StopTimer();
+        delete globalSupervisor->dummyMidiTimer;
+        globalSupervisor->dummyMidiTimer = NULL;
     }
 
     SaveTitleScoreData();

@@ -36,18 +36,18 @@ typedef char BackgroundStageNativeWireRecords[
 typedef SupervisorCtorArrayElement BackgroundStageCameraRecord;
 typedef char BackgroundStageNativeViewportLayout[
     (sizeof(BackgroundStageCameraRecord) == 0xF0 &&
-     offsetof(BackgroundStageCameraRecord, cameraPosition00) == 0x00 &&
-     offsetof(BackgroundStageCameraRecord, cameraLookAtOffset0C) == 0x0C &&
-     offsetof(BackgroundStageCameraRecord, cameraUp18) == 0x18 &&
-     offsetof(BackgroundStageCameraRecord, cameraForward24) == 0x24 &&
-     offsetof(BackgroundStageCameraRecord, cameraPositionOffset3C) == 0x3C &&
-     offsetof(BackgroundStageCameraRecord, fieldOfView48) == 0x48 &&
-     offsetof(SupervisorCtorArrayElement, cameraPosition00) == 0x00 &&
-     offsetof(SupervisorCtorArrayElement, cameraLookAtOffset0C) == 0x0C &&
-     offsetof(SupervisorCtorArrayElement, cameraUp18) == 0x18 &&
-     offsetof(SupervisorCtorArrayElement, cameraForward24) == 0x24 &&
-     offsetof(SupervisorCtorArrayElement, cameraPositionOffset3C) == 0x3C &&
-     offsetof(SupervisorCtorArrayElement, fieldOfView48) == 0x48) ? 1 : -1];
+     offsetof(BackgroundStageCameraRecord, cameraPosition) == 0x00 &&
+     offsetof(BackgroundStageCameraRecord, cameraLookAtOffset) == 0x0C &&
+     offsetof(BackgroundStageCameraRecord, cameraUp) == 0x18 &&
+     offsetof(BackgroundStageCameraRecord, cameraForward) == 0x24 &&
+     offsetof(BackgroundStageCameraRecord, cameraPositionOffset) == 0x3C &&
+     offsetof(BackgroundStageCameraRecord, fieldOfView) == 0x48 &&
+     offsetof(SupervisorCtorArrayElement, cameraPosition) == 0x00 &&
+     offsetof(SupervisorCtorArrayElement, cameraLookAtOffset) == 0x0C &&
+     offsetof(SupervisorCtorArrayElement, cameraUp) == 0x18 &&
+     offsetof(SupervisorCtorArrayElement, cameraForward) == 0x24 &&
+     offsetof(SupervisorCtorArrayElement, cameraPositionOffset) == 0x3C &&
+     offsetof(SupervisorCtorArrayElement, fieldOfView) == 0x48) ? 1 : -1];
 // Only the camera-vector prefix is borrowed; the Background's remainder
 // remains its own native allocation, not an alias of Supervisor matrices.
 typedef char BackgroundStageNativeCameraPrefixIsCompatible[
@@ -230,13 +230,13 @@ read_instruction:
         case BACKGROUND_OPCODE_SET_CAMERA_POSITION:
             if (background->compensateCameraJump != 0)
                 background->compensateCameraJump = 0;
-            reinterpret_cast<BackgroundStageCameraRecord &>(background->cameraStart).cameraPosition00 =
-                reinterpret_cast<BackgroundStageCameraRecord &>(background->cameraTarget).cameraPosition00;
-            reinterpret_cast<BackgroundStageCameraRecord &>(background->cameraTarget).cameraPosition00 =
+            reinterpret_cast<BackgroundStageCameraRecord &>(background->cameraStart).cameraPosition =
+                reinterpret_cast<BackgroundStageCameraRecord &>(background->cameraTarget).cameraPosition;
+            reinterpret_cast<BackgroundStageCameraRecord &>(background->cameraTarget).cameraPosition =
                 (*reinterpret_cast<Float3 *>(instruction->args));
             if (background->interpolationDuration[0] == 0)
-                (g_Supervisor.ctorArray078[background->viewportIndex])
-                    .cameraPosition00 =
+                (g_Supervisor.cameras[background->viewportIndex])
+                    .cameraPosition =
                     (*reinterpret_cast<Float3 *>(instruction->args));
             break;
 
@@ -247,13 +247,13 @@ read_instruction:
             break;
 
         case BACKGROUND_OPCODE_SET_CAMERA_LOOK_AT_OFFSET:
-            reinterpret_cast<BackgroundStageCameraRecord &>(background->cameraStart).cameraLookAtOffset0C =
-                reinterpret_cast<BackgroundStageCameraRecord &>(background->cameraTarget).cameraLookAtOffset0C;
-            reinterpret_cast<BackgroundStageCameraRecord &>(background->cameraTarget).cameraLookAtOffset0C =
+            reinterpret_cast<BackgroundStageCameraRecord &>(background->cameraStart).cameraLookAtOffset =
+                reinterpret_cast<BackgroundStageCameraRecord &>(background->cameraTarget).cameraLookAtOffset;
+            reinterpret_cast<BackgroundStageCameraRecord &>(background->cameraTarget).cameraLookAtOffset =
                 (*reinterpret_cast<Float3 *>(instruction->args));
             if (background->interpolationDuration[1] == 0)
-                (g_Supervisor.ctorArray078[background->viewportIndex])
-                    .cameraLookAtOffset0C =
+                (g_Supervisor.cameras[background->viewportIndex])
+                    .cameraLookAtOffset =
                     (*reinterpret_cast<Float3 *>(instruction->args));
             break;
 
@@ -264,12 +264,12 @@ read_instruction:
             break;
 
         case BACKGROUND_OPCODE_SET_CAMERA_UP:
-            reinterpret_cast<BackgroundStageCameraRecord &>(background->cameraStart).cameraUp18 =
-                reinterpret_cast<BackgroundStageCameraRecord &>(background->cameraTarget).cameraUp18;
-            reinterpret_cast<BackgroundStageCameraRecord &>(background->cameraTarget).cameraUp18 =
+            reinterpret_cast<BackgroundStageCameraRecord &>(background->cameraStart).cameraUp =
+                reinterpret_cast<BackgroundStageCameraRecord &>(background->cameraTarget).cameraUp;
+            reinterpret_cast<BackgroundStageCameraRecord &>(background->cameraTarget).cameraUp =
                 (*reinterpret_cast<Float3 *>(instruction->args));
             if (background->interpolationDuration[2] == 0)
-                (g_Supervisor.ctorArray078[background->viewportIndex]).cameraUp18 =
+                (g_Supervisor.cameras[background->viewportIndex]).cameraUp =
                     (*reinterpret_cast<Float3 *>(instruction->args));
             break;
 
@@ -280,13 +280,13 @@ read_instruction:
             break;
 
         case BACKGROUND_OPCODE_SET_CAMERA_FIELD_OF_VIEW:
-            reinterpret_cast<BackgroundStageCameraRecord &>(background->cameraStart).fieldOfView48 =
-                reinterpret_cast<BackgroundStageCameraRecord &>(background->cameraTarget).fieldOfView48;
-            reinterpret_cast<BackgroundStageCameraRecord &>(background->cameraTarget).fieldOfView48 =
+            reinterpret_cast<BackgroundStageCameraRecord &>(background->cameraStart).fieldOfView =
+                reinterpret_cast<BackgroundStageCameraRecord &>(background->cameraTarget).fieldOfView;
+            reinterpret_cast<BackgroundStageCameraRecord &>(background->cameraTarget).fieldOfView =
                 (reinterpret_cast<float *>(instruction->args)[0]);
             if (background->interpolationDuration[3] == 0)
-                (g_Supervisor.ctorArray078[background->viewportIndex])
-                    .fieldOfView48 =
+                (g_Supervisor.cameras[background->viewportIndex])
+                    .fieldOfView =
                     (reinterpret_cast<float *>(instruction->args)[0]);
             break;
 
@@ -314,22 +314,22 @@ read_instruction:
             goto script_done;
 
         case BACKGROUND_OPCODE_SET_CAMERA_POSITION_START:
-            reinterpret_cast<BackgroundStageCameraRecord &>(background->cameraStart).cameraPosition00 =
+            reinterpret_cast<BackgroundStageCameraRecord &>(background->cameraStart).cameraPosition =
                 (*reinterpret_cast<Float3 *>(instruction->args));
             break;
 
         case BACKGROUND_OPCODE_SET_CAMERA_POSITION_TARGET:
-            reinterpret_cast<BackgroundStageCameraRecord &>(background->cameraTarget).cameraPosition00 =
+            reinterpret_cast<BackgroundStageCameraRecord &>(background->cameraTarget).cameraPosition =
                 (*reinterpret_cast<Float3 *>(instruction->args));
             break;
 
         case BACKGROUND_OPCODE_SET_CAMERA_POSITION_START_TANGENT:
-            reinterpret_cast<BackgroundStageCameraRecord &>(background->cameraTangentStart).cameraPosition00 =
+            reinterpret_cast<BackgroundStageCameraRecord &>(background->cameraTangentStart).cameraPosition =
                 (*reinterpret_cast<Float3 *>(instruction->args));
             break;
 
         case BACKGROUND_OPCODE_SET_CAMERA_POSITION_END_TANGENT:
-            reinterpret_cast<BackgroundStageCameraRecord &>(background->cameraTangentEnd).cameraPosition00 =
+            reinterpret_cast<BackgroundStageCameraRecord &>(background->cameraTangentEnd).cameraPosition =
                 (*reinterpret_cast<Float3 *>(instruction->args));
             break;
 
@@ -340,22 +340,22 @@ read_instruction:
             break;
 
         case BACKGROUND_OPCODE_SET_CAMERA_LOOK_AT_START:
-            reinterpret_cast<BackgroundStageCameraRecord &>(background->cameraStart).cameraLookAtOffset0C =
+            reinterpret_cast<BackgroundStageCameraRecord &>(background->cameraStart).cameraLookAtOffset =
                 (*reinterpret_cast<Float3 *>(instruction->args));
             break;
 
         case BACKGROUND_OPCODE_SET_CAMERA_LOOK_AT_TARGET:
-            reinterpret_cast<BackgroundStageCameraRecord &>(background->cameraTarget).cameraLookAtOffset0C =
+            reinterpret_cast<BackgroundStageCameraRecord &>(background->cameraTarget).cameraLookAtOffset =
                 (*reinterpret_cast<Float3 *>(instruction->args));
             break;
 
         case BACKGROUND_OPCODE_SET_CAMERA_LOOK_AT_START_TANGENT:
-            reinterpret_cast<BackgroundStageCameraRecord &>(background->cameraTangentStart).cameraLookAtOffset0C =
+            reinterpret_cast<BackgroundStageCameraRecord &>(background->cameraTangentStart).cameraLookAtOffset =
                 (*reinterpret_cast<Float3 *>(instruction->args));
             break;
 
         case BACKGROUND_OPCODE_SET_CAMERA_LOOK_AT_END_TANGENT:
-            reinterpret_cast<BackgroundStageCameraRecord &>(background->cameraTangentEnd).cameraLookAtOffset0C =
+            reinterpret_cast<BackgroundStageCameraRecord &>(background->cameraTangentEnd).cameraLookAtOffset =
                 (*reinterpret_cast<Float3 *>(instruction->args));
             break;
 
@@ -366,22 +366,22 @@ read_instruction:
             break;
 
         case BACKGROUND_OPCODE_SET_CAMERA_UP_START:
-            reinterpret_cast<BackgroundStageCameraRecord &>(background->cameraStart).cameraUp18 =
+            reinterpret_cast<BackgroundStageCameraRecord &>(background->cameraStart).cameraUp =
                 (*reinterpret_cast<Float3 *>(instruction->args));
             break;
 
         case BACKGROUND_OPCODE_SET_CAMERA_UP_TARGET:
-            reinterpret_cast<BackgroundStageCameraRecord &>(background->cameraTarget).cameraUp18 =
+            reinterpret_cast<BackgroundStageCameraRecord &>(background->cameraTarget).cameraUp =
                 (*reinterpret_cast<Float3 *>(instruction->args));
             break;
 
         case BACKGROUND_OPCODE_SET_CAMERA_UP_START_TANGENT:
-            reinterpret_cast<BackgroundStageCameraRecord &>(background->cameraTangentStart).cameraUp18 =
+            reinterpret_cast<BackgroundStageCameraRecord &>(background->cameraTangentStart).cameraUp =
                 (*reinterpret_cast<Float3 *>(instruction->args));
             break;
 
         case BACKGROUND_OPCODE_SET_CAMERA_UP_END_TANGENT:
-            reinterpret_cast<BackgroundStageCameraRecord &>(background->cameraTangentEnd).cameraUp18 =
+            reinterpret_cast<BackgroundStageCameraRecord &>(background->cameraTangentEnd).cameraUp =
                 (*reinterpret_cast<Float3 *>(instruction->args));
             break;
 
@@ -416,8 +416,8 @@ read_instruction:
             break;
 
         case BACKGROUND_OPCODE_SET_CAMERA_POSITION_OFFSET:
-            (g_Supervisor.ctorArray078[background->viewportIndex])
-                .cameraPositionOffset3C =
+            (g_Supervisor.cameras[background->viewportIndex])
+                .cameraPositionOffset =
                 (*reinterpret_cast<Float3 *>(instruction->args));
             break;
 
@@ -445,31 +445,31 @@ script_done:
         InterpolateBackgroundCameraVector(
             background,
             0,
-            &(g_Supervisor.ctorArray078[background->viewportIndex]).cameraPosition00,
-            &reinterpret_cast<BackgroundStageCameraRecord &>(background->cameraStart).cameraPosition00,
-            &reinterpret_cast<BackgroundStageCameraRecord &>(background->cameraTarget).cameraPosition00,
-            &reinterpret_cast<BackgroundStageCameraRecord &>(background->cameraTangentStart).cameraPosition00,
-            &reinterpret_cast<BackgroundStageCameraRecord &>(background->cameraTangentEnd).cameraPosition00);
+            &(g_Supervisor.cameras[background->viewportIndex]).cameraPosition,
+            &reinterpret_cast<BackgroundStageCameraRecord &>(background->cameraStart).cameraPosition,
+            &reinterpret_cast<BackgroundStageCameraRecord &>(background->cameraTarget).cameraPosition,
+            &reinterpret_cast<BackgroundStageCameraRecord &>(background->cameraTangentStart).cameraPosition,
+            &reinterpret_cast<BackgroundStageCameraRecord &>(background->cameraTangentEnd).cameraPosition);
 
     if (background->interpolationDuration[1] != 0)
         InterpolateBackgroundCameraVector(
             background,
             1,
-            &(g_Supervisor.ctorArray078[background->viewportIndex]).cameraLookAtOffset0C,
-            &reinterpret_cast<BackgroundStageCameraRecord &>(background->cameraStart).cameraLookAtOffset0C,
-            &reinterpret_cast<BackgroundStageCameraRecord &>(background->cameraTarget).cameraLookAtOffset0C,
-            &reinterpret_cast<BackgroundStageCameraRecord &>(background->cameraTangentStart).cameraLookAtOffset0C,
-            &reinterpret_cast<BackgroundStageCameraRecord &>(background->cameraTangentEnd).cameraLookAtOffset0C);
+            &(g_Supervisor.cameras[background->viewportIndex]).cameraLookAtOffset,
+            &reinterpret_cast<BackgroundStageCameraRecord &>(background->cameraStart).cameraLookAtOffset,
+            &reinterpret_cast<BackgroundStageCameraRecord &>(background->cameraTarget).cameraLookAtOffset,
+            &reinterpret_cast<BackgroundStageCameraRecord &>(background->cameraTangentStart).cameraLookAtOffset,
+            &reinterpret_cast<BackgroundStageCameraRecord &>(background->cameraTangentEnd).cameraLookAtOffset);
 
     if (background->interpolationDuration[2] != 0)
         InterpolateBackgroundCameraVector(
             background,
             2,
-            &(g_Supervisor.ctorArray078[background->viewportIndex]).cameraUp18,
-            &reinterpret_cast<BackgroundStageCameraRecord &>(background->cameraStart).cameraUp18,
-            &reinterpret_cast<BackgroundStageCameraRecord &>(background->cameraTarget).cameraUp18,
-            &reinterpret_cast<BackgroundStageCameraRecord &>(background->cameraTangentStart).cameraUp18,
-            &reinterpret_cast<BackgroundStageCameraRecord &>(background->cameraTangentEnd).cameraUp18);
+            &(g_Supervisor.cameras[background->viewportIndex]).cameraUp,
+            &reinterpret_cast<BackgroundStageCameraRecord &>(background->cameraStart).cameraUp,
+            &reinterpret_cast<BackgroundStageCameraRecord &>(background->cameraTarget).cameraUp,
+            &reinterpret_cast<BackgroundStageCameraRecord &>(background->cameraTangentStart).cameraUp,
+            &reinterpret_cast<BackgroundStageCameraRecord &>(background->cameraTangentEnd).cameraUp);
 
     if (background->interpolationDuration[3] != 0)
     {
@@ -514,18 +514,18 @@ script_done:
             break;
         }
 
-        (g_Supervisor.ctorArray078[background->viewportIndex]).fieldOfView48 =
-            (reinterpret_cast<BackgroundStageCameraRecord &>(background->cameraTarget).fieldOfView48 -
-             reinterpret_cast<BackgroundStageCameraRecord &>(background->cameraStart).fieldOfView48) *
+        (g_Supervisor.cameras[background->viewportIndex]).fieldOfView =
+            (reinterpret_cast<BackgroundStageCameraRecord &>(background->cameraTarget).fieldOfView -
+             reinterpret_cast<BackgroundStageCameraRecord &>(background->cameraStart).fieldOfView) *
                 time +
-            reinterpret_cast<BackgroundStageCameraRecord &>(background->cameraStart).fieldOfView48;
+            reinterpret_cast<BackgroundStageCameraRecord &>(background->cameraStart).fieldOfView;
     }
 
     D3DXVec3Normalize(
         reinterpret_cast<D3DXVECTOR3 *>(
-            &(g_Supervisor.ctorArray078[background->viewportIndex]).cameraForward24),
+            &(g_Supervisor.cameras[background->viewportIndex]).cameraForward),
         reinterpret_cast<D3DXVECTOR3 *>(
-            &(g_Supervisor.ctorArray078[background->viewportIndex]).cameraLookAtOffset0C));
+            &(g_Supervisor.cameras[background->viewportIndex]).cameraLookAtOffset));
 
     if (background->cameraMotionMode != BACKGROUND_CAMERA_MOTION_DISABLED)
     {
@@ -533,8 +533,8 @@ script_done:
         {
         case BACKGROUND_CAMERA_MOTION_HORIZONTAL_SWAY:
         {
-            (g_Supervisor.ctorArray078[background->viewportIndex])
-                .cameraPositionOffset3C.x = sinf(
+            (g_Supervisor.cameras[background->viewportIndex])
+                .cameraPositionOffset.x = sinf(
                     (float)background->interpolationTimers[4] *
                         0.01308997f - 3.1415927f) * 40.0f;
             background->interpolationTimers[4]++;
@@ -547,9 +547,9 @@ script_done:
             float angle =
                 (float)background->interpolationTimers[4] * 0.01308997f -
                 3.1415927f;
-            (g_Supervisor.ctorArray078[background->viewportIndex])
-                .cameraPositionOffset3C.x = sinf(angle) * 70.0f;
-            (g_Supervisor.ctorArray078[background->viewportIndex]).cameraUp18.x =
+            (g_Supervisor.cameras[background->viewportIndex])
+                .cameraPositionOffset.x = sinf(angle) * 70.0f;
+            (g_Supervisor.cameras[background->viewportIndex]).cameraUp.x =
                 sinf(angle) * -0.1f;
             background->interpolationTimers[4]++;
             if (background->interpolationTimers[4] >= 480)
@@ -561,11 +561,11 @@ script_done:
             float angle =
                 (float)background->interpolationTimers[4] * 0.0030679617f -
                 3.1415927f;
-            (g_Supervisor.ctorArray078[background->viewportIndex])
-                .cameraPositionOffset3C.x = sinf(angle) * 30.0f;
-            (g_Supervisor.ctorArray078[background->viewportIndex])
-                .cameraPositionOffset3C.z = cosf(angle) * 30.0f;
-            (g_Supervisor.ctorArray078[background->viewportIndex]).cameraUp18.x =
+            (g_Supervisor.cameras[background->viewportIndex])
+                .cameraPositionOffset.x = sinf(angle) * 30.0f;
+            (g_Supervisor.cameras[background->viewportIndex])
+                .cameraPositionOffset.z = cosf(angle) * 30.0f;
+            (g_Supervisor.cameras[background->viewportIndex]).cameraUp.x =
                 sinf(angle) * -0.1f;
             background->interpolationTimers[4]++;
             if (background->interpolationTimers[4] >= 2048)
@@ -577,9 +577,9 @@ script_done:
             float angle =
                 (float)background->interpolationTimers[4] * 0.0013089969f -
                 3.1415927f;
-            (g_Supervisor.ctorArray078[background->viewportIndex]).cameraUp18.x =
+            (g_Supervisor.cameras[background->viewportIndex]).cameraUp.x =
                 sinf(angle);
-            (g_Supervisor.ctorArray078[background->viewportIndex]).cameraUp18.z =
+            (g_Supervisor.cameras[background->viewportIndex]).cameraUp.z =
                 cosf(angle);
             background->interpolationTimers[4]++;
             if (background->interpolationTimers[4] >= 4800)

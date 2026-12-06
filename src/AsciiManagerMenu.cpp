@@ -11,7 +11,7 @@
 
 // Native Supervisor owns +0x590 state and the +0x79C Win32 frame timer.
 typedef char AsciiMenuNativeSupervisorOffsets[
-    (offsetof(Supervisor, state590) == 0x590 &&
+    (offsetof(Supervisor, curState) == 0x590 &&
      offsetof(Supervisor, screenTransitionCountdown) == 0x5A4 &&
      offsetof(Supervisor, systemTime) == 0x79C) ? 1 : -1];
 
@@ -254,7 +254,7 @@ int PauseMenu::OnUpdate()
     case PAUSE_MENU_STATE_ACTION_A:
         if (this->frames >= 20) {
             this->state = PAUSE_MENU_STATE_INIT;
-            g_Supervisor.state590 = 1;
+            g_Supervisor.curState = 1;
             g_GameManager.inGameMenu = 0;
             g_Supervisor.systemTime = timeGetTime();
         }
@@ -264,14 +264,14 @@ int PauseMenu::OnUpdate()
         if (this->frames >= 20) {
             if (g_GameManager.HasFlagBit0() || g_GameManager.difficulty == 4) {
                 g_Supervisor.StopAudio();
-                g_Supervisor.state590 = 11;
+                g_Supervisor.curState = 11;
                 g_GameManager.inGameMenu = 0;
                 g_Supervisor.systemTime = timeGetTime();
                 return 0;
             }
 
             this->state = PAUSE_MENU_STATE_INIT;
-            g_Supervisor.state590 = 10;
+            g_Supervisor.curState = 10;
             g_GameManager.inGameMenu = 0;
             g_Supervisor.systemTime = timeGetTime();
         }
@@ -281,7 +281,7 @@ int PauseMenu::OnUpdate()
     for (i = 0; i < 7; i++) {
         g_AnmManager->ExecuteScript(&(this->menuSprites[i]));
     }
-    if (g_Supervisor.flags5D4 & 2) {
+    if (g_Supervisor.volatileFlags & 2) {
         g_AnmManager->ExecuteScript(&this->menuBackground);
     }
     ++this->frames;
@@ -305,7 +305,7 @@ int AsciiMenuState4::OnUpdate()
 
     if (g_GameManager.IsReplayNeutral()) {
         g_GameManager.menuStateA7A8Active = 0;
-        g_Supervisor.state590 = 1;
+        g_Supervisor.curState = 1;
         return 1;
     }
 
@@ -406,7 +406,7 @@ int AsciiMenuState4::OnUpdate()
     case ASCII_RETRY_MENU_CONFIRM_TITLE:
         if (this->frames >= 20) {
             this->state = ASCII_RETRY_MENU_INIT;
-            g_Supervisor.state590 = 1;
+            g_Supervisor.curState = 1;
             g_GameManager.menuStateA7A8Active = 0;
             g_Supervisor.systemTime = timeGetTime();
             return 1;
@@ -416,7 +416,7 @@ int AsciiMenuState4::OnUpdate()
     case ASCII_RETRY_MENU_CONFIRM_RETRY:
         if (this->frames >= 20) {
             this->state = ASCII_RETRY_MENU_INIT;
-            g_Supervisor.state590 = 10;
+            g_Supervisor.curState = 10;
             g_GameManager.menuStateA7A8Active = 0;
             g_Supervisor.systemTime = timeGetTime();
             return 1;
@@ -426,7 +426,7 @@ int AsciiMenuState4::OnUpdate()
     case ASCII_RETRY_MENU_CONFIRM_SAVE_REPLAY:
         if (this->frames >= 20) {
             this->state = ASCII_RETRY_MENU_INIT;
-            g_Supervisor.state590 = 6;
+            g_Supervisor.curState = 6;
             g_GameManager.menuStateA7A8Active = 0;
             g_Supervisor.systemTime = timeGetTime();
             return 1;
@@ -466,7 +466,7 @@ int AsciiManager::OnUpdate(AsciiManager *ascii)
                     if (!popup->inUse) {
                         continue;
                     }
-                    popup->position.y -= g_Supervisor.framerateMultiplier5B8 * 0.2f;
+                    popup->position.y -= g_Supervisor.framerateMultiplier * 0.2f;
                     popup->timer++;
                     if (popup->timer > 60) {
                         popup->inUse = 0;
@@ -502,7 +502,7 @@ void AsciiMenuState5::OnDraw()
 
     g_AnmManager->FlushVertexBuffer();
     g_Supervisor.ConfigureGameplayViewport(2);
-    if ((g_Supervisor.flags5D4 & 2) && (this->state != 0 || this->frames > 2)) {
+    if ((g_Supervisor.volatileFlags & 2) && (this->state != 0 || this->frames > 2)) {
         g_AnmManager->DrawNoRotation(&this->menuBackground);
     }
     for (i = 0; i < 5; i++) {

@@ -25,7 +25,7 @@ int __fastcall EffectInitializeCallbackType17(Effect *effect)
     state->axis60.z = 0.0f;
     state->angle80 = AddNormalizeAngle(
         reinterpret_cast<const EffectFanPlayerMovementAngleView *>(
-            static_cast<const AsciiGameManagerSideView *>(effect->manager->sideState)->player04)->movementAngle1CD8,
+            static_cast<const AsciiGameManagerSideView *>(effect->manager->sideState)->playerLifecycle)->movementAngle1CD8,
         3.1415927f);
     state->thickness88 = effect->velocity.z;
     state->ellipseY94 = 0.0f;
@@ -77,7 +77,7 @@ int __fastcall EffectInitializeCallbackType30(Effect *effect)
     state->axis60.z = 0.0f;
     const AsciiGameManagerSideView *side =
         static_cast<const AsciiGameManagerSideView *>(effect->manager->sideState);
-    AddNormalizeAngle(reinterpret_cast<const EffectFanPlayerMovementAngleView *>(side->player04)->movementAngle1CD8, 3.1415927f);
+    AddNormalizeAngle(reinterpret_cast<const EffectFanPlayerMovementAngleView *>(side->playerLifecycle)->movementAngle1CD8, 3.1415927f);
     state->thickness88 = effect->velocity.z;
     state->ellipseY94 = 0.0f;
     state->rotation98 = 0.0f;
@@ -169,7 +169,7 @@ int __fastcall EffectUpdateCallbackType37(Effect *effect)
     if (state->radius7C < 8.0f)
         state->radius7C += 0.5f;
     effect->position = *reinterpret_cast<const EffectFloat3 *>(
-        &g_GameManager.sides[effect->manager->sideIndex].player04->position1B88);
+        &g_GameManager.sides[effect->manager->sideIndex].playerLifecycle->position1B88);
     return 1;
 }
 
@@ -184,7 +184,7 @@ int __fastcall EffectUpdateCallbackType32(Effect *effect)
     else
         effect->drawFlag0C9 = 0;
     effect->position = *reinterpret_cast<const EffectFloat3 *>(
-        &g_GameManager.sides[effect->manager->sideIndex].player04->position1B88);
+        &g_GameManager.sides[effect->manager->sideIndex].playerLifecycle->position1B88);
     return 1;
 }
 
@@ -196,7 +196,7 @@ int __fastcall EffectUpdateCallbackType30(Effect *effect)
     if (aperture->aperture84 < 1.5707964f)
         aperture->aperture84 += 0.031415928f;
     effect->position = *reinterpret_cast<const EffectFloat3 *>(
-        &g_GameManager.sides[effect->manager->sideIndex].player04->position1B88);
+        &g_GameManager.sides[effect->manager->sideIndex].playerLifecycle->position1B88);
     state->angle80 = -1.5707964f;
     return 1;
 }

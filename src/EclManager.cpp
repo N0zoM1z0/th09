@@ -261,11 +261,11 @@ static void MoveRandomBiased(
 
     if (Th09EclRunControl::g_ReplayRng.GetRandomU32InRange(4) != 0)
     {
-        if (enemy->manager00->sideState320->rewardPlayer04->position1B88.x < view->position2D74.x)
+        if (enemy->manager00->sideState320->rewardPlayer->position1B88.x < view->position2D74.x)
         {
             if (view->position2D74.x -
-                    enemy->manager00->sideState320->rewardPlayer04->position1B88.x <
-                enemy->manager00->sideState320->rewardPlayer04->position1B88.x +
+                    enemy->manager00->sideState320->rewardPlayer->position1B88.x <
+                enemy->manager00->sideState320->rewardPlayer->position1B88.x +
                     384.0f - view->position2D74.x)
             {
                 angle = Th09EclRunControl::AddNormalizeAngle(
@@ -283,10 +283,10 @@ static void MoveRandomBiased(
         }
         else
         {
-            if (enemy->manager00->sideState320->rewardPlayer04->position1B88.x -
+            if (enemy->manager00->sideState320->rewardPlayer->position1B88.x -
                     view->position2D74.x <
                 view->position2D74.x -
-                    (enemy->manager00->sideState320->rewardPlayer04->position1B88.x -
+                    (enemy->manager00->sideState320->rewardPlayer->position1B88.x -
                      384.0f))
             {
                 angle =
@@ -615,7 +615,7 @@ th09_ecl_instruction_loop:
             enemy->activeContext2CE0;
         if (comparisonContext->time008 == instructionTime)
         {
-            executionMask = g_GameManager.instructionMask120 |
+            executionMask = g_GameManager.instructionMask |
                             enemy->difficultyOverride3388;
             if ((instruction->difficultyMask09 & executionMask) != executionMask)
                 goto th09_ecl_advance_instruction;
@@ -686,7 +686,7 @@ th09_ecl_after_dispatch:
             if (slot->callback00 == NULL)
                 continue;
 
-            slot->timer04 += g_GameManager.speedEC;
+            slot->timer04 += g_GameManager.speed;
             if (slot->timer04 >= slot->duration10)
                 slot->timer04 = slot->duration10;
 
@@ -763,7 +763,7 @@ th09_ecl_after_dispatch:
     }
 
     enemy->activeContext2CE0->currentInstruction004 = instruction;
-    enemy->activeContext2CE0->time008 += g_GameManager.speedEC;
+    enemy->activeContext2CE0->time008 += g_GameManager.speed;
 
 th09_ecl_select_next_context:
     // The child iterator starts from an original DWORD increment; all child

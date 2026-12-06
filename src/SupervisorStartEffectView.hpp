@@ -14,5 +14,5 @@ struct SupervisorStartEffectView : Supervisor
 
 typedef char SupervisorStartEffectNativeStorage[
     (sizeof(SupervisorStartEffectView) == sizeof(Supervisor) &&
-     offsetof(SupervisorStartEffectView, flags5D4) == 0x5D4 &&
+     offsetof(SupervisorStartEffectView, volatileFlags) == 0x5D4 &&
      offsetof(SupervisorStartEffectView, screenTransitionCountdown) == 0x5A4) ? 1 : -1];

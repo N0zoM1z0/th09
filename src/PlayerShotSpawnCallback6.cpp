@@ -22,7 +22,7 @@ int __fastcall PlayerShotSpawnCallbackType6(
         EffectFixedSlotManagerView *effectManager =
             reinterpret_cast<EffectFixedSlotManagerView *>(
                 reinterpret_cast<PlayerLifecycleView *>(player)
-                    ->sideState->effectManager0C);
+                    ->sideState->effectManager);
         reinterpret_cast<EffectFloat3 &>(nativeShot->position2A4) =
             reinterpret_cast<Effect *>(
                 effectManager->GetFixedSlotEffect(5))->position;

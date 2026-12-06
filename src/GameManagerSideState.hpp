@@ -31,33 +31,34 @@ struct AsciiGameManagerSideView
 {
     // Native exact 0x40F860 score publication through side +0x1C.
     void AddScore(int score);
-    union { unsigned char unknown00[4]; void *subsystem0; Background *background00; };
+    union { unsigned char unknown00[4]; void *subsystem0; Background *background; };
     // The same original +0x04..+0x1C gameplay side controllers are consumed
     // by GameManager setup, ECL/Enemy and the replay/ASCII owners.
     union {
         AsciiPlayerPopupPositionView *player;
-        PlayerLifecycleView *player04;
-        PlayerLifecycleView *playerLifecycle04;
-        EnemyRewardPlayerView *rewardPlayer04;
-        FrontSidePlayerRuntimeView *hudPlayer04;
+        PlayerLifecycleView *playerLifecycle;
+        EnemyRewardPlayerView *rewardPlayer;
+        FrontSidePlayerRuntimeView *hudPlayer;
         void *subsystem1;
-        void *manager04;
+        void *playerSubsystem;
     };
-    union { EtamaController *etama08; void *subsystem2; unsigned char unknown08[4]; };
-    union { EffectManager *effectManager0C; void *subsystem3; };
-    union { void *subsystem4; EnemyManagerView *enemyManager10; void *attackTarget10; };
-    union { void *subsystem5; CardAttack *cardAttack14; CardAttack *owner14; void *attackOwner14; };
-    union { void *subsystem6; FrontSide *frontSide18; };
-    union { AsciiGameSideRuntimeView *runtime; AsciiGameSideRuntimeView *state; FrontSideSideRuntimeView *runtime1C; unsigned char unknown1C[4]; };
-    union { int character20; int characterIndex20; int value20; int shotType20; };
-    union { unsigned char unknown24[4]; int value24; int previousShotType24; };
-    union { int replaySelector28; int selector; unsigned char unknown28[4]; };
+    union { EtamaController *etama; void *subsystem2; unsigned char unknown08[4]; };
+    union { EffectManager *effectManager; void *subsystem3; };
+    union { void *subsystem4; EnemyManagerView *enemyManager; void *attackTarget; };
+    union { void *subsystem5; CardAttack *cardAttack; void *attackOwner; };
+    union { void *subsystem6; FrontSide *frontSide; };
+    union { AsciiGameSideRuntimeView *runtime; AsciiGameSideRuntimeView *state; FrontSideSideRuntimeView *hudRuntime; unsigned char unknown1C[4]; };
+    int characterId;
+    int previousCharacterId;
+    union { int replaySelector; int selector; unsigned char unknown28[4]; };
     union {
         unsigned char unknown2C[8];
-        struct { union { unsigned int value2C; int selectedParameter2C; }; unsigned int value30; };
-        struct { int characterIndex2C; union { unsigned char unknown30[4]; int auxPathIndex30; }; };
+        struct {
+            union { unsigned int selectedParameterU32; int selectedParameter; };
+            union { unsigned int auxPathIndexU32; int auxPathIndex; };
+        };
     };
-    union { unsigned int flags; unsigned int flags34; EnemySideFlagBits34 flagBits34; };
+    union { unsigned int flags; EnemySideFlagBits34 flagBits; };
 };
 
 typedef char AsciiGameManagerSideViewSizeIs38[
@@ -65,20 +66,20 @@ typedef char AsciiGameManagerSideViewSizeIs38[
 // Genuine Create/Register call targets independently identify these side
 // subsystems; the aliases do not change the 0x38-byte i386 storage record.
 typedef char AsciiGameManagerTypedSubsystemsAtOffsets[
-    (offsetof(AsciiGameManagerSideView, background00) == 0x00 &&
-     offsetof(AsciiGameManagerSideView, player04) == 0x04 &&
-     offsetof(AsciiGameManagerSideView, etama08) == 0x08 &&
-     offsetof(AsciiGameManagerSideView, effectManager0C) == 0x0C &&
-     offsetof(AsciiGameManagerSideView, enemyManager10) == 0x10 &&
-     offsetof(AsciiGameManagerSideView, cardAttack14) == 0x14 &&
-     offsetof(AsciiGameManagerSideView, frontSide18) == 0x18) ? 1 : -1];
+    (offsetof(AsciiGameManagerSideView, background) == 0x00 &&
+     offsetof(AsciiGameManagerSideView, playerLifecycle) == 0x04 &&
+     offsetof(AsciiGameManagerSideView, etama) == 0x08 &&
+     offsetof(AsciiGameManagerSideView, effectManager) == 0x0C &&
+     offsetof(AsciiGameManagerSideView, enemyManager) == 0x10 &&
+     offsetof(AsciiGameManagerSideView, cardAttack) == 0x14 &&
+     offsetof(AsciiGameManagerSideView, frontSide) == 0x18) ? 1 : -1];
 
 typedef char AsciiGameManagerEnemySideAliases[
-    (offsetof(AsciiGameManagerSideView, rewardPlayer04) == 0x04 &&
-     offsetof(AsciiGameManagerSideView, playerLifecycle04) == 0x04 &&
-     offsetof(AsciiGameManagerSideView, owner14) == 0x14 &&
-     offsetof(AsciiGameManagerSideView, characterIndex20) == 0x20 &&
-     offsetof(AsciiGameManagerSideView, flagBits34) == 0x34) ? 1 : -1];
+    (offsetof(AsciiGameManagerSideView, rewardPlayer) == 0x04 &&
+     offsetof(AsciiGameManagerSideView, playerLifecycle) == 0x04 &&
+     offsetof(AsciiGameManagerSideView, cardAttack) == 0x14 &&
+     offsetof(AsciiGameManagerSideView, characterId) == 0x20 &&
+     offsetof(AsciiGameManagerSideView, flagBits) == 0x34) ? 1 : -1];
 
 typedef char AsciiGameManagerNativeSetupSideOffsets[
     (offsetof(AsciiGameManagerSideView, subsystem0) == 0x00 &&
@@ -89,8 +90,8 @@ typedef char AsciiGameManagerNativeSetupSideOffsets[
      offsetof(AsciiGameManagerSideView, subsystem5) == 0x14 &&
      offsetof(AsciiGameManagerSideView, subsystem6) == 0x18 &&
      offsetof(AsciiGameManagerSideView, state) == 0x1C &&
-     offsetof(AsciiGameManagerSideView, value20) == 0x20 &&
-     offsetof(AsciiGameManagerSideView, value24) == 0x24 &&
+     offsetof(AsciiGameManagerSideView, characterId) == 0x20 &&
+     offsetof(AsciiGameManagerSideView, previousCharacterId) == 0x24 &&
      offsetof(AsciiGameManagerSideView, selector) == 0x28 &&
      offsetof(AsciiGameManagerSideView, flags) == 0x34) ? 1 : -1];
 

@@ -204,23 +204,23 @@ void AnmManager::CopySurfaceToBackbuffer(
         return;
 
     IDirect3DSurface8 *destSurface;
-    if (g_Supervisor.d3dDevice08->GetBackBuffer(
+    if (g_Supervisor.d3dDevice->GetBackBuffer(
             0, D3DBACKBUFFER_TYPE_MONO, &destSurface) != D3D_OK)
         return;
 
     if (NativeAnmSurfaceSlot(reinterpret_cast<AnmManagerSurfaceView *>(this)->surfaces, surfaceIndex) == NULL)
     {
-        if (g_Supervisor.d3dDevice08->CreateRenderTarget(
+        if (g_Supervisor.d3dDevice->CreateRenderTarget(
                 NativeAnmSurfaceSlot(reinterpret_cast<AnmManagerSurfaceView *>(this)->surfaceInfo, surfaceIndex).Width,
                 NativeAnmSurfaceSlot(reinterpret_cast<AnmManagerSurfaceView *>(this)->surfaceInfo, surfaceIndex).Height,
-                g_Supervisor.presentParameters350.BackBufferFormat,
+                g_Supervisor.presentParameters.BackBufferFormat,
                 D3DMULTISAMPLE_NONE, TRUE,
                 &NativeAnmSurfaceSlot(reinterpret_cast<AnmManagerSurfaceView *>(this)->surfaces, surfaceIndex)) != D3D_OK)
         {
-            if (g_Supervisor.d3dDevice08->CreateImageSurface(
+            if (g_Supervisor.d3dDevice->CreateImageSurface(
                     NativeAnmSurfaceSlot(reinterpret_cast<AnmManagerSurfaceView *>(this)->surfaceInfo, surfaceIndex).Width,
                     NativeAnmSurfaceSlot(reinterpret_cast<AnmManagerSurfaceView *>(this)->surfaceInfo, surfaceIndex).Height,
-                    g_Supervisor.presentParameters350.BackBufferFormat,
+                    g_Supervisor.presentParameters.BackBufferFormat,
                     &NativeAnmSurfaceSlot(reinterpret_cast<AnmManagerSurfaceView *>(this)->surfaces, surfaceIndex)) != D3D_OK)
             {
                 destSurface->Release();
@@ -244,7 +244,7 @@ void AnmManager::CopySurfaceToBackbuffer(
     sourceRect.bottom = NativeAnmSurfaceSlot(reinterpret_cast<AnmManagerSurfaceView *>(this)->surfaceInfo, surfaceIndex).Height;
     destPoint.x = x;
     destPoint.y = y;
-    g_Supervisor.d3dDevice08->CopyRects(
+    g_Supervisor.d3dDevice->CopyRects(
         NativeAnmSurfaceSlot(reinterpret_cast<AnmManagerSurfaceView *>(this)->surfaces, surfaceIndex), &sourceRect, 1, destSurface,
         &destPoint);
     destSurface->Release();
@@ -258,23 +258,23 @@ void AnmManager::CopySurfaceToBackbuffer2(
         return;
 
     IDirect3DSurface8 *backbuffer;
-    if (g_Supervisor.d3dDevice08->GetBackBuffer(
+    if (g_Supervisor.d3dDevice->GetBackBuffer(
             0, D3DBACKBUFFER_TYPE_MONO, &backbuffer) != D3D_OK)
         return;
 
     if (NativeAnmSurfaceSlot(reinterpret_cast<AnmManagerSurfaceView *>(this)->surfaces, surfaceIndex) == NULL)
     {
-        if (g_Supervisor.d3dDevice08->CreateRenderTarget(
+        if (g_Supervisor.d3dDevice->CreateRenderTarget(
                 NativeAnmSurfaceSlot(reinterpret_cast<AnmManagerSurfaceView *>(this)->surfaceInfo, surfaceIndex).Width,
                 NativeAnmSurfaceSlot(reinterpret_cast<AnmManagerSurfaceView *>(this)->surfaceInfo, surfaceIndex).Height,
-                g_Supervisor.presentParameters350.BackBufferFormat,
+                g_Supervisor.presentParameters.BackBufferFormat,
                 D3DMULTISAMPLE_NONE, TRUE,
                 &NativeAnmSurfaceSlot(reinterpret_cast<AnmManagerSurfaceView *>(this)->surfaces, surfaceIndex)) != D3D_OK)
         {
-            if (g_Supervisor.d3dDevice08->CreateImageSurface(
+            if (g_Supervisor.d3dDevice->CreateImageSurface(
                     NativeAnmSurfaceSlot(reinterpret_cast<AnmManagerSurfaceView *>(this)->surfaceInfo, surfaceIndex).Width,
                     NativeAnmSurfaceSlot(reinterpret_cast<AnmManagerSurfaceView *>(this)->surfaceInfo, surfaceIndex).Height,
-                    g_Supervisor.presentParameters350.BackBufferFormat,
+                    g_Supervisor.presentParameters.BackBufferFormat,
                     &NativeAnmSurfaceSlot(reinterpret_cast<AnmManagerSurfaceView *>(this)->surfaces, surfaceIndex)) != D3D_OK)
             {
                 backbuffer->Release();
@@ -298,7 +298,7 @@ void AnmManager::CopySurfaceToBackbuffer2(
     rect.bottom = rectTop + height;
     point.x = rectX;
     point.y = rectY;
-    g_Supervisor.d3dDevice08->CopyRects(
+    g_Supervisor.d3dDevice->CopyRects(
         NativeAnmSurfaceSlot(reinterpret_cast<AnmManagerSurfaceView *>(this)->surfaces, surfaceIndex), &rect, 1, backbuffer, &point);
     backbuffer->Release();
 }
@@ -313,7 +313,7 @@ void AnmManager::CaptureToTexture(
     this->FlushVertexBuffer();
 
     IDirect3DSurface8 *backbuffer;
-    if (g_Supervisor.d3dDevice08->GetBackBuffer(
+    if (g_Supervisor.d3dDevice->GetBackBuffer(
             0, D3DBACKBUFFER_TYPE_MONO, &backbuffer) != D3D_OK)
         return;
 
@@ -371,32 +371,32 @@ void AnmManager::CaptureToSurface(
     dstRect.bottom = dstY + dstH;
 
     IDirect3DSurface8 *backbuffer;
-    if (g_Supervisor.d3dDevice08->GetBackBuffer(
+    if (g_Supervisor.d3dDevice->GetBackBuffer(
             0, D3DBACKBUFFER_TYPE_MONO, &backbuffer) != D3D_OK)
         return;
 
     NativeAnmSurfaceSlot(manager->surfaceInfo, captureSurfaceIndex).Width = dstW;
     NativeAnmSurfaceSlot(manager->surfaceInfo, captureSurfaceIndex).Height = dstH;
 
-    if (g_Supervisor.d3dDevice08->CreateRenderTarget(
+    if (g_Supervisor.d3dDevice->CreateRenderTarget(
             NativeAnmSurfaceSlot(manager->surfaceInfo, captureSurfaceIndex).Width,
             NativeAnmSurfaceSlot(manager->surfaceInfo, captureSurfaceIndex).Height,
-            g_Supervisor.presentParameters350.BackBufferFormat,
+            g_Supervisor.presentParameters.BackBufferFormat,
             D3DMULTISAMPLE_NONE, TRUE,
             &NativeAnmSurfaceSlot(manager->surfaces, captureSurfaceIndex)) != D3D_OK)
     {
-        if (g_Supervisor.d3dDevice08->CreateImageSurface(
+        if (g_Supervisor.d3dDevice->CreateImageSurface(
                 NativeAnmSurfaceSlot(manager->surfaceInfo, captureSurfaceIndex).Width,
                 NativeAnmSurfaceSlot(manager->surfaceInfo, captureSurfaceIndex).Height,
-                g_Supervisor.presentParameters350.BackBufferFormat,
+                g_Supervisor.presentParameters.BackBufferFormat,
                 &NativeAnmSurfaceSlot(manager->surfaces, captureSurfaceIndex)) != D3D_OK)
             goto out;
     }
 
-    if (g_Supervisor.d3dDevice08->CreateImageSurface(
+    if (g_Supervisor.d3dDevice->CreateImageSurface(
             NativeAnmSurfaceSlot(manager->surfaceInfo, captureSurfaceIndex).Width,
             NativeAnmSurfaceSlot(manager->surfaceInfo, captureSurfaceIndex).Height,
-            g_Supervisor.presentParameters350.BackBufferFormat,
+            g_Supervisor.presentParameters.BackBufferFormat,
             &NativeAnmSurfaceSlot(manager->surfacesBis, captureSurfaceIndex)) != D3D_OK)
         goto out;
 

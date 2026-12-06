@@ -8,7 +8,7 @@ int __fastcall ReplayManagerView::ControlPlaybackFrameAdvance(ReplayManagerView 
 {
     if ((g_GameManager.flags & 4) != 0 &&
         (g_GameManager.flags & 0x200) == 0 &&
-        g_GameManager.frontFactoryA8->IsBlocked())
+        g_GameManager.frontFactory->IsBlocked())
     {
         if (replayManager->frameCounter % 3 != 2)
             return 6;

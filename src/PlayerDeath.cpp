@@ -20,32 +20,32 @@ extern RngRuntimeView g_ReplayRng;
 
 void PlayerLifecycleView::EnterDeathState()
 {
-    if (g_GameManager.frontFactoryA8->GetTransitionBlockFlag())
+    if (g_GameManager.frontFactory->GetTransitionBlockFlag())
         return;
 
     g_SoundPlayer.PlaySoundPositionedByIdx(SOUND_PICHUN, position1B88.x);
 
-    int counterStep = g_GameManager.valueB8;
+    int counterStep = g_GameManager.rankTier;
     if (selector != 0)
         counterStep += g_GameManager.valueBC;
 
     if (header24.state84 <= 1)
     {
-        if (sideState->shotType20 == 8 &&
+        if (sideState->characterId == 8 &&
             scalar30388 >= 200.0f)
         {
             if (scalar30388 >= 400.0f)
             {
-                if (!opponentState->enemyManager10->FindActiveEnemyBySideCategory(3))
+                if (!opponentState->enemyManager->FindActiveEnemyBySideCategory(3))
                 {
-                    opponentState->cardAttack14->StartAttack(2, 2, 0, primaryShtFile->modePath2);
+                    opponentState->cardAttack->StartAttack(2, 2, 0, primaryShtFile->modePath2);
                     scalar30384 = 0.0f;
                     scalar30388 = 0.0f;
                     ConfigureState3Effect15();
                     return;
                 }
 
-                opponentState->cardAttack14->StartAttack(1, 1, 0, primaryShtFile->modePath1);
+                opponentState->cardAttack->StartAttack(1, 1, 0, primaryShtFile->modePath1);
                 scalar30384 = 100.0f;
                 scalar30388 = 100.0f;
                 ConfigureState3Effect14();
@@ -53,7 +53,7 @@ void PlayerLifecycleView::EnterDeathState()
             }
             if (scalar30388 >= 300.0f)
             {
-                opponentState->cardAttack14->StartAttack(1, 1, 0, primaryShtFile->modePath1);
+                opponentState->cardAttack->StartAttack(1, 1, 0, primaryShtFile->modePath1);
                 scalar30384 = 0.0f;
                 scalar30388 = 0.0f;
                 ConfigureState3Effect14();
@@ -62,7 +62,7 @@ void PlayerLifecycleView::EnterDeathState()
 
             if (scalar30388 >= 200.0f)
             {
-                opponentState->cardAttack14->StartAttack(0, 0, 0, primaryShtFile->modePath0);
+                opponentState->cardAttack->StartAttack(0, 0, 0, primaryShtFile->modePath0);
                 scalar30384 = 0.0f;
                 scalar30388 = 0.0f;
                 ConfigureState3Effect13();
@@ -72,8 +72,8 @@ void PlayerLifecycleView::EnterDeathState()
         }
 
         header24.state84 = 0;
-        g_GameManager.frontFactoryA8->SelectOpponentSide(1 - sideIndex);
-        sideState->effectManager0C->SpawnEffectInFixedSlot(
+        g_GameManager.frontFactory->SelectOpponentSide(1 - sideIndex);
+        sideState->effectManager->SpawnEffectInFixedSlot(
             TH09_EFFECT_PLAYER_DEATH_RING, reinterpret_cast<const EffectFloat3 *>(&position1B88),
             4, 0xFF4040FFu);
     }
@@ -87,7 +87,7 @@ void PlayerLifecycleView::EnterDeathState()
         else
         {
             g_SoundPlayer.PlaySoundByIdx(SOUND_LOW_LIFE_WARNING, sideIndex != 0 ? 500 : -500);
-            sideState->frontSide18->ClearState(0);
+            sideState->frontSide->ClearState(0);
             header24.state84 = 1;
         }
     }
@@ -99,8 +99,8 @@ void PlayerLifecycleView::EnterDeathState()
     movementFields1CCC.movementAngle1CD8 = angle;
     SetPolar2D(reinterpret_cast<Float2 *>(reinterpret_cast<Float3 *>(&movementFields1CCC.velocity1CCC)), angle, 1.0f);
 
-    FRONT_NATIVE_TIMER(g_GameManager.frontFactoryA8, sideIndex) = 60;
-    FRONT_NATIVE_COLOR(g_GameManager.frontFactoryA8, sideIndex) = 0x80FF0000u;
+    FRONT_NATIVE_TIMER(g_GameManager.frontFactory, sideIndex) = 60;
+    FRONT_NATIVE_COLOR(g_GameManager.frontFactory, sideIndex) = 0x80FF0000u;
 
     Effect *vmHandle = focusEffect364;
     if (vmHandle != NULL)
@@ -112,12 +112,12 @@ void PlayerLifecycleView::EnterDeathState()
         secondaryEffect368 = NULL;
     }
 
-    reinterpret_cast<GameManagerValueCCView *>(&g_GameManager.valueB0)->
+    reinterpret_cast<GameManagerValueCCView *>(&g_GameManager.rankElapsedFrames)->
         SubtractSaturating(1500);
-    if (g_GameManager.valueB8 > 4)
-        g_GameManager.valueB8 -= 2;
-    else if (g_GameManager.valueB8 > 2)
-        --g_GameManager.valueB8;
+    if (g_GameManager.rankTier > 4)
+        g_GameManager.rankTier -= 2;
+    else if (g_GameManager.rankTier > 2)
+        --g_GameManager.rankTier;
 
     ownerState30410.Reset();
     header24.Reset();

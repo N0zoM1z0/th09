@@ -139,7 +139,7 @@ int EtamaController::OnDraw(EtamaController *mgr)
             bullet = bullet->nextInDrawBucket;
         }
     }
-    mgr->sideState->effectManager0C->DrawBulletLayerEffects();
+    mgr->sideState->effectManager->DrawBulletLayerEffects();
     return 1;
 }
 

@@ -6,8 +6,8 @@ extern GameErrorContext g_GameErrorContext;
 
 int SupervisorInitializeD3D()
 {
-    g_Supervisor.d3d04 = Direct3DCreate8(D3D_SDK_VERSION);
-    if (g_Supervisor.d3d04 == NULL)
+    g_Supervisor.d3dIface = Direct3DCreate8(D3D_SDK_VERSION);
+    if (g_Supervisor.d3dIface == NULL)
     {
         g_GameErrorContext.Fatal(
             "Direct3D \x83\x49\x83\x75\x83\x57\x83\x46\x83\x4e\x83\x67"

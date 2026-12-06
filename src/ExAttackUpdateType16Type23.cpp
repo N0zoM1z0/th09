@@ -53,7 +53,7 @@ int __fastcall ExAttackUpdateCallbackType16_23(ExAttackRecord *base)
         if (record->timer10 > 20)
         {
             if (g_GameManager.sides[record->opponentSide04]
-                    .player04->CheckBulletCollision(
+                    .playerLifecycle->CheckBulletCollision(
                     reinterpret_cast<PlayerPositionView *>(&record->position20),
                     reinterpret_cast<PlayerPositionView *>(&collisionSize),
                     0) == 2)
@@ -78,7 +78,7 @@ int __fastcall ExAttackUpdateCallbackType16_23(ExAttackRecord *base)
                 return 1;
 
             g_GameManager.sides[record->opponentSide04]
-                .player04->collisionQuery36C.AppendCircleRecord(
+                .playerLifecycle->collisionQuery36C.AppendCircleRecord(
                     reinterpret_cast<PlayerPositionView *>(&record->position20),
                     13.0f,
                     0);
@@ -105,7 +105,7 @@ int __fastcall ExAttackUpdateCallbackType16_23(ExAttackRecord *base)
             if (record->position20.x < 0.0f)
             {
                 g_GameManager.sides[record->side08]
-                    .player04->header24.anmFile98->ExecuteAnmIdx(
+                    .playerLifecycle->header24.anmFile98->ExecuteAnmIdx(
                     reinterpret_cast<AnmVm *>(record->dynamicData1C),
                     11);
                 extra->scalar10 = -0.03f;
@@ -113,7 +113,7 @@ int __fastcall ExAttackUpdateCallbackType16_23(ExAttackRecord *base)
             else
             {
                 g_GameManager.sides[record->side08]
-                    .player04->header24.anmFile98->ExecuteAnmIdx(
+                    .playerLifecycle->header24.anmFile98->ExecuteAnmIdx(
                     reinterpret_cast<AnmVm *>(record->dynamicData1C),
                     12);
                 extra->scalar10 = 0.03f;

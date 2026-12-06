@@ -53,10 +53,10 @@ typedef char BulletNativeGameManagerOwner[
     (offsetof(AsciiGameManagerView, sides) == 0 &&
      sizeof(AsciiGameManagerSideView) == 0x38 &&
      offsetof(AsciiGameManagerView, flags) == 0x134 &&
-     offsetof(AsciiGameManagerSideView, player04) == 0x04 &&
-     offsetof(AsciiGameManagerSideView, effectManager0C) == 0x0C &&
+     offsetof(AsciiGameManagerSideView, playerLifecycle) == 0x04 &&
+     offsetof(AsciiGameManagerSideView, effectManager) == 0x0C &&
      offsetof(BulletSideStateView, player) == 0x04 &&
-     offsetof(BulletSideStateView, effectManager0C) == 0x0C) ? 1 : -1];
+     offsetof(BulletSideStateView, effectManager) == 0x0C) ? 1 : -1];
 
 int g_BulletSpriteOffsetSmall[16] = {
     0, 1, 1, 1, 1, 2, 2, 2, 2, 3, 3, 3, 4, 4, 4, 0,
@@ -176,7 +176,7 @@ static void UpdateBulletDeceleration(Bullet *bullet)
     {
         magnitude = 5.0f - (float)state.timer * (5.0f / 16.0f);
         SetPolar2D(reinterpret_cast<Float2 *>(&(bullet->velocity)),
-            bullet->angle, (magnitude + bullet->speed) * g_Supervisor.framerateMultiplier5B8);
+            bullet->angle, (magnitude + bullet->speed) * g_Supervisor.framerateMultiplier);
     }
     else
     {
@@ -194,7 +194,7 @@ static void UpdateBulletVectorAcceleration(Bullet *bullet)
     }
     else
     {
-        bullet->velocity += bullet->exStates[1].vector * g_Supervisor.framerateMultiplier5B8;
+        bullet->velocity += bullet->exStates[1].vector * g_Supervisor.framerateMultiplier;
         if ((float)AnmProjectionAbs(bullet->velocity.x) > 0.0001f ||
             (float)AnmProjectionAbs(bullet->velocity.y) > 0.0001f)
             bullet->angle = Th09EclRunControl::VectorAngle(
@@ -214,11 +214,11 @@ static void UpdateBulletPolarAcceleration(Bullet *bullet)
     {
         bullet->angle = AddNormalizeAngle(
             bullet->angle,
-            g_Supervisor.framerateMultiplier5B8 * bullet->exStates[2].angleDelta);
+            g_Supervisor.framerateMultiplier * bullet->exStates[2].angleDelta);
         bullet->speed +=
-            g_Supervisor.framerateMultiplier5B8 * bullet->exStates[2].speedDelta;
+            g_Supervisor.framerateMultiplier * bullet->exStates[2].speedDelta;
         SetPolar2D(reinterpret_cast<Float2 *>(&(bullet->velocity)),
-            bullet->angle, g_Supervisor.framerateMultiplier5B8 * bullet->speed);
+            bullet->angle, g_Supervisor.framerateMultiplier * bullet->speed);
     }
     state.timer++;
 }
@@ -249,7 +249,7 @@ static void UpdateBulletRelativeDirectionChange(Bullet *bullet)
                     ((float)state.timer * bullet->speed) / interval;
     }
     SetPolar2D(reinterpret_cast<Float2 *>(&(bullet->velocity)),
-        bullet->angle, magnitude * g_Supervisor.framerateMultiplier5B8);
+        bullet->angle, magnitude * g_Supervisor.framerateMultiplier);
     state.timer++;
 }
 
@@ -279,7 +279,7 @@ static void UpdateBulletAbsoluteDirectionChange(Bullet *bullet)
                     ((float)state.timer * bullet->speed) / interval;
     }
     SetPolar2D(reinterpret_cast<Float2 *>(&(bullet->velocity)),
-        bullet->angle, magnitude * g_Supervisor.framerateMultiplier5B8);
+        bullet->angle, magnitude * g_Supervisor.framerateMultiplier);
     state.timer++;
 }
 
@@ -299,7 +299,7 @@ static void UpdateBulletAimedDirectionChange(Bullet *bullet)
             bullet->exStates[3].directionChangeRepeatCount)
             bullet->activeTransformFlags &= ~BULLET_TRANSFORM_CHANGE_DIRECTION_AIMED;
         bullet->angle = AddNormalizeAngle(
-            reinterpret_cast<PlayerAngleView *>(bullet->controller->sideState->player04)->AngleToPoint(reinterpret_cast<PlayerAngleFloat3View *>(&bullet->position)),
+            reinterpret_cast<PlayerAngleView *>(bullet->controller->sideState->playerLifecycle)->AngleToPoint(reinterpret_cast<PlayerAngleFloat3View *>(&bullet->position)),
             bullet->exStates[3].directionChangeAngle);
         bullet->speed = bullet->exStates[3].directionChangeSpeed;
         magnitude = bullet->speed;
@@ -311,7 +311,7 @@ static void UpdateBulletAimedDirectionChange(Bullet *bullet)
                     ((float)state.timer * bullet->speed) / interval;
     }
     SetPolar2D(reinterpret_cast<Float2 *>(&(bullet->velocity)),
-        bullet->angle, magnitude * g_Supervisor.framerateMultiplier5B8);
+        bullet->angle, magnitude * g_Supervisor.framerateMultiplier);
     state.timer++;
 }
 
@@ -338,7 +338,7 @@ static void UpdateBulletBoundaryBounce(Bullet *bullet)
         bullet->speed = bullet->exStates[4].bounceSpeed;
         magnitude = bullet->speed;
         SetPolar2D(reinterpret_cast<Float2 *>(&(bullet->velocity)),
-            bullet->angle, magnitude * g_Supervisor.framerateMultiplier5B8);
+            bullet->angle, magnitude * g_Supervisor.framerateMultiplier);
         bullet->exStates[4].bouncesCompleted = static_cast<int>(
             static_cast<unsigned int>(
                 bullet->exStates[4].bouncesCompleted) + 1u);
@@ -478,7 +478,7 @@ Bullet *EtamaController::SpawnSingleBullet(
     float *bulletPosition = bullet->position;
     reinterpret_cast<Float3 *>(bulletPosition)->z = 0.1f;
     SetPolar2D(reinterpret_cast<Float2 *>(&(bullet->velocity)),
-        angle, speed * g_Supervisor.framerateMultiplier5B8);
+        angle, speed * g_Supervisor.framerateMultiplier);
     bullet->activeTransformFlags = descriptor->transformFlags;
     bullet->color = descriptor->color;
     bullet->zoneTransitionCooldownFrames = 0;
@@ -589,7 +589,7 @@ Bullet *EtamaController::SpawnBulletPatternPrimary(BulletSpawnDescriptor *descri
     int index2;
     Bullet *result;
     descriptor->templateSprites = &this->bulletTypeSprites[descriptor->bulletType];
-    angleToPlayer = reinterpret_cast<PlayerAngleView *>(this->sideState->player04)->AngleToPoint(reinterpret_cast<PlayerAngleFloat3View *>(&descriptor->position));
+    angleToPlayer = reinterpret_cast<PlayerAngleView *>(this->sideState->playerLifecycle)->AngleToPoint(reinterpret_cast<PlayerAngleFloat3View *>(&descriptor->position));
     for (index2 = 0; index2 < descriptor->count2; ++index2)
     {
         for (index1 = 0; index1 < descriptor->count1; ++index1)
@@ -612,7 +612,7 @@ Bullet *EtamaController::SpawnBulletPatternSecondary(BulletSpawnDescriptor *desc
     int index2;
     Bullet *result;
     descriptor->templateSprites = &this->bulletTypeSprites[descriptor->bulletType];
-    angleToPlayer = reinterpret_cast<PlayerAngleView *>(this->sideState->player04)->AngleToPoint(reinterpret_cast<PlayerAngleFloat3View *>(&descriptor->position));
+    angleToPlayer = reinterpret_cast<PlayerAngleView *>(this->sideState->playerLifecycle)->AngleToPoint(reinterpret_cast<PlayerAngleFloat3View *>(&descriptor->position));
     for (index2 = 0; index2 < descriptor->count2; ++index2)
     {
         for (index1 = 0; index1 < descriptor->count1; ++index1)
@@ -790,7 +790,7 @@ int EtamaController::OnUpdate(EtamaController *controller)
                 int collisionResult;
                 if (bullet->isGrazed == 0)
                 {
-                    collisionResult = controller->sideState->player04->CheckGrazeCollision(
+                    collisionResult = controller->sideState->playerLifecycle->CheckGrazeCollision(
                         reinterpret_cast<PlayerPositionView *>(&bullet->position),
                         reinterpret_cast<PlayerPositionView *>(&bullet->sprites.collisionSize), bullet);
                     if (collisionResult == 1)
@@ -806,7 +806,7 @@ int EtamaController::OnUpdate(EtamaController *controller)
                     }
                 }
 
-                collisionResult = controller->sideState->player04->CheckBulletCollision(
+                collisionResult = controller->sideState->playerLifecycle->CheckBulletCollision(
                     reinterpret_cast<PlayerPositionView *>(&bullet->position),
                     reinterpret_cast<PlayerPositionView *>(&bullet->sprites.collisionSize), bullet);
                 if (collisionResult != 0 &&
@@ -817,7 +817,7 @@ int EtamaController::OnUpdate(EtamaController *controller)
                 }
                 else
                 {
-                    controller->sideState->player04->collisionQuery36C.AppendBoxRecord(
+                    controller->sideState->playerLifecycle->collisionQuery36C.AppendBoxRecord(
                             reinterpret_cast<PlayerPositionView *>(&bullet->position),
                             reinterpret_cast<PlayerPositionView *>(
                                 &bullet->sprites.collisionSize),
@@ -849,7 +849,7 @@ updateTimers:
         float laserCenter[3];
         float laserSize[3];
 
-        laser->endOffset += g_Supervisor.framerateMultiplier5B8 * laser->speed;
+        laser->endOffset += g_Supervisor.framerateMultiplier * laser->speed;
         if (laser->endOffset - laser->startOffset > laser->startLength)
             laser->startOffset = laser->endOffset - laser->startLength;
         if (laser->startOffset < 0.0f)
@@ -892,7 +892,7 @@ updateTimers:
                 laserSize[0] = currentWidth / 2.0f;
             }
             if (laser->timer >= laser->hitboxStartTime)
-                controller->sideState->player04->collisionQuery36C.AppendLaserRecord(
+                controller->sideState->playerLifecycle->collisionQuery36C.AppendLaserRecord(
                         reinterpret_cast<PlayerPositionView *>(laserCenter),
                         reinterpret_cast<PlayerPositionView *>(laserSize),
                         reinterpret_cast<PlayerPositionView *>(&laser->position),
@@ -904,7 +904,7 @@ updateTimers:
             ++laser->state;
             laser->currentWidth = laser->width;
         case 1:
-            controller->sideState->player04->collisionQuery36C.AppendLaserRecord(
+            controller->sideState->playerLifecycle->collisionQuery36C.AppendLaserRecord(
                         reinterpret_cast<PlayerPositionView *>(laserCenter),
                         reinterpret_cast<PlayerPositionView *>(laserSize),
                         reinterpret_cast<PlayerPositionView *>(&laser->position),
@@ -939,7 +939,7 @@ updateTimers:
                 }
             }
             if (laser->timer < laser->hitboxEndDelay)
-                controller->sideState->player04->collisionQuery36C.AppendLaserRecord(
+                controller->sideState->playerLifecycle->collisionQuery36C.AppendLaserRecord(
                         reinterpret_cast<PlayerPositionView *>(laserCenter),
                         reinterpret_cast<PlayerPositionView *>(laserSize),
                         reinterpret_cast<PlayerPositionView *>(&laser->position),

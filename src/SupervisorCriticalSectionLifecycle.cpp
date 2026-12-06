@@ -8,11 +8,11 @@
 void Supervisor::InitializeCriticalSections()
 {
     for (int i = 0; i < 5; ++i)
-        InitializeCriticalSection(&criticalSections6C0[i]);
+        InitializeCriticalSection(&criticalSections[i]);
 }
 
 void Supervisor::DeleteCriticalSections()
 {
     for (int i = 0; i < 5; ++i)
-        DeleteCriticalSection(&criticalSections6C0[i]);
+        DeleteCriticalSection(&criticalSections[i]);
 }

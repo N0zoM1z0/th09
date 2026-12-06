@@ -21,16 +21,16 @@ typedef unsigned int u32;
 // The two original DirectInput device pointers reside in the native
 // Supervisor's contiguous +0x14..+0x1B controller array.
 typedef char ControllerNativeDeviceSlotsAt14[
-    (offsetof(Supervisor, controllers14) == 0x14 &&
-     sizeof(((Supervisor *)0)->controllers14) == 8 &&
-     offsetof(Supervisor, controller014) == 0x14 &&
-     offsetof(Supervisor, controller118) == 0x18) ? 1 : -1];
+    (offsetof(Supervisor, controllers) == 0x14 &&
+     sizeof(((Supervisor *)0)->controllers) == 8 &&
+     offsetof(Supervisor, controller0) == 0x14 &&
+     offsetof(Supervisor, controller1) == 0x18) ? 1 : -1];
 typedef char ControllerMappingsAt58[
     (offsetof(ReplayInputState, keyCodes58) == 0x58) ? 1 : -1];
 typedef char ControllerThresholdXAt430[
-    (offsetof(Supervisor, config388) + offsetof(GameConfiguration, padXAxis) == 0x430) ? 1 : -1];
+    (offsetof(Supervisor, cfg) + offsetof(GameConfiguration, padXAxis) == 0x430) ? 1 : -1];
 typedef char ControllerThresholdYAt432[
-    (offsetof(Supervisor, config388) + offsetof(GameConfiguration, padYAxis) == 0x432) ? 1 : -1];
+    (offsetof(Supervisor, cfg) + offsetof(GameConfiguration, padYAxis) == 0x432) ? 1 : -1];
 
 namespace Controller
 {
@@ -79,7 +79,7 @@ u16 __fastcall GetControllerInput(int input, int pad, u16 buttons)
     // The three actual 0x8E-byte ReplayInputState slots are shared by
     // replay recording, Player movement and the controller pollers.
     playerInput = &g_ReplayInputStates[input];
-    if (g_Supervisor.controllers14[0] == NULL || g_Supervisor.controllers14[1] == NULL)
+    if (g_Supervisor.controllers[0] == NULL || g_Supervisor.controllers[1] == NULL)
     {
         memset(&joyInfo, 0, sizeof(joyInfo));
         joyInfo.dwSize = sizeof(joyInfo);
@@ -105,14 +105,14 @@ u16 __fastcall GetControllerInput(int input, int pad, u16 buttons)
         buttons |= (joyInfo.dwYpos < (g_JoystickCaps[pad].wYmin + g_JoystickCaps[pad].wYmax) / 2 - margin) ? 0x10 : 0;
         return buttons;
     }
-    hr = g_Supervisor.controllers14[pad]->Poll();
+    hr = g_Supervisor.controllers[pad]->Poll();
     if (FAILED(hr))
     {
         retries = 0;
-        hr = g_Supervisor.controllers14[pad]->Acquire();
+        hr = g_Supervisor.controllers[pad]->Acquire();
         while (hr == DIERR_INPUTLOST)
         {
-            hr = g_Supervisor.controllers14[pad]->Acquire();
+            hr = g_Supervisor.controllers[pad]->Acquire();
             retries++;
             if (retries >= 400)
             {
@@ -122,7 +122,7 @@ u16 __fastcall GetControllerInput(int input, int pad, u16 buttons)
         return buttons;
     }
     memset(&state, 0, sizeof(state));
-    hr = g_Supervisor.controllers14[pad]->GetDeviceState(sizeof(DIJOYSTATE2), &state);
+    hr = g_Supervisor.controllers[pad]->GetDeviceState(sizeof(DIJOYSTATE2), &state);
     if (FAILED(hr))
     {
         return buttons;
@@ -136,10 +136,10 @@ u16 __fastcall GetControllerInput(int input, int pad, u16 buttons)
     SetButtonFromDirectInputState(&buttons, playerInput->keyCodes58[6], 0x40, state.rgbButtons);
     SetButtonFromDirectInputState(&buttons, playerInput->keyCodes58[7], 0x80, state.rgbButtons);
     SetButtonFromDirectInputState(&buttons, playerInput->keyCodes58[8], 0x100, state.rgbButtons);
-    buttons |= (state.lX > static_cast<i16>(g_Supervisor.config388.padXAxis)) ? 0x80 : 0;
-    buttons |= (state.lX < -static_cast<i16>(g_Supervisor.config388.padXAxis)) ? 0x40 : 0;
-    buttons |= (state.lY > static_cast<i16>(g_Supervisor.config388.padYAxis)) ? 0x20 : 0;
-    buttons |= (state.lY < -static_cast<i16>(g_Supervisor.config388.padYAxis)) ? 0x10 : 0;
+    buttons |= (state.lX > static_cast<i16>(g_Supervisor.cfg.padXAxis)) ? 0x80 : 0;
+    buttons |= (state.lX < -static_cast<i16>(g_Supervisor.cfg.padXAxis)) ? 0x40 : 0;
+    buttons |= (state.lY > static_cast<i16>(g_Supervisor.cfg.padYAxis)) ? 0x20 : 0;
+    buttons |= (state.lY < -static_cast<i16>(g_Supervisor.cfg.padYAxis)) ? 0x10 : 0;
     return buttons;
 }
 

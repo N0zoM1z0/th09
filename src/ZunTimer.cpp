@@ -57,13 +57,13 @@ unsigned int ZunTimer::operator<=(int value)
 void ZunTimer::Increment(float value)
 {
     this->previous = this->current;
-    if (g_Supervisor.framerateMultiplier5B8 > 0.99f)
+    if (g_Supervisor.framerateMultiplier > 0.99f)
         this->subFrame += value;
     else
-        this->subFrame += g_Supervisor.framerateMultiplier5B8 * value;
+        this->subFrame += g_Supervisor.framerateMultiplier * value;
 
     this->current = (int)this->subFrame;
-    if ((g_Supervisor.flags5D4 & 0x20) != 0)
+    if ((g_Supervisor.volatileFlags & 0x20) != 0)
     {
         this->previous = -999999;
         this->subFrame += (float)this->current;

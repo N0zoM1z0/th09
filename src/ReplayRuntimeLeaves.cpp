@@ -12,5 +12,5 @@ void RngRuntimeView::ResetGenerationCount()
 
 int SupervisorReplayView::IsSpeedhackDetected()
 {
-    return (this->flags5D4 >> 3) & 1;
+    return (this->volatileFlags >> 3) & 1;
 }

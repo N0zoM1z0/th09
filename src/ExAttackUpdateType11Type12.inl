@@ -84,7 +84,7 @@ int __fastcall ExAttackUpdateCallbackType11(ExAttackRecord *base)
                 descriptor->InstallVectorAccelerationTransform(
                     1, 0, 120,
                     (g_GameManager.sides[1 - record->opponentSide04]
-                             .player04->header24.state80 *
+                             .playerLifecycle->header24.state80 *
                          0.05f +
                      2.0f) *
                         0.0083333338f,
@@ -95,12 +95,12 @@ int __fastcall ExAttackUpdateCallbackType11(ExAttackRecord *base)
                 descriptor->unknown1FA = 0;
                 descriptor->transformFlags = 0x00020014;
                 g_GameManager.sides[record->opponentSide04]
-                    .etama08->SpawnBulletPatternPrimary(descriptor);
+                    .etama->SpawnBulletPatternPrimary(descriptor);
                 extra->toggle04 = 1 - extra->toggle04;
             }
 
             if (g_GameManager.sides[record->opponentSide04]
-                    .player04->CheckBulletCollision(
+                    .playerLifecycle->CheckBulletCollision(
                     reinterpret_cast<PlayerPositionView *>(
                         &record->position20),
                     reinterpret_cast<PlayerPositionView *>(
@@ -142,7 +142,7 @@ int __fastcall ExAttackUpdateCallbackType11(ExAttackRecord *base)
 
         if (record->timer10 > 90)
         {
-            g_GameManager.sides[record->side08].player04
+            g_GameManager.sides[record->side08].playerLifecycle
                 ->header24.anmFile98->ExecuteAnmIdx(
                     reinterpret_cast<AnmVm *>(record->dynamicData1C), 9);
             ++extra->state00;
@@ -193,7 +193,7 @@ int __fastcall ExAttackUpdateCallbackType12(ExAttackRecord *base)
                 descriptor->InstallVectorAccelerationTransform(
                     1, 0, 120,
                     (g_GameManager.sides[1 - record->opponentSide04]
-                             .player04->header24.state80 *
+                             .playerLifecycle->header24.state80 *
                          0.05f +
                      2.0f) *
                         0.0083333338f,
@@ -204,12 +204,12 @@ int __fastcall ExAttackUpdateCallbackType12(ExAttackRecord *base)
                 descriptor->unknown1FA = 0;
                 descriptor->transformFlags = 0x00020014;
                 g_GameManager.sides[record->opponentSide04]
-                    .etama08->SpawnBulletPatternPrimary(descriptor);
+                    .etama->SpawnBulletPatternPrimary(descriptor);
                 extra->toggle04 = 1 - extra->toggle04;
             }
 
             if (g_GameManager.sides[record->opponentSide04]
-                    .player04->CheckBulletCollision(
+                    .playerLifecycle->CheckBulletCollision(
                     reinterpret_cast<PlayerPositionView *>(
                         &record->position20),
                     reinterpret_cast<PlayerPositionView *>(
@@ -251,7 +251,7 @@ int __fastcall ExAttackUpdateCallbackType12(ExAttackRecord *base)
 
         if (record->timer10 > 90)
         {
-            g_GameManager.sides[record->side08].player04
+            g_GameManager.sides[record->side08].playerLifecycle
                 ->header24.anmFile98->ExecuteAnmIdx(
                     reinterpret_cast<AnmVm *>(record->dynamicData1C), 9);
             ++extra->state00;

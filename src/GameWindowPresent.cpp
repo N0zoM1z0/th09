@@ -20,10 +20,10 @@ void GameWindow::Present()
 
     char snapshotPath[256];
 
-    if (supervisor->d3dDevice08->Present(NULL, NULL, NULL, NULL) < 0)
+    if (supervisor->d3dDevice->Present(NULL, NULL, NULL, NULL) < 0)
     {
         g_AnmManager->ReleaseSurfaces();
-        supervisor->d3dDevice08->Reset(&supervisor->presentParameters350);
+        supervisor->d3dDevice->Reset(&supervisor->presentParameters);
         ResetRenderState();
         supervisor->screenTransitionCountdown = 2;
     }
@@ -31,7 +31,7 @@ void GameWindow::Present()
     g_AnmManager->ServiceCaptureRequests();
 
     if (g_AsciiInput.WasPressed(0x800) != 0 &&
-        (supervisor->flags5D4 & 0x400) == 0)
+        (supervisor->volatileFlags & 0x400) == 0)
     {
         _mkdir("snapshot");
 

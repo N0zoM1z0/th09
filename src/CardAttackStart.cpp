@@ -38,17 +38,17 @@ typedef char CardAttackStartNativeFrontAux[
 // Player pointer needs the view that exposes the +0xA0/+0x303F0 counters.
 typedef char CardAttackStartNativeSideRecord[
     (sizeof(CardAttackStartSideView) == 0x38 &&
-     offsetof(CardAttackStartSideView, background00) == 0 &&
-     offsetof(CardAttackStartSideView, player04) == 0x04 &&
-     offsetof(CardAttackStartSideView, enemyManager10) == 0x10 &&
-     offsetof(CardAttackStartSideView, frontSide18) == 0x18) ? 1 : -1];
+     offsetof(CardAttackStartSideView, background) == 0 &&
+     offsetof(CardAttackStartSideView, playerLifecycle) == 0x04 &&
+     offsetof(CardAttackStartSideView, enemyManager) == 0x10 &&
+     offsetof(CardAttackStartSideView, frontSide) == 0x18) ? 1 : -1];
 
 // The original 0x20-byte value helper starts at the native GameManager
-// valueB0, whose +0x1C member is precisely canonical GameManager.valueCC.
+// rankElapsedFrames, whose +0x1C member is precisely canonical GameManager.exGaugeBonus.
 // Its original method name/ABI are retained without a second GameManager.
 typedef char CardAttackStartNativeManagerFields[
-    (offsetof(AsciiGameManagerView, valueB0) == 0xB0 &&
-     offsetof(AsciiGameManagerView, valueCC) == 0xCC &&
+    (offsetof(AsciiGameManagerView, rankElapsedFrames) == 0xB0 &&
+     offsetof(AsciiGameManagerView, exGaugeBonus) == 0xCC &&
      offsetof(AsciiGameManagerView, flags) == 0x134 &&
      sizeof(AsciiGameManagerView) == 0x390 &&
      offsetof(GameManagerValueCCView, value1C) == 0x1C) ? 1 : -1];
@@ -117,30 +117,30 @@ void CardAttack::StartAttack(
 {
     int displayValue;
     if (attackClass < 2)
-        displayValue = startOtherSideState08->player04->header24.state7C;
+        displayValue = startOtherSideState08->playerLifecycle->header24.state7C;
     else
-        displayValue = startOtherSideState08->player04->header24.state80;
+        displayValue = startOtherSideState08->playerLifecycle->header24.state80;
 
     reinterpret_cast<GameManagerValueCCView *>(
-        &g_GameManager.valueB0)->SubtractSaturating(500);
+        &g_GameManager.rankElapsedFrames)->SubtractSaturating(500);
 
     if (attackClass == 2)
     {
-        if (startSideState04->enemyManager10->FindActiveEnemyBySideCategory(3) != 0)
+        if (startSideState04->enemyManager->FindActiveEnemyBySideCategory(3) != 0)
             return;
 
-        if (startOtherSideState08->enemyManager10->FindActiveEnemyBySideCategory(3) != 0)
+        if (startOtherSideState08->enemyManager->FindActiveEnemyBySideCategory(3) != 0)
         {
             EnemyView *enemy =
-                startOtherSideState08->enemyManager10->FindActiveEnemyBySideCategory(3);
+                startOtherSideState08->enemyManager->FindActiveEnemyBySideCategory(3);
             enemy->primaryFlagBits337C.forceDeath08 = 1;
             // Retail increments live signed Player header counters as native
             // 32-bit words, including their modulo-2^32 overflow behavior.
             ++*reinterpret_cast<unsigned int *>(
-                &startOtherSideState08->player04->header24.state94);
+                &startOtherSideState08->playerLifecycle->header24.state94);
         }
         ++*reinterpret_cast<unsigned int *>(
-            &startOtherSideState08->player04->header24.state90);
+            &startOtherSideState08->playerLifecycle->header24.state90);
 
         if (secondaryUpdate1334 != 0)
         {
@@ -165,12 +165,12 @@ void CardAttack::StartAttack(
         secondaryEnd133C =
             g_CardAttackCallbackRows[secondaryRow1358].end;
 
-        if (startOtherSideState08->player04->header24.state80 < 16)
+        if (startOtherSideState08->playerLifecycle->header24.state80 < 16)
             ++*reinterpret_cast<unsigned int *>(
-            &startOtherSideState08->player04->header24.state80);
-        if (startSideState04->player04->header24.state80 < 16)
+            &startOtherSideState08->playerLifecycle->header24.state80);
+        if (startSideState04->playerLifecycle->header24.state80 < 16)
             ++*reinterpret_cast<unsigned int *>(
-            &startSideState04->player04->header24.state80);
+            &startSideState04->playerLifecycle->header24.state80);
 
         g_SoundPlayer.PlaySoundByIdx(SOUND_CAT_LOUD, 0);
     }
@@ -190,7 +190,7 @@ void CardAttack::StartAttack(
         primaryClass1350 = attackClass;
         strcpy(text18, text);
         ++*reinterpret_cast<unsigned int *>(
-            &startOtherSideState08->player04->header24.state8C);
+            &startOtherSideState08->playerLifecycle->header24.state8C);
 
         g_CardAttackCallbackRows[primaryRow134C].begin(
             this);
@@ -201,9 +201,9 @@ void CardAttack::StartAttack(
         primaryEnd1330 =
             g_CardAttackCallbackRows[primaryRow134C].end;
 
-        if (startOtherSideState08->player04->header24.state7C < 16)
+        if (startOtherSideState08->playerLifecycle->header24.state7C < 16)
             ++*reinterpret_cast<unsigned int *>(
-            &startOtherSideState08->player04->header24.state7C);
+            &startOtherSideState08->playerLifecycle->header24.state7C);
 
         g_SoundPlayer.PlaySoundByIdx(SOUND_CAT, 0);
     }
@@ -221,31 +221,31 @@ void CardAttack::StartAttack(
     presentationAnm14->SetSprite(
         &secondaryVms5F4[2], attackClass + 21);
 
-    g_GameManager.transitionBits134 |=
+    g_GameManager.transitionBits |=
         1u << sideIndex00;
     timer98 = 0;
 
-    startSideState04->background00->transitionMode = 1;
-    startSideState04->background00->transitionFrames = 30;
-    startOtherSideState08->background00->transitionMode = 2;
-    startOtherSideState08->background00->transitionFrames = 30;
+    startSideState04->background->transitionMode = 1;
+    startSideState04->background->transitionFrames = 30;
+    startOtherSideState08->background->transitionMode = 2;
+    startOtherSideState08->background->transitionFrames = 30;
 
     if (sideIndex00 == 1)
     {
-        startOtherSideState08->frontSide18->auxA678.sideAnm00->ExecuteAnmIdx(
-            &startOtherSideState08->frontSide18->auxA678.vms0C[0],
-            startOtherSideState08->player04->tableValue303F0);
-        startOtherSideState08->frontSide18->auxA678.sideAnm00->ExecuteAnmIdx(
-            &startOtherSideState08->frontSide18->auxA678.vms0C[1],
-            static_cast<int>(static_cast<unsigned int>(startOtherSideState08->player04->tableValue303F0) + 1u));
+        startOtherSideState08->frontSide->auxA678.sideAnm00->ExecuteAnmIdx(
+            &startOtherSideState08->frontSide->auxA678.vms0C[0],
+            startOtherSideState08->playerLifecycle->tableValue303F0);
+        startOtherSideState08->frontSide->auxA678.sideAnm00->ExecuteAnmIdx(
+            &startOtherSideState08->frontSide->auxA678.vms0C[1],
+            static_cast<int>(static_cast<unsigned int>(startOtherSideState08->playerLifecycle->tableValue303F0) + 1u));
     }
     else
     {
-        startOtherSideState08->frontSide18->auxA678.sideAnm00->ExecuteAnmIdx(
-            &startOtherSideState08->frontSide18->auxA678.vms0C[0],
-            static_cast<int>(static_cast<unsigned int>(startOtherSideState08->player04->tableValue303F0) + 2u));
-        startOtherSideState08->frontSide18->auxA678.sideAnm00->ExecuteAnmIdx(
-            &startOtherSideState08->frontSide18->auxA678.vms0C[1],
-            static_cast<int>(static_cast<unsigned int>(startOtherSideState08->player04->tableValue303F0) + 3u));
+        startOtherSideState08->frontSide->auxA678.sideAnm00->ExecuteAnmIdx(
+            &startOtherSideState08->frontSide->auxA678.vms0C[0],
+            static_cast<int>(static_cast<unsigned int>(startOtherSideState08->playerLifecycle->tableValue303F0) + 2u));
+        startOtherSideState08->frontSide->auxA678.sideAnm00->ExecuteAnmIdx(
+            &startOtherSideState08->frontSide->auxA678.vms0C[1],
+            static_cast<int>(static_cast<unsigned int>(startOtherSideState08->playerLifecycle->tableValue303F0) + 3u));
     }
 }

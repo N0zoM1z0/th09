@@ -32,11 +32,11 @@ struct SupervisorMusicTrackRecord
 };
 
 typedef char SupervisorAudioMusicModeAt436[
-    (offsetof(Supervisor, config388) + offsetof(GameConfiguration, musicMode) == 0x436) ? 1 : -1];
+    (offsetof(Supervisor, cfg) + offsetof(GameConfiguration, musicMode) == 0x436) ? 1 : -1];
 typedef char SupervisorAudioFramerateMultiplierAt5B8[
-    (offsetof(Supervisor, framerateMultiplier5B8) == 0x5B8) ? 1 : -1];
+    (offsetof(Supervisor, framerateMultiplier) == 0x5B8) ? 1 : -1];
 typedef char SupervisorAudioMidiAt5BC[
-    (offsetof(Supervisor, midiOutput5BC) == 0x5BC) ? 1 : -1];
+    (offsetof(Supervisor, midiOutput) == 0x5BC) ? 1 : -1];
 typedef char SupervisorMusicTrackRecordSizeIs10[
     (sizeof(SupervisorMusicTrackRecord) == 0x10) ? 1 : -1];
 }
@@ -95,11 +95,11 @@ int Supervisor::PlayMusic(int trackId, int unused)
     int unlockIndex = g_SupervisorMusicTracks[index].unlockIndex;
     int resolvedTrackId = g_SupervisorMusicTracks[index].trackId;
 
-    if (g_Supervisor.config388.musicMode == 2)
+    if (g_Supervisor.cfg.musicMode == 2)
     {
-        if (g_Supervisor.midiOutput5BC != NULL)
+        if (g_Supervisor.midiOutput != NULL)
             reinterpret_cast<SupervisorAudioMidiPlayTrackView *>(
-                g_Supervisor.midiOutput5BC)->PlayTrack(resolvedTrackId);
+                g_Supervisor.midiOutput)->PlayTrack(resolvedTrackId);
 
         if (!g_GameManager.IsReplayNeutral() &&
             !reinterpret_cast<SupervisorAudioGameManagerView *>(&g_GameManager)->HasFlagBit1())
@@ -107,7 +107,7 @@ int Supervisor::PlayMusic(int trackId, int unused)
     }
     else
     {
-        if (g_Supervisor.config388.musicMode == 1)
+        if (g_Supervisor.cfg.musicMode == 1)
         {
             if (g_Supervisor.IsMusicPreloaded())
                 g_SoundPlayer.QueueCommand(4, 0, "dummy");
@@ -130,17 +130,17 @@ int Supervisor::PlayAudio(char *path, int bgmUnlockIndex)
     char wavPathBuf[256];
     char *periodLoc;
 
-    if (g_Supervisor.config388.musicMode == 2)
+    if (g_Supervisor.cfg.musicMode == 2)
     {
-        if (g_Supervisor.midiOutput5BC != NULL)
+        if (g_Supervisor.midiOutput != NULL)
             reinterpret_cast<MidiPlaybackPathView *>(
-                g_Supervisor.midiOutput5BC)->PlayPath(path);
+                g_Supervisor.midiOutput)->PlayPath(path);
 
         if (!g_GameManager.IsReplayNeutral() &&
             !reinterpret_cast<SupervisorAudioGameManagerView *>(&g_GameManager)->HasFlagBit1())
             g_PlayStatsRecord.bgmUnlocked[static_cast<unsigned int>(bgmUnlockIndex)] = 1;
     }
-    else if (g_Supervisor.config388.musicMode == 1)
+    else if (g_Supervisor.cfg.musicMode == 1)
     {
         strcpy(wavPathBuf, path);
         periodLoc = strrchr(wavPathBuf, '.');
@@ -179,15 +179,15 @@ int Supervisor::LoadMusic(int trackId)
     if (index >= 19)
         return 1;
 
-    if (g_Supervisor.config388.musicMode == 2)
+    if (g_Supervisor.cfg.musicMode == 2)
     {
-        if (g_Supervisor.midiOutput5BC != NULL)
-            g_Supervisor.midiOutput5BC->ReadFileData(
+        if (g_Supervisor.midiOutput != NULL)
+            g_Supervisor.midiOutput->ReadFileData(
                 g_SupervisorMusicTracks[index].trackId,
                 g_SupervisorMusicTracks[index].path);
         return 0;
     }
-    else if (g_Supervisor.config388.musicMode == 1)
+    else if (g_Supervisor.cfg.musicMode == 1)
     {
         strcpy(wavPathBuf, g_SupervisorMusicTracks[index].path);
         periodLoc = strrchr(wavPathBuf, '.');
@@ -203,13 +203,13 @@ int Supervisor::LoadMusic(int trackId)
 
 int Supervisor::StartLoadedMusic()
 {
-    if (g_Supervisor.config388.musicMode == 2)
+    if (g_Supervisor.cfg.musicMode == 2)
     {
-        if (g_Supervisor.midiOutput5BC != NULL)
-            g_Supervisor.midiOutput5BC->Play();
+        if (g_Supervisor.midiOutput != NULL)
+            g_Supervisor.midiOutput->Play();
         return 0;
     }
-    else if (g_Supervisor.config388.musicMode == 1)
+    else if (g_Supervisor.cfg.musicMode == 1)
     {
         g_SoundPlayer.QueueCommand(10, 0, "dummy");
     }
@@ -234,15 +234,15 @@ int Supervisor::ReleaseMusic(int trackId)
         return 1;
 
     int resolvedTrackId = g_SupervisorMusicTracks[index].trackId;
-    if (g_Supervisor.config388.musicMode == 2)
+    if (g_Supervisor.cfg.musicMode == 2)
     {
-        if (g_Supervisor.midiOutput5BC != NULL)
+        if (g_Supervisor.midiOutput != NULL)
         {
-            g_Supervisor.midiOutput5BC->ReleaseFileData(resolvedTrackId);
+            g_Supervisor.midiOutput->ReleaseFileData(resolvedTrackId);
             return 0;
         }
     }
-    else if (g_Supervisor.config388.musicMode == 1)
+    else if (g_Supervisor.cfg.musicMode == 1)
     {
         g_SoundPlayer.QueueCommand(9, resolvedTrackId, "dummy");
     }
@@ -256,12 +256,12 @@ int Supervisor::ReleaseMusic(int trackId)
 
 int Supervisor::StopAudio()
 {
-    if (g_Supervisor.config388.musicMode == 2)
+    if (g_Supervisor.cfg.musicMode == 2)
     {
-        if (g_Supervisor.midiOutput5BC != NULL)
-            g_Supervisor.midiOutput5BC->StopPlayback();
+        if (g_Supervisor.midiOutput != NULL)
+            g_Supervisor.midiOutput->StopPlayback();
     }
-    else if (g_Supervisor.config388.musicMode == 1)
+    else if (g_Supervisor.cfg.musicMode == 1)
     {
         if (g_Supervisor.IsMusicPreloaded())
             g_SoundPlayer.QueueCommand(4, 0, "dummy");
@@ -280,20 +280,20 @@ int Supervisor::FadeOutMusic(float durationSeconds)
 {
     float fadeTime;
 
-    if (g_Supervisor.config388.musicMode == 2)
+    if (g_Supervisor.cfg.musicMode == 2)
     {
-        if (g_Supervisor.midiOutput5BC != NULL)
-            g_Supervisor.midiOutput5BC->SetFadeOut(
+        if (g_Supervisor.midiOutput != NULL)
+            g_Supervisor.midiOutput->SetFadeOut(
                 (unsigned int)(1000.0f * durationSeconds));
     }
-    else if (g_Supervisor.config388.musicMode == 1)
+    else if (g_Supervisor.cfg.musicMode == 1)
     {
-        if (this->framerateMultiplier5B8 == 0.0f)
+        if (this->framerateMultiplier == 0.0f)
             fadeTime = durationSeconds;
-        else if (this->framerateMultiplier5B8 > 1.0f)
+        else if (this->framerateMultiplier > 1.0f)
             fadeTime = durationSeconds;
         else
-            fadeTime = durationSeconds / this->framerateMultiplier5B8;
+            fadeTime = durationSeconds / this->framerateMultiplier;
 
         g_SoundPlayer.QueueCommand(5, (int)fadeTime, "");
     }

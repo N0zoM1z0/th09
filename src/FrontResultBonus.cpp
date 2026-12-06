@@ -16,9 +16,9 @@ typedef char FrontResultRealNativePlayerScores[
      offsetof(PlayerLifecycleView, header24) + offsetof(PlayerHeaderStateView, state94) == 0xB8 &&
      offsetof(PlayerLifecycleView, ownerState30410) + offsetof(PlayerOwnerStateView, maxState08) == 0x30418 &&
      sizeof(AsciiGameManagerSideView) == 0x38 &&
-     offsetof(AsciiGameManagerSideView, player04) == 0x04 &&
+     offsetof(AsciiGameManagerSideView, playerLifecycle) == 0x04 &&
      offsetof(AsciiGameManagerSideView, state) == 0x1C &&
-     offsetof(AsciiGameSideRuntimeView, phase10) == 0x10) ? 1 : -1];
+     offsetof(AsciiGameSideRuntimeView, phase) == 0x10) ? 1 : -1];
 
 
 // The result transition uses genuine 0x38-byte GameManager side slots.
@@ -40,38 +40,38 @@ void FrontFactoryConstructView::InitializeResultBonus()
     this->transitionVmCount1095C = 2;
 
     this->resultValues11E88[0] =
-        100000 * NativeResultBonusSide(side).player04->header24.state84;
+        100000 * NativeResultBonusSide(side).playerLifecycle->header24.state84;
 
     {
         PlayerLifecycleView *player =
-            NativeResultBonusSide(side).player04;
+            NativeResultBonusSide(side).playerLifecycle;
         if (player->ownerState30410.maxState08 < 1000)
             this->resultValues11E88[1] =
                 10000 *
-                NativeResultBonusSide(side).player04->ownerState30410.maxState08;
+                NativeResultBonusSide(side).playerLifecycle->ownerState30410.maxState08;
         else
             this->resultValues11E88[1] = 9999990;
     }
 
-    if (NativeResultBonusSide(side).player04->header24.state8C > 66)
+    if (NativeResultBonusSide(side).playerLifecycle->header24.state8C > 66)
         this->resultValues11E88[2] = 9999990;
     else
         this->resultValues11E88[2] =
-            150000 * NativeResultBonusSide(side).player04->header24.state8C;
+            150000 * NativeResultBonusSide(side).playerLifecycle->header24.state8C;
 
-    if (NativeResultBonusSide(side).player04->header24.state90 > 33)
+    if (NativeResultBonusSide(side).playerLifecycle->header24.state90 > 33)
         this->resultValues11E88[3] = 9999990;
     else
         this->resultValues11E88[3] =
-            300000 * NativeResultBonusSide(side).player04->header24.state90;
+            300000 * NativeResultBonusSide(side).playerLifecycle->header24.state90;
 
-    if (NativeResultBonusSide(side).player04->header24.state94 > 33)
+    if (NativeResultBonusSide(side).playerLifecycle->header24.state94 > 33)
         this->resultValues11E88[4] = 9999990;
     else
         this->resultValues11E88[4] =
-            300000 * NativeResultBonusSide(side).player04->header24.state94;
+            300000 * NativeResultBonusSide(side).playerLifecycle->header24.state94;
 
-    if (g_GameManager.field0FC == 8)
+    if (g_GameManager.stageNumber == 8)
     {
         if (NativeResultBonusSide(side).state->value00 >= 10.0f)
         {
@@ -102,15 +102,15 @@ void FrontFactoryConstructView::InitializeResultBonus()
         side == 0)
     {
         g_PlayStatsRecord.SetCharacterUnlocked0(
-            g_GameManager.sides[1].shotType20);
+            g_GameManager.sides[1].characterId);
 
-        if (g_GameManager.field0FC == 8)
+        if (g_GameManager.stageNumber == 8)
         {
             this->frontAnm08->ExecuteAnmIdx(&this->resultVms10968[4], 64);
-            g_GameManager.sides[0].state->phase10 = 9999;
+            g_GameManager.sides[0].state->phase = 9999;
         }
 
-        if (g_GameManager.configurationE8->valueAC > 0 &&
+        if (g_GameManager.configuration->valueAC > 0 &&
             g_GameManager.IsGameMode0())
         {
             this->frontAnm08->ExecuteAnmIdx(&this->resultVms10968[5], 65);

@@ -114,27 +114,27 @@ int __fastcall ExAttackUpdateCallbackType4(ExAttackRecord *base)
             *position += extra->motion04;
 
             (g_GameManager.sides[record->opponentSide04])
-                .player04->collisionQuery36C.AppendCircleRecord(
+                .playerLifecycle->collisionQuery36C.AppendCircleRecord(
                     reinterpret_cast<const PlayerPositionView *>(position),
                     12.0f,
                     0);
             (g_GameManager.sides[record->opponentSide04])
-                .player04->collisionQuery36C.AppendCircleRecord(
+                .playerLifecycle->collisionQuery36C.AppendCircleRecord(
                     reinterpret_cast<const PlayerPositionView *>(history6),
                     12.0f,
                     0);
             (g_GameManager.sides[record->opponentSide04])
-                .player04->collisionQuery36C.AppendCircleRecord(
+                .playerLifecycle->collisionQuery36C.AppendCircleRecord(
                     reinterpret_cast<const PlayerPositionView *>(history12),
                     12.0f,
                     0);
             (g_GameManager.sides[record->opponentSide04])
-                .player04->collisionQuery36C.AppendCircleRecord(
+                .playerLifecycle->collisionQuery36C.AppendCircleRecord(
                     reinterpret_cast<const PlayerPositionView *>(history18),
                     12.0f,
                     0);
             (g_GameManager.sides[record->opponentSide04])
-                .player04->collisionQuery36C.AppendCircleRecord(
+                .playerLifecycle->collisionQuery36C.AppendCircleRecord(
                     reinterpret_cast<const PlayerPositionView *>(history24),
                     12.0f,
                     0);

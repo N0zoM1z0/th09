@@ -23,24 +23,24 @@ int __fastcall ExAttackInitializeCallbackType3(ExAttackRecord *base)
     ExAttackType3Extra *extra = record->extra34;
 
     reinterpret_cast<ExAttackRecordSideView *>(record)
-        ->GetSideState()->player04->header24.anmFile98->ExecuteAnmIdx(
+        ->GetSideState()->playerLifecycle->header24.anmFile98->ExecuteAnmIdx(
             record->vms1C + 0, 9);
     reinterpret_cast<ExAttackRecordSideView *>(record)
-        ->GetSideState()->player04->header24.anmFile98->ExecuteAnmIdx(
+        ->GetSideState()->playerLifecycle->header24.anmFile98->ExecuteAnmIdx(
             record->vms1C + 1, 10);
     reinterpret_cast<ExAttackRecordSideView *>(record)
-        ->GetSideState()->player04->header24.anmFile98->ExecuteAnmIdx(
+        ->GetSideState()->playerLifecycle->header24.anmFile98->ExecuteAnmIdx(
             record->vms1C + 2, 11);
     reinterpret_cast<ExAttackRecordSideView *>(record)
-        ->GetSideState()->player04->header24.anmFile98->ExecuteAnmIdx(
+        ->GetSideState()->playerLifecycle->header24.anmFile98->ExecuteAnmIdx(
             record->vms1C + 3, 12);
     reinterpret_cast<ExAttackRecordSideView *>(record)
-        ->GetSideState()->player04->header24.anmFile98->ExecuteAnmIdx(
+        ->GetSideState()->playerLifecycle->header24.anmFile98->ExecuteAnmIdx(
             record->vms1C + 4, 13);
 
     g_Supervisor.SelectSide(record->opponentSide04);
     PlayerLifecycleView *opponent =
-        g_GameManager.sides[record->opponentSide04].player04;
+        g_GameManager.sides[record->opponentSide04].playerLifecycle;
     ExAttackVec3 opponentPosition;
     opponentPosition.x =
         g_GameManager.TransformPopupX(opponent->position1B88.x);
@@ -65,7 +65,7 @@ int __fastcall ExAttackInitializeCallbackType3(ExAttackRecord *base)
     SetPolar2D(reinterpret_cast<Float2 *>(&(extra->motion04)), angle, 3.5f);
     extra->state00 = 0;
 
-    g_GameManager.exAttackControllerAC->Spawn(
+    g_GameManager.exAttackController->Spawn(
         4,
         reinterpret_cast<const Float3 *>(&spawnPosition),
         record->side08,

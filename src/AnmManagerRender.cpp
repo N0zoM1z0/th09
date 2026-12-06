@@ -388,10 +388,10 @@ int AnmManager::DrawInner(AnmVm *vm, int flags)
     triangleY2 = g_AnmRenderQuad[3].y < triangleY2
         ? g_AnmRenderQuad[3].y : triangleY2;
 
-    if (triangleX1 < (float)g_Supervisor.renderCoordinateOrigin348->x ||
-        triangleY1 < (float)g_Supervisor.renderCoordinateOrigin348->y ||
-        triangleX2 > (float)(g_Supervisor.renderCoordinateOrigin348->x + g_Supervisor.renderCoordinateOrigin348->width) ||
-        triangleY2 > (float)(g_Supervisor.renderCoordinateOrigin348->y + g_Supervisor.renderCoordinateOrigin348->height)) {
+    if (triangleX1 < (float)g_Supervisor.renderCoordinateOrigin->x ||
+        triangleY1 < (float)g_Supervisor.renderCoordinateOrigin->y ||
+        triangleX2 > (float)(g_Supervisor.renderCoordinateOrigin->x + g_Supervisor.renderCoordinateOrigin->width) ||
+        triangleY2 > (float)(g_Supervisor.renderCoordinateOrigin->y + g_Supervisor.renderCoordinateOrigin->height)) {
         return 0;
     }
 
@@ -513,10 +513,10 @@ int AnmManager::DrawInnerFlippedX(AnmVm *vm, int flags)
     triangleY2 = g_AnmRenderQuad[3].y < triangleY2
         ? g_AnmRenderQuad[3].y : triangleY2;
 
-    if (triangleX1 < (float)g_Supervisor.renderCoordinateOrigin348->x ||
-        triangleY1 < (float)g_Supervisor.renderCoordinateOrigin348->y ||
-        triangleX2 > (float)(g_Supervisor.renderCoordinateOrigin348->x + g_Supervisor.renderCoordinateOrigin348->width) ||
-        triangleY2 > (float)(g_Supervisor.renderCoordinateOrigin348->y + g_Supervisor.renderCoordinateOrigin348->height)) {
+    if (triangleX1 < (float)g_Supervisor.renderCoordinateOrigin->x ||
+        triangleY1 < (float)g_Supervisor.renderCoordinateOrigin->y ||
+        triangleX2 > (float)(g_Supervisor.renderCoordinateOrigin->x + g_Supervisor.renderCoordinateOrigin->width) ||
+        triangleY2 > (float)(g_Supervisor.renderCoordinateOrigin->y + g_Supervisor.renderCoordinateOrigin->height)) {
         return 0;
     }
 

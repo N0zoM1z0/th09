@@ -9,9 +9,9 @@
 #include "Supervisor.hpp"
 #include "ZunMemory.hpp"
 
-// The MIDI window handle is the real Supervisor::window74 member.
+// The MIDI window handle is the real Supervisor::hwndGameWindow member.
 typedef char MidiNativeSupervisorWindowAt74[
-    (offsetof(Supervisor, window74) == 0x74) ? 1 : -1];
+    (offsetof(Supervisor, hwndGameWindow) == 0x74) ? 1 : -1];
 
 extern GameErrorContext g_GameErrorContext;
 
@@ -57,7 +57,7 @@ BOOL MidiDevice::OpenDevice(UINT uDeviceId)
 
     this->deviceId = uDeviceId;
 
-    return midiOutOpen(&handle, uDeviceId, (DWORD_PTR)g_Supervisor.window74, NULL, CALLBACK_WINDOW) !=
+    return midiOutOpen(&handle, uDeviceId, (DWORD_PTR)g_Supervisor.hwndGameWindow, NULL, CALLBACK_WINDOW) !=
            MMSYSERR_NOERROR;
 }
 

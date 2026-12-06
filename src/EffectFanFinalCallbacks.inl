@@ -12,10 +12,10 @@ int __fastcall EffectUpdateCallbackType17(Effect *effect)
         aperture->aperture84 += 0.052359879f;
     EffectManager *manager = effect->manager;
     effect->position = *reinterpret_cast<const EffectFloat3 *>(
-        &g_GameManager.sides[manager->sideIndex].player04->position1B88);
+        &g_GameManager.sides[manager->sideIndex].playerLifecycle->position1B88);
     float targetAngle = AddNormalizeAngle(
         reinterpret_cast<const EffectFanPlayerMovementAngleView *>(
-            static_cast<const AsciiGameManagerSideView *>(manager->sideState)->player04)->movementAngle1CD8,
+            static_cast<const AsciiGameManagerSideView *>(manager->sideState)->playerLifecycle)->movementAngle1CD8,
         3.1415927f);
     float difference = targetAngle - state->angle80;
     if (targetAngle > state->angle80)
@@ -37,7 +37,7 @@ int __fastcall EffectUpdateCallbackType29(Effect *effect)
         state->radius7C += 4.0f;
     state->angle80 = AddNormalizeAngle(state->angle80, 0.052359879f);
     effect->position = *reinterpret_cast<const EffectFloat3 *>(
-        &g_GameManager.sides[effect->manager->sideIndex].player04->position1B88);
+        &g_GameManager.sides[effect->manager->sideIndex].playerLifecycle->position1B88);
     return 1;
 }
 
@@ -57,7 +57,7 @@ int __fastcall EffectUpdateCallbackType31(Effect *effect)
         state->radius7C += 6.0f;
     EffectManager *manager = effect->manager;
     const EffectFanPlayerVelocityView *player = reinterpret_cast<const EffectFanPlayerVelocityView *>(
-        g_GameManager.sides[manager->sideIndex].player04);
+        g_GameManager.sides[manager->sideIndex].playerLifecycle);
     if (player->velocityX1CCC < 0.0f)
         state->angle80 += (-2.0943952f - state->angle80) * 0.02f;
     else if (player->velocityX1CCC > 0.0f)
@@ -65,7 +65,7 @@ int __fastcall EffectUpdateCallbackType31(Effect *effect)
     else
         state->angle80 += (-1.5707964f - state->angle80) * 0.05f;
     effect->position = *reinterpret_cast<const EffectFloat3 *>(
-        &g_GameManager.sides[manager->sideIndex].player04->position1B88);
+        &g_GameManager.sides[manager->sideIndex].playerLifecycle->position1B88);
     return 1;
 }
 

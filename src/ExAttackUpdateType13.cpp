@@ -54,7 +54,7 @@ int __fastcall ExAttackUpdateCallbackType13(ExAttackRecord *base)
         if (record->timer10.HasTickedEvery(2))
         {
             g_GameManager.sides[record->opponentSide04]
-                .effectManager0C->SpawnEffect(
+                .effectManager->SpawnEffect(
                     TH09_EFFECT_SPECIAL_ATTACK_TRAIL,
                     reinterpret_cast<EffectFloat3 *>(&record->position20),
                     1,
@@ -64,7 +64,7 @@ int __fastcall ExAttackUpdateCallbackType13(ExAttackRecord *base)
         if (record->timer10 > 20)
         {
             if (g_GameManager.sides[record->opponentSide04]
-                    .player04->CheckBulletCollision(
+                    .playerLifecycle->CheckBulletCollision(
                     reinterpret_cast<PlayerPositionView *>(&record->position20),
                     reinterpret_cast<PlayerPositionView *>(&collisionSize),
                     0) == 2)
@@ -77,7 +77,7 @@ int __fastcall ExAttackUpdateCallbackType13(ExAttackRecord *base)
             else
             {
                 g_GameManager.sides[record->opponentSide04]
-                    .player04->collisionQuery36C.AppendCircleRecord(
+                    .playerLifecycle->collisionQuery36C.AppendCircleRecord(
                         reinterpret_cast<PlayerPositionView *>(&record->position20),
                         14.0f,
                         0);
@@ -107,7 +107,7 @@ int __fastcall ExAttackUpdateCallbackType13(ExAttackRecord *base)
         if (record->timer10 > 180)
         {
             g_GameManager.sides[record->side08]
-                .player04->header24.anmFile98->ExecuteAnmIdx(
+                .playerLifecycle->header24.anmFile98->ExecuteAnmIdx(
                     reinterpret_cast<AnmVm *>(record->dynamicData1C),
                     9);
             ++extra->state00;

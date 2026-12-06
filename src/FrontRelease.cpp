@@ -25,7 +25,7 @@ typedef char NativeFrontReleaseChainAndMessageOffsets[
 int FrontFactoryConstructView::ReleaseCore()
 {
     if (ShouldReleaseStageResources())
-        messageRuntimeE944.ReleaseForSideCount(10 * g_GameManager.sides[1].value20);
+        messageRuntimeE944.ReleaseForSideCount(10 * g_GameManager.sides[1].characterId);
 
     return 0;
 }

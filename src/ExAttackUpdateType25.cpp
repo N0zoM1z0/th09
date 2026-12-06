@@ -81,7 +81,7 @@ int __fastcall ExAttackUpdateCallbackType25(ExAttackRecord *base)
                 descriptor->transformFlags = 0x20;
 
                 g_GameManager.sides[record->opponentSide04]
-                    .etama08->SpawnBulletPatternPrimary(descriptor);
+                    .etama->SpawnBulletPatternPrimary(descriptor);
             }
 
             if (record->timer10 > 60)
@@ -102,7 +102,7 @@ int __fastcall ExAttackUpdateCallbackType25(ExAttackRecord *base)
         if (record->timer10 > 90)
         {
             g_GameManager.sides[record->side08]
-                .player04->header24.anmFile98->ExecuteAnmIdx(
+                .playerLifecycle->header24.anmFile98->ExecuteAnmIdx(
                     reinterpret_cast<AnmVm *>(record->dynamicData1C),
                     8);
             ++extra->state00;

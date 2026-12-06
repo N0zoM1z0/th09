@@ -59,10 +59,10 @@ typedef char SampleNetworkNativeReplayInput[
 // established by exact DirectInput setup and controller poll source.
 typedef char SampleNetworkNativeSupervisorOwner[
     (sizeof(Supervisor) == 0x7B0 &&
-     offsetof(Supervisor, keyboard10) == 0x10 &&
-     offsetof(Supervisor, config388) == 0x388 &&
-     offsetof(Supervisor, config388) + offsetof(GameConfiguration, valueB7) == 0x43F &&
-     offsetof(Supervisor, config388) + offsetof(GameConfiguration, valueB8) == 0x440) ? 1 : -1];
+     offsetof(Supervisor, keyboard) == 0x10 &&
+     offsetof(Supervisor, cfg) == 0x388 &&
+     offsetof(Supervisor, cfg) + offsetof(GameConfiguration, valueB7) == 0x43F &&
+     offsetof(Supervisor, cfg) + offsetof(GameConfiguration, valueB8) == 0x440) ? 1 : -1];
 
 
 // WinMM and DirectInput write the real 256-byte keyboard buffer. The
@@ -80,11 +80,11 @@ short __fastcall SampleNetworkInput(int side)
     ReplayInputState *inputState = &g_ReplayInputStates[side];
     // Walk the actual GameConfiguration object representation. No mode
     // value is cached across the original keyboard/controller callbacks.
-    const u8 *configBytes = reinterpret_cast<const u8 *>(&g_Supervisor.config388);
+    const u8 *configBytes = reinterpret_cast<const u8 *>(&g_Supervisor.cfg);
 
     if (g_GameWindow.isActive08 != 0)
     {
-        if (g_Supervisor.keyboard10 == NULL)
+        if (g_Supervisor.keyboard == NULL)
         {
             GetKeyboardState(keyboardState);
 
@@ -169,17 +169,17 @@ short __fastcall SampleNetworkInput(int side)
         else
         {
             HRESULT inputResult =
-                g_Supervisor.keyboard10->GetDeviceState(
+                g_Supervisor.keyboard->GetDeviceState(
                     sizeof(keyboardState), keyboardState);
             buttons = 0;
 
             if (inputResult == DIERR_INPUTLOST)
             {
-                g_Supervisor.keyboard10->Acquire();
+                g_Supervisor.keyboard->Acquire();
             }
             else if (inputResult != DI_OK)
             {
-                g_Supervisor.keyboard10->Acquire();
+                g_Supervisor.keyboard->Acquire();
             }
             else
             {
@@ -266,11 +266,11 @@ short __fastcall SampleNetworkInput(int side)
 
     if (side >= 2)
     {
-        u8 assignment = g_Supervisor.config388.valueB7;
+        u8 assignment = g_Supervisor.cfg.valueB7;
         if (assignment == 0 || assignment == 1)
             buttons = Controller::GetControllerInput(0, assignment != 0, buttons);
 
-        assignment = g_Supervisor.config388.valueB8;
+        assignment = g_Supervisor.cfg.valueB8;
         if (assignment == 0 || assignment == 1)
             buttons = Controller::GetControllerInput(1, assignment != 0, buttons);
     }

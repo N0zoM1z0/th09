@@ -199,7 +199,7 @@ int __fastcall EnemyManagerView::AddedCallback(EnemyManagerView *enemyManager)
 
     if (enemyManager->opposingEclManager188.Load(
             const_cast<char *>(g_PlayerResourcePaths[
-                enemyManager->opposingSideState324->characterIndex20][2])) != 0)
+                enemyManager->opposingSideState324->characterId][2])) != 0)
         return -1;
 
     if (enemyManager->sideIndex31C == 0)
@@ -222,6 +222,6 @@ int __fastcall EnemyManagerView::AddedCallback(EnemyManagerView *enemyManager)
         enemyManager->primaryEclManager000.GetSubroutine(scheduleEntry & 0x7F);
     enemyManager->scheduleRuntime2AC3E0.timer0C = 200;
     enemyManager->specialAttackThreshold2AC44C =
-        enemyManager->sideState320->characterIndex20 == 5 ? 200 : 160;
+        enemyManager->sideState320->characterId == 5 ? 200 : 160;
     return 0;
 }

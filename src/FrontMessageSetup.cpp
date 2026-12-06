@@ -63,8 +63,8 @@ void FrontMessageRuntimeView::Setup(int messageIndex, int mode)
     textLineIndex1D66 = 0;
     currentPortrait1D67 = 0xFF;
 
-    g_Supervisor.textAnm5CC->SetAndExecuteScriptIdx(&textVms1534[0], 0);
-    g_Supervisor.textAnm5CC->SetAndExecuteScriptIdx(&textVms1534[1], 1);
+    g_Supervisor.textAnm->SetAndExecuteScriptIdx(&textVms1534[0], 0);
+    g_Supervisor.textAnm->SetAndExecuteScriptIdx(&textVms1534[1], 1);
 
     unsigned char glyphSize = static_cast<unsigned char>(glyphSize1D54);
     textVms1534[0].fontHeight = glyphSize;

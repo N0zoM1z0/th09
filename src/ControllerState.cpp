@@ -8,7 +8,7 @@
 struct ControllerStateSupervisorView
 {
     unsigned char unknown000[0x14];
-    IDirectInputDevice8A *controllers14[2];
+    IDirectInputDevice8A *controllers[2];
 };
 
 extern ControllerStateSupervisorView g_Supervisor;
@@ -21,7 +21,7 @@ unsigned char *__fastcall Controller::GetControllerState(int deviceIndex)
 
     memset(g_ControllerRawButtons, 0, sizeof(g_ControllerRawButtons));
 
-    if (g_Supervisor.controllers14[deviceIndex] == NULL)
+    if (g_Supervisor.controllers[deviceIndex] == NULL)
     {
         memset(&joystickInfo, 0, sizeof(joystickInfo));
         joystickInfo.dwSize = sizeof(joystickInfo);
@@ -39,17 +39,17 @@ unsigned char *__fastcall Controller::GetControllerState(int deviceIndex)
         return g_ControllerRawButtons;
     }
 
-    if (g_Supervisor.controllers14[deviceIndex]->Poll() < 0)
+    if (g_Supervisor.controllers[deviceIndex]->Poll() < 0)
     {
         int acquireAttempts = 0;
         HRESULT result =
-            g_Supervisor.controllers14[deviceIndex]->Acquire();
+            g_Supervisor.controllers[deviceIndex]->Acquire();
         if (result != DIERR_INPUTLOST)
             return g_ControllerRawButtons;
 
         do
         {
-            result = g_Supervisor.controllers14[deviceIndex]->Acquire();
+            result = g_Supervisor.controllers[deviceIndex]->Acquire();
             ++acquireAttempts;
             if (acquireAttempts >= 400)
                 return g_ControllerRawButtons;
@@ -60,7 +60,7 @@ unsigned char *__fastcall Controller::GetControllerState(int deviceIndex)
     }
 
     IDirectInputDevice8A *device =
-        g_Supervisor.controllers14[deviceIndex];
+        g_Supervisor.controllers[deviceIndex];
     device->GetDeviceState(sizeof(joystickState), &joystickState);
     memcpy(
         g_ControllerRawButtons,

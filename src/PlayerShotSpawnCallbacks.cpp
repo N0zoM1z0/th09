@@ -37,7 +37,7 @@ int __fastcall PlayerShotSpawnCallbackType4(
         reinterpret_cast<PlayerLifecycleView *>(player);
     if (value == reinterpret_cast<PlayerShtDescriptorView *>(entry)->fireInterval)
     {
-        nativePlayer->sideState->effectManager0C->SpawnEffectInFixedSlot(
+        nativePlayer->sideState->effectManager->SpawnEffectInFixedSlot(
             TH09_EFFECT_PLAYER_SHOT_SPAWN,
             reinterpret_cast<const EffectFloat3 *>(&nativePlayer->position1B88),
             5,
@@ -56,7 +56,7 @@ int __fastcall PlayerShotSpawnCallbackType5(
         reinterpret_cast<PlayerLifecycleView *>(player);
     EffectFixedSlotManagerView *effectManager =
         reinterpret_cast<EffectFixedSlotManagerView *>(
-            nativePlayer->sideState->effectManager0C);
+            nativePlayer->sideState->effectManager);
     Effect *effect = reinterpret_cast<Effect *>(
         effectManager->GetFixedSlotEffect(5));
 

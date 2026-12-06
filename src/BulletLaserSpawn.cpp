@@ -58,7 +58,7 @@ Laser *EtamaController::SpawnLaserPattern(BulletSpawnDescriptor *descriptor)
         if (descriptor->aimMode == 0)
         {
             laser->angle +=
-                reinterpret_cast<PlayerAngleView *>(this->sideState->player04)->AngleToPoint(
+                reinterpret_cast<PlayerAngleView *>(this->sideState->playerLifecycle)->AngleToPoint(
                     reinterpret_cast<PlayerAngleFloat3View *>(&descriptor->position));
         }
 

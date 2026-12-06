@@ -45,7 +45,7 @@ int __fastcall EffectUpdateCallbackType1Type2(Effect *effect)
 
     else
     {
-        if (g_GameManager.frontFactoryA8->GetTransitionBlockFlag() == 0)
+        if (g_GameManager.frontFactory->GetTransitionBlockFlag() == 0)
         {
             BulletSpawnDescriptorCtorView storage;
             BulletSpawnDescriptor &descriptor =
@@ -75,11 +75,11 @@ int __fastcall EffectUpdateCallbackType1Type2(Effect *effect)
                 descriptor.angle = g_ReplayRng.GetRandomF32SignedInRange(0.2617994f) + 1.5707964f;
             }
             descriptor.speed1 = g_ReplayRng.GetRandomF32SignedInRange(0.4f) + state->speedA0;
-            if (g_GameManager.sides[1 - state->sideIndexA8].characterIndex20 == 10)
+            if (g_GameManager.sides[1 - state->sideIndexA8].characterId == 10)
                 descriptor.speed1 *= 0.93f;
             if (descriptor.bulletType == 3)
                 descriptor.speed1 += 0.3f;
-            float maximumSpeed = static_cast<float>(g_GameManager.valueB4) * 0.1f + 3.0f;
+            float maximumSpeed = static_cast<float>(g_GameManager.rankLevel) * 0.1f + 3.0f;
             if (descriptor.speed1 >= maximumSpeed)
                 descriptor.speed1 = maximumSpeed;
             else if (descriptor.speed1 < 0.8f)
@@ -89,7 +89,7 @@ int __fastcall EffectUpdateCallbackType1Type2(Effect *effect)
             descriptor.speed2 = 0.0f;
             descriptor.unknown1FA = 0;
             descriptor.transformFlags = 4;
-            g_GameManager.sides[1 - state->sideIndexA8].etama08
+            g_GameManager.sides[1 - state->sideIndexA8].etama
                 ->SpawnBulletPatternPrimary(&descriptor);
         }
         return 0;

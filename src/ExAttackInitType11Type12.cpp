@@ -48,7 +48,7 @@ int __fastcall ExAttackInitializeCallbackType11And12(ExAttackRecord *base)
         ->AllocateDynamicData(1, sizeof(ExAttackType1112Extra));
 
     reinterpret_cast<ExAttackRecordSideView *>(record)
-        ->GetSideState()->effectManager0C->effectAnm->ExecuteAnmIdx(
+        ->GetSideState()->effectManager->effectAnm->ExecuteAnmIdx(
             reinterpret_cast<AnmVm *>(record->dynamicData1C), 37);
 
     ExAttackType1112Extra *extra = record->extra34;

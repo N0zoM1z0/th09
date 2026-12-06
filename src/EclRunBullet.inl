@@ -88,7 +88,7 @@ inline EnemyBulletView *View(EnemyView *enemy)
 
 inline EtamaController *Controller(EnemyView *enemy)
 {
-    return enemy->manager00->sideState320->etama08;
+    return enemy->manager00->sideState320->etama;
 }
 
 // Laser opcodes index the real 32-entry pointer array in the native Enemy.
@@ -374,7 +374,7 @@ static void DispatchShotInstruction(
                 Th09EclRunControl::ReadFloat(enemy, instruction, 1);
             Th09EclRunBullet::LaserSlot(enemy, laserIndex)->angle =
                 reinterpret_cast<PlayerAngleView *>(
-                    enemy->manager00->sideState320->playerLifecycle04)->AngleToPoint(
+                    enemy->manager00->sideState320->playerLifecycle)->AngleToPoint(
                         reinterpret_cast<PlayerAngleFloat3View *>(
                             &Th09EclRunBullet::LaserSlot(enemy, laserIndex)->position)) +
                 angleOffset;

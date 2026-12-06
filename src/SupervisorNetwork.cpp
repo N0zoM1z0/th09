@@ -105,11 +105,11 @@ int Supervisor::UpdateNetworkService()
             g_SupervisorNetworkState->CreateDeviceAddress();
             g_SupervisorNetworkState->CreateHostAddress();
             g_SupervisorNetworkState->ConnectSession();
-            this->networkConnectStartTime588 = getTime();
+            this->networkConnectStartTime = getTime();
             g_SupervisorNetworkState->connectionState = NETWORK_SESSION_SEARCHING;
-            this->networkBusy478 = 1;
+            this->networkBusy = 1;
             g_AnmManager->DrawTextCentered(
-                this->networkMessageVm584, 0xFFFFFF, 0,
+                this->networkMessageVm, 0xFFFFFF, 0,
                 g_NetworkSearchingMessage);
             frameNetwork = g_SupervisorNetworkState;
         }
@@ -122,11 +122,11 @@ int Supervisor::UpdateNetworkService()
     if (frameNetwork->connectionState == NETWORK_SESSION_SEARCHING)
     {
         DWORD now = getTime();
-        this->networkBusy478 = 1;
-        if (now < this->networkConnectStartTime588)
-            this->networkConnectStartTime588 = now;
+        this->networkBusy = 1;
+        if (now < this->networkConnectStartTime)
+            this->networkConnectStartTime = now;
 
-        if (now - this->networkConnectStartTime588 <
+        if (now - this->networkConnectStartTime <
                 g_ReplayRng.GetRandomU32InRange(NETWORK_PEER_JITTER_MS) + NETWORK_JOIN_RETRY_MS ||
             g_SupervisorNetworkState->joinMode == 1)
             goto NETWORK_WAIT;
@@ -141,10 +141,10 @@ HOST_SESSION:
     g_SupervisorNetworkState->CreateDeviceAddress();
     g_SupervisorNetworkState->HostSession();
     g_AnmManager->DrawTextCentered(
-        this->networkMessageVm584, 0xFFFFFF, 0,
+        this->networkMessageVm, 0xFFFFFF, 0,
         g_NetworkWaitingMessage);
     g_SupervisorNetworkState->connectionState = NETWORK_SESSION_HOST_WAIT;
-    this->networkTiming458.connectionTime = getTime();
+    this->networkTiming.connectionTime = getTime();
     frameNetwork = g_SupervisorNetworkState;
 
 HOST_WAIT_STATE_CHECK:
@@ -152,29 +152,29 @@ HOST_WAIT_STATE_CHECK:
     {
         if (frameNetwork->GetRemotePeerId() == 0)
         {
-            if (this->networkTiming458.frameCounter != 0)
+            if (this->networkTiming.frameCounter != 0)
             {
                 stateReturnValue = NETWORK_SERVICE_RESET;
                 goto RETURN_STATE;
             }
 
-            this->networkBusy478 = 1;
+            this->networkBusy = 1;
             DWORD now = getTime();
-            if (now < this->networkTiming458.connectionTime)
-                this->networkTiming458.connectionTime = now;
+            if (now < this->networkTiming.connectionTime)
+                this->networkTiming.connectionTime = now;
 
-            if (now - this->networkTiming458.connectionTime >
+            if (now - this->networkTiming.connectionTime >
                 g_ReplayRng.GetRandomU32InRange(NETWORK_PEER_JITTER_MS) + NETWORK_PEER_RETRY_MS)
             {
                 g_SupervisorNetworkState->ResetSession();
                 g_SupervisorNetworkState->connectionState = NETWORK_SESSION_IDLE;
-                this->networkTiming458.connectionTime = getTime();
+                this->networkTiming.connectionTime = getTime();
             }
             goto NETWORK_WAIT;
         }
 
-        this->networkBusy478 = 0;
-        this->networkTiming458.connectionTime = getTime();
+        this->networkBusy = 0;
+        this->networkTiming.connectionTime = getTime();
         frameNetwork = g_SupervisorNetworkState;
                 }
         }
@@ -182,11 +182,11 @@ HOST_WAIT_STATE_CHECK:
     // The native prediction edge is the nonzero, non-sync frame case.
     // Keep that frame in its own branch-local value; the preparing branch has
     // a separate signed prefill induction variable and never needs this value.
-    if (this->networkTiming458.frameMode == NETWORK_FRAME_PREPARING ||
-        this->networkTiming458.frameMode == NETWORK_FRAME_PREDICTING)
+    if (this->networkTiming.frameMode == NETWORK_FRAME_PREPARING ||
+        this->networkTiming.frameMode == NETWORK_FRAME_PREDICTING)
     {
         const unsigned int frame = static_cast<unsigned int>(
-            this->networkTiming458.frameCounter);
+            this->networkTiming.frameCounter);
         if (frame != 0 &&
             frame % (NETWORK_FRAMES_PER_SECOND / frameNetwork->syncRate) != 0)
         {
@@ -197,12 +197,12 @@ HOST_WAIT_STATE_CHECK:
             SupervisorNetworkState *predictionNetwork = g_SupervisorNetworkState;
             const int opponentSide = 1 - predictionNetwork->localSide;
             this->InsertPredictedFrame(
-                opponentSide, this->networkTiming458.frameCounter, predictedSeed);
-            ++this->networkTiming458.frameCounter;
+                opponentSide, this->networkTiming.frameCounter, predictedSeed);
+            ++this->networkTiming.frameCounter;
         }
         else
         {
-            if (this->networkTiming458.frameMode == NETWORK_FRAME_PREPARING)
+            if (this->networkTiming.frameMode == NETWORK_FRAME_PREPARING)
             {
                 if (frameNetwork->initialFramesQueued == 0)
                 {
@@ -257,11 +257,11 @@ HOST_WAIT_STATE_CHECK:
                 g_NetworkFramePacket.words.input =
                     static_cast<unsigned short>(Controller::GetInput(
                         frameNetwork->localSide));
-                ++this->networkTiming458.frameCounter;
-                this->networkTiming458.frameStartTime = timeGetTime();
+                ++this->networkTiming.frameCounter;
+                this->networkTiming.frameStartTime = timeGetTime();
             }
 
-            this->networkTiming458.lastFrameTime = timeGetTime();
+            this->networkTiming.lastFrameTime = timeGetTime();
             g_SupervisorNetworkState->packetReady = 0;
             SupervisorNetworkState *packetNetwork = g_SupervisorNetworkState;
             g_NetworkFramePacket.type = NETWORK_MESSAGE_INPUT_FRAME;
@@ -269,7 +269,7 @@ HOST_WAIT_STATE_CHECK:
             g_NetworkFramePacket.side = packetSide;
             g_NetworkFramePacket.frame =
                 NETWORK_FRAMES_PER_SECOND / packetNetwork->syncRate - 1 +
-                this->networkTiming458.frameCounter;
+                this->networkTiming.frameCounter;
             g_NetworkFramePacket.seed = g_ReplayRng.GetSeed();
 
             unsigned int checksum =
@@ -282,7 +282,7 @@ HOST_WAIT_STATE_CHECK:
 
             packetNetwork->SendPacket(
                 &g_NetworkFramePacket, sizeof(g_NetworkFramePacket));
-            this->networkTiming458.frameMode = NETWORK_FRAME_AWAITING_PACKET;
+            this->networkTiming.frameMode = NETWORK_FRAME_AWAITING_PACKET;
             this->InsertReceivedFrame(
                 g_SupervisorNetworkState->localSide,
                 g_NetworkFramePacket.frame,
@@ -297,25 +297,25 @@ HOST_WAIT_STATE_CHECK:
     if (!this->AreFrameQueuesSynchronized(1 - frameNetwork->localSide))
     {
         DWORD now = timeGetTime();
-        this->networkTiming458.waitTime = now;
-        if (now < this->networkTiming458.frameStartTime)
-            this->networkTiming458.frameStartTime = now;
+        this->networkTiming.waitTime = now;
+        if (now < this->networkTiming.frameStartTime)
+            this->networkTiming.frameStartTime = now;
 
-        if (now - this->networkTiming458.frameStartTime <= NETWORK_FRAME_WAIT_MS)
+        if (now - this->networkTiming.frameStartTime <= NETWORK_FRAME_WAIT_MS)
         {
             frameResult = NETWORK_SERVICE_RETRY_FRAME;
             goto RETURN_FRAME_RESULT;
         }
 
-        if (now - this->networkTiming458.frameStartTime > NETWORK_DISCONNECT_TIMEOUT_MS)
+        if (now - this->networkTiming.frameStartTime > NETWORK_DISCONNECT_TIMEOUT_MS)
         {
             stateReturnValue = NETWORK_SERVICE_RESET;
             goto RETURN_STATE;
         }
 
-        this->networkBusy478 = 1;
+        this->networkBusy = 1;
         g_AnmManager->DrawTextCentered(
-            this->networkMessageVm584, 0xFFFFFF, 0,
+            this->networkMessageVm, 0xFFFFFF, 0,
             g_NetworkDisconnectedMessage);
 
     NETWORK_WAIT:
@@ -325,7 +325,7 @@ HOST_WAIT_STATE_CHECK:
         this->LeaveCriticalSectionWrapper(4);
         if ((Controller::GetInput(2) & 2) != 0)
             return NETWORK_SERVICE_RESET;
-        if ((this->flagsLow5D4 & 0x80) == 0 || SupervisorSubthreadIsRunning(this))
+        if ((this->flagsLowByte & 0x80) == 0 || SupervisorSubthreadIsRunning(this))
             return stateReturnValue;
         return NETWORK_SERVICE_STOP;
     }
@@ -334,8 +334,8 @@ HOST_WAIT_STATE_CHECK:
         unsigned short inputs[2];
         unsigned short frameSeeds[2];
         unsigned int framePrediction;
-        this->networkTiming458.confirmedFrame = this->networkTiming458.frameCounter;
-        this->networkTiming458.frameMode = NETWORK_FRAME_PREPARING;
+        this->networkTiming.confirmedFrame = this->networkTiming.frameCounter;
+        this->networkTiming.frameMode = NETWORK_FRAME_PREPARING;
         inputs[0] = this->PopFrame(0, &frameSeeds[0], &framePrediction);
         inputs[1] = this->PopFrame(1, &frameSeeds[1], &framePrediction);
         // Publish each 16-bit input, then publish their combined mask.

@@ -105,13 +105,13 @@ int __fastcall ExAttackUpdateCallbackType18_24(ExAttackRecord *base)
 
         if (record->timer10 > 90)
         {
-            g_GameManager.sides[record->side08].player04->header24.anmFile98->ExecuteAnmIdx(
+            g_GameManager.sides[record->side08].playerLifecycle->header24.anmFile98->ExecuteAnmIdx(
                 &record->dynamicData1C[0], 9);
-            g_GameManager.sides[record->side08].player04->header24.anmFile98->ExecuteAnmIdx(
+            g_GameManager.sides[record->side08].playerLifecycle->header24.anmFile98->ExecuteAnmIdx(
                 &record->dynamicData1C[1], 10);
-            g_GameManager.sides[record->side08].player04->header24.anmFile98->ExecuteAnmIdx(
+            g_GameManager.sides[record->side08].playerLifecycle->header24.anmFile98->ExecuteAnmIdx(
                 &record->dynamicData1C[2], 10);
-            g_GameManager.sides[record->side08].player04->header24.anmFile98->ExecuteAnmIdx(
+            g_GameManager.sides[record->side08].playerLifecycle->header24.anmFile98->ExecuteAnmIdx(
                 &record->dynamicData1C[3], 10);
 
             ++extra->state00;
@@ -121,7 +121,7 @@ int __fastcall ExAttackUpdateCallbackType18_24(ExAttackRecord *base)
 
             extra->angle4C =
                 reinterpret_cast<PlayerAngleView *>(
-                    g_GameManager.sides[record->opponentSide04].player04)
+                    g_GameManager.sides[record->opponentSide04].playerLifecycle)
                     ->AngleToPoint(
                         reinterpret_cast<PlayerAngleFloat3View *>(&record->position20));
             extra->speed50 = 0.2f;
@@ -178,7 +178,7 @@ int __fastcall ExAttackUpdateCallbackType18_24(ExAttackRecord *base)
         extra->speed50 += 0.1f;
 
         if (g_GameManager.sides[record->opponentSide04]
-                .player04->CheckBulletCollision(
+                .playerLifecycle->CheckBulletCollision(
                     reinterpret_cast<PlayerPositionView *>(&record->position20),
                     reinterpret_cast<PlayerPositionView *>(&collisionSize),
                     0) == 2)
@@ -217,7 +217,7 @@ int __fastcall ExAttackUpdateCallbackType18_24(ExAttackRecord *base)
             extra->angle4C, extra->speed50);
         collisionPoint += record->position20;
         g_GameManager.sides[record->opponentSide04]
-            .player04->collisionQuery36C.AppendCircleRecord(
+            .playerLifecycle->collisionQuery36C.AppendCircleRecord(
                 reinterpret_cast<PlayerPositionView *>(&collisionPoint),
                 12.0f,
                 0);

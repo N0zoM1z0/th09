@@ -14,5 +14,5 @@ struct SupervisorLoadingSetupView : SupervisorThreadStartView
 
 typedef char SupervisorLoadingSetupNativeStorage[
     (sizeof(SupervisorLoadingSetupView) == sizeof(Supervisor) &&
-     offsetof(SupervisorLoadingSetupView, loadingAnm5D0) == 0x5D0 &&
+     offsetof(SupervisorLoadingSetupView, loadingAnm) == 0x5D0 &&
      offsetof(SupervisorLoadingSetupView, loadingVmsHaveBeenSetup) == 0x740) ? 1 : -1];

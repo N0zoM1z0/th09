@@ -36,8 +36,8 @@ enum ControllerTouhouButton
 
 typedef char ControllerInputNativeSupervisorFields[
     (sizeof(Supervisor) == 0x7B0 &&
-     offsetof(Supervisor, keyboard10) == 0x10 &&
-     offsetof(Supervisor, config388) == 0x388) ? 1 : -1];
+     offsetof(Supervisor, keyboard) == 0x10 &&
+     offsetof(Supervisor, cfg) == 0x388) ? 1 : -1];
 
 #define KEYBOARD_KEY_PRESSED(button, key) \
     ((keyboardState[(key)] & 0x80) ? (button) : 0)
@@ -54,7 +54,7 @@ u16 __fastcall GetInput(int inputIndex)
 
     if (g_GameWindow.isActive08 != 0)
     {
-        if (g_Supervisor.keyboard10 == NULL)
+        if (g_Supervisor.keyboard == NULL)
         {
             GetKeyboardState(keyboardState);
 
@@ -82,17 +82,17 @@ u16 __fastcall GetInput(int inputIndex)
         else
         {
             HRESULT inputResult =
-                g_Supervisor.keyboard10->GetDeviceState(
+                g_Supervisor.keyboard->GetDeviceState(
                     sizeof(keyboardState), keyboardState);
             inputButtons = 0;
 
             if (inputResult == DIERR_INPUTLOST)
             {
-                g_Supervisor.keyboard10->Acquire();
+                g_Supervisor.keyboard->Acquire();
             }
             else if (inputResult != DI_OK)
             {
-                g_Supervisor.keyboard10->Acquire();
+                g_Supervisor.keyboard->Acquire();
             }
             else
             {
@@ -120,14 +120,14 @@ u16 __fastcall GetInput(int inputIndex)
         }
     }
 
-    u8 assignment = g_Supervisor.config388.valueB7;
+    u8 assignment = g_Supervisor.cfg.valueB7;
     if (assignment == 0 || assignment == 1)
     {
         inputButtons = GetControllerInput(
             0, assignment != 0, inputButtons);
     }
 
-    assignment = g_Supervisor.config388.valueB8;
+    assignment = g_Supervisor.cfg.valueB8;
     if (assignment == 0 || assignment == 1)
     {
         inputButtons = GetControllerInput(

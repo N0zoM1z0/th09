@@ -8,14 +8,14 @@ struct PlayerLifecycleView;
 struct ExAttackGameManagerSideView
 {
     unsigned char unknown00[0x04];
-    PlayerLifecycleView *player04;
+    PlayerLifecycleView *playerLifecycle;
     unsigned char unknown08[0x04];
-    EffectManager *effectManager0C;
+    EffectManager *effectManager;
     unsigned char unknown10[0x28];
 };
 typedef char ExAttackGameSideSize38[(sizeof(ExAttackGameManagerSideView)==0x38)?1:-1];
-typedef char ExAttackGameSidePlayerAt04[(offsetof(ExAttackGameManagerSideView,player04)==0x04)?1:-1];
-typedef char ExAttackGameSideEffectAt0C[(offsetof(ExAttackGameManagerSideView,effectManager0C)==0x0C)?1:-1];
+typedef char ExAttackGameSidePlayerAt04[(offsetof(ExAttackGameManagerSideView,playerLifecycle)==0x04)?1:-1];
+typedef char ExAttackGameSideEffectAt0C[(offsetof(ExAttackGameManagerSideView,effectManager)==0x0C)?1:-1];
 typedef char ExAttackEffectManagerAnmAt2D4[(offsetof(EffectManager,effectAnm)==0x2D4)?1:-1];
 
 struct ExAttackRecordSideView

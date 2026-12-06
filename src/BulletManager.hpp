@@ -273,7 +273,7 @@ struct BulletPlayerView;
 // BulletPlayerView is a lexical method receiver, not a separate allocation.
 typedef AsciiGameManagerSideView BulletSideStateView;
 typedef char BulletSideEffectManagerAt0C[
-    (offsetof(BulletSideStateView, effectManager0C) == 0x0C) ? 1 : -1];
+    (offsetof(BulletSideStateView, effectManager) == 0x0C) ? 1 : -1];
 typedef char BulletSideStateSizeIs38[(sizeof(BulletSideStateView) == 0x38) ? 1 : -1];
 
 struct EtamaController

@@ -106,7 +106,7 @@ typedef char AnmManagerLoadPathAt44[(offsetof(AnmManagerLoadSlotView, path) == 0
 
 // Native ANM resource loading uses the actual Supervisor fields.
 typedef char AnmLoadNativeSupervisorState[
-    (offsetof(Supervisor, d3dDevice08) == 0x08 &&
+    (offsetof(Supervisor, d3dDevice) == 0x08 &&
      offsetof(Supervisor, subthreadCloseRequestActive) == 0x6B4) ? 1 : -1];
 
 struct VertexTex1DiffuseXyzrhw
@@ -196,7 +196,7 @@ static int __fastcall AnmGetFormat(int format)
 int AnmManager::CreateEmptyTexture(
     IDirect3DTexture8 **outTexture, int width, int height, int format)
 {
-    D3DXCreateTexture(g_Supervisor.d3dDevice08, width, height, 1, 0,
+    D3DXCreateTexture(g_Supervisor.d3dDevice, width, height, 1, 0,
                       g_AnmTextureFormats[static_cast<unsigned int>(format)], D3DPOOL_MANAGED, outTexture);
     return 0;
 }
@@ -206,7 +206,7 @@ int AnmManager::CreateTextureFromFile(
 {
     format = AnmGetFormat(format);
     if (D3DXCreateTextureFromFileInMemoryEx(
-            g_Supervisor.d3dDevice08, entry->rawData, entry->size,
+            g_Supervisor.d3dDevice, entry->rawData, entry->size,
             0, 0, 0, 0, g_AnmTextureFormats[static_cast<unsigned int>(format)], D3DPOOL_MANAGED,
             3, static_cast<unsigned long>(-1), colorKey, NULL, NULL,
             &entry->texture) != D3D_OK)
@@ -223,7 +223,7 @@ int AnmManager::CreateTextureFromAnm(
     int currentY;
 
     format = AnmGetFormat(format);
-    g_Supervisor.d3dDevice08->CreateImageSurface(
+    g_Supervisor.d3dDevice->CreateImageSurface(
         textureHeader->width, textureHeader->height,
         g_AnmTextureFormats[static_cast<unsigned int>(textureHeader->format)], &surface);
     surface->LockRect(&lockedRect, NULL, 0);
@@ -237,7 +237,7 @@ int AnmManager::CreateTextureFromAnm(
     }
     surface->UnlockRect();
 
-    if (D3DXCreateTexture(g_Supervisor.d3dDevice08,
+    if (D3DXCreateTexture(g_Supervisor.d3dDevice,
                           textureHeader->width, textureHeader->height, 1, 0,
                           g_AnmTextureFormats[static_cast<unsigned int>(format)], D3DPOOL_MANAGED,
                           outTexture) != D3D_OK)
@@ -768,9 +768,9 @@ int AnmManager::LoadSurface(int surfaceIndex, const char *path)
         manager->surfaceData[surfaceIndex] = NULL;
     }
 
-    if (g_Supervisor.d3dDevice08->CreateImageSurface(
+    if (g_Supervisor.d3dDevice->CreateImageSurface(
             640, 1024,
-            g_Supervisor.presentParameters350.BackBufferFormat,
+            g_Supervisor.presentParameters.BackBufferFormat,
             &surface) != D3D_OK)
         return -1;
 
@@ -779,24 +779,24 @@ int AnmManager::LoadSurface(int surfaceIndex, const char *path)
             &manager->surfaceInfo[surfaceIndex]) != D3D_OK)
         goto error;
 
-    if (g_Supervisor.d3dDevice08->CreateRenderTarget(
+    if (g_Supervisor.d3dDevice->CreateRenderTarget(
             manager->surfaceInfo[surfaceIndex].Width,
             manager->surfaceInfo[surfaceIndex].Height,
-            g_Supervisor.presentParameters350.BackBufferFormat,
+            g_Supervisor.presentParameters.BackBufferFormat,
             D3DMULTISAMPLE_NONE, TRUE, &manager->surfaces[surfaceIndex]) != D3D_OK)
     {
-        if (g_Supervisor.d3dDevice08->CreateImageSurface(
+        if (g_Supervisor.d3dDevice->CreateImageSurface(
                 manager->surfaceInfo[surfaceIndex].Width,
                 manager->surfaceInfo[surfaceIndex].Height,
-                g_Supervisor.presentParameters350.BackBufferFormat,
+                g_Supervisor.presentParameters.BackBufferFormat,
                 &manager->surfaces[surfaceIndex]) != D3D_OK)
             goto error;
     }
 
-    if (g_Supervisor.d3dDevice08->CreateImageSurface(
+    if (g_Supervisor.d3dDevice->CreateImageSurface(
             manager->surfaceInfo[surfaceIndex].Width,
             manager->surfaceInfo[surfaceIndex].Height,
-            g_Supervisor.presentParameters350.BackBufferFormat,
+            g_Supervisor.presentParameters.BackBufferFormat,
             &manager->surfacesBis[surfaceIndex]) != D3D_OK)
         goto error;
 

@@ -14,7 +14,7 @@
 struct GameWindowRenderSupervisorView
 {
     unsigned char unknown000[0x08];
-    IDirect3DDevice8 *d3dDevice08;
+    IDirect3DDevice8 *d3dDevice;
     unsigned char unknown00C[0x43A - 0x0C];
     unsigned char frameskipConfig43A;
     unsigned char unknown43B[0x794 - 0x43B];
@@ -67,15 +67,15 @@ int GameWindow::Render()
         ++*reinterpret_cast<unsigned char *>(&this->framesSinceRedraw10);
         if (supervisor->frameskipConfig43A < this->framesSinceRedraw10)
         {
-            supervisor->d3dDevice08->BeginScene();
+            supervisor->d3dDevice->BeginScene();
             reinterpret_cast<SupervisorDrawMainAnmManagerView *>(
                 g_AnmManager)->ResetDrawState();
             supervisor->fogState794 = 255;
             g_Supervisor.DisableFog();
             g_Chain.RunDrawChain();
             g_AnmManager->FlushVertexBuffer();
-            supervisor->d3dDevice08->SetTexture(0, NULL);
-            supervisor->d3dDevice08->EndScene();
+            supervisor->d3dDevice->SetTexture(0, NULL);
+            supervisor->d3dDevice->EndScene();
             this->framesSinceRedraw10 = 0;
         }
 

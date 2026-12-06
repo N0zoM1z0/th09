@@ -47,7 +47,7 @@ int __fastcall ExAttackInitializeCallbackType25(ExAttackRecord *base)
 
     reinterpret_cast<ExAttackRecordSideView *>(record)
         ->GetSideState()
-        ->effectManager0C
+        ->effectManager
         ->effectAnm
         ->ExecuteAnmIdx(
             reinterpret_cast<AnmVm *>(record->dynamicData1C), 37);
@@ -74,7 +74,7 @@ int __fastcall ExAttackInitializeCallbackType25(ExAttackRecord *base)
 
     extra->spawnPosition40.x =
         g_ReplayRng.GetRandomF32SignedInRange(
-            g_GameManager.coordinate358 * 0.5f - 8.0f);
+            g_GameManager.playfieldWidth * 0.5f - 8.0f);
     extra->spawnPosition40.y =
         g_ReplayRng.GetRandomF32InRange(128.0f) + 32.0f;
     extra->spawnPosition40.z = 0.0f;

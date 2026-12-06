@@ -13,7 +13,7 @@ typedef char EnemyExAttackNativePositionAt2D74[
 #define DEFINE_EXATTACK_WRAPPER(name, typeValue) \
 void __fastcall name(EnemyView *enemy, EnemyEclExInstructionView *) \
 { \
-    g_GameManager.exAttackControllerAC->Spawn( \
+    g_GameManager.exAttackController->Spawn( \
         typeValue, reinterpret_cast<const Float3 *>(&enemy->position2D74), \
         1 - enemy->manager00->sideIndex31C, 0); \
 }

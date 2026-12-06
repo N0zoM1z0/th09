@@ -56,7 +56,7 @@ void EnemyView::CleanupAfterDeactivation()
     EnemyCoreReleaseChildEclBlocks(this);
 
     PlayerLifecycleView *player =
-        enemy->manager00->sideState320->playerLifecycle04;
+        enemy->manager00->sideState320->playerLifecycle;
     if (player->tracking30364.homingTarget18 == this)
         player->tracking30364.homingTarget18 = 0;
 }

@@ -10,5 +10,5 @@ struct SupervisorVersionView : Supervisor
 };
 typedef char SupervisorNativeVersionReceiver[
     (sizeof(SupervisorVersionView) == sizeof(Supervisor) &&
-     offsetof(SupervisorVersionView, versionDataSize7A8) == 0x7A8 &&
-     offsetof(SupervisorVersionView, versionData7AC) == 0x7AC) ? 1 : -1];
+     offsetof(SupervisorVersionView, versionDataSize) == 0x7A8 &&
+     offsetof(SupervisorVersionView, versionData) == 0x7AC) ? 1 : -1];

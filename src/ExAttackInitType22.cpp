@@ -20,7 +20,7 @@ int __fastcall ExAttackInitializeCallbackType22(ExAttackRecord *base)
 
     reinterpret_cast<ExAttackRecordSideView *>(record)
         ->GetSideState()
-        ->effectManager0C
+        ->effectManager
         ->effectAnm
         ->ExecuteAnmIdx(
             reinterpret_cast<AnmVm *>(record->common00.dynamicData1C), 37);

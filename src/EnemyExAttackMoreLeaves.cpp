@@ -22,7 +22,7 @@ void __fastcall EnemyEclExInstruction6(
     position.x = enemy->activeContext2CE0->floatVariables6C[0];
     position.y = enemy->activeContext2CE0->floatVariables6C[1];
     position.z = 0.0f;
-    g_GameManager.exAttackControllerAC->Spawn(
+    g_GameManager.exAttackController->Spawn(
         10, &position,
         1 - enemy->manager00->sideIndex31C, 0);
 }
@@ -35,7 +35,7 @@ void __fastcall EnemyEclExInstruction7(
     position.x = enemy->activeContext2CE0->floatVariables6C[0];
     position.y = enemy->activeContext2CE0->floatVariables6C[1];
     position.z = enemy->activeContext2CE0->floatVariables3C[0];
-    g_GameManager.exAttackControllerAC->Spawn(
+    g_GameManager.exAttackController->Spawn(
         11, &position,
         1 - enemy->manager00->sideIndex31C, 0);
 }
@@ -48,7 +48,7 @@ void __fastcall EnemyEclExInstruction8(
     position.x = enemy->activeContext2CE0->floatVariables6C[0];
     position.y = enemy->activeContext2CE0->floatVariables6C[1];
     position.z = enemy->activeContext2CE0->floatVariables3C[0];
-    g_GameManager.exAttackControllerAC->Spawn(
+    g_GameManager.exAttackController->Spawn(
         12, &position,
         1 - enemy->manager00->sideIndex31C, 0);
 }
@@ -62,21 +62,21 @@ void __fastcall EnemyEclExInstruction9(
     SetPolar2D(reinterpret_cast<Float2 *>(&(parameter)), 1.5707964f, 64.0f);
     parameter += reinterpret_cast<const Float3 &>(enemy->position2D74);
     parameter.z = 1.5707964f;
-    g_GameManager.exAttackControllerAC->Spawn(
+    g_GameManager.exAttackController->Spawn(
         22, reinterpret_cast<const Float3 *>(&enemy->position2D74), 1 - enemy->manager00->sideIndex31C,
         reinterpret_cast<int>(&parameter));
 
     SetPolar2D(reinterpret_cast<Float2 *>(&(parameter)), 1.2566371f, 64.0f);
     parameter += reinterpret_cast<const Float3 &>(enemy->position2D74);
     parameter.z = 1.2566371f;
-    g_GameManager.exAttackControllerAC->Spawn(
+    g_GameManager.exAttackController->Spawn(
         22, reinterpret_cast<const Float3 *>(&enemy->position2D74), 1 - enemy->manager00->sideIndex31C,
         reinterpret_cast<int>(&parameter));
 
     SetPolar2D(reinterpret_cast<Float2 *>(&(parameter)), 1.8849556f, 64.0f);
     parameter += reinterpret_cast<const Float3 &>(enemy->position2D74);
     parameter.z = 1.8849556f;
-    g_GameManager.exAttackControllerAC->Spawn(
+    g_GameManager.exAttackController->Spawn(
         22, reinterpret_cast<const Float3 *>(&enemy->position2D74), 1 - enemy->manager00->sideIndex31C,
         reinterpret_cast<int>(&parameter));
 }

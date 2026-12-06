@@ -43,7 +43,7 @@ int __fastcall TitleCalcCallback(void *object)
         result = title->OnUpdateCharacterSelect();
         break;
     case TITLE_SCREEN_MATCH_CHARACTER_SELECT:
-        switch (g_GameManager.replayMode114)
+        switch (g_GameManager.replayMode)
         {
         case TITLE_MATCH_MODE_STORY_VS_CPU:
             result = title->UpdateScreen8Mode0();

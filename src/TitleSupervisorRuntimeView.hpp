@@ -16,15 +16,15 @@ struct TitleSupervisorView : SupervisorSetupLayout {
 
 typedef char TitleSupervisorUsesNativeStorage[
     (sizeof(TitleSupervisorView) == sizeof(Supervisor) &&
-     offsetof(TitleSupervisorView, d3dDevice08) == 0x08 &&
-     offsetof(TitleSupervisorView, value594) == 0x594 &&
-     offsetof(TitleSupervisorView, framerateMultiplier5B8) == 0x5B8 &&
-     offsetof(TitleSupervisorView, textAnm5CC) == 0x5CC &&
+     offsetof(TitleSupervisorView, d3dDevice) == 0x08 &&
+     offsetof(TitleSupervisorView, wantedState2) == 0x594 &&
+     offsetof(TitleSupervisorView, framerateMultiplier) == 0x5B8 &&
+     offsetof(TitleSupervisorView, textAnm) == 0x5CC &&
      offsetof(TitleSupervisorView, runningSubthreadHandle) == 0x6AC &&
      offsetof(TitleSupervisorView, subthreadCloseRequestActive) == 0x6B4 &&
      offsetof(TitleSupervisorView, subthreadActive) == 0x6B8 &&
      offsetof(TitleSupervisorView, loadingVmsHaveBeenSetup) == 0x740 &&
-     offsetof(TitleSupervisorView, recordingFpsWarning77C) == 0x77C &&
-     offsetof(TitleSupervisorView, playbackFpsWarning780) == 0x780 &&
-     offsetof(TitleSupervisorView, recordingFpsState790) == 0x790 &&
+     offsetof(TitleSupervisorView, recordingFpsWarning) == 0x77C &&
+     offsetof(TitleSupervisorView, playbackFpsWarning) == 0x780 &&
+     offsetof(TitleSupervisorView, recordingFpsState3) == 0x790 &&
      offsetof(TitleSupervisorView, totalPlayTime) == 0x798) ? 1 : -1];

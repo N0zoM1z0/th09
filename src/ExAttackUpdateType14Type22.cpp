@@ -46,7 +46,7 @@ int __fastcall ExAttackUpdateCallbackType14_22(ExAttackRecord *base)
         if (record->timer10 > 90)
         {
             g_GameManager.sides[static_cast<unsigned int>(record->side08)]
-                .player04->header24.anmFile98->ExecuteAnmIdx(
+                .playerLifecycle->header24.anmFile98->ExecuteAnmIdx(
                     reinterpret_cast<AnmVm *>(record->dynamicData1C),
                     9);
             ++extra->state00;
@@ -60,13 +60,13 @@ int __fastcall ExAttackUpdateCallbackType14_22(ExAttackRecord *base)
     {
         PlayerPositionView delta;
         delta = g_GameManager.sides[static_cast<unsigned int>(record->opponentSide04)]
-                    .player04->position1B88 -
+                    .playerLifecycle->position1B88 -
                 *reinterpret_cast<PlayerPositionView *>(&record->position20);
 
         record->position20 += extra->motion04;
 
         if (g_GameManager.sides[static_cast<unsigned int>(record->opponentSide04)]
-                .player04->CheckBulletCollision(
+                .playerLifecycle->CheckBulletCollision(
                     reinterpret_cast<PlayerPositionView *>(&record->position20),
                     reinterpret_cast<PlayerPositionView *>(&collisionSize),
                     0) == 2 ||
@@ -101,7 +101,7 @@ int __fastcall ExAttackUpdateCallbackType14_22(ExAttackRecord *base)
         if (record->timer10 > 1)
         {
             if (g_GameManager.sides[static_cast<unsigned int>(record->opponentSide04)]
-                    .player04->CheckBulletCollision(
+                    .playerLifecycle->CheckBulletCollision(
                         reinterpret_cast<PlayerPositionView *>(&record->position20),
                         reinterpret_cast<PlayerPositionView *>(&collisionSize),
                         0) == 2)
@@ -112,7 +112,7 @@ int __fastcall ExAttackUpdateCallbackType14_22(ExAttackRecord *base)
             else
             {
                 g_GameManager.sides[static_cast<unsigned int>(record->opponentSide04)]
-                    .player04->collisionQuery36C.AppendCircleRecord(
+                    .playerLifecycle->collisionQuery36C.AppendCircleRecord(
                         reinterpret_cast<PlayerPositionView *>(&record->position20),
                         extra->value50 * 0.80000001f,
                         0);

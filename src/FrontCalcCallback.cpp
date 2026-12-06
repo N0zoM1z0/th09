@@ -111,43 +111,43 @@ int __fastcall FrontCalcCallback(void *frontArg)
             {
                 if (front->transitionSide10964 == 0)
                 {
-                    if (g_GameManager.field0FC >= 8)
+                    if (g_GameManager.stageNumber >= 8)
                     {
-                        g_Supervisor.curState590 =
+                        g_Supervisor.curState =
                             g_GameManager.IsReplayNeutral() ? 1 : 9;
                     }
                     else
                     {
-                        g_Supervisor.curState590 = 3;
+                        g_Supervisor.curState = 3;
                     }
                 }
                 else
                 {
-                    g_GameManager.menuBlock13D = 1;
+                    g_GameManager.menuState97C8Active = 1;
                 }
             }
             else if (g_GameManager.IsGameMode1())
             {
                 if (front->transitionSide10964 == 0)
                 {
-                    if (g_GameManager.field0FC >= 8)
+                    if (g_GameManager.stageNumber >= 8)
                     {
-                        g_Supervisor.curState590 =
+                        g_Supervisor.curState =
                             g_GameManager.IsReplayNeutral() ? 1 : 9;
                     }
                     else
                     {
-                        g_Supervisor.curState590 = 3;
+                        g_Supervisor.curState = 3;
                     }
                 }
                 else
                 {
-                    g_GameManager.menuBlock13D = 1;
+                    g_GameManager.menuState97C8Active = 1;
                 }
             }
             else
             {
-                g_GameManager.menuBlock13E = 1;
+                g_GameManager.menuStateA7A8Active = 1;
             }
         }
 
@@ -163,33 +163,33 @@ int __fastcall FrontCalcCallback(void *frontArg)
                 (g_GameManager.flags ^ targetBit) & 0x1800u;
 
             g_GameManager.sides[static_cast<int>(1u - static_cast<unsigned int>(front->transitionSide10964))]
-                .cardAttack14->timer98 = 0;
+                .cardAttack->timer98 = 0;
 
             PlayerPositionView point;
             point.x = 0.0f;
             point.y = 224.0f;
             point.z = 0.0f;
 
-            g_GameManager.sides[0].player04->CreateCircleType1(
+            g_GameManager.sides[0].playerLifecycle->CreateCircleType1(
                     reinterpret_cast<const PlayerRegionPointView *>(&point), 500.0f, 0.0f, 30000, 0);
-            g_GameManager.sides[0].player04->CreateCircleType4(
+            g_GameManager.sides[0].playerLifecycle->CreateCircleType4(
                     reinterpret_cast<const PlayerRegionPointView *>(&point), 500.0f, 0.0f, 200, 30000, 0);
-            g_GameManager.sides[1].player04->CreateCircleType1(
+            g_GameManager.sides[1].playerLifecycle->CreateCircleType1(
                     reinterpret_cast<const PlayerRegionPointView *>(&point), 500.0f, 0.0f, 30000, 0);
-            g_GameManager.sides[1].player04->CreateCircleType4(
+            g_GameManager.sides[1].playerLifecycle->CreateCircleType4(
                     reinterpret_cast<const PlayerRegionPointView *>(&point), 500.0f, 0.0f, 200, 30000, 0);
 
-            g_GameManager.sides[0].player04->ownerState30410.Reset();
-            g_GameManager.sides[1].player04->ownerState30410.Reset();
+            g_GameManager.sides[0].playerLifecycle->ownerState30410.Reset();
+            g_GameManager.sides[1].playerLifecycle->ownerState30410.Reset();
         }
         else if (frame == 30)
         {
             g_SoundPlayer.PlaySoundByIdx(SOUND_PLAYER_DEFEATED, 0);
 
             g_GameManager.sides[static_cast<int>(1u - static_cast<unsigned int>(front->transitionSide10964))]
-                .background00->transitionMode = 1;
+                .background->transitionMode = 1;
             g_GameManager.sides[static_cast<int>(1u - static_cast<unsigned int>(front->transitionSide10964))]
-                .background00->transitionFrames = 30;
+                .background->transitionFrames = 30;
 
             ScreenEffect::RegisterChain(
                 SCREEN_EFFECT_SHAKE,
@@ -209,7 +209,7 @@ int __fastcall FrontCalcCallback(void *frontArg)
                     g_GameManager.sides[0].runtime->value00 > 0.0f)
                 {
                     g_GameManager.sides[0].runtime->value00 -= 1.0f;
-                    g_GameManager.sides[0].runtime->resultTransition34 += 1.0f;
+                    g_GameManager.sides[0].runtime->resultTransition += 1.0f;
                     front->transitionStarted11EA4 = 1;
                 }
                 else if (front->transitionSide10964 == 0)
@@ -218,20 +218,20 @@ int __fastcall FrontCalcCallback(void *frontArg)
                     // of the file-backed neutral-message record.
                     front->messageRuntimeE944.Setup(
                         reinterpret_cast<const FrontNeutralMessageVariantView *>(
-                            g_GameManager.neutralMessageSourceF0)->selection08,
+                            g_GameManager.neutralMessageSource)->selection08,
                         0);
                 }
                 else
                 {
                     front->messageRuntimeE944.Setup(
                         reinterpret_cast<const FrontNeutralMessageVariantView *>(
-                            g_GameManager.neutralMessageSourceF0)->selection0A,
+                            g_GameManager.neutralMessageSource)->selection0A,
                         0);
                 }
             }
             else if (
-                g_GameManager.runtimeValues100[2] >= g_GameManager.runtimeValues100[1] ||
-                g_GameManager.runtimeValues100[3] >= g_GameManager.runtimeValues100[1])
+                g_GameManager.runtimeValues[2] >= g_GameManager.runtimeValues[1] ||
+                g_GameManager.runtimeValues[3] >= g_GameManager.runtimeValues[1])
             {
                 front->messageRuntimeE944.SetupRandomForSide(
                         front->transitionSide10964);
@@ -244,8 +244,8 @@ int __fastcall FrontCalcCallback(void *frontArg)
         else if (
             front->transitionStarted11EA4 != 0 && frame == 160)
         {
-            g_GameManager.sides[0].frontSide18->BeginAuxTransition();
-            g_GameManager.sides[1].frontSide18->BeginAuxTransition();
+            g_GameManager.sides[0].frontSide->BeginAuxTransition();
+            g_GameManager.sides[1].frontSide->BeginAuxTransition();
         }
         else if (
             front->transitionStarted11EA4 != 0 && frame == 190)
@@ -255,19 +255,19 @@ int __fastcall FrontCalcCallback(void *frontArg)
             if (g_GameManager.IsGameMode0() ||
                 g_GameManager.IsGameMode1())
             {
-                int modeValue = g_GameManager.runtimeValues100[0];
+                int modeValue = g_GameManager.runtimeValues[0];
                 if (modeValue >= 4 &&
                     (g_GameManager.flags & 0x4000u) != 0)
                 {
-                    g_GameManager.sides[1].selectedParameter2C =
+                    g_GameManager.sides[1].selectedParameter =
                         g_OpponentParameterTable[static_cast<int>(45u * static_cast<unsigned int>(g_GameManager.difficulty) +
-                                             5u * static_cast<unsigned int>(g_GameManager.field0FC)) + 4];
+                                             5u * static_cast<unsigned int>(g_GameManager.stageNumber)) + 4];
                 }
                 else
                 {
-                    g_GameManager.sides[1].selectedParameter2C =
+                    g_GameManager.sides[1].selectedParameter =
                         g_OpponentParameterTable[static_cast<int>(45u * static_cast<unsigned int>(g_GameManager.difficulty) +
-                                             5u * static_cast<unsigned int>(g_GameManager.field0FC) +
+                                             5u * static_cast<unsigned int>(g_GameManager.stageNumber) +
                                              static_cast<unsigned int>(modeValue)) + 1];
                 }
             }

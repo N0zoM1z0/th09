@@ -18,21 +18,21 @@ class AnmLoaded;
 typedef AsciiGameManagerSideView PlayerSideStateView;
 
 typedef char PlayerSideStateSizeIs38[(sizeof(PlayerSideStateView) == 0x38) ? 1 : -1];
-typedef char PlayerSideEffectAt0C[(offsetof(PlayerSideStateView, effectManager0C) == 0x0C) ? 1 : -1];
+typedef char PlayerSideEffectAt0C[(offsetof(PlayerSideStateView, effectManager) == 0x0C) ? 1 : -1];
 // Preserve every formerly separate Player-facing slot in the shared record.
 typedef char PlayerSideNativeStorageOffsets[
-    (offsetof(PlayerSideStateView, manager04) == 0x04 &&
+    (offsetof(PlayerSideStateView, playerSubsystem) == 0x04 &&
      offsetof(PlayerSideStateView, unknown08) == 0x08 &&
-     offsetof(PlayerSideStateView, attackTarget10) == 0x10 &&
-     offsetof(PlayerSideStateView, attackOwner14) == 0x14 &&
-     offsetof(PlayerSideStateView, frontSide18) == 0x18 &&
+     offsetof(PlayerSideStateView, attackTarget) == 0x10 &&
+     offsetof(PlayerSideStateView, attackOwner) == 0x14 &&
+     offsetof(PlayerSideStateView, frontSide) == 0x18 &&
      offsetof(PlayerSideStateView, unknown1C) == 0x1C &&
-     offsetof(PlayerSideStateView, shotType20) == 0x20 &&
-     offsetof(PlayerSideStateView, previousShotType24) == 0x24 &&
+     offsetof(PlayerSideStateView, characterId) == 0x20 &&
+     offsetof(PlayerSideStateView, previousCharacterId) == 0x24 &&
      offsetof(PlayerSideStateView, unknown28) == 0x28 &&
-     offsetof(PlayerSideStateView, characterIndex2C) == 0x2C &&
-     offsetof(PlayerSideStateView, unknown30) == 0x30 &&
-     offsetof(PlayerSideStateView, flags34) == 0x34) ? 1 : -1];
+     offsetof(PlayerSideStateView, selectedParameter) == 0x2C &&
+     offsetof(PlayerSideStateView, auxPathIndex) == 0x30 &&
+     offsetof(PlayerSideStateView, flags) == 0x34) ? 1 : -1];
 
 struct PlayerShtDescriptorView
 {

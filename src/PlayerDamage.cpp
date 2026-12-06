@@ -95,7 +95,7 @@ int PlayerLifecycleView::CalcDamageToEnemy(
             if (shot->shotType464 == 4)
             {
                 PlayerPositionView *effectPosition = &shots[0].position2A4;
-                sideState->effectManager0C->SpawnEffectInFixedSlot(
+                sideState->effectManager->SpawnEffectInFixedSlot(
                     TH09_EFFECT_PLAYER_DAMAGE_RING, reinterpret_cast<const EffectFloat3 *>(effectPosition), 6,
                     static_cast<unsigned int>(-1));
                 this->CreateCircleType0(

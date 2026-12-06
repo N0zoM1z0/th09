@@ -38,12 +38,12 @@ int SupervisorCheckFps()
 
     while (frameIndex < 600 && sampleCount < 4)
     {
-        supervisor->d3dDevice08->BeginScene();
+        supervisor->d3dDevice->BeginScene();
         g_AnmManager->CopySurfaceToBackbuffer(
             8, 0, 0, 0, 0);
-        supervisor->d3dDevice08->EndScene();
-        if (supervisor->d3dDevice08->Present(NULL, NULL, NULL, NULL) < 0)
-            supervisor->d3dDevice08->Reset(&supervisor->presentParameters350);
+        supervisor->d3dDevice->EndScene();
+        if (supervisor->d3dDevice->Present(NULL, NULL, NULL, NULL) < 0)
+            supervisor->d3dDevice->Reset(&supervisor->presentParameters);
 
         ++frameIndex;
         timeBeginPeriod(1);

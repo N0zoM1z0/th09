@@ -32,7 +32,7 @@ struct ExAttackType19UpdatePlayerView
 struct ExAttackType19UpdateSideView
 {
     unsigned char unknown00[0x04];
-    ExAttackType19UpdatePlayerView *player04;
+    ExAttackType19UpdatePlayerView *playerLifecycle;
     unsigned char unknown08[0x30];
 };
 
@@ -46,9 +46,9 @@ struct ExAttackType19UpdateGameManagerView
 
 
 inline ExAttackType19UpdatePlayerView *& GetType19PlayerSlot(ExAttackType19UpdateRecord *owner)
-{ return reinterpret_cast<ExAttackType19UpdateGameManagerView &>(g_GameManager).sides[owner->opponentSide04].player04; }
+{ return reinterpret_cast<ExAttackType19UpdateGameManagerView &>(g_GameManager).sides[owner->opponentSide04].playerLifecycle; }
 inline ExAttackType19UpdatePlayerView *GetType19PlayerValue(ExAttackType19UpdateRecord *owner)
-{ return reinterpret_cast<ExAttackType19UpdateGameManagerView &>(g_GameManager).sides[owner->opponentSide04].player04; }
+{ return reinterpret_cast<ExAttackType19UpdateGameManagerView &>(g_GameManager).sides[owner->opponentSide04].playerLifecycle; }
 
 int __fastcall ExAttackUpdateCallbackType19(ExAttackRecord *base)
 {
@@ -76,7 +76,7 @@ int __fastcall ExAttackUpdateCallbackType19(ExAttackRecord *base)
             record->timer10 = 0;
 
             reinterpret_cast<ExAttackType19UpdateGameManagerView &>(g_GameManager).sides[record->side08]
-                .player04->anmFileBC->ExecuteAnmIdx(
+                .playerLifecycle->anmFileBC->ExecuteAnmIdx(
                     reinterpret_cast<AnmVm *>(record->dynamicData1C),
                     9);
 
@@ -156,7 +156,7 @@ int __fastcall ExAttackUpdateCallbackType19(ExAttackRecord *base)
             {
                 slot->multiplier1CE4 *= 0.40000001f;
                 reinterpret_cast<ExAttackType19UpdateGameManagerView &>(g_GameManager).sides[record->opponentSide04]
-                    .player04->multiplier1CE8 *= 0.40000001f;
+                    .playerLifecycle->multiplier1CE8 *= 0.40000001f;
             }
         }
 

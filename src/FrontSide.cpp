@@ -57,9 +57,9 @@ typedef char FrontSideNativeRuntimeLayout[
 typedef char FrontSideNativeGameManagerFields[
     (sizeof(AsciiGameManagerView) == 0x390 &&
      offsetof(AsciiGameManagerView, sides) == 0 &&
-     offsetof(AsciiGameManagerView, field0FC) == 0xFC &&
-     offsetof(AsciiGameManagerView, field108) == 0x108 &&
-     offsetof(AsciiGameManagerView, field10C) == 0x10C &&
+     offsetof(AsciiGameManagerView, stageNumber) == 0xFC &&
+     offsetof(AsciiGameManagerView, side0WinCount) == 0x108 &&
+     offsetof(AsciiGameManagerView, side1WinCount) == 0x10C &&
      offsetof(AsciiGameManagerView, gameMode) == 0x118) ? 1 : -1];
 
 // The periodic HUD indicators use the genuine 12-byte ZunTimer object;
@@ -101,11 +101,11 @@ int FrontSide::AddedCallback(FrontSide *frontSide)
 
     FrontSideSideStateView *side = frontSide->sideStateA670;
     if (sideIndex == 0 &&
-        g_GameManager.field0FC == 8 && side->shotType20 == 6)
+        g_GameManager.stageNumber == 8 && side->characterId == 6)
     {
         frontSide->auxA678.optionalAnm04 =
             g_AnmManager->PreloadAnm(
-                7, (g_FrontSideAuxPaths[g_GameManager.sides[0].auxPathIndex30]));
+                7, (g_FrontSideAuxPaths[g_GameManager.sides[0].auxPathIndex]));
         if (frontSide->auxA678.optionalAnm04 == NULL)
             return -1;
     }
@@ -284,7 +284,7 @@ int FrontSide::OnUpdate(FrontSide *frontSide)
     for (int i = 0; i < 11; ++i)
         g_AnmManager->ExecuteScript(&(frontSide->statusVms0000[i]));
 
-    int value = frontSide->sideStateA670->player04->ownerState30410.state04;
+    int value = frontSide->sideStateA670->playerLifecycle->ownerState30410.state04;
     if (value > 999)
         value = 999;
 
@@ -309,7 +309,7 @@ int FrontSide::OnUpdate(FrontSide *frontSide)
     }
     frontSide->frontAnmA668->SetSprite(&frontSide->statusVms0000[4], value % 10 + 8);
 
-    PlayerLifecycleView *pulsePlayer = frontSide->sideStateA670->player04;
+    PlayerLifecycleView *pulsePlayer = frontSide->sideStateA670->playerLifecycle;
     if (pulsePlayer->ownerState30410.timer20 > 0 && pulsePlayer->ownerState30410.timer20 < 20)
     {
         if (static_cast<int>(pulsePlayer->ownerState30410.timer20) & 1)
@@ -344,7 +344,7 @@ int FrontSide::OnUpdate(FrontSide *frontSide)
         }
     }
 
-    int score = frontSide->sideStateA670->player04->ownerState30410.maxValue10;
+    int score = frontSide->sideStateA670->playerLifecycle->ownerState30410.maxValue10;
     int remaining = score % 100000;
     frontSide->frontAnmA668->SetSprite(&frontSide->statusVms0000[5], score / 100000 + 8);
     frontSide->frontAnmA668->SetSprite(&frontSide->statusVms0000[6], remaining / 10000 + 8);
@@ -384,7 +384,7 @@ int FrontSide::OnUpdate(FrontSide *frontSide)
     frontSide->frontAnmA668->SetSprite(&frontSide->scoreVms3F60[9], static_cast<int>(static_cast<unsigned int>(frontSide->sideStateA670->runtime->counter14) + 8u));
     g_AnmManager->ExecuteScriptArray(frontSide->scoreVms3F60, 10);
 
-    int stock = frontSide->sideStateA670->player04->header24.state84;
+    int stock = frontSide->sideStateA670->playerLifecycle->header24.state84;
     for (int i = 0; i < 5; ++i)
     {
         g_AnmManager->ExecuteScript(&(frontSide->stockVms1D0C[i]));
@@ -401,51 +401,51 @@ int FrontSide::OnUpdate(FrontSide *frontSide)
     for (int i = 0; i < 7; ++i)
         g_AnmManager->ExecuteScript(&(frontSide->gaugeVms2A40[i]));
     FrontSideSideStateView *side = frontSide->sideStateA670;
-    (&frontSide->gaugeVms2A40[0])->scale.x = side->player04->scalar30388 * 0.0025f;
-    (&frontSide->gaugeVms2A40[1])->scale.x = side->player04->scalar30384 * 0.0025f;
+    (&frontSide->gaugeVms2A40[0])->scale.x = side->playerLifecycle->scalar30388 * 0.0025f;
+    (&frontSide->gaugeVms2A40[1])->scale.x = side->playerLifecycle->scalar30384 * 0.0025f;
 
     AnmVmScriptColor &meter0Color = (&frontSide->gaugeVms2A40[1])->color1Script;
-    if (side->player04->scalar30384 >= 400.0f)
+    if (side->playerLifecycle->scalar30384 >= 400.0f)
         meter0Color.d3dColor = (frontSide->updateTimerABDC % 2) ? 0xFFFFFFFFU : 0xFFFF0000U;
-    else if (side->player04->scalar30384 >= 300.0f)
+    else if (side->playerLifecycle->scalar30384 >= 300.0f)
         meter0Color.d3dColor = (frontSide->updateTimerABDC % 2) ? 0xFFF0F000U : 0xFFF0F0C0U;
-    else if (side->player04->scalar30384 >= 200.0f)
+    else if (side->playerLifecycle->scalar30384 >= 200.0f)
         meter0Color.d3dColor = (frontSide->updateTimerABDC % 2) ? 0xFFF0F000U : 0xFFC0C0C0U;
-    else if (side->player04->scalar30384 >= 100.0f)
+    else if (side->playerLifecycle->scalar30384 >= 100.0f)
         meter0Color.d3dColor = (frontSide->updateTimerABDC % 2) ? 0xFFF0F080U : 0xFFC0C0C0U;
     else
         meter0Color.d3dColor = 0xFFC0C0C0U;
 
     AnmVmScriptColor &meter1Color = (&frontSide->gaugeVms2A40[0])->color1Script;
-    if (side->player04->scalar30388 >= 400.0f)
+    if (side->playerLifecycle->scalar30388 >= 400.0f)
         meter1Color.d3dColor = 0xFFC08080U;
-    else if (side->player04->scalar30388 >= 300.0f)
+    else if (side->playerLifecycle->scalar30388 >= 300.0f)
         meter1Color.d3dColor = 0xFFB08080U;
-    else if (side->player04->scalar30388 >= 200.0f)
+    else if (side->playerLifecycle->scalar30388 >= 200.0f)
         meter1Color.d3dColor = 0xFFA08080U;
     else
         meter1Color.d3dColor = 0xFF808080U;
 
-    int gaugeValue = side->player04->header24.state7C;
+    int gaugeValue = side->playerLifecycle->header24.state7C;
     int gaugeRemainder = gaugeValue % 10;
     frontSide->frontAnmA668->SetSprite(&frontSide->gaugeVms2A40[3], gaugeValue / 10 + 8);
     frontSide->frontAnmA668->SetSprite(&frontSide->gaugeVms2A40[4], gaugeRemainder + 8);
-    gaugeValue = frontSide->sideStateA670->player04->header24.state80;
+    gaugeValue = frontSide->sideStateA670->playerLifecycle->header24.state80;
     gaugeRemainder = gaugeValue % 10;
     frontSide->frontAnmA668->SetSprite(&frontSide->gaugeVms2A40[5], gaugeValue / 10 + 8);
     frontSide->frontAnmA668->SetSprite(&frontSide->gaugeVms2A40[6], gaugeRemainder + 8);
 
     g_AnmManager->ExecuteScript(&frontSide->auxA678.vms0C[0]);
     g_AnmManager->ExecuteScript(&frontSide->auxA678.vms0C[1]);
-    (&frontSide->vm3CBC)->scale.x = static_cast<float>(frontSide->sideStateA670->player04->ownerState30410.timer14) * (1.0f / 105.0f);
+    (&frontSide->vm3CBC)->scale.x = static_cast<float>(frontSide->sideStateA670->playerLifecycle->ownerState30410.timer14) * (1.0f / 105.0f);
     g_AnmManager->ExecuteScript(&frontSide->vm3CBC);
     g_AnmManager->ExecuteScript(&frontSide->vm59C8);
     g_AnmManager->ExecuteScript(&frontSide->meterVms5C6C[0]);
     frontSide->frontAnmA668->SetSprite(
-        &frontSide->meterVms5C6C[1], static_cast<int>(frontSide->sideStateA670->player04->scalar30384) / 100 + 53);
+        &frontSide->meterVms5C6C[1], static_cast<int>(frontSide->sideStateA670->playerLifecycle->scalar30384) / 100 + 53);
     g_AnmManager->ExecuteScript(&frontSide->meterVms5C6C[1]);
     frontSide->frontAnmA668->SetSprite(
-        &frontSide->meterVms5C6C[2], static_cast<int>(frontSide->sideStateA670->player04->scalar30388) / 100 + 53);
+        &frontSide->meterVms5C6C[2], static_cast<int>(frontSide->sideStateA670->playerLifecycle->scalar30388) / 100 + 53);
     g_AnmManager->ExecuteScript(&frontSide->meterVms5C6C[2]);
     g_AnmManager->ExecuteScript(&frontSide->meterVms5C6C[3]);
     g_AnmManager->ExecuteScriptArray(frontSide->markerVms66FC, 3);
@@ -466,7 +466,7 @@ int FrontSide::OnUpdate(FrontSide *frontSide)
         g_AnmManager->ExecuteScriptArray(frontSide->rankVms86AC, 7);
     }
 
-    const int *markerCounts = &g_GameManager.field108;
+    const int *markerCounts = &g_GameManager.side0WinCount;
     int markerCount = markerCounts[frontSide->sideIndexA66C];
     if (markerCount > 5)
         markerCount = 5;

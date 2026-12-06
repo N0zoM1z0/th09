@@ -148,7 +148,7 @@ int FrontMessageRuntimeView::LoadForSideCount(
         secondary0C = g_FrontMessageSecondaryCache;
     }
 
-    g_Supervisor.LoadMusic(g_GameManager.frontMessageSourceF0->musicId0C);
+    g_Supervisor.LoadMusic(g_GameManager.frontMessageSource->musicId0C);
     return 0;
 
 load_error:

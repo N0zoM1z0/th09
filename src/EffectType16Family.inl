@@ -52,7 +52,7 @@ int __fastcall EffectUpdateCallbackType16(Effect *effect)
     if (effect->timer >= 30 && state->horizontalScale84 < 0.08f)
         state->horizontalScale84 += 0.001f;
     effect->position = *reinterpret_cast<const EffectFloat3 *>(
-        &g_GameManager.sides[effect->manager->sideIndex].player04->position1B88);
+        &g_GameManager.sides[effect->manager->sideIndex].playerLifecycle->position1B88);
     return 1;
 }
 

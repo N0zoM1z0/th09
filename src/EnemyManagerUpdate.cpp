@@ -17,7 +17,7 @@ void EnemyView::HandleDeathRewards(int hitKind)
 
     if (hitKind != 0)
         reinterpret_cast<PlayerOwnerStateView *>(
-            &this->manager00->sideState320->rewardPlayer04->rewardAttack30410)
+            &this->manager00->sideState320->rewardPlayer->rewardAttack30410)
             ->PrepareReset();
 
     if ((this->rewardFlags3380 & 0x2000) != 0)
@@ -25,11 +25,11 @@ void EnemyView::HandleDeathRewards(int hitKind)
         EnemyFloat3 *worldPosition = &this->worldPosition2DD4;
         g_SoundPlayer.PlaySoundPositionedByIdx(SOUND_BOSS_DEATH, worldPosition->x);
         reinterpret_cast<PlayerOwnerStateView *>(
-            &this->manager00->sideState320->rewardPlayer04->rewardAttack30410)
+            &this->manager00->sideState320->rewardPlayer->rewardAttack30410)
             ->ApplyRewardWithStateAdvance(
                 reinterpret_cast<PlayerPositionView *>(worldPosition), 400, 0, 300, 1000);
         reinterpret_cast<PlayerLifecycleView *>(
-            this->manager00->sideState320->rewardPlayer04)
+            this->manager00->sideState320->rewardPlayer)
             ->SpawnRewardTailState(
                 static_cast<int>(this->defeatTokenType335C),
                 reinterpret_cast<PlayerPositionView *>(&this->position2D74));
@@ -40,7 +40,7 @@ void EnemyView::HandleDeathRewards(int hitKind)
     {
         g_SoundPlayer.PlaySoundPositionedByIdx(SOUND_BOSS_DEATH, this->worldPosition2DD4.x);
         reinterpret_cast<PlayerLifecycleView *>(
-            this->manager00->sideState320->rewardPlayer04)
+            this->manager00->sideState320->rewardPlayer)
             ->SpawnRewardTailState(
                 g_ReplayRng.GetRandomU16InRange(4),
                 reinterpret_cast<PlayerPositionView *>(&this->position2D74));
@@ -56,7 +56,7 @@ void EnemyView::HandleDeathRewards(int hitKind)
     if ((this->rewardFlags3380 & 0x01C0) != 0 && hitKind != 0 &&
         (this->rewardFlags3380 & 0x1000) == 0)
     {
-        this->manager00->sideState320->effectManager0C->SpawnEffect(
+        this->manager00->sideState320->effectManager->SpawnEffect(
             TH09_EFFECT_ENEMY_DEATH_BURST,
             reinterpret_cast<EffectFloat3 *>(worldPosition),
             1,
@@ -64,7 +64,7 @@ void EnemyView::HandleDeathRewards(int hitKind)
     }
     else
     {
-        this->manager00->sideState320->effectManager0C->SpawnEffect(
+        this->manager00->sideState320->effectManager->SpawnEffect(
             static_cast<int>(
                 static_cast<unsigned int>(this->deathEffectVariant3368) + 20u),
             reinterpret_cast<EffectFloat3 *>(worldPosition),
@@ -81,7 +81,7 @@ void EnemyView::HandleDeathRewards(int hitKind)
                 rewardScalar = 6.0f;
             else
                 rewardScalar = 6.25f;
-            this->manager00->sideState320->playerLifecycle04->CreateCircleType2(
+            this->manager00->sideState320->playerLifecycle->CreateCircleType2(
                 reinterpret_cast<const PlayerRegionPointView *>(worldPosition),
                 32.0f,
                 rewardScalar,
@@ -100,7 +100,7 @@ void EnemyView::HandleDeathRewards(int hitKind)
                 rewardScalar = 6.0f;
             else
                 rewardScalar = 6.25f;
-            this->manager00->sideState320->playerLifecycle04->CreateCircleType2(
+            this->manager00->sideState320->playerLifecycle->CreateCircleType2(
                 reinterpret_cast<const PlayerRegionPointView *>(worldPosition),
                 32.0f,
                 rewardScalar,
@@ -124,7 +124,7 @@ void EnemyView::HandleDeathRewards(int hitKind)
     else
         count = 50;
 
-    EnemyRewardPlayerView *player = this->manager00->sideState320->rewardPlayer04;
+    EnemyRewardPlayerView *player = this->manager00->sideState320->rewardPlayer;
     // The native reward math uses modulo-32 arithmetic for negative levels
     // too; preserve those bits without C++ signed-overflow behavior.
     int interval = player->rewardAttack30410.rewardLevel38 > 10
@@ -158,7 +158,7 @@ void EnemyView::HandleDeathRewards(int hitKind)
             reinterpret_cast<PlayerPositionView *>(worldPosition),
             interval, spread, count, value);
     // The reward wrapper advances state38. Reacquire both the Player and level.
-    player = this->manager00->sideState320->rewardPlayer04;
+    player = this->manager00->sideState320->rewardPlayer;
     int rewardLevel = player->rewardAttack30410.rewardLevel38;
 
     rewardScalar = rewardLevel > 128
@@ -171,7 +171,7 @@ void EnemyView::HandleDeathRewards(int hitKind)
         return;
     // Retain this owner across popup-coordinate conversion, as the target does.
     EnemyManagerView *manager = this->manager00;
-    if (manager->opposingSideState324->enemyManager10
+    if (manager->opposingSideState324->enemyManager
             ->rewardEnemyCount2AC3B8 >= 25)
         return;
 
@@ -186,11 +186,11 @@ void EnemyView::HandleDeathRewards(int hitKind)
 
     EnemyFloat3 velocity;
     velocity.x = g_ReplayRng.GetRandomF32SignedInRange(
-        g_GameManager.coordinate358 * 0.5f - 8.0f);
+        g_GameManager.playfieldWidth * 0.5f - 8.0f);
     velocity.y = g_ReplayRng.GetRandomF32InRange(128.0f);
     velocity.z = 0.0f;
 
-    Effect *effect = g_GameManager.sharedEffectManager7C->SpawnEffectWithVelocity(
+    Effect *effect = g_GameManager.sharedEffectManager->SpawnEffectWithVelocity(
         static_cast<int>(static_cast<unsigned int>(
             this->manager00->sideIndex31C) + 3u),
         reinterpret_cast<EffectFloat3 *>(&effectPosition),

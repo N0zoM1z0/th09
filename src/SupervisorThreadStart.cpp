@@ -21,7 +21,7 @@ int SupervisorThreadStartView::ThreadStart(
 {
     ThreadClose();
     runningSubthreadHandlePtr = CreateThread(
-        NULL, 0, startFunction, startParam, 0, &runningSubthreadId6B0);
+        NULL, 0, startFunction, startParam, 0, &runningSubthreadId);
     subthreadActive = 1;
     return runningSubthreadHandlePtr != NULL ? 0 : -1;
 }

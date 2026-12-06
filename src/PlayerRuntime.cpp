@@ -339,7 +339,7 @@ int __fastcall PlayerLifecycleView::AddedCallback(PlayerLifecycleView *player)
     PlayerSideStateView *sideState;
     if (g_PlayerShtFilesBySide[player->sideIndex] != NULL)
     {
-        if (player->sideState->shotType20 == player->sideState->previousShotType24)
+        if (player->sideState->characterId == player->sideState->previousCharacterId)
         {
             player->primaryShtFile = g_PlayerShtFilesBySide[player->sideIndex];
             goto resourceReady;
@@ -349,17 +349,17 @@ int __fastcall PlayerLifecycleView::AddedCallback(PlayerLifecycleView *player)
         g_ZunMemory.Free(g_PlayerShtFilesBySide[player->sideIndex]);
 
     if (LoadPlayerShtFile(&player->primaryShtFile,
-                          g_PlayerResourcePaths[player->sideState->shotType20][0]) != 0)
+                          g_PlayerResourcePaths[player->sideState->characterId][0]) != 0)
         return -1;
     g_PlayerShtFilesBySide[player->sideIndex] = player->primaryShtFile;
 
 resourceReady:
     sideState = player->sideState;
-    player->tableValue303F0 = g_PlayerTable303F0[sideState->shotType20];
-    player->tableValue303F4 = g_PlayerTable303F4[sideState->shotType20];
-    player->tableValue303F8 = g_PlayerTable303F8[sideState->shotType20];
-    player->tableValue303FC = g_PlayerTable303FC[sideState->shotType20];
-    player->tableValue30400 = g_PlayerTable30400[sideState->shotType20];
+    player->tableValue303F0 = g_PlayerTable303F0[sideState->characterId];
+    player->tableValue303F4 = g_PlayerTable303F4[sideState->characterId];
+    player->tableValue303F8 = g_PlayerTable303F8[sideState->characterId];
+    player->tableValue303FC = g_PlayerTable303FC[sideState->characterId];
+    player->tableValue30400 = g_PlayerTable30400[sideState->characterId];
     player->header24.anmFile98 = g_AnmManager->GetAnm(player->sideIndex + 5);
 
     PlayerShtFileView *sht = player->primaryShtFile;
@@ -375,7 +375,7 @@ resourceReady:
 
     player->scalar30388 = 100.0f;
     player->ownerState30410.owner00 = player;
-    player->ownerState30410.callback40 = g_PlayerCallback30450[sideState->shotType20];
+    player->ownerState30410.callback40 = g_PlayerCallback30450[sideState->characterId];
     player->header24.state7C = 1;
     player->header24.state80 = 1;
     player->header24.selfLink78 = player;
@@ -384,8 +384,8 @@ resourceReady:
     player->header24.state8C = 0;
     player->header24.state90 = 0;
     player->header24.state94 = 0;
-    player->callback30404 = g_PlayerCallback30404[sideState->shotType20];
-    player->callback30408 = g_PlayerCallback30408[sideState->shotType20];
+    player->callback30404 = g_PlayerCallback30404[sideState->characterId];
+    player->callback30408 = g_PlayerCallback30408[sideState->characterId];
     player->InitializeAddedState();
     return 0;
 }
@@ -457,7 +457,7 @@ static void UpdatePlayerCollisionRegions(PlayerLifecycleView *player)
 
 static void UpdatePlayerBombState(PlayerLifecycleView *player)
 {
-    if (g_GameManager.frontFactoryA8->transitionVmCount1095C != 0)
+    if (g_GameManager.frontFactory->transitionVmCount1095C != 0)
         return;
     if (player->GetUpdateState() == 4)
         return;
@@ -466,9 +466,9 @@ static void UpdatePlayerBombState(PlayerLifecycleView *player)
 
     if (player->scalar30388 >= 400.0f)
     {
-        if (player->opponentState->enemyManager10->FindActiveEnemyBySideCategory(3) == NULL)
+        if (player->opponentState->enemyManager->FindActiveEnemyBySideCategory(3) == NULL)
         {
-            player->opponentState->cardAttack14->StartAttack(
+            player->opponentState->cardAttack->StartAttack(
                 2, 2, 0, player->primaryShtFile->modePath2);
             player->scalar30384 = 0.0f;
             player->scalar30388 = 0.0f;
@@ -476,7 +476,7 @@ static void UpdatePlayerBombState(PlayerLifecycleView *player)
         }
         else
         {
-            player->opponentState->cardAttack14->StartAttack(
+            player->opponentState->cardAttack->StartAttack(
                 1, 1, 0, player->primaryShtFile->modePath1);
             player->scalar30384 = 100.0f;
             player->scalar30388 = 100.0f;
@@ -487,7 +487,7 @@ static void UpdatePlayerBombState(PlayerLifecycleView *player)
 
     if (player->scalar30388 >= 300.0f)
     {
-        player->opponentState->cardAttack14->StartAttack(
+        player->opponentState->cardAttack->StartAttack(
             1, 1, 0, player->primaryShtFile->modePath1);
         player->scalar30384 = 0.0f;
         player->scalar30388 = 0.0f;
@@ -497,7 +497,7 @@ static void UpdatePlayerBombState(PlayerLifecycleView *player)
 
     if (player->scalar30388 >= 200.0f)
     {
-        player->opponentState->cardAttack14->StartAttack(
+        player->opponentState->cardAttack->StartAttack(
             0, 0, 0, player->primaryShtFile->modePath0);
         player->scalar30384 = 0.0f;
         player->scalar30388 = 0.0f;
@@ -510,7 +510,7 @@ static void UpdatePlayerBombState(PlayerLifecycleView *player)
 // No second 0x5B8-byte Supervisor prefix is allocated.
 typedef char PlayerRuntimeNativeSupervisorAt5B8[
     (sizeof(Supervisor) == 0x7B0 &&
-     offsetof(Supervisor, framerateMultiplier5B8) == 0x5B8) ? 1 : -1];
+     offsetof(Supervisor, framerateMultiplier) == 0x5B8) ? 1 : -1];
 
 typedef char PlayerRuntimeNativeBulletSpriteDimensions[
     (sizeof(AnmLoadedSprite) == 0x44 &&
@@ -530,7 +530,7 @@ void PlayerLifecycleView::AddRespawnResource(float value)
 
     player->scalar30388 += value;
     PlayerSideStateView *sideState = player->sideState;
-    if (sideState->shotType20 == 1)
+    if (sideState->characterId == 1)
         player->scalar30388 += value * 0.15f;
 
     if (player->scalar30388 >= 400.0f)
@@ -539,7 +539,7 @@ void PlayerLifecycleView::AddRespawnResource(float value)
     int currentLevel = static_cast<int>(player->scalar30388) / 100;
     if (previousLevel != currentLevel)
     {
-        sideState->frontSide18->UpdateMeterHundreds(currentLevel);
+        sideState->frontSide->UpdateMeterHundreds(currentLevel);
     }
 }
 
@@ -711,15 +711,15 @@ static int PlayerCheckState4(PlayerLifecycleView *player)
         // members of the actual Player XYZ rather than indexing a float x.
         Float3 *position = reinterpret_cast<Float3 *>(
             reinterpret_cast<Float3 *>(&player->position1B88)->operator float *());
-        if (position->x < g_GameManager.coordinate360)
-            position->x = g_GameManager.coordinate360;
-        else if (position->x > g_GameManager.coordinate360 + g_GameManager.coordinate368)
-            position->x = g_GameManager.coordinate360 + g_GameManager.coordinate368;
+        if (position->x < g_GameManager.playfieldMinX)
+            position->x = g_GameManager.playfieldMinX;
+        else if (position->x > g_GameManager.playfieldMinX + g_GameManager.playfieldClampWidth)
+            position->x = g_GameManager.playfieldMinX + g_GameManager.playfieldClampWidth;
 
-        if (position->y < g_GameManager.coordinate364)
-            position->y = g_GameManager.coordinate364;
-        else if (position->y > g_GameManager.coordinate364 + g_GameManager.coordinate36C)
-            position->y = g_GameManager.coordinate364 + g_GameManager.coordinate36C;
+        if (position->y < g_GameManager.playfieldMinY)
+            position->y = g_GameManager.playfieldMinY;
+        else if (position->y > g_GameManager.playfieldMinY + g_GameManager.playfieldClampHeight)
+            position->y = g_GameManager.playfieldMinY + g_GameManager.playfieldClampHeight;
 
         int timerCurrent =
             static_cast<int>(*timer);
@@ -787,10 +787,10 @@ int __fastcall PlayerLifecycleView::OnUpdate(PlayerLifecycleView *player)
         return 1;
 
     PlayerSideStateView *sideState = player->sideState;
-    if ((sideState->flags34 & 1) != 0 && sideState->shotType20 != 2)
+    if ((sideState->flags & 1) != 0 && sideState->characterId != 2)
         return 1;
 
-    if ((sideState->flags34 & 1) == 0)
+    if ((sideState->flags & 1) == 0)
         player->UpdateBeforeState();
 
     if (player->GetUpdateState() == 5)
@@ -821,7 +821,7 @@ afterTransition:
         PlayerUpdateSelectorState(&player->header24);
 
     UpdatePlayerCollisionRegions(player);
-    if (!g_GameManager.frontFactoryA8->IsBlocked())
+    if (!g_GameManager.frontFactory->IsBlocked())
         UpdatePlayerBombState(player);
 
     if (player->GetUpdateState() != 2 && player->GetUpdateState() != 4 &&
@@ -831,39 +831,39 @@ afterTransition:
     g_AnmManager->ExecuteScript(reinterpret_cast<AnmVm *>(&player->mainVm));
     player->UpdateShots();
 
-    if (!g_GameManager.frontFactoryA8->IsBlocked())
+    if (!g_GameManager.frontFactory->IsBlocked())
     {
         ++player->ownerState30410.activeFrameCounter3C;
         if (player->flagBits1B80.frontSideClearPending03 != 0)
         {
             g_SoundPlayer.PlaySoundByIdx(SOUND_LOW_LIFE_WARNING, player->sideIndex != 0 ? 500 : -500);
-            player->sideState->frontSide18->ClearState(0);
+            player->sideState->frontSide->ClearState(0);
             player->flagBits1B80.frontSideClearPending03 = 0;
 
             if (g_GameManager.IsGameMode1() && player->sideIndex == 0)
             {
                 PlayerSideStateView *opponentState = player->opponentState;
-                PlayerLifecycleView *opponent = opponentState->player04;
+                PlayerLifecycleView *opponent = opponentState->playerLifecycle;
                 ZunTimer *metric = &opponent->header24.timer5C;
                 int metricValue = static_cast<int>(*metric);
-                int timingValue = g_PlayerPatternConfigs[opponentState->characterIndex2C].openingShort08;
+                int timingValue = g_PlayerPatternConfigs[opponentState->selectedParameter].openingShort08;
                 timingValue *= 60;
                 timingValue -= metricValue;
                 PlayerSideStateView *currentSideState = player->sideState;
-                currentSideState->frontSide18->SetPatternTiming(timingValue);
+                currentSideState->frontSide->SetPatternTiming(timingValue);
             }
         }
 
-        if (g_GameManager.frontFactoryA8->transitionVmCount1095C == 0)
+        if (g_GameManager.frontFactory->transitionVmCount1095C == 0)
             player->UpdateChargeAttack();
     }
 
-    if ((player->sideState->flags34 & 1) == 0 &&
-        g_GameManager.frontFactoryA8->transitionVmCount1095C == 0)
+    if ((player->sideState->flags & 1) == 0 &&
+        g_GameManager.frontFactory->transitionVmCount1095C == 0)
         PlayerUpdateStageC(player);
 
     PlayerUpdateStageD(player);
-    if ((player->sideState->flags34 & 1) == 0)
+    if ((player->sideState->flags & 1) == 0)
         PlayerUpdateOwnerState(&player->ownerState30410);
 
     player->collisionQuery36C.count1804 = 0;
@@ -923,7 +923,7 @@ void PlayerLifecycleView::UpdateBeforeState()
                 break;
             case PLAYER_REWARD_TAIL_OPPONENT_BURST:
                 for (i = 0;
-                     i < g_GameManager.valueB4 +
+                     i < g_GameManager.rankLevel +
                              2 * g_GameManager.difficulty + 10;
                      ++i)
                 {
@@ -942,12 +942,12 @@ void PlayerLifecycleView::UpdateBeforeState()
 
                     EffectFloat3 velocity;
                     velocity.x = g_ReplayRng.GetRandomF32SignedInRange(
-                        g_GameManager.coordinate358 * 0.5f - 8.0f);
+                        g_GameManager.playfieldWidth * 0.5f - 8.0f);
                     velocity.y = g_ReplayRng.GetRandomF32InRange(128.0f);
                     velocity.z = 0.0f;
 
                     Effect *effect =
-                        g_GameManager.sharedEffectManager7C->SpawnEffectWithVelocity(
+                        g_GameManager.sharedEffectManager->SpawnEffectWithVelocity(
                             sideIndex + 1, &position, &velocity, 1,
                             static_cast<unsigned int>(-1));
                     effect->playerReward.valueA4 = 3;
@@ -957,23 +957,23 @@ void PlayerLifecycleView::UpdateBeforeState()
                     {
                     case DIFFICULTY_EASY:
                         effect->playerReward.scale =
-                            g_GameManager.valueB4 * 0.04f + 0.9f;
+                            g_GameManager.rankLevel * 0.04f + 0.9f;
                         break;
                     case DIFFICULTY_NORMAL:
                         effect->playerReward.scale =
-                            g_GameManager.valueB4 * 0.05f + 1.1f;
+                            g_GameManager.rankLevel * 0.05f + 1.1f;
                         break;
                     case DIFFICULTY_HARD:
                         effect->playerReward.scale =
-                            g_GameManager.valueB4 * 0.08f + 1.3f;
+                            g_GameManager.rankLevel * 0.08f + 1.3f;
                         break;
                     case DIFFICULTY_LUNATIC:
                         effect->playerReward.scale =
-                            g_GameManager.valueB4 * 0.1f + 1.7f;
+                            g_GameManager.rankLevel * 0.1f + 1.7f;
                         break;
                     case DIFFICULTY_EXTRA:
                         effect->playerReward.scale =
-                            g_GameManager.valueB4 * 0.08f + 1.5f;
+                            g_GameManager.rankLevel * 0.08f + 1.5f;
                         break;
                     default:
                         break;
@@ -1015,7 +1015,7 @@ void PlayerLifecycleView::SpawnRewardTailState(
 {
     PlayerTailStateCtorView *state = tailStates30454;
 
-    if (g_GameManager.frontFactoryA8->transitionVmCount1095C != 0)
+    if (g_GameManager.frontFactory->transitionVmCount1095C != 0)
         return;
 
     for (int index = 0; index < 4; ++index, ++state)
@@ -1063,13 +1063,13 @@ int __fastcall PlayerLifecycleView::OnDrawHighPrio(PlayerLifecycleView *player)
     player->DrawActiveShots();
     if (player->header24.state84 == 0)
     {
-        if (g_GameManager.frontFactoryA8->transitionVmCount1095C >= 2)
+        if (g_GameManager.frontFactory->transitionVmCount1095C >= 2)
             return 1;
-        if (g_GameManager.frontFactoryA8->transitionFrame10960 > 30)
+        if (g_GameManager.frontFactory->transitionFrame10960 > 30)
             return 1;
     }
 
-    if (g_GameManager.suppressPlayerDraw13D == 0)
+    if (g_GameManager.menuState97C8Active == 0)
     {
         player->mainVm.pos.x = g_GameManager.TransformPopupX(player->position1B88.x);
         player->mainVm.pos.y = g_GameManager.TransformPopupY(player->position1B88.y);
@@ -1091,7 +1091,7 @@ int __fastcall PlayerLifecycleView::OnDrawLowPrio(PlayerLifecycleView *player)
 
 void PlayerLifecycleView::UpdateShots()
 {
-    if ((this->sideState->flags34 & 1) != 0)
+    if ((this->sideState->flags & 1) != 0)
         return;
 
     PlayerShotCtorView *shot = this->shots;
@@ -1111,8 +1111,8 @@ void PlayerLifecycleView::UpdateShots()
         Float3 *position = reinterpret_cast<Float3 *>(
             shot->position2A4.operator float *());
         float &positionY = position->y;
-        position->x += g_Supervisor.framerateMultiplier5B8 * shot->velocity43C.x;
-        positionY += g_Supervisor.framerateMultiplier5B8 * shot->velocity43C.y;
+        position->x += g_Supervisor.framerateMultiplier * shot->velocity43C.x;
+        positionY += g_Supervisor.framerateMultiplier * shot->velocity43C.y;
 
         if (shot->shotType464 != 2 &&
             !g_GameManager.IsWithinPlayfield(

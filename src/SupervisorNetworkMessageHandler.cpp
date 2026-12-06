@@ -52,7 +52,7 @@ int SupervisorNetworkMessageView::HandleMessage(void *userContext, unsigned long
         }
         else if (packet->type == 1)
         {
-            if (g_Supervisor.networkTiming458.frameCounter == packet->frame && packet->frame == packet->seed)
+            if (g_Supervisor.networkTiming.frameCounter == packet->frame && packet->frame == packet->seed)
             {
                 this->packetReady = 1;
             }
@@ -79,7 +79,7 @@ int SupervisorNetworkMessageView::HandleMessage(void *userContext, unsigned long
                 }
             }
         }
-        g_Supervisor.networkTiming458.frameStartTime = g_Supervisor.networkTiming458.waitTime;
+        g_Supervisor.networkTiming.frameStartTime = g_Supervisor.networkTiming.waitTime;
         g_Supervisor.LeaveCriticalSectionWrapper(4);
         break;
     case DPN_MSGID_CREATE_PLAYER:

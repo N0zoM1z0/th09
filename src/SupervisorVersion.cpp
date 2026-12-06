@@ -25,10 +25,10 @@ int SupervisorAddedLoadDat()
         int fileSize;
         char versionFileName[128];
         sprintf(versionFileName, "th09_%.4x%c.ver", 0x150, 'a');
-        versionState->versionData7AC = reinterpret_cast<char *>(
+        versionState->versionData = reinterpret_cast<char *>(
             FileSystem::OpenFile(versionFileName, &fileSize, 0));
-        versionState->versionDataSize7A8 = fileSize;
-        if (versionState->versionData7AC == NULL)
+        versionState->versionDataSize = fileSize;
+        if (versionState->versionData == NULL)
         {
             g_GameErrorContext.Fatal(g_DatVersionError);
             return -1;
@@ -51,11 +51,11 @@ int SupervisorVersionView::CheckVersion(const char *version, i32 exeSize, i32 ex
     i32 versionDataExeChecksum;
 #endif
 
-    if (this->versionData7AC == NULL)
+    if (this->versionData == NULL)
         return 0;
 
-    versionData = reinterpret_cast<const char *>(this->versionData7AC);
-    versionDataSize = this->versionDataSize7A8;
+    versionData = reinterpret_cast<const char *>(this->versionData);
+    versionDataSize = this->versionDataSize;
 
     if (strncmp(version, "debug", 5) == 0)
         return 0;

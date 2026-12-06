@@ -17,23 +17,23 @@ void EnemyView::IntegrateMotion()
     if (this->secondaryFlagBits3380.movement.interactionTriggered12 != 0)
     {
         this->position2D74.x +=
-            g_Supervisor.framerateMultiplier5B8 *
+            g_Supervisor.framerateMultiplier *
             this->alternateVelocity2D98.x;
         this->position2D74.y +=
-            g_Supervisor.framerateMultiplier5B8 *
+            g_Supervisor.framerateMultiplier *
             this->alternateVelocity2D98.y;
     }
     else
     {
         if (this->primaryFlagBits337C.mirrorMovementX15 == 0)
             this->position2D74.x +=
-                g_Supervisor.framerateMultiplier5B8 *
+                g_Supervisor.framerateMultiplier *
                 this->velocity2D8C.x;
         else
             this->position2D74.x -=
-                g_Supervisor.framerateMultiplier5B8 *
+                g_Supervisor.framerateMultiplier *
                 this->velocity2D8C.x;
         this->position2D74.y +=
-            g_Supervisor.framerateMultiplier5B8 * this->velocity2D8C.y;
+            g_Supervisor.framerateMultiplier * this->velocity2D8C.y;
     }
 }

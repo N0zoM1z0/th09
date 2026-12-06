@@ -79,7 +79,7 @@ int __fastcall ExAttackUpdateCallbackType15(ExAttackRecord *base)
             descriptor->transformFlags = 0x10;
 
             g_GameManager.sides[record->opponentSide04]
-                .etama08->SpawnBulletPatternPrimary(descriptor);
+                .etama->SpawnBulletPatternPrimary(descriptor);
 
             descriptor->aimMode = 3;
             descriptor->color = 4;
@@ -91,7 +91,7 @@ int __fastcall ExAttackUpdateCallbackType15(ExAttackRecord *base)
                 -999.0f);
 
             g_GameManager.sides[record->opponentSide04]
-                .etama08->SpawnBulletPatternPrimary(descriptor);
+                .etama->SpawnBulletPatternPrimary(descriptor);
             return 1;
         }
         break;
@@ -109,7 +109,7 @@ int __fastcall ExAttackUpdateCallbackType15(ExAttackRecord *base)
         if (record->timer10 > 90)
         {
             g_GameManager.sides[record->side08]
-                .player04->header24.anmFile98->ExecuteAnmIdx(
+                .playerLifecycle->header24.anmFile98->ExecuteAnmIdx(
                     reinterpret_cast<AnmVm *>(record->dynamicData1C),
                     8);
             ++extra->state00;

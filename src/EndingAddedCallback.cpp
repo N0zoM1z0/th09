@@ -12,7 +12,7 @@
 
 // The text ANM pointer belongs to the actual Supervisor at +0x5CC.
 typedef char EndingSupervisorNativeTextOwner[
-    (offsetof(Supervisor, textAnm5CC) == 0x5CC) ? 1 : -1];
+    (offsetof(Supervisor, textAnm) == 0x5CC) ? 1 : -1];
 
 ScreenEffect *g_TitleFadeReleaseEffect = NULL;
 const char *g_EndingFilePaths[16] = {
@@ -45,12 +45,12 @@ int Ending::AddedCallback(Ending *ending)
     g_AnmManager->ClearBlendMode();
     g_AnmManager->ClearVertexShader();
     ScreenEffect::Clear(0xFFFFFFFFu);
-    g_Supervisor.startupField5A8 = 1;
+    g_Supervisor.suppressFpsDisplay = 1;
 
     Supervisor *supervisor = &g_Supervisor;
     for (int i = 0; i < 15; i++)
     {
-        reinterpret_cast<AnmLoaded *>(supervisor->textAnm5CC)->ExecuteAnmIdx(
+        reinterpret_cast<AnmLoaded *>(supervisor->textAnm)->ExecuteAnmIdx(
             &TH09_ENDING_NATIVE_VM(ending, i), i + 14);
         TH09_ENDING_NATIVE_VM(ending, i).pos =
             Float3(64.0f, i * 16.0f + 400.0f, 0.0f);
@@ -59,12 +59,12 @@ int Ending::AddedCallback(Ending *ending)
     if (g_GameManager.IsGameMode0())
     {
         g_PlayStatsRecord.IncrementCharacterStat(
-            (char)g_GameManager.sides[0].character20, g_GameManager.difficulty);
+            (char)g_GameManager.sides[0].characterId, g_GameManager.difficulty);
     }
     else if (g_GameManager.IsGameMode1())
     {
         g_PlayStatsRecord.IncrementCharacterStat(
-            (char)g_GameManager.sides[0].character20, g_GameManager.difficulty);
+            (char)g_GameManager.sides[0].characterId, g_GameManager.difficulty);
     }
 
     int completed = 0;
@@ -136,7 +136,7 @@ int Ending::AddedCallback(Ending *ending)
     }
 
     ending->hasSeenEnding = 1;
-    if (ending->LoadEndingScript(g_EndingFilePaths[g_GameManager.sides[0].character20]) != 0)
+    if (ending->LoadEndingScript(g_EndingFilePaths[g_GameManager.sides[0].characterId]) != 0)
         return -1;
 
     if (g_TitleFadeReleaseEffect != 0)

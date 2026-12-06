@@ -93,7 +93,7 @@ nextRecord:
             record->payload.vectorAcceleration.durationFrames;
         SetPolar2D(reinterpret_cast<Float2 *>(&(this->exStates[1].vector)),
             this->exStates[1].accelerationAngle,
-            g_Supervisor.framerateMultiplier5B8 *
+            g_Supervisor.framerateMultiplier *
                 this->exStates[1].accelerationMagnitude);
 
         if (this->transformIndex != 0 &&

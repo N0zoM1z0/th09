@@ -26,7 +26,7 @@ int __fastcall SupervisorDrawFps(Supervisor *supervisor)
     if (layout->drawFpsVm != 0)
     {
         g_Supervisor.ConfigureGameplayViewport(2);
-        g_AnmManager->DrawNoRotation(g_Supervisor.startupVm584);
+        g_AnmManager->DrawNoRotation(g_Supervisor.networkMessageVm);
     }
 
     return 1;

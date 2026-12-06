@@ -75,7 +75,7 @@ void FrontMessageRuntimeView::ReleaseForSideCount(int startIndex)
     }
     else
     {
-        g_Supervisor.ReleaseMusic(g_GameManager.frontMessageSourceF0->musicId0C);
+        g_Supervisor.ReleaseMusic(g_GameManager.frontMessageSource->musicId0C);
     }
 
     if (secondary0C != 0)

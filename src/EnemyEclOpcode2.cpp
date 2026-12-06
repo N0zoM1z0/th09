@@ -10,7 +10,7 @@ typedef char EnemyEclOpcode2NativeContextAndSideAt3C[
      offsetof(Th09EclContextView, floatVariables3C) == 0x3C &&
      offsetof(EnemyManagerView, sideState320) == 0x320 &&
      offsetof(EnemyManagerView, opposingSideState324) == 0x324 &&
-     offsetof(EnemySideStateView, etama08) == 0x08) ? 1 : -1];
+     offsetof(EnemySideStateView, etama) == 0x08) ? 1 : -1];
 
 struct BulletTransformResetView
 {
@@ -24,7 +24,7 @@ void __fastcall EnemyEclExInstruction2(
 {
     EnemySideStateView *side = enemy->manager00->sideState320;
 
-    Bullet *bullet = side->etama08->primaryBullets;
+    Bullet *bullet = side->etama->primaryBullets;
     int remaining = 536;
     do
     {
@@ -64,7 +64,7 @@ void __fastcall EnemyEclExInstruction2(
 
     EnemySideStateView *opposing = enemy->manager00->opposingSideState324;
 
-    bullet = opposing->etama08->primaryBullets;
+    bullet = opposing->etama->primaryBullets;
     for (int i = 0; i < 536; ++i, ++bullet)
     {
         if (bullet->state != 0 && bullet->state != 6)

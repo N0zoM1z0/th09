@@ -15,13 +15,13 @@ typedef char SupervisorNativeFrameInputState[
 static __forceinline SupervisorFrameEntryOpsView &NativeFrameQueueEntry(
     Supervisor *owner, unsigned int index)
 {
-    return owner->entries47C[index];
+    return owner->frameEntries[index];
 }
 
 static __forceinline SupervisorFrameEntryOpsView &NativeLastReceivedFrame(
     Supervisor *owner, int side)
 {
-    return owner->lastReceived56C[side];
+    return owner->lastReceivedFrames[side];
 }
 
 static __forceinline ReplayInputState &NativeNetworkReplayInput(int side)

@@ -144,12 +144,12 @@ char sD3DA8R8G8B8Unsupported[] = "D3DFMT_A8R8G8B8 \x82\xF0\x83\x54\x83\x7C\x81\x
 struct SupervisorD3DInitView
 {
     unsigned char unknown000[0x5D4];
-    unsigned int flags5D4;
+    unsigned int volatileFlags;
 };
 
 typedef char SupervisorD3DInitNativeFlags[
-    (offsetof(SupervisorD3DInitView, flags5D4) == 0x5D4 &&
-     offsetof(Supervisor, flags5D4) == 0x5D4) ? 1 : -1];
+    (offsetof(SupervisorD3DInitView, volatileFlags) == 0x5D4 &&
+     offsetof(Supervisor, volatileFlags) == 0x5D4) ? 1 : -1];
 
 // The +0x04 closing flag and +0x1C startup path byte belong to the
 // single real GameWindow, also referenced from WinMain and Present.
@@ -161,9 +161,9 @@ typedef char GameWindowD3DInitPathAt1C[
 void __fastcall ResetRenderState();
 
 typedef char D3DStartupNativeViewportStorage[
-    (offsetof(Supervisor, ctorArray078) == 0x78 &&
+    (offsetof(Supervisor, cameras) == 0x78 &&
      sizeof(SupervisorCtorArrayElement) == 0xF0 &&
-     sizeof(((Supervisor *)0)->ctorArray078) == 3 * 0xF0) ? 1 : -1];
+     sizeof(((Supervisor *)0)->cameras) == 3 * 0xF0) ? 1 : -1];
 
 // The three fullscreen/gameplay D3D viewports share the genuine +0x78
 // SupervisorCtorArrayElement[3] allocation with physical 0xF0 stride.
@@ -181,30 +181,30 @@ int InitializeD3DRendering()
 
     SupervisorD3DInitView *supervisor =
         reinterpret_cast<SupervisorD3DInitView *>(&g_Supervisor);
-    SupervisorCtorArrayElement (&viewports)[3] = g_Supervisor.ctorArray078;
+    SupervisorCtorArrayElement (&viewports)[3] = g_Supervisor.cameras;
 
     usingHardwareRenderer = 1;
     memset(&presentParameters, 0, sizeof(presentParameters));
-    g_Supervisor.d3d04->GetAdapterDisplayMode(
+    g_Supervisor.d3dIface->GetAdapterDisplayMode(
         D3DADAPTER_DEFAULT, &displayMode);
 
-    if (!g_Supervisor.config388.windowed)
+    if (!g_Supervisor.cfg.windowed)
     {
         if (g_Supervisor.Is16BitTexturesForced() == 1)
         {
             presentParameters.BackBufferFormat = D3DFMT_R5G6B5;
-            g_Supervisor.config388.valueAD = 1;
+            g_Supervisor.cfg.valueAD = 1;
         }
-        else if (g_Supervisor.config388.valueAD == 0xff)
+        else if (g_Supervisor.cfg.valueAD == 0xff)
         {
             presentParameters.BackBufferFormat = D3DFMT_X8R8G8B8;
-            g_Supervisor.config388.valueAD = 0;
+            g_Supervisor.cfg.valueAD = 0;
             g_GameErrorContext.Log(sD3DInit32Bit);
         }
         else
         {
             presentParameters.BackBufferFormat =
-                g_Supervisor.config388.valueAD != 0 ?
+                g_Supervisor.cfg.valueAD != 0 ?
                     D3DFMT_R5G6B5 : D3DFMT_X8R8G8B8;
         }
 
@@ -218,7 +218,7 @@ int InitializeD3DRendering()
                 D3DPRESENT_INTERVAL_ONE;
             g_GameErrorContext.Log(sD3DSetRefresh60Hz);
             presentParameters.SwapEffect =
-                g_Supervisor.config388.valueB2 != 0 ?
+                g_Supervisor.cfg.valueB2 != 0 ?
                     D3DSWAPEFFECT_COPY_VSYNC : D3DSWAPEFFECT_FLIP;
         }
         else
@@ -244,8 +244,8 @@ int InitializeD3DRendering()
     presentParameters.AutoDepthStencilFormat = D3DFMT_D16;
     presentParameters.Flags = D3DPRESENTFLAG_LOCKABLE_BACKBUFFER;
 
-    supervisor->flags5D4 |= 2;
-    g_Supervisor.couldSetRefreshRate5B0 = 1;
+    supervisor->volatileFlags |= 2;
+    g_Supervisor.couldSetRefreshRate = 1;
     failedToSetFramerate = 0;
 
     for (;;)
@@ -256,43 +256,43 @@ int InitializeD3DRendering()
         }
         else
         {
-            if (g_Supervisor.d3d04->CreateDevice(
+            if (g_Supervisor.d3dIface->CreateDevice(
                     D3DADAPTER_DEFAULT,
                     D3DDEVTYPE_HAL,
                     g_GameWindow.window00,
                     D3DCREATE_HARDWARE_VERTEXPROCESSING,
                     &presentParameters,
-                    &g_Supervisor.d3dDevice08) < 0)
+                    &g_Supervisor.d3dDevice) < 0)
             {
                 if (failedToSetFramerate)
                     g_GameErrorContext.Log(sD3DTlHalUnavailable);
 
-                if (g_Supervisor.d3d04->CreateDevice(
+                if (g_Supervisor.d3dIface->CreateDevice(
                         D3DADAPTER_DEFAULT,
                         D3DDEVTYPE_HAL,
                         g_GameWindow.window00,
                         D3DCREATE_SOFTWARE_VERTEXPROCESSING,
                         &presentParameters,
-                        &g_Supervisor.d3dDevice08) < 0)
+                        &g_Supervisor.d3dDevice) < 0)
                 {
                     if (failedToSetFramerate)
                         g_GameErrorContext.Log(sD3DHalUnavailable);
 
                 REFERENCE_RASTERIZER_MODE:
-                    if (g_Supervisor.d3d04->CreateDevice(
+                    if (g_Supervisor.d3dIface->CreateDevice(
                             D3DADAPTER_DEFAULT,
                             D3DDEVTYPE_REF,
                             g_GameWindow.window00,
                             D3DCREATE_SOFTWARE_VERTEXPROCESSING,
                             &presentParameters,
-                            &g_Supervisor.d3dDevice08) < 0)
+                            &g_Supervisor.d3dDevice) < 0)
                     {
                         if (!g_Supervisor.disableVsync)
                         {
                             g_GameErrorContext.Log(sD3DCannotSetRefresh);
                             presentParameters.FullScreen_RefreshRateInHz =
                                 D3DPRESENT_RATE_DEFAULT;
-                            g_Supervisor.couldSetRefreshRate5B0 = 0;
+                            g_Supervisor.couldSetRefreshRate = 0;
                             failedToSetFramerate = 1;
                             continue;
                         }
@@ -314,10 +314,10 @@ int InitializeD3DRendering()
                             else
                             {
                                 g_GameErrorContext.Fatal(sD3DInitFailed);
-                                if (g_Supervisor.d3d04 != NULL)
+                                if (g_Supervisor.d3dIface != NULL)
                                 {
-                                    g_Supervisor.d3d04->Release();
-                                    g_Supervisor.d3d04 = NULL;
+                                    g_Supervisor.d3dIface->Release();
+                                    g_Supervisor.d3dIface = NULL;
                                 }
                                 return 1;
                             }
@@ -326,20 +326,20 @@ int InitializeD3DRendering()
                     else
                     {
                         g_GameErrorContext.Log(sD3DUsingRef);
-                        supervisor->flags5D4 &= ~1u;
+                        supervisor->volatileFlags &= ~1u;
                         usingHardwareRenderer = 0;
                     }
                 }
                 else
                 {
                     g_GameErrorContext.Log(sD3DUsingHal);
-                    supervisor->flags5D4 &= ~1u;
+                    supervisor->volatileFlags &= ~1u;
                 }
             }
             else
             {
                 g_GameErrorContext.Log(sD3DUsingTlHal);
-                supervisor->flags5D4 |= 1;
+                supervisor->volatileFlags |= 1;
             }
 
             break;
@@ -347,68 +347,68 @@ int InitializeD3DRendering()
     }
 
     memcpy(
-        &g_Supervisor.presentParameters350,
+        &g_Supervisor.presentParameters,
         &presentParameters,
         sizeof(presentParameters));
 
-    viewports[2].cameraPosition00 =
+    viewports[2].cameraPosition =
         Float3(0.0f, 0.0f, 1000.0f);
-    viewports[2].cameraLookAtOffset0C =
+    viewports[2].cameraLookAtOffset =
         Float3(0.0f, 0.0f, 0.0f);
-    viewports[2].cameraUp18 =
+    viewports[2].cameraUp =
         Float3(0.0f, 1.0f, 0.0f);
-    viewports[2].fieldOfView48 = 0.52359879f;
-    viewports[2].viewportCC.X = 0;
-    viewports[2].viewportCC.Y = 0;
-    viewports[2].viewportCC.Width = 640;
-    viewports[2].viewportCC.Height = 480;
-    viewports[2].viewportCC.MinZ = 0.0f;
-    viewports[2].viewportCC.MaxZ = 1.0f;
-    viewports[2].viewportModeE4 = 2;
+    viewports[2].fieldOfView = 0.52359879f;
+    viewports[2].viewport.X = 0;
+    viewports[2].viewport.Y = 0;
+    viewports[2].viewport.Width = 640;
+    viewports[2].viewport.Height = 480;
+    viewports[2].viewport.MinZ = 0.0f;
+    viewports[2].viewport.MaxZ = 1.0f;
+    viewports[2].viewportMode = 2;
 
-    viewports[0].cameraPosition00 =
+    viewports[0].cameraPosition =
         Float3(0.0f, 0.0f, 1000.0f);
-    viewports[0].cameraLookAtOffset0C =
+    viewports[0].cameraLookAtOffset =
         Float3(0.0f, 0.0f, 0.0f);
-    viewports[0].cameraUp18 =
+    viewports[0].cameraUp =
         Float3(0.0f, 1.0f, 0.0f);
-    viewports[0].fieldOfView48 = 0.52359879f;
-    viewports[0].viewportCC.X = 16;
-    viewports[0].viewportCC.Y = 16;
-    viewports[0].viewportCC.Width = 288;
-    viewports[0].viewportCC.Height = 448;
-    viewports[0].viewportCC.MinZ = 0.0f;
-    viewports[0].viewportCC.MaxZ = 1.0f;
-    viewports[0].viewportModeE4 = 0;
+    viewports[0].fieldOfView = 0.52359879f;
+    viewports[0].viewport.X = 16;
+    viewports[0].viewport.Y = 16;
+    viewports[0].viewport.Width = 288;
+    viewports[0].viewport.Height = 448;
+    viewports[0].viewport.MinZ = 0.0f;
+    viewports[0].viewport.MaxZ = 1.0f;
+    viewports[0].viewportMode = 0;
 
-    viewports[1].cameraPosition00 =
+    viewports[1].cameraPosition =
         Float3(0.0f, 0.0f, 1000.0f);
-    viewports[1].cameraLookAtOffset0C =
+    viewports[1].cameraLookAtOffset =
         Float3(0.0f, 0.0f, 0.0f);
-    viewports[1].cameraUp18 =
+    viewports[1].cameraUp =
         Float3(0.0f, 1.0f, 0.0f);
-    viewports[1].fieldOfView48 = 0.52359879f;
-    viewports[1].viewportCC.X = 336;
-    viewports[1].viewportCC.Y = 16;
-    viewports[1].viewportCC.Width = 288;
-    viewports[1].viewportCC.Height = 448;
-    viewports[1].viewportCC.MinZ = 0.0f;
-    viewports[1].viewportCC.MaxZ = 1.0f;
-    viewports[1].viewportModeE4 = 1;
+    viewports[1].fieldOfView = 0.52359879f;
+    viewports[1].viewport.X = 336;
+    viewports[1].viewport.Y = 16;
+    viewports[1].viewport.Width = 288;
+    viewports[1].viewport.Height = 448;
+    viewports[1].viewport.MinZ = 0.0f;
+    viewports[1].viewport.MaxZ = 1.0f;
+    viewports[1].viewportMode = 1;
 
     g_Supervisor.ConfigureScreenViewport(2);
-    g_Supervisor.d3dDevice08->GetDeviceCaps(&g_Supervisor.d3dCaps5D8);
+    g_Supervisor.d3dDevice->GetDeviceCaps(&g_Supervisor.d3dCaps);
 
-    if (g_Supervisor.d3dCaps5D8.MaxTextureWidth <= 256)
+    if (g_Supervisor.d3dCaps.MaxTextureWidth <= 256)
         g_GameErrorContext.Log(sD3DMaxTextureTooSmall);
 
     FormatD3DCapabilities(
-        &g_Supervisor.d3dCaps5D8, capabilitiesBuffer);
+        &g_Supervisor.d3dCaps, capabilitiesBuffer);
     g_GameErrorContext.Log(capabilitiesBuffer);
 
     if (!g_Supervisor.Is16BitTexturesForced() && usingHardwareRenderer)
     {
-        if (g_Supervisor.d3d04->CheckDeviceFormat(
+        if (g_Supervisor.d3dIface->CheckDeviceFormat(
                 D3DADAPTER_DEFAULT,
                 D3DDEVTYPE_HAL,
                 presentParameters.BackBufferFormat,
@@ -416,12 +416,12 @@ int InitializeD3DRendering()
                 D3DRTYPE_TEXTURE,
                 D3DFMT_A8R8G8B8) == D3D_OK)
         {
-            supervisor->flags5D4 |= 4;
+            supervisor->volatileFlags |= 4;
         }
         else
         {
-            supervisor->flags5D4 &= ~4u;
-            g_Supervisor.config388.options |= 1;
+            supervisor->volatileFlags &= ~4u;
+            g_Supervisor.cfg.options |= 1;
             g_GameErrorContext.Log(sD3DA8R8G8B8Unsupported);
         }
     }
@@ -429,6 +429,6 @@ int InitializeD3DRendering()
     ResetRenderState();
     ScreenEffect::SetViewport(0xff000000);
     g_GameWindow.windowIsClosing04 = 0;
-    g_Supervisor.lastFrameTime5B4 = 0;
+    g_Supervisor.lastFrameTime = 0;
     return 0;
 }

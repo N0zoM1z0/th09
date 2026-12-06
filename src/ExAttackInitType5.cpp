@@ -46,7 +46,7 @@ int __fastcall ExAttackInitializeCallbackType5(ExAttackRecord *base)
         ->AllocateDynamicData(1, sizeof(ExAttackType5Extra));
 
     reinterpret_cast<ExAttackRecordSideView *>(record)
-        ->GetSideState()->effectManager0C->effectAnm->ExecuteAnmIdx(
+        ->GetSideState()->effectManager->effectAnm->ExecuteAnmIdx(
             reinterpret_cast<AnmVm *>(record->dynamicData1C), 37);
 
     ExAttackType5Extra *extra = record->extra34;
@@ -72,7 +72,7 @@ int __fastcall ExAttackInitializeCallbackType5(ExAttackRecord *base)
 
     extra->spawn4C.x =
         g_ReplayRng.GetRandomF32SignedInRange(32.0f) +
-        g_GameManager.sides[record->opponentSide04].player04->position1B88.x;
+        g_GameManager.sides[record->opponentSide04].playerLifecycle->position1B88.x;
     extra->spawn4C.y = 16.0f;
     extra->spawn4C.z = 0.0f;
 

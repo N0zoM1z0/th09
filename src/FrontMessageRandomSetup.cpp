@@ -27,7 +27,7 @@ void FrontMessageRuntimeView::SetupRandomForSide(int side)
     // The opponent character comes from the real two-side GameManager
     // allocation, retaining unsigned arithmetic and ten-message blocks.
     int first = static_cast<int>(
-        static_cast<unsigned int>(g_GameManager.sides[static_cast<unsigned int>(1u - static_cast<unsigned int>(side))].character20) * 10u);
+        static_cast<unsigned int>(g_GameManager.sides[static_cast<unsigned int>(1u - static_cast<unsigned int>(side))].characterId) * 10u);
     FrontMessageTableView *msgFile = this->primary00;
     FrontMessageTableView *msgFile2 = this->secondary0C;
 
@@ -96,8 +96,8 @@ void FrontMessageRuntimeView::SetupRandomForSide(int side)
     this->resetText1D65 = 1;
     this->textLineIndex1D66 = 0;
     this->currentPortrait1D67 = 0xff;
-    g_Supervisor.textAnm5CC->SetAndExecuteScriptIdx(&this->textVms1534[0], 0);
-    g_Supervisor.textAnm5CC->SetAndExecuteScriptIdx(&this->textVms1534[1], 1);
+    g_Supervisor.textAnm->SetAndExecuteScriptIdx(&this->textVms1534[0], 0);
+    g_Supervisor.textAnm->SetAndExecuteScriptIdx(&this->textVms1534[1], 1);
     this->textVms1534[0].fontWidth = this->textVms1534[0].fontHeight = this->glyphSize1D54;
     this->textVms1534[1].fontWidth = this->textVms1534[1].fontHeight = this->glyphSize1D54;
     g_AnmManager->DrawTextLeft(&this->textVms1534[0], this->textColors1D20[static_cast<unsigned int>(this->colorIndex1D64)], this->shadowColors1D30[static_cast<unsigned int>(this->colorIndex1D64)], " ");

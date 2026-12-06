@@ -189,7 +189,7 @@ struct TitleAsciiManagerView {
 typedef char TitleConfigSnapshotSizeIsCC[(sizeof(TitleConfigSnapshotView) == 0xCC) ? 1 : -1];
 typedef char TitleConfigSnapshotMatchesSupervisorConfig[
     (sizeof(TitleConfigSnapshotView) == sizeof(GameConfiguration) &&
-     offsetof(Supervisor, config388) == 0x388) ? 1 : -1];
+     offsetof(Supervisor, cfg) == 0x388) ? 1 : -1];
 
 extern void __cdecl DrawTitleHelpText(TitleAnmManagerView *manager, AnmVmView *vm,
                                       u32 color, i32 width, const char *text);
@@ -305,12 +305,12 @@ void __cdecl TitleScreenView::TitleSetupThread(void *unused)
 
     for (i32 i = 0; i < 14; ++i)
     {
-        reinterpret_cast<AnmLoaded *>(g_TitleSupervisor.textAnm5CC)->SetAndExecuteScriptIdx(
+        reinterpret_cast<AnmLoaded *>(g_TitleSupervisor.textAnm)->SetAndExecuteScriptIdx(
             reinterpret_cast<AnmVm *>(&title->embeddedVms[i]), 5);
-        reinterpret_cast<AnmLoaded *>(g_TitleSupervisor.textAnm5CC)->SetSprite(
+        reinterpret_cast<AnmLoaded *>(g_TitleSupervisor.textAnm)->SetSprite(
             reinterpret_cast<AnmVm *>(&g_TitleScreen->embeddedVms[i]),
             g_TitleScreen->embeddedVms[i].activeSpriteIndex + i);
-        reinterpret_cast<AnmLoaded *>(g_TitleSupervisor.textAnm5CC)->SetSprite(
+        reinterpret_cast<AnmLoaded *>(g_TitleSupervisor.textAnm)->SetSprite(
             reinterpret_cast<AnmVm *>(&g_TitleScreen->embeddedVms[i + 35]), i + 21);
 
         title = g_TitleScreen;
@@ -348,7 +348,7 @@ void __cdecl TitleScreenView::TitleSetupThread(void *unused)
 
     if ((g_GameManager.flags & 2) == 0)
     {
-        if (g_TitleSupervisor.value594 != 5)
+        if (g_TitleSupervisor.wantedState2 != 5)
             g_TitleSupervisor.LoadMusic(0);
         if (g_TitleSupervisor.totalPlayTime == 0)
             ScreenEffect::RegisterChain(SCREEN_EFFECT_FULL_FADE_IN, 70, 0xFFFFFF, 0, 0, 35, 2);
@@ -373,12 +373,12 @@ int TitleScreenView::ActualAddedCallback()
     g_ScreenEffectCounter = 0;
     g_AsciiManager.Reset();
     reinterpret_cast<TitleAsciiManagerView *>(&g_AsciiManager)->InitializeVms();
-    g_TitleSupervisor.framerateMultiplier5B8 = 1.0f;
+    g_TitleSupervisor.framerateMultiplier = 1.0f;
 
     if (g_GameManager.flags & 8)
     {
-        g_GameManager.sides[0].value20 = 0;
-        g_GameManager.sides[1].value20 = 1;
+        g_GameManager.sides[0].characterId = 0;
+        g_GameManager.sides[1].characterId = 1;
     }
     if (g_GameManager.flags & 2)
         g_GameManager.flags &= ~8u;
@@ -389,8 +389,8 @@ int TitleScreenView::ActualAddedCallback()
     if (g_SupervisorNetworkState->active != 0 && g_GameManager.gameMode != 2)
     {
         resumeState = 2;
-        g_GameManager.replayMode114 = 0;
-        g_Supervisor.config388.difficulty = 1;
+        g_GameManager.replayMode = 0;
+        g_Supervisor.cfg.difficulty = 1;
     }
 
     switch (registrationContext)
@@ -418,12 +418,12 @@ int TitleScreenView::ActualAddedCallback()
     g_GameManager.flags &= ~1u;
 
     TitleFloat3View loadingPosition(500.0f, 440.0f, 0.0f);
-    if (g_TitleSupervisor.value594 == 2)
+    if (g_TitleSupervisor.wantedState2 == 2)
     {
         g_TitleSupervisor.SetupLoadingVmsAndInitCapture(reinterpret_cast<SetupLoadingPosition *>(&loadingPosition));
         g_TitleSupervisor.StartEffect(0);
     }
-    else if (g_TitleSupervisor.value594 != 0)
+    else if (g_TitleSupervisor.wantedState2 != 0)
     {
         g_TitleSupervisor.SetupLoadingVms(reinterpret_cast<Float3 *>(&loadingPosition));
     }
@@ -465,7 +465,7 @@ int TitleScreenView::Release()
 
 int TitleScreenView::DeletedCallback(TitleScreenView *titleScreen)
 {
-    g_TitleSupervisor.d3dDevice08->ResourceManagerDiscardBytes(0);
+    g_TitleSupervisor.d3dDevice->ResourceManagerDiscardBytes(0);
     g_AnmManager->ReleaseAnm(15);
     g_AnmManager->ReleaseAnm(17);
     g_AnmManager->ReleaseSurface(0);
@@ -1123,8 +1123,8 @@ int TitleScreenView::OnUpdateCharacterSelect()
             for (value = 0; value < 14; value++)
             {
                 i32 character = (g_TitleCharacterOrder14[value]);
-                if ((g_Supervisor.config388.difficulty == 4 && (g_PlayStatsRecord.characterUnlocked[2][character])) ||
-                    (g_Supervisor.config388.difficulty != 4 && (g_PlayStatsRecord.characterUnlocked[1][character])))
+                if ((g_Supervisor.cfg.difficulty == 4 && (g_PlayStatsRecord.characterUnlocked[2][character])) ||
+                    (g_Supervisor.cfg.difficulty != 4 && (g_PlayStatsRecord.characterUnlocked[1][character])))
                 {
                     titleAnm->SetSprite(reinterpret_cast<AnmVmView *>(
                         reinterpret_cast<unsigned char *>(vms) +
@@ -1153,10 +1153,10 @@ int TitleScreenView::OnUpdateCharacterSelect()
             vms[190].flags &= ~2u;
 
             side0CharacterCursor = 0;
-            while ((g_TitleCharacterOrder14[side0CharacterCursor]) != g_GameManager.sides[0].value20)
+            while ((g_TitleCharacterOrder14[side0CharacterCursor]) != g_GameManager.sides[0].characterId)
                 side0CharacterCursor++;
 
-            if (g_Supervisor.config388.difficulty == 4)
+            if (g_Supervisor.cfg.difficulty == 4)
                 MoveCharacterCursorMode4(0, 1, g_TitleCharacterOrder14, 14);
             else
                 MoveCharacterCursorNormal(0, 1, g_TitleCharacterOrder14, 14);
@@ -1197,10 +1197,10 @@ int TitleScreenView::OnUpdateCharacterSelect()
                 UpdateCharacterSettings(10, 10);
             }
 
-            if (g_Supervisor.config388.difficulty == 4)
+            if (g_Supervisor.cfg.difficulty == 4)
                 SetCharacterSettingIndicator(0, (g_PlayStatsRecord.characterStats[characters[0]][4]));
             else
-                SetCharacterSettingIndicator(0, reinterpret_cast<TitleCharacterConfigView *>(&g_PlayStatsRecord)->GetOptionState(characters[0], g_Supervisor.config388.difficulty));
+                SetCharacterSettingIndicator(0, reinterpret_cast<TitleCharacterConfigView *>(&g_PlayStatsRecord)->GetOptionState(characters[0], g_Supervisor.cfg.difficulty));
         }
 
         if (stateTimer2 == 8)
@@ -1216,16 +1216,16 @@ int TitleScreenView::OnUpdateCharacterSelect()
                 value = MoveCharacterCursorHorizontalForInput(2, 0, 14);
                 if (value != 0)
                 {
-                    if (g_Supervisor.config388.difficulty == 4)
+                    if (g_Supervisor.cfg.difficulty == 4)
                         MoveCharacterCursorMode4(0, value, g_TitleCharacterOrder14, 14);
                     else
                         MoveCharacterCursorNormal(0, value, g_TitleCharacterOrder14, 14);
 
                     characters[0] = (g_TitleCharacterOrder14[side0CharacterCursor]);
-                    if (g_Supervisor.config388.difficulty == 4)
+                    if (g_Supervisor.cfg.difficulty == 4)
                         SetCharacterSettingIndicator(0, (g_PlayStatsRecord.characterStats[characters[0]][4]));
                     else
-                        SetCharacterSettingIndicator(0, reinterpret_cast<TitleCharacterConfigView *>(&g_PlayStatsRecord)->GetOptionState(characters[0], g_Supervisor.config388.difficulty));
+                        SetCharacterSettingIndicator(0, reinterpret_cast<TitleCharacterConfigView *>(&g_PlayStatsRecord)->GetOptionState(characters[0], g_Supervisor.cfg.difficulty));
 
                     if (value > 0)
                     {
@@ -1272,66 +1272,66 @@ int TitleScreenView::OnUpdateCharacterSelect()
             vms[value * 2 + 60].color1Bytes[2] = 0x80;
             vms[value * 2 + 60].color1Bytes[1] = 0x80;
             vms[value * 2 + 60].color1Bytes[0] = 0x80;
-            g_GameManager.sides[0].auxPathIndex30 = (g_TitleInput.currentInput >> 2) & 1;
+            g_GameManager.sides[0].auxPathIndex = (g_TitleInput.currentInput >> 2) & 1;
         }
 
         if (side0CharacterConfirmed && side1CharacterConfirmed)
         {
             g_TitleSupervisor.StopAudio();
-            g_GameManager.sides[0].value20 = characters[0];
-            g_GameManager.sides[1].value20 = 0;
-            g_GameManager.sides[1].auxPathIndex30 = (g_TitleInput.currentInput >> 14) & 1;
-            g_GameManager.field0FC = 0;
+            g_GameManager.sides[0].characterId = characters[0];
+            g_GameManager.sides[1].characterId = 0;
+            g_GameManager.sides[1].auxPathIndex = (g_TitleInput.currentInput >> 14) & 1;
+            g_GameManager.stageNumber = 0;
 
             if (currentScreen == 3)
             {
                 g_GameManager.sides[0].selector = 0;
                 g_GameManager.gameMode = 0;
                 g_GameManager.sides[1].selector = 1;
-                g_Supervisor.curState590 = 2;
+                g_Supervisor.curState = 2;
             }
             else if (currentScreen == 5)
             {
                 g_GameManager.sides[0].selector = 0;
                 g_GameManager.gameMode = 1;
                 g_GameManager.sides[1].selector = 1;
-                g_Supervisor.curState590 = 2;
+                g_Supervisor.curState = 2;
             }
             else
             {
-                if (g_GameManager.replayMode114 == 0)
+                if (g_GameManager.replayMode == 0)
                 {
                     g_GameManager.sides[0].selector = 0;
                     g_GameManager.sides[1].selector = 0;
                     g_GameManager.gameMode = 2;
-                    g_Supervisor.curState590 = 2;
+                    g_Supervisor.curState = 2;
                 }
-                else if (g_GameManager.replayMode114 == 1)
+                else if (g_GameManager.replayMode == 1)
                 {
                     g_GameManager.sides[0].selector = 0;
                     g_GameManager.gameMode = 2;
                     g_GameManager.sides[1].selector = 1;
-                    g_Supervisor.curState590 = 2;
+                    g_Supervisor.curState = 2;
                 }
-                else if (g_GameManager.replayMode114 == 2)
+                else if (g_GameManager.replayMode == 2)
                 {
                     g_GameManager.sides[0].selector = 1;
                     g_GameManager.sides[1].selector = 0;
                     g_GameManager.gameMode = 2;
-                    g_Supervisor.curState590 = 2;
+                    g_Supervisor.curState = 2;
                 }
-                else if (g_GameManager.replayMode114 == 3)
+                else if (g_GameManager.replayMode == 3)
                 {
                     g_GameManager.sides[0].selector = 1;
                     g_GameManager.gameMode = 2;
                     g_GameManager.sides[1].selector = 1;
-                    g_Supervisor.curState590 = 2;
+                    g_Supervisor.curState = 2;
                 }
             }
 
-            g_GameManager.difficulty = g_Supervisor.config388.difficulty;
-            g_GameManager.value378 = side0CharacterSetting;
-            g_GameManager.value37C = side1CharacterSetting;
+            g_GameManager.difficulty = g_Supervisor.cfg.difficulty;
+            g_GameManager.side0LifeSetting = side0CharacterSetting;
+            g_GameManager.side1LifeSetting = side1CharacterSetting;
             return 0;
         }
 
@@ -1340,7 +1340,7 @@ int TitleScreenView::OnUpdateCharacterSelect()
             g_GameManager.difficulty = keyboardSelection;
             PlayMenuSound(SOUND_BACK, 0);
             stateTimer = 0;
-            g_GameManager.sides[0].value20 = characters[0];
+            g_GameManager.sides[0].characterId = characters[0];
             if (currentScreen == 3)
             {
                 ChangeCurrentScreen(2);
@@ -1404,10 +1404,10 @@ int TitleScreenView::UpdateScreen8Mode0()
             vms[190].flags |= 2;
 
             side0CharacterCursor = 0;
-            while ((g_TitleCharacterOrder[side0CharacterCursor]) != g_GameManager.sides[0].value20)
+            while ((g_TitleCharacterOrder[side0CharacterCursor]) != g_GameManager.sides[0].characterId)
                 side0CharacterCursor++;
             side1CharacterCursor = 0;
-            while ((g_TitleCharacterOrder[side1CharacterCursor]) != g_GameManager.sides[1].value20)
+            while ((g_TitleCharacterOrder[side1CharacterCursor]) != g_GameManager.sides[1].characterId)
                 side1CharacterCursor++;
 
             MoveCharacterCursor(0, 1, g_TitleCharacterOrder, 16);
@@ -1426,8 +1426,8 @@ int TitleScreenView::UpdateScreen8Mode0()
             currentScreenState = 0;
             stateTimer = 0;
             uiAux = 0;
-            side0CharacterSetting = g_GameManager.value378;
-            side1CharacterSetting = g_GameManager.value37C;
+            side0CharacterSetting = g_GameManager.side0LifeSetting;
+            side1CharacterSetting = g_GameManager.side1LifeSetting;
             UpdateCharacterSettings(side0CharacterSetting, side1CharacterSetting);
             UpdateCharacterSelectionVisuals(0, value, characters[1], g_TitleCharacterOrder);
             UpdateCharacterSelectionVisuals(1, characters[1], value, g_TitleCharacterOrder);
@@ -1442,7 +1442,7 @@ int TitleScreenView::UpdateScreen8Mode0()
     {
         i32 value;
 
-        if (g_GameManager.replayMode114 == 4 && g_SupervisorNetworkState->active == 0)
+        if (g_GameManager.replayMode == 4 && g_SupervisorNetworkState->active == 0)
         {
             PlayMenuSound(SOUND_BACK, 0);
             stateTimer = 0;
@@ -1581,9 +1581,9 @@ int TitleScreenView::UpdateScreen8Mode0()
             vms[static_cast<u32>(value * 2 + 60)].color1Bytes[2] = 0x80;
             vms[static_cast<u32>(value * 2 + 60)].color1Bytes[1] = 0x80;
             vms[static_cast<u32>(value * 2 + 60)].color1Bytes[0] = 0x80;
-            g_GameManager.sides[0].auxPathIndex30 = (g_ReplayInputStates[0].currentInput >> 2) & 1;
+            g_GameManager.sides[0].auxPathIndex = (g_ReplayInputStates[0].currentInput >> 2) & 1;
             if (side1CharacterConfirmed && characters[0] == characters[1])
-                g_GameManager.sides[0].auxPathIndex30 = 1 - g_GameManager.sides[1].auxPathIndex30;
+                g_GameManager.sides[0].auxPathIndex = 1 - g_GameManager.sides[1].auxPathIndex;
         }
 
         if ((g_ReplayInputStates[1].word06 & 0x1001) && side1CharacterConfirmed == 0)
@@ -1597,17 +1597,17 @@ int TitleScreenView::UpdateScreen8Mode0()
             vms[static_cast<u32>(value * 2 + 61)].color1Bytes[2] = 0x80;
             vms[static_cast<u32>(value * 2 + 61)].color1Bytes[1] = 0x80;
             vms[static_cast<u32>(value * 2 + 61)].color1Bytes[0] = 0x80;
-            g_GameManager.sides[1].auxPathIndex30 = (g_ReplayInputStates[1].currentInput >> 2) & 1;
+            g_GameManager.sides[1].auxPathIndex = (g_ReplayInputStates[1].currentInput >> 2) & 1;
             if (side0CharacterConfirmed && characters[0] == characters[1])
-                g_GameManager.sides[1].auxPathIndex30 = 1 - g_GameManager.sides[0].auxPathIndex30;
+                g_GameManager.sides[1].auxPathIndex = 1 - g_GameManager.sides[0].auxPathIndex;
         }
 
         if (side0CharacterConfirmed && side1CharacterConfirmed)
         {
-            g_GameManager.sides[0].value20 = characters[0];
-            g_GameManager.sides[1].value20 = characters[1];
-            g_GameManager.value378 = side0CharacterSetting;
-            g_GameManager.value37C = side1CharacterSetting;
+            g_GameManager.sides[0].characterId = characters[0];
+            g_GameManager.sides[1].characterId = characters[1];
+            g_GameManager.side0LifeSetting = side0CharacterSetting;
+            g_GameManager.side1LifeSetting = side1CharacterSetting;
             PlayMenuSound(SOUND_SELECT, 0);
             ChangeCurrentScreen(16);
             UpdateScreen16();
@@ -1620,8 +1620,8 @@ int TitleScreenView::UpdateScreen8Mode0()
             g_GameManager.difficulty = keyboardSelection;
             PlayMenuSound(SOUND_BACK, 0);
             stateTimer = 0;
-            g_GameManager.sides[0].value20 = characters[0];
-            g_GameManager.sides[1].value20 = characters[1];
+            g_GameManager.sides[0].characterId = characters[0];
+            g_GameManager.sides[1].characterId = characters[1];
             if (currentScreen == 3)
             {
                 ChangeCurrentScreen(2);
@@ -1702,10 +1702,10 @@ int TitleScreenView::UpdateScreen8Mode123()
             vms[190].flags &= ~2u;
 
             side0CharacterCursor = 0;
-            while ((g_TitleCharacterOrderMode123[side0CharacterCursor]) != g_GameManager.sides[0].value20)
+            while ((g_TitleCharacterOrderMode123[side0CharacterCursor]) != g_GameManager.sides[0].characterId)
                 side0CharacterCursor++;
             side1CharacterCursor = 0;
-            while ((g_TitleCharacterOrderMode123[side1CharacterCursor]) != g_GameManager.sides[1].value20)
+            while ((g_TitleCharacterOrderMode123[side1CharacterCursor]) != g_GameManager.sides[1].characterId)
                 side1CharacterCursor++;
 
             MoveCharacterCursor(0, 1, g_TitleCharacterOrderMode123, 16);
@@ -1738,8 +1738,8 @@ int TitleScreenView::UpdateScreen8Mode123()
             currentScreenState = 0;
             stateTimer = 0;
             uiAux = 0;
-            side0CharacterSetting = g_GameManager.value378;
-            side1CharacterSetting = g_GameManager.value37C;
+            side0CharacterSetting = g_GameManager.side0LifeSetting;
+            side1CharacterSetting = g_GameManager.side1LifeSetting;
             UpdateCharacterSettings(side0CharacterSetting, side1CharacterSetting);
             UpdateCharacterSelectionVisuals(
                 0, characters[0], characters[0], g_TitleCharacterOrderMode123);
@@ -1846,9 +1846,9 @@ int TitleScreenView::UpdateScreen8Mode123()
             vms[60 + characters[0] * 2].color1Bytes[2] = 0x80;
             vms[60 + characters[0] * 2].color1Bytes[1] = 0x80;
             vms[60 + characters[0] * 2].color1Bytes[0] = 0x80;
-            g_GameManager.sides[0].auxPathIndex30 = (g_TitleInput.currentInput >> 2) & 1;
+            g_GameManager.sides[0].auxPathIndex = (g_TitleInput.currentInput >> 2) & 1;
             if (side1CharacterConfirmed && characters[0] == characters[1])
-                g_GameManager.sides[0].auxPathIndex30 = 1 - g_GameManager.sides[1].auxPathIndex30;
+                g_GameManager.sides[0].auxPathIndex = 1 - g_GameManager.sides[1].auxPathIndex;
             vms[190].flags |= 2;
             UpdateCharacterSelectionVisuals(
                 1, characters[1], characters[0], g_TitleCharacterOrderMode123);
@@ -1865,17 +1865,17 @@ int TitleScreenView::UpdateScreen8Mode123()
             vms[61 + characters[1] * 2].color1Bytes[2] = 0x80;
             vms[61 + characters[1] * 2].color1Bytes[1] = 0x80;
             vms[61 + characters[1] * 2].color1Bytes[0] = 0x80;
-            g_GameManager.sides[1].auxPathIndex30 = (g_TitleInput.currentInput >> 2) & 1;
+            g_GameManager.sides[1].auxPathIndex = (g_TitleInput.currentInput >> 2) & 1;
             if (side0CharacterConfirmed && characters[0] == characters[1])
-                g_GameManager.sides[1].auxPathIndex30 = 1 - g_GameManager.sides[0].auxPathIndex30;
+                g_GameManager.sides[1].auxPathIndex = 1 - g_GameManager.sides[0].auxPathIndex;
         }
 
         if (side0CharacterConfirmed && side1CharacterConfirmed)
         {
-            g_GameManager.sides[0].value20 = characters[0];
-            g_GameManager.sides[1].value20 = characters[1];
-            g_GameManager.value378 = side0CharacterSetting;
-            g_GameManager.value37C = side1CharacterSetting;
+            g_GameManager.sides[0].characterId = characters[0];
+            g_GameManager.sides[1].characterId = characters[1];
+            g_GameManager.side0LifeSetting = side0CharacterSetting;
+            g_GameManager.side1LifeSetting = side1CharacterSetting;
             PlayMenuSound(SOUND_SELECT, 0);
             ChangeCurrentScreen(16);
             UpdateScreen16();
@@ -1888,8 +1888,8 @@ int TitleScreenView::UpdateScreen8Mode123()
             g_GameManager.difficulty = keyboardSelection;
             PlayMenuSound(SOUND_BACK, 0);
             stateTimer = 0;
-            g_GameManager.sides[0].value20 = characters[0];
-            g_GameManager.sides[1].value20 = characters[1];
+            g_GameManager.sides[0].characterId = characters[0];
+            g_GameManager.sides[1].characterId = characters[1];
             if (currentScreen == 3)
             {
                 ChangeCurrentScreen(2);
@@ -2017,65 +2017,65 @@ int TitleScreenView::UpdateScreen16()
         {
             PlayMenuSound(SOUND_SELECT, 0);
             g_TitleSupervisor.StopAudio();
-            g_GameManager.field0FC = 0;
+            g_GameManager.stageNumber = 0;
 
             if (currentScreen == 3)
             {
                 g_GameManager.sides[1].selector = 1;
-                g_Supervisor.curState590 = 2;
+                g_Supervisor.curState = 2;
                 g_GameManager.gameMode = 0;
                 g_GameManager.sides[0].selector = 0;
             }
             else if (currentScreen == 5)
             {
                 g_GameManager.sides[1].selector = 1;
-                g_Supervisor.curState590 = 2;
+                g_Supervisor.curState = 2;
                 g_GameManager.gameMode = 1;
                 g_GameManager.sides[0].selector = 0;
             }
             else
             {
-                if (g_GameManager.replayMode114 == 0 || g_GameManager.replayMode114 == 4)
+                if (g_GameManager.replayMode == 0 || g_GameManager.replayMode == 4)
                 {
                     g_GameManager.sides[1].selector = 0;
                     g_GameManager.sides[0].selector = 0;
-                    g_Supervisor.curState590 = 2;
+                    g_Supervisor.curState = 2;
                     g_GameManager.gameMode = 2;
                 }
-                else if (g_GameManager.replayMode114 == 1)
+                else if (g_GameManager.replayMode == 1)
                 {
                     g_GameManager.sides[1].selector = 1;
                     g_GameManager.sides[0].selector = 0;
-                    g_Supervisor.curState590 = 2;
+                    g_Supervisor.curState = 2;
                     g_GameManager.gameMode = 2;
                 }
-                else if (g_GameManager.replayMode114 == 2)
+                else if (g_GameManager.replayMode == 2)
                 {
                     g_GameManager.sides[1].selector = 0;
                     g_GameManager.sides[0].selector = 1;
-                    g_Supervisor.curState590 = 2;
+                    g_Supervisor.curState = 2;
                     g_GameManager.gameMode = 2;
                 }
-                else if (g_GameManager.replayMode114 == 3)
+                else if (g_GameManager.replayMode == 3)
                 {
                     g_GameManager.sides[1].selector = 1;
                     g_GameManager.sides[0].selector = 1;
-                    g_Supervisor.curState590 = 2;
+                    g_Supervisor.curState = 2;
                     g_GameManager.gameMode = 2;
                 }
             }
 
-            g_GameManager.difficulty = g_Supervisor.config388.difficulty;
-            g_GameManager.value378 = side0CharacterSetting;
-            g_GameManager.value37C = side1CharacterSetting;
+            g_GameManager.difficulty = g_Supervisor.cfg.difficulty;
+            g_GameManager.side0LifeSetting = side0CharacterSetting;
+            g_GameManager.side1LifeSetting = side1CharacterSetting;
 
-            g_GameManager.selector138 = (g_TitleScreen16Entries[keyboardSelection]);
-            if (g_GameManager.selector138 == 14)
-                g_GameManager.selector138 = -1;
-            else if (g_GameManager.selector138 == 15)
-                g_GameManager.selector138 = -2;
+            g_GameManager.selectedStage = (g_TitleScreen16Entries[keyboardSelection]);
+            if (g_GameManager.selectedStage == 14)
+                g_GameManager.selectedStage = -1;
+            else if (g_GameManager.selectedStage == 15)
+                g_GameManager.selectedStage = -2;
             else
-                g_GameManager.selector138 = (g_TitleScreen16Entries[keyboardSelection]);
+                g_GameManager.selectedStage = (g_TitleScreen16Entries[keyboardSelection]);
             return 0;
         }
 
@@ -2084,7 +2084,7 @@ int TitleScreenView::UpdateScreen16()
             PlayMenuSound(SOUND_BACK, 0);
             stateTimer = 0;
             ChangeCurrentScreen(8);
-            switch (g_GameManager.replayMode114)
+            switch (g_GameManager.replayMode)
             {
             case TITLE_MATCH_MODE_STORY_VS_CPU:
                 UpdateScreen8Mode0();
@@ -2148,7 +2148,7 @@ int TitleScreenView::OnUpdateResultNameEntry()
                 return 1;
             }
 
-            nameBankIndex = g_GameManager.sides[0].value20;
+            nameBankIndex = g_GameManager.sides[0].characterId;
             replayNameCursor = 0;
             SetCharacterCursorInactive(nameBankIndex, 60, 16, 2);
             keyboardSelection = TitleNativeNameKeyboard::ConfirmKey;
@@ -2600,24 +2600,24 @@ int TitleScreenView::OnUpdateReplayMenu()
 
         if (static_cast<u16>(g_ReplayInputStates[2].flags06) & 0x1001)
         {
-            g_GameManager.sides[0].value20 = side0CharacterCursor;
-            g_GameManager.sides[1].value20 = 0;
-            g_GameManager.field0FC = keyboardSelection;
+            g_GameManager.sides[0].characterId = side0CharacterCursor;
+            g_GameManager.sides[1].characterId = 0;
+            g_GameManager.stageNumber = keyboardSelection;
             g_GameManager.difficulty = replays[static_cast<unsigned int>(selectedReplay)].value0D7;
-            strcpy(g_GameManager.selectedReplayPath145, replayPaths[static_cast<unsigned int>(selectedReplay)]);
+            strcpy(g_GameManager.selectedReplayPath, replayPaths[static_cast<unsigned int>(selectedReplay)]);
             g_GameManager.flags |= 8u;
 
             if (replays[static_cast<unsigned int>(selectedReplay)].value1E4 == 0)
             {
                 g_GameManager.sides[1].selector = 1;
-                g_Supervisor.curState590 = 2;
+                g_Supervisor.curState = 2;
                 g_GameManager.gameMode = 0;
                 g_GameManager.sides[0].selector = 0;
             }
             else if (replays[static_cast<unsigned int>(selectedReplay)].value1E4 == 1)
             {
                 g_GameManager.sides[1].selector = 1;
-                g_Supervisor.curState590 = 2;
+                g_Supervisor.curState = 2;
                 g_GameManager.gameMode = 1;
                 g_GameManager.sides[0].selector = 0;
             }
@@ -2627,35 +2627,35 @@ int TitleScreenView::OnUpdateReplayMenu()
                 {
                     g_GameManager.sides[1].selector = 0;
                     g_GameManager.sides[0].selector = 0;
-                    g_Supervisor.curState590 = 2;
+                    g_Supervisor.curState = 2;
                     g_GameManager.gameMode = 2;
                 }
                 else if (replays[static_cast<unsigned int>(selectedReplay)].value1E5 == 1)
                 {
                     g_GameManager.sides[1].selector = 1;
                     g_GameManager.sides[0].selector = 0;
-                    g_Supervisor.curState590 = 2;
+                    g_Supervisor.curState = 2;
                     g_GameManager.gameMode = 2;
                 }
                 else if (replays[static_cast<unsigned int>(selectedReplay)].value1E5 == 2)
                 {
                     g_GameManager.sides[1].selector = 0;
                     g_GameManager.sides[0].selector = 1;
-                    g_Supervisor.curState590 = 2;
+                    g_Supervisor.curState = 2;
                     g_GameManager.gameMode = 2;
                 }
                 else if (replays[static_cast<unsigned int>(selectedReplay)].value1E5 == 3)
                 {
                     g_GameManager.sides[1].selector = 1;
                     g_GameManager.sides[0].selector = 1;
-                    g_Supervisor.curState590 = 2;
+                    g_Supervisor.curState = 2;
                     g_GameManager.gameMode = 2;
                 }
                 else if (replays[static_cast<unsigned int>(selectedReplay)].value1E5 == 4)
                 {
                     g_GameManager.sides[1].selector = 0;
                     g_GameManager.sides[0].selector = 0;
-                    g_Supervisor.curState590 = 2;
+                    g_Supervisor.curState = 2;
                     g_GameManager.gameMode = 2;
                 }
             }
@@ -2666,7 +2666,7 @@ int TitleScreenView::OnUpdateReplayMenu()
                     free(replayAllocations[static_cast<unsigned int>(replayIndex)]);
                 replayAllocations[static_cast<unsigned int>(replayIndex)] = 0;
             }
-            g_GameManager.difficulty = g_Supervisor.config388.difficulty;
+            g_GameManager.difficulty = g_Supervisor.cfg.difficulty;
             return 0;
         }
         break;
@@ -2717,7 +2717,7 @@ int TitleScreenView::UpdateReplaySave()
                     replayIndex = 999;
 
                 sprintf(path, "./replay/th9_udn%.3d.rpy", replayIndex + 1);
-                ReplayManagerView::SaveReplay(g_GameManager.replayManagerD4, path, g_LastNameRecord.name);
+                ReplayManagerView::SaveReplay(g_GameManager.replayManager, path, g_LastNameRecord.name);
                 stateTimer = 0;
                 ChangeCurrentScreen(1);
                 keyboardSelection = 0;
@@ -2945,7 +2945,7 @@ int TitleScreenView::UpdateReplaySave()
             {
                 PlayMenuSound(SOUND_SELECT, 0);
                 sprintf(path, "replay/th9_%.2d.rpy", selectedReplay + 1);
-                ReplayManagerView::SaveReplay(g_GameManager.replayManagerD4, path, replayName);
+                ReplayManagerView::SaveReplay(g_GameManager.replayManager, path, replayName);
                 stateTimer = 0;
                 ChangeCurrentScreen(1);
                 keyboardSelection = 0;
@@ -3020,8 +3020,8 @@ int TitleScreenView::OnUpdateStartMenu()
                     return 0;
             }
 
-            g_GameManager.replayManagerD4->Release();
-            g_GameManager.replayManagerD4 = 0;
+            g_GameManager.replayManager->Release();
+            g_GameManager.replayManager = 0;
 
             if (vmCount == 0)
             {
@@ -3038,7 +3038,7 @@ int TitleScreenView::OnUpdateStartMenu()
             if (resumeState != 0)
             {
                 g_GameManager.flags &= ~8u;
-                keyboardSelection = g_GameManager.replayMode114;
+                keyboardSelection = g_GameManager.replayMode;
                 ChangeCurrentScreen(6);
                 g_AnmManager->SetInterruptArray(vms, vmCount, 5);
                 return 1;
@@ -3100,15 +3100,15 @@ int TitleScreenView::OnUpdateStartMenu()
             if (idleFrames > 1500)
             {
                 g_GameManager.flags |= 2u;
-                strcpy(g_GameManager.selectedReplayPath145, (g_DemoReplayPaths[g_GameManager.resetFlag13F]));
-                g_GameManager.resetFlag13F++;
-                g_GameManager.resetFlag13F %= 3;
+                strcpy(g_GameManager.selectedReplayPath, (g_DemoReplayPaths[g_GameManager.resetFlag]));
+                g_GameManager.resetFlag++;
+                g_GameManager.resetFlag %= 3;
                 g_GameManager.flags |= 8u;
-                g_GameManager.field0FC = 9;
+                g_GameManager.stageNumber = 9;
                 g_GameManager.difficulty = 3;
                 g_GameManager.sides[0].selector = 0;
                 g_GameManager.sides[1].selector = 1;
-                g_Supervisor.curState590 = 2;
+                g_Supervisor.curState = 2;
                 g_GameManager.gameMode = 2;
                 return 0;
             }
@@ -3124,8 +3124,8 @@ int TitleScreenView::OnUpdateStartMenu()
                         keyboardSelection = 2;
                     ChangeCurrentScreen(2);
                     g_AnmManager->SetInterruptArray(vms, vmCount, 5);
-                    g_GameManager.value378 = 10;
-                    g_GameManager.value37C = 10;
+                    g_GameManager.side0LifeSetting = 10;
+                    g_GameManager.side1LifeSetting = 10;
                     return 1;
                 case TITLE_START_MENU_EXTRA:
                     if (g_PlayStatsRecord.characterUnlocked[2][12])
@@ -3136,8 +3136,8 @@ int TitleScreenView::OnUpdateStartMenu()
                             keyboardSelection = 2;
                         ChangeCurrentScreen(4);
                         g_AnmManager->SetInterruptArray(vms, vmCount, 5);
-                        g_GameManager.value378 = 10;
-                        g_GameManager.value37C = 10;
+                        g_GameManager.side0LifeSetting = 10;
+                        g_GameManager.side1LifeSetting = 10;
                         return 1;
                     }
                     PlayMenuSound(SOUND_INVALID_ACTION, 0);
@@ -3145,11 +3145,11 @@ int TitleScreenView::OnUpdateStartMenu()
                 case TITLE_START_MENU_MATCH:
                     g_GameManager.flags &= ~8u;
                     PlayMenuSound(SOUND_SELECT, 0);
-                    keyboardSelection = g_GameManager.replayMode114;
+                    keyboardSelection = g_GameManager.replayMode;
                     ChangeCurrentScreen(6);
                     g_AnmManager->SetInterruptArray(vms, vmCount, 5);
-                    g_GameManager.value378 = 10;
-                    g_GameManager.value37C = 10;
+                    g_GameManager.side0LifeSetting = 10;
+                    g_GameManager.side1LifeSetting = 10;
                     return 1;
                 case TITLE_START_MENU_REPLAY:
                     PlayMenuSound(SOUND_SELECT, 0);
@@ -3175,10 +3175,10 @@ int TitleScreenView::OnUpdateStartMenu()
                     stateTimer2 = 0;
                     stateTimer = 0;
                     OnUpdateOptions();
-                    SetMenuSelectionSprites(g_Supervisor.config388.valueAC, 18, 5);
-                    SetMenuSelectionSprites(g_Supervisor.config388.valueAD, 21, 2);
-                    SetMenuSelectionSprites(g_Supervisor.config388.musicMode, 23, 3);
-                    SetMenuSelectionSprites(g_Supervisor.config388.windowed, 34, 2);
+                    SetMenuSelectionSprites(g_Supervisor.cfg.valueAC, 18, 5);
+                    SetMenuSelectionSprites(g_Supervisor.cfg.valueAD, 21, 2);
+                    SetMenuSelectionSprites(g_Supervisor.cfg.musicMode, 23, 3);
+                    SetMenuSelectionSprites(g_Supervisor.cfg.windowed, 34, 2);
                     currentScreenState = 3;
                     stateTimer = 0;
                     optionResetCounter = 0;
@@ -3188,8 +3188,8 @@ int TitleScreenView::OnUpdateStartMenu()
                     currentScreenState = TITLE_SUBSCREEN_STATE_EXIT_QUIT;
                     stateTimer = 0;
                     g_AnmManager->SetInterruptArray(vms, vmCount, 1);
-                    if (g_Supervisor.config388.musicMode == 2)
-                        g_Supervisor.midiOutput5BC->PlayFile(30);
+                    if (g_Supervisor.cfg.musicMode == 2)
+                        g_Supervisor.midiOutput->PlayFile(30);
                     break;
                 }
             }
@@ -3215,7 +3215,7 @@ int TitleScreenView::OnUpdateStartMenu()
             vms = 0;
             vmCount = 0;
             stateTimer2 = 0;
-            g_Supervisor.curState590 = -1;
+            g_Supervisor.curState = -1;
             return 0;
         }
         break;
@@ -3227,7 +3227,7 @@ int TitleScreenView::OnUpdateStartMenu()
             keyboardSelection = 0;
             // Copy the live configuration through the existing 0xCC snapshot view.
             configSnapshot = *reinterpret_cast<const TitleConfigSnapshotView *>(
-                &g_Supervisor.config388);
+                &g_Supervisor.cfg);
             return 1;
         }
         break;
@@ -3264,11 +3264,11 @@ int TitleScreenView::OnUpdateDifficultySelect()
 
             if (currentScreen == 7)
             {
-                vms[131 + g_GameManager.replayMode114].pendingInterrupt = 9;
+                vms[131 + g_GameManager.replayMode].pendingInterrupt = 9;
                 if (resumeState == 1)
                 {
                     ChangeCurrentScreen(8);
-                    switch (g_GameManager.replayMode114)
+                    switch (g_GameManager.replayMode)
                     {
                     case TITLE_MATCH_MODE_STORY_VS_CPU:
                         UpdateScreen8Mode0();
@@ -3286,21 +3286,21 @@ int TitleScreenView::OnUpdateDifficultySelect()
                     default:
                         break;
                     }
-                    vms[136 + g_Supervisor.config388.difficulty].pendingInterrupt = 10;
+                    vms[136 + g_Supervisor.cfg.difficulty].pendingInterrupt = 10;
                     resumeState = 0;
                     return 1;
                 }
                 if (resumeState == 2)
                 {
                     UpdateScreen8Mode0();
-                    vms[136 + g_Supervisor.config388.difficulty].pendingInterrupt = 10;
+                    vms[136 + g_Supervisor.cfg.difficulty].pendingInterrupt = 10;
                     resumeState = 0;
                     ChangeCurrentScreen(8);
                     return 1;
                 }
             }
 
-            keyboardSelection = g_Supervisor.config388.difficulty;
+            keyboardSelection = g_Supervisor.cfg.difficulty;
             if (currentScreen == 4)
                 keyboardSelection = 4;
             else if (keyboardSelection >= 4)
@@ -3331,12 +3331,12 @@ int TitleScreenView::OnUpdateDifficultySelect()
 
         if (g_ReplayInputStates[2].flags06 & 0x1001)
         {
-            g_Supervisor.config388.difficulty = (u8)keyboardSelection;
+            g_Supervisor.cfg.difficulty = (u8)keyboardSelection;
             PlayMenuSound(SOUND_SELECT, 0);
             if (currentScreen == 7)
             {
                 ChangeCurrentScreen(8);
-                switch (g_GameManager.replayMode114)
+                switch (g_GameManager.replayMode)
                 {
                 case TITLE_MATCH_MODE_STORY_VS_CPU:
                     UpdateScreen8Mode0();
@@ -3354,7 +3354,7 @@ int TitleScreenView::OnUpdateDifficultySelect()
                     UpdateScreen8Mode0();
                     break;
                 }
-                vms[136 + g_Supervisor.config388.difficulty].pendingInterrupt = 10;
+                vms[136 + g_Supervisor.cfg.difficulty].pendingInterrupt = 10;
                 return 1;
             }
 
@@ -3363,11 +3363,11 @@ int TitleScreenView::OnUpdateDifficultySelect()
             else
                 ChangeCurrentScreen(5);
             OnUpdateCharacterSelect();
-            vms[136 + g_Supervisor.config388.difficulty].pendingInterrupt = 9;
+            vms[136 + g_Supervisor.cfg.difficulty].pendingInterrupt = 9;
             return 1;
         }
 
-        if (g_GameManager.replayMode114 == 4 && g_SupervisorNetworkState->active == 0)
+        if (g_GameManager.replayMode == 4 && g_SupervisorNetworkState->active == 0)
         {
             PlayMenuSound(SOUND_BACK, 0);
             stateTimer = 0;
@@ -3382,7 +3382,7 @@ int TitleScreenView::OnUpdateDifficultySelect()
 
         if (g_SupervisorNetworkState->active == 0 && (g_ReplayInputStates[2].flags06 & 0xA))
         {
-            g_Supervisor.config388.difficulty = (u8)keyboardSelection;
+            g_Supervisor.cfg.difficulty = (u8)keyboardSelection;
             PlayMenuSound(SOUND_BACK, 0);
             stateTimer = 0;
             if (currentScreen == 7)
@@ -3430,11 +3430,11 @@ int TitleScreenView::OnUpdateModeSelect()
             {
                 ChangeCurrentScreen(7);
                 OnUpdateDifficultySelect();
-                vms[131 + g_GameManager.replayMode114].pendingInterrupt = 9;
+                vms[131 + g_GameManager.replayMode].pendingInterrupt = 9;
                 return 1;
             }
 
-            keyboardSelection = g_GameManager.replayMode114;
+            keyboardSelection = g_GameManager.replayMode;
             menuVmStart = 131;
             menuItemCount = 5;
             UpdateMenuSelection();
@@ -3456,26 +3456,26 @@ int TitleScreenView::OnUpdateModeSelect()
             u32 inputFlags = g_ReplayInputStates[2].flags06;
             if (inputFlags & 0x1001)
             {
-                g_GameManager.replayMode114 = keyboardSelection;
-                if (g_GameManager.replayMode114 == 4)
+                g_GameManager.replayMode = keyboardSelection;
+                if (g_GameManager.replayMode == 4)
                 {
                     PrepareTitleMode4Network(g_SupervisorNetworkState);
                     ResetTitleMode4Supervisor(&g_TitleSupervisor);
-                    g_Supervisor.config388.difficulty = 1;
-                    g_GameManager.sides[0].value20 = 0;
-                    g_GameManager.sides[1].value20 = 1;
+                    g_Supervisor.cfg.difficulty = 1;
+                    g_GameManager.sides[0].characterId = 0;
+                    g_GameManager.sides[1].characterId = 1;
                 }
 
                 PlayMenuSound(SOUND_SELECT, 0);
                 ChangeCurrentScreen(7);
                 OnUpdateDifficultySelect();
-                vms[131 + g_GameManager.replayMode114].pendingInterrupt = 9;
+                vms[131 + g_GameManager.replayMode].pendingInterrupt = 9;
                 return 1;
             }
 
             if (inputFlags & 0xA)
             {
-                g_GameManager.replayMode114 = keyboardSelection;
+                g_GameManager.replayMode = keyboardSelection;
                 PlayMenuSound(SOUND_BACK, 0);
                 currentScreenState = 3;
                 stateTimer = 0;
@@ -3502,11 +3502,11 @@ int TitleScreenView::OnUpdateModeSelect()
 
 int TitleSupervisorView::ClearRecordingFpsWarningState()
 {
-    this->recordingFpsWarning77C = 0;
-    this->recordingFpsState784 = 0;
-    this->recordingFpsState790 = 0;
-    this->recordingFpsState788 = 0;
-    this->recordingFpsState78C = 0;
+    this->recordingFpsWarning = 0;
+    this->recordingFpsState0 = 0;
+    this->recordingFpsState3 = 0;
+    this->recordingFpsState1 = 0;
+    this->recordingFpsState2 = 0;
     return 0;
 }
 

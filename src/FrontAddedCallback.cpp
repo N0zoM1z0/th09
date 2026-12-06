@@ -48,7 +48,7 @@ int FrontAddedCallback(void *frontArg)
     {
         gui->frontAnm08->ExecuteAnmIdx(&gui->resultVms11EAC[0], 0x55);
         gui->frontAnm08->ExecuteAnmIdx(&gui->resultVms11EAC[1], 0x56);
-        gui->frontAnm08->SetSprite(&gui->resultVms11EAC[1], g_GameManager.field0FC + 0x49);
+        gui->frontAnm08->SetSprite(&gui->resultVms11EAC[1], g_GameManager.stageNumber + 0x49);
     }
     for (i = 0; i < 2; i++)
     {
@@ -87,16 +87,16 @@ int FrontAddedCallback(void *frontArg)
     gui->messageRuntimeE944.Reset();
     if (g_GameManager.IsGameMode0() || g_GameManager.IsGameMode1())
     {
-        if (gui->messageRuntimeE944.LoadForSideCount(const_cast<char *>(g_PlayerResourcePaths[g_GameManager.sides[0].character20][3]), NULL,
-                          g_GameManager.sides[1].character20 * 10) != 0)
+        if (gui->messageRuntimeE944.LoadForSideCount(const_cast<char *>(g_PlayerResourcePaths[g_GameManager.sides[0].characterId][3]), NULL,
+                          g_GameManager.sides[1].characterId * 10) != 0)
         {
             return -1;
         }
     }
     else
     {
-        if (gui->messageRuntimeE944.LoadForSideCount(const_cast<char *>(g_PlayerResourcePaths[g_GameManager.sides[0].character20][4]),
-                          const_cast<char *>(g_PlayerResourcePaths[g_GameManager.sides[1].character20][4]), 0) != 0)
+        if (gui->messageRuntimeE944.LoadForSideCount(const_cast<char *>(g_PlayerResourcePaths[g_GameManager.sides[0].characterId][4]),
+                          const_cast<char *>(g_PlayerResourcePaths[g_GameManager.sides[1].characterId][4]), 0) != 0)
         {
             return -1;
         }

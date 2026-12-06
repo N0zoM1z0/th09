@@ -108,7 +108,7 @@ typedef char PlayerAddedOwnerAt30410[
 typedef char PlayerAddedTailAt30454[
     (offsetof(PlayerAddedStateLayout, tailStates30454) == 0x30454) ? 1 : -1];
 
-typedef char PlayerAddedStartYAt35C[(offsetof(AsciiGameManagerView, coordinate35C)==0x35C)?1:-1];
+typedef char PlayerAddedStartYAt35C[(offsetof(AsciiGameManagerView, playfieldHeight)==0x35C)?1:-1];
 extern RngRuntimeView g_ReplayRng;
 
 int PlayerCollisionRegionCreateRegionView::Reset()
@@ -146,7 +146,7 @@ void PlayerLifecycleView::InitializeAddedState()
     position->x = -160.0f;
     // Preserve the two original scalar publications in this preheader.
     // Access qualification stays local to the actual Y and Z stores.
-    static_cast<volatile float &>(position->y) = g_GameManager.coordinate35C - 64.0f;
+    static_cast<volatile float &>(position->y) = g_GameManager.playfieldHeight - 64.0f;
     static_cast<volatile float &>(position->z) = 0.49f;
 
     for (i = 0; i < sizeof(this->collisionRegions28BC) /
@@ -191,8 +191,8 @@ void PlayerLifecycleView::InitializeAddedState()
     player->timer1B74 = 0;
     this->scalar30384 = 0.0f;
 
-    this->header24.state84 = g_GameManager.sideSettings378[this->sideIndex];
-    int value = g_GameManager.value100;
+    this->header24.state84 = g_GameManager.sideLifeSettings[this->sideIndex];
+    int value = g_GameManager.rankMin;
     if (value > 2)
         value = 2;
     switch (g_GameManager.difficulty)

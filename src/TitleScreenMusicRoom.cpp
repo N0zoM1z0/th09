@@ -208,7 +208,7 @@ int TitleScreenView::OnUpdateMusicRoom()
             g_Supervisor.PlayAudio(musicTracks[keyboardSelection].path, 0);
             stateTimer2 = 0;
             for (i = 0; i < 8; i++)
-                g_Supervisor.textAnm5CC->SetAndExecuteScriptIdx(&embeddedVms[49 + i], 6 + i);
+                g_Supervisor.textAnm->SetAndExecuteScriptIdx(&embeddedVms[49 + i], 6 + i);
             goto common_tail;
         }
 
@@ -375,7 +375,7 @@ int TitleScreenView::OnUpdateMusicRoom()
 
             musicSelectedSongIndex = keyboardSelection;
             for (i = 0; i < 8; i++)
-                g_Supervisor.textAnm5CC->SetAndExecuteScriptIdx(&embeddedVms[49 + i], 6 + i);
+                g_Supervisor.textAnm->SetAndExecuteScriptIdx(&embeddedVms[49 + i], 6 + i);
             musicPaused = 0;
         }
 

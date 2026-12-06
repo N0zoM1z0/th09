@@ -11,12 +11,12 @@
 
 static __forceinline SupervisorFrameEntryView &NativeReceivedFrame(Supervisor *view, int side)
 {
-    return view->lastReceived56C[side];
+    return view->lastReceivedFrames[side];
 }
 
 static __forceinline SupervisorFrameEntryView &NativeQueueFrame(Supervisor *view, int side, int index)
 {
-    return view->entries47C[static_cast<unsigned int>(side) * 10u +
+    return view->frameEntries[static_cast<unsigned int>(side) * 10u +
                             static_cast<unsigned int>(index)];
 }
 

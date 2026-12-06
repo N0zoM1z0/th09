@@ -23,20 +23,20 @@ struct SupervisorCtorArrayElement
 {
     // D3D8 viewport state also written by InitializeD3DRendering and consumed
     // by the original gameplay/screen camera update owners.
-    Float3 cameraPosition00;
-    Float3 cameraLookAtOffset0C;
-    Float3 cameraUp18;
-    Float3 cameraForward24;
-    Float3 cameraRight30;
-    Float3 cameraPositionOffset3C;
-    float fieldOfView48;
-    D3DMATRIX viewMatrix4C;
-    D3DMATRIX projectionMatrix8C;
-    D3DVIEWPORT8 viewportCC;
-    int viewportModeE4;
+    Float3 cameraPosition;
+    Float3 cameraLookAtOffset;
+    Float3 cameraUp;
+    Float3 cameraForward;
+    Float3 cameraRight;
+    Float3 cameraPositionOffset;
+    float fieldOfView;
+    D3DMATRIX viewMatrix;
+    D3DMATRIX projectionMatrix;
+    D3DVIEWPORT8 viewport;
+    int viewportMode;
     union
     {
-        Float2 screenShakeOffsetE8;
+        Float2 screenShakeOffset;
         struct { float frameOffsetX; float frameOffsetY; };
     };
 
@@ -46,15 +46,15 @@ struct SupervisorCtorArrayElement
 };
 
 typedef char SupervisorCtorFrameOffsetsAtE8[
-    (offsetof(SupervisorCtorArrayElement, cameraPosition00) == 0x00 &&
-     offsetof(SupervisorCtorArrayElement, cameraLookAtOffset0C) == 0x0C &&
-     offsetof(SupervisorCtorArrayElement, cameraUp18) == 0x18 &&
-     offsetof(SupervisorCtorArrayElement, fieldOfView48) == 0x48 &&
-     offsetof(SupervisorCtorArrayElement, viewMatrix4C) == 0x4C &&
-     offsetof(SupervisorCtorArrayElement, projectionMatrix8C) == 0x8C &&
-     offsetof(SupervisorCtorArrayElement, viewportCC) == 0xCC &&
-     offsetof(SupervisorCtorArrayElement, viewportModeE4) == 0xE4 &&
-     offsetof(SupervisorCtorArrayElement, screenShakeOffsetE8) == 0xE8 &&
+    (offsetof(SupervisorCtorArrayElement, cameraPosition) == 0x00 &&
+     offsetof(SupervisorCtorArrayElement, cameraLookAtOffset) == 0x0C &&
+     offsetof(SupervisorCtorArrayElement, cameraUp) == 0x18 &&
+     offsetof(SupervisorCtorArrayElement, fieldOfView) == 0x48 &&
+     offsetof(SupervisorCtorArrayElement, viewMatrix) == 0x4C &&
+     offsetof(SupervisorCtorArrayElement, projectionMatrix) == 0x8C &&
+     offsetof(SupervisorCtorArrayElement, viewport) == 0xCC &&
+     offsetof(SupervisorCtorArrayElement, viewportMode) == 0xE4 &&
+     offsetof(SupervisorCtorArrayElement, screenShakeOffset) == 0xE8 &&
      offsetof(SupervisorCtorArrayElement, frameOffsetX) == 0xE8 &&
      offsetof(SupervisorCtorArrayElement, frameOffsetY) == 0xEC) ? 1 : -1];
 
@@ -127,11 +127,11 @@ class Supervisor
     int AreFrameQueuesSynchronized(int side);
 
     // The real process instance handle published by WinMain at +0x00.
-    union { HINSTANCE instance00; unsigned char unknown000[0x04]; };
-    IDirect3D8 *d3d04;
-    IDirect3DDevice8 *d3dDevice08;
-    IDirectInput8A *directInput0C;
-    IDirectInputDevice8A *keyboard10;
+    union { HINSTANCE hInstance; unsigned char unknown000[0x04]; };
+    IDirect3D8 *d3dIface;
+    IDirect3DDevice8 *d3dDevice;
+    IDirectInput8A *dinputIface;
+    IDirectInputDevice8A *keyboard;
     // Two independent exact DirectInput owners bind the same original
     // +0x14/+0x18 controller window. The indexed controller polling path
     // consumes these records as one native 2-element i386 pointer array.
@@ -139,73 +139,73 @@ class Supervisor
     {
         struct
         {
-            IDirectInputDevice8A *controller014;
-            IDirectInputDevice8A *controller118;
+            IDirectInputDevice8A *controller0;
+            IDirectInputDevice8A *controller1;
         };
-        IDirectInputDevice8A *controllers14[2];
+        IDirectInputDevice8A *controllers[2];
     };
-    unsigned char controllerCaps1C[2][0x2C];
-    HWND__ *window74;
-    SupervisorCtorArrayElement ctorArray078[3];
+    unsigned char controllerCaps[2][0x2C];
+    HWND__ *hwndGameWindow;
+    SupervisorCtorArrayElement cameras[3];
     // Shared D3D8 presentation record: the window, FPS, capture and surface
     // loaders all refer to these 52 bytes of the same Supervisor allocation.
     union {
         unsigned char unknown348[0x350 - 0x348];
-        SupervisorCtorArrayElement *currentCamera348;
-        AnmProjectionContextView *anmProjectionContext348;
-        RenderCoordinateOriginView *renderCoordinateOrigin348;
+        SupervisorCtorArrayElement *currentCamera;
+        AnmProjectionContextView *anmProjectionContext;
+        RenderCoordinateOriginView *renderCoordinateOrigin;
     };
-    D3DPRESENT_PARAMETERS presentParameters350;
-    DummyMidiTimer *dummyMidiTimer384;
-    GameConfiguration config388;
+    D3DPRESENT_PARAMETERS presentParameters;
+    DummyMidiTimer *dummyMidiTimer;
+    GameConfiguration cfg;
     // These slots are independently observed by the original 1,230-byte
     // GameManager callback and the 214-byte Supervisor loading-VM owner.
     // Twenty frame queue records plus two last-received entries have their
     // own exact original-bound push/pop owners. The complete Supervisor
     // OnUpdate boss also reads these same +0x47C/+0x56C arrays.
-    int calcCount454;
+    int calcCount;
     union {
         unsigned char unknown458[0x478 - 0x458];
-        SupervisorNetworkFrameTimingView networkTiming458;
+        SupervisorNetworkFrameTimingView networkTiming;
     };
-    union { int field478; int networkBusy478; };
-    SupervisorFrameEntryStorageView entries47C[20];
-    SupervisorFrameEntryStorageView lastReceived56C[2];
-    union { AnmVm *startupVm584; AnmVm *networkMessageVm584; };
-    union { unsigned char unknown588[0x58C - 0x588]; unsigned int networkConnectStartTime588; };
-    int wantedState58C;
-    union { int state590; int curState590; };
-    union { int value594; int wantedState2; };
+    int networkBusy;
+    SupervisorFrameEntryStorageView frameEntries[20];
+    SupervisorFrameEntryStorageView lastReceivedFrames[2];
+    AnmVm *networkMessageVm;
+    union { unsigned char unknown588[0x58C - 0x588]; unsigned int networkConnectStartTime; };
+    int wantedState;
+    int curState;
+    int wantedState2;
     int value598;
     int value59C;
     unsigned char unknown5A0[4];
-    union { int screenTransitionCountdown; int startupField5A4; };
-    union { int startupField5A8; int suppressFpsDisplay; };
+    int screenTransitionCountdown;
+    int suppressFpsDisplay;
     int disableVsync;
     // D3D initialization publishes both refresh negotiation and the last
     // measured frame tick into this actual Supervisor storage window.
-    int couldSetRefreshRate5B0;
-    int lastFrameTime5B4;
-    union { float framerateMultiplier5B8; float gameSpeed; };
-    MidiOutput *midiOutput5BC;
+    int couldSetRefreshRate;
+    int lastFrameTime;
+    union { float framerateMultiplier; float gameSpeed; };
+    MidiOutput *midiOutput;
     unsigned char unknown5C0[0x5CC - 0x5C0];
-    AnmLoaded *textAnm5CC;
-    union { AnmLoaded *loadingAnm5D0; void *loadingAnm; };
-    union { volatile unsigned int flags5D4; unsigned int flags; signed char flagsLow5D4; };
+    AnmLoaded *textAnm;
+    AnmLoaded *loadingAnm;
+    union { volatile unsigned int volatileFlags; unsigned int flags; signed char flagsLowByte; };
     // The retail renderer writes the complete D3D8 caps record here.
-    D3DCAPS8 d3dCaps5D8;
+    D3DCAPS8 d3dCaps;
     // Win32 thread methods use the same +0x6AC handle cell as game setup's
     // raw state resets. Preserve both native representations at one address.
     union { int runningSubthreadHandle; void *runningSubthreadHandlePtr; };
-    union { unsigned char unknown6B0[4]; unsigned long runningSubthreadId6B0; };
+    union { unsigned char unknown6B0[4]; unsigned long runningSubthreadId; };
     int subthreadCloseRequestActive;
     int subthreadActive;
-    union { int startupThreadState6BC; int startupThreadState; };
+    int startupThreadState;
     // Five genuine 0x18-byte critical sections; the remaining +0x738..
     // +0x73F bytes keep their original padding/unknown allocation.
     union {
         unsigned char unknown6C0[0x740 - 0x6C0];
-        CRITICAL_SECTION criticalSections6C0[5];
+        CRITICAL_SECTION criticalSections[5];
     };
     int loadingVmsHaveBeenSetup;
     // The Title result/FPs callback observes six native status dwords in
@@ -216,129 +216,129 @@ class Supervisor
         struct
         {
             unsigned char unknown744_77C[0x77C - 0x744];
-            int recordingFpsWarning77C;
-            int playbackFpsWarning780;
-            int recordingFpsState784;
-            int recordingFpsState788;
-            int recordingFpsState78C;
-            int recordingFpsState790;
+            int recordingFpsWarning;
+            int playbackFpsWarning;
+            int recordingFpsState0;
+            int recordingFpsState1;
+            int recordingFpsState2;
+            int recordingFpsState3;
         };
     };
-    int frameState794;
+    int frameState;
     unsigned int totalPlayTime;
     unsigned int systemTime;
-    int exeChecksum7A0;
-    int exeSize7A4;
+    int exeChecksum;
+    int exeSize;
     // The exact version-data loader publishes the length at +0x7A8;
     // the exact version checker consumes that same native four-byte slot.
-    union { unsigned char unknown7A8[4]; unsigned int versionDataSize7A8; };
-    void *versionData7AC;
+    union { unsigned char unknown7A8[4]; unsigned int versionDataSize; };
+    void *versionData;
 };
 
 typedef char SupervisorD3DAt04[
-    (offsetof(Supervisor, d3d04) == 0x04) ? 1 : -1];
+    (offsetof(Supervisor, d3dIface) == 0x04) ? 1 : -1];
 typedef char SupervisorDeviceAt08[
-    (offsetof(Supervisor, d3dDevice08) == 0x08) ? 1 : -1];
+    (offsetof(Supervisor, d3dDevice) == 0x08) ? 1 : -1];
 typedef char SupervisorCtorArrayAt078[
-    (offsetof(Supervisor, ctorArray078) == 0x78) ? 1 : -1];
+    (offsetof(Supervisor, cameras) == 0x78) ? 1 : -1];
 typedef char SupervisorNativePresentAt350[
-    (offsetof(Supervisor, presentParameters350) == 0x350 &&
-     sizeof(((Supervisor *)0)->presentParameters350) == 0x34 &&
-     offsetof(Supervisor, presentParameters350.BackBufferFormat) == 0x358 &&
-     offsetof(Supervisor, dummyMidiTimer384) == 0x384 &&
+    (offsetof(Supervisor, presentParameters) == 0x350 &&
+     sizeof(((Supervisor *)0)->presentParameters) == 0x34 &&
+     offsetof(Supervisor, presentParameters.BackBufferFormat) == 0x358 &&
+     offsetof(Supervisor, dummyMidiTimer) == 0x384 &&
      offsetof(Supervisor, screenTransitionCountdown) == 0x5A4 &&
      offsetof(Supervisor, disableVsync) == 0x5AC &&
-     offsetof(Supervisor, flags5D4) == 0x5D4) ? 1 : -1];
+     offsetof(Supervisor, volatileFlags) == 0x5D4) ? 1 : -1];
 typedef char SupervisorConfigAt388[
-    (offsetof(Supervisor, config388) == 0x388) ? 1 : -1];
+    (offsetof(Supervisor, cfg) == 0x388) ? 1 : -1];
 typedef char SupervisorFrameMultiplierAt5B8[
-    (offsetof(Supervisor, framerateMultiplier5B8) == 0x5B8) ? 1 : -1];
+    (offsetof(Supervisor, framerateMultiplier) == 0x5B8) ? 1 : -1];
 typedef char SupervisorNativeD3DInitFields[
-    (offsetof(Supervisor, couldSetRefreshRate5B0) == 0x5B0 &&
-     offsetof(Supervisor, lastFrameTime5B4) == 0x5B4 &&
-     offsetof(Supervisor, d3dCaps5D8) == 0x5D8 &&
+    (offsetof(Supervisor, couldSetRefreshRate) == 0x5B0 &&
+     offsetof(Supervisor, lastFrameTime) == 0x5B4 &&
+     offsetof(Supervisor, d3dCaps) == 0x5D8 &&
      sizeof(D3DCAPS8) == 0xD4) ? 1 : -1];
 typedef char SupervisorFlagsAt5D4[
-    (offsetof(Supervisor, flags5D4) == 0x5D4) ? 1 : -1];
+    (offsetof(Supervisor, volatileFlags) == 0x5D4) ? 1 : -1];
 typedef char SupervisorNativeInstanceAndCriticalSections[
-    (offsetof(Supervisor, instance00) == 0 &&
-     offsetof(Supervisor, criticalSections6C0) == 0x6C0 &&
-     sizeof(((Supervisor *)0)->criticalSections6C0) == 5 * 0x18) ? 1 : -1];
+    (offsetof(Supervisor, hInstance) == 0 &&
+     offsetof(Supervisor, criticalSections) == 0x6C0 &&
+     sizeof(((Supervisor *)0)->criticalSections) == 5 * 0x18) ? 1 : -1];
 typedef char SupervisorSizeIs7B0[(sizeof(Supervisor) == 0x7B0) ? 1 : -1];
 // Original deleted-callback tail and config music mode are also part of this
 // same global Supervisor, not a separate +0x7AC lifetime view.
 typedef char SupervisorNativeVersionSuffix[
     (sizeof(Supervisor) == 0x7B0 &&
-     offsetof(Supervisor, versionDataSize7A8) == 0x7A8 &&
-     offsetof(Supervisor, versionData7AC) == 0x7AC &&
-     offsetof(Supervisor, exeSize7A4) == 0x7A4 &&
-     offsetof(Supervisor, exeChecksum7A0) == 0x7A0) ? 1 : -1];
+     offsetof(Supervisor, versionDataSize) == 0x7A8 &&
+     offsetof(Supervisor, versionData) == 0x7AC &&
+     offsetof(Supervisor, exeSize) == 0x7A4 &&
+     offsetof(Supervisor, exeChecksum) == 0x7A0) ? 1 : -1];
 typedef char SupervisorNativeDeletedFields[
-    (offsetof(Supervisor, versionData7AC) == 0x7AC &&
-     offsetof(Supervisor, config388) +
+    (offsetof(Supervisor, versionData) == 0x7AC &&
+     offsetof(Supervisor, cfg) +
         offsetof(GameConfiguration, musicMode) == 0x436) ? 1 : -1];
 
 typedef char SupervisorNativeDInputFields[
-    (offsetof(Supervisor, directInput0C) == 0x0C &&
-     offsetof(Supervisor, keyboard10) == 0x10 &&
-     offsetof(Supervisor, controller014) == 0x14 &&
-     offsetof(Supervisor, controller118) == 0x18 &&
-     offsetof(Supervisor, controllers14) == 0x14 &&
-     sizeof(((Supervisor *)0)->controllers14) == 8 &&
-     offsetof(Supervisor, controllerCaps1C) == 0x1C &&
-     sizeof(((Supervisor *)0)->controllerCaps1C[0]) == 0x2C &&
-     offsetof(Supervisor, window74) == 0x74 &&
-     offsetof(Supervisor, ctorArray078) == 0x78) ? 1 : -1];
+    (offsetof(Supervisor, dinputIface) == 0x0C &&
+     offsetof(Supervisor, keyboard) == 0x10 &&
+     offsetof(Supervisor, controller0) == 0x14 &&
+     offsetof(Supervisor, controller1) == 0x18 &&
+     offsetof(Supervisor, controllers) == 0x14 &&
+     sizeof(((Supervisor *)0)->controllers) == 8 &&
+     offsetof(Supervisor, controllerCaps) == 0x1C &&
+     sizeof(((Supervisor *)0)->controllerCaps[0]) == 0x2C &&
+     offsetof(Supervisor, hwndGameWindow) == 0x74 &&
+     offsetof(Supervisor, cameras) == 0x78) ? 1 : -1];
 
 typedef char SupervisorNativeStartupAndAddedFields[
-    (offsetof(Supervisor, dummyMidiTimer384) == 0x384 &&
-     offsetof(Supervisor, startupVm584) == 0x584 &&
-     offsetof(Supervisor, startupField5A4) == 0x5A4 &&
-     offsetof(Supervisor, startupField5A8) == 0x5A8 &&
+    (offsetof(Supervisor, dummyMidiTimer) == 0x384 &&
+     offsetof(Supervisor, networkMessageVm) == 0x584 &&
+     offsetof(Supervisor, screenTransitionCountdown) == 0x5A4 &&
+     offsetof(Supervisor, suppressFpsDisplay) == 0x5A8 &&
      offsetof(Supervisor, suppressFpsDisplay) == 0x5A8 &&
      offsetof(Supervisor, disableVsync) == 0x5AC &&
      offsetof(Supervisor, gameSpeed) == 0x5B8 &&
-     offsetof(Supervisor, midiOutput5BC) == 0x5BC &&
-     offsetof(Supervisor, textAnm5CC) == 0x5CC &&
+     offsetof(Supervisor, midiOutput) == 0x5BC &&
+     offsetof(Supervisor, textAnm) == 0x5CC &&
      offsetof(Supervisor, loadingAnm) == 0x5D0 &&
      offsetof(Supervisor, startupThreadState) == 0x6BC) ? 1 : -1];
 
 // Assert the entire network service's recovered slot ownership, including
 // the two 0x0C*10 side queues and two published last-received records.
 typedef char SupervisorNativeNetworkServiceFields[
-    (offsetof(Supervisor, networkTiming458) == 0x458 &&
-     offsetof(Supervisor, networkTiming458) +
+    (offsetof(Supervisor, networkTiming) == 0x458 &&
+     offsetof(Supervisor, networkTiming) +
          offsetof(SupervisorNetworkFrameTimingView, frameMode) == 0x460 &&
-     offsetof(Supervisor, networkTiming458) +
+     offsetof(Supervisor, networkTiming) +
          offsetof(SupervisorNetworkFrameTimingView, connectionTime) == 0x474 &&
-     offsetof(Supervisor, networkBusy478) == 0x478 &&
-     offsetof(Supervisor, entries47C) == 0x47C &&
-     sizeof(((Supervisor *)0)->entries47C) == 0xF0 &&
-     offsetof(Supervisor, lastReceived56C) == 0x56C &&
-     sizeof(((Supervisor *)0)->lastReceived56C) == 0x18 &&
-     offsetof(Supervisor, networkMessageVm584) == 0x584 &&
-     offsetof(Supervisor, networkConnectStartTime588) == 0x588 &&
-     offsetof(Supervisor, flagsLow5D4) == 0x5D4) ? 1 : -1];
+     offsetof(Supervisor, networkBusy) == 0x478 &&
+     offsetof(Supervisor, frameEntries) == 0x47C &&
+     sizeof(((Supervisor *)0)->frameEntries) == 0xF0 &&
+     offsetof(Supervisor, lastReceivedFrames) == 0x56C &&
+     sizeof(((Supervisor *)0)->lastReceivedFrames) == 0x18 &&
+     offsetof(Supervisor, networkMessageVm) == 0x584 &&
+     offsetof(Supervisor, networkConnectStartTime) == 0x588 &&
+     offsetof(Supervisor, flagsLowByte) == 0x5D4) ? 1 : -1];
 
 typedef char SupervisorNativeUpdateFields[
-    (offsetof(Supervisor, calcCount454) == 0x454 &&
-     offsetof(Supervisor, field478) == 0x478 &&
-     offsetof(Supervisor, entries47C) == 0x47C &&
-     offsetof(Supervisor, lastReceived56C) == 0x56C &&
-     offsetof(Supervisor, wantedState58C) == 0x58C &&
-     offsetof(Supervisor, curState590) == 0x590 &&
+    (offsetof(Supervisor, calcCount) == 0x454 &&
+     offsetof(Supervisor, networkBusy) == 0x478 &&
+     offsetof(Supervisor, frameEntries) == 0x47C &&
+     offsetof(Supervisor, lastReceivedFrames) == 0x56C &&
+     offsetof(Supervisor, wantedState) == 0x58C &&
+     offsetof(Supervisor, curState) == 0x590 &&
      offsetof(Supervisor, wantedState2) == 0x594 &&
-     offsetof(Supervisor, flagsLow5D4) == 0x5D4 &&
-     offsetof(Supervisor, startupThreadState6BC) == 0x6BC &&
-     offsetof(Supervisor, frameState794) == 0x794 &&
-     offsetof(Supervisor, exeChecksum7A0) == 0x7A0 &&
-     offsetof(Supervisor, exeSize7A4) == 0x7A4) ? 1 : -1];
+     offsetof(Supervisor, flagsLowByte) == 0x5D4 &&
+     offsetof(Supervisor, startupThreadState) == 0x6BC &&
+     offsetof(Supervisor, frameState) == 0x794 &&
+     offsetof(Supervisor, exeChecksum) == 0x7A0 &&
+     offsetof(Supervisor, exeSize) == 0x7A4) ? 1 : -1];
 
 typedef char SupervisorNativeSetupFields[
-    (offsetof(Supervisor, state590) == 0x590 &&
+    (offsetof(Supervisor, curState) == 0x590 &&
      offsetof(Supervisor, value598) == 0x598 &&
      offsetof(Supervisor, screenTransitionCountdown) == 0x5A4 &&
-     offsetof(Supervisor, loadingAnm5D0) == 0x5D0 &&
+     offsetof(Supervisor, loadingAnm) == 0x5D0 &&
      offsetof(Supervisor, flags) == 0x5D4 &&
      offsetof(Supervisor, runningSubthreadHandle) == 0x6AC &&
      offsetof(Supervisor, subthreadCloseRequestActive) == 0x6B4 &&

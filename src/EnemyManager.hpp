@@ -114,24 +114,24 @@ struct PlayerLifecycleView;
 // as a separately named pointer rather than a conflicting +0x04 field type.
 typedef AsciiGameManagerSideView EnemySideStateView;
 typedef char EnemySideNativeFlagBitAt34[
-    (offsetof(EnemySideStateView, flags34) == 0x34 &&
-     offsetof(EnemySideStateView, flagBits34) == 0x34) ? 1 : -1];
+    (offsetof(EnemySideStateView, flags) == 0x34 &&
+     offsetof(EnemySideStateView, flagBits) == 0x34) ? 1 : -1];
 typedef char EnemySideStatePlayerViewsAt04[
-    (offsetof(EnemySideStateView, player04) == 0x04 &&
-     offsetof(EnemySideStateView, playerLifecycle04) == 0x04 &&
-     offsetof(EnemySideStateView, rewardPlayer04) == 0x04) ? 1 : -1];
+    (offsetof(EnemySideStateView, playerLifecycle) == 0x04 &&
+     offsetof(EnemySideStateView, playerLifecycle) == 0x04 &&
+     offsetof(EnemySideStateView, rewardPlayer) == 0x04) ? 1 : -1];
 typedef char EnemySideStateSizeIs38[
     (sizeof(EnemySideStateView) == 0x38) ? 1 : -1];
 typedef char EnemySideStateEtamaAt08[
-    (offsetof(EnemySideStateView, etama08) == 0x08) ? 1 : -1];
+    (offsetof(EnemySideStateView, etama) == 0x08) ? 1 : -1];
 typedef char EnemySideStateBackgroundAt00[
-    (offsetof(EnemySideStateView, background00) == 0x00) ? 1 : -1];
+    (offsetof(EnemySideStateView, background) == 0x00) ? 1 : -1];
 typedef char EnemySideStateOwnerAt14[
-    (offsetof(EnemySideStateView, owner14) == 0x14) ? 1 : -1];
+    (offsetof(EnemySideStateView, cardAttack) == 0x14) ? 1 : -1];
 typedef char EnemySideStateFlagsAt34[
-    (offsetof(EnemySideStateView, flags34) == 0x34) ? 1 : -1];
+    (offsetof(EnemySideStateView, flags) == 0x34) ? 1 : -1];
 typedef char EnemySideStateCharacterAt20[
-    (offsetof(EnemySideStateView, characterIndex20) == 0x20) ? 1 : -1];
+    (offsetof(EnemySideStateView, characterId) == 0x20) ? 1 : -1];
 
 struct EnemyEclTimelineStateView
 {

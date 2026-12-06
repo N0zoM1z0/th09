@@ -9,10 +9,10 @@
 void FrontFactoryConstructView::SelectOpponentSide(int sideIndex)
 {
     transitionState11EA8 = 1;
-    ++g_GameManager.runtimeValues100[0];
+    ++g_GameManager.runtimeValues[0];
 
-    int sideCount = ++g_GameManager.runtimeValues100[2 + sideIndex];
-    if (sideCount >= g_GameManager.runtimeValues100[1])
+    int sideCount = ++g_GameManager.runtimeValues[2 + sideIndex];
+    if (sideCount >= g_GameManager.runtimeValues[1])
     {
         frontAnm08->ExecuteAnmIdx(&resultVms10968[0], 60);
         frontAnm08->ExecuteAnmIdx(&resultVms10968[1], 61);

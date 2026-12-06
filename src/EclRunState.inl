@@ -159,7 +159,7 @@ inline AnmVm &SecondaryVm(EnemyView *enemy, int index)
         reinterpret_cast<unsigned int>(&enemy->secondaryVms2AC[0]) +
         static_cast<unsigned int>(index) * sizeof(enemy->secondaryVms2AC[0]));
 }
-typedef char Th09EclStateSideEffectAt0C[(offsetof(SideStateView, effectManager0C) == 0x0C) ? 1 : -1];
+typedef char Th09EclStateSideEffectAt0C[(offsetof(SideStateView, effectManager) == 0x0C) ? 1 : -1];
 typedef char Th09EclStateManagerSideAt320[(offsetof(ManagerStateView, sideState320) == 0x320) ? 1 : -1];
 typedef char Th09EclStateTrailSampleSizeIs1C[(sizeof(TrailSampleView) == 0x1C) ? 1 : -1];
 typedef char Th09EclStateTrailVertexSizeIs1C[(sizeof(TrailVertexView) == 0x1C) ? 1 : -1];
@@ -250,7 +250,7 @@ inline EnemyStateView *View(EnemyView *enemy)
 
 inline int &BackgroundScriptLabel(EnemyView *enemy)
 {
-    return enemy->manager00->sideState320->background00->pendingStageLabel18;
+    return enemy->manager00->sideState320->background->pendingStageLabel18;
 }
 
 // Byte and short views borrow that same native instruction-tail storage.
@@ -445,7 +445,7 @@ __forceinline void AssignFlagField(
 
     case TH09_ECL_OPCODE_SPAWN_EFFECT:
         enemy->manager00->sideState320->
-            effectManager0C->SpawnEffect(
+            effectManager->SpawnEffect(
                 Th09EclRunControl::ReadInt(enemy, instruction, 0),
                 reinterpret_cast<const EffectFloat3 *>(
                     &enemy->position2D74),
@@ -461,7 +461,7 @@ __forceinline void AssignFlagField(
         effectVelocity.y = Th09EclRunControl::ReadFloat(enemy, instruction, 4);
         effectVelocity.z = Th09EclRunControl::ReadFloat(enemy, instruction, 5);
         enemy->manager00->sideState320->
-            effectManager0C->SpawnEffectWithVelocity(
+            effectManager->SpawnEffectWithVelocity(
                 Th09EclRunControl::ReadInt(enemy, instruction, 0),
                 reinterpret_cast<const EffectFloat3 *>(
                     &enemy->position2D74),

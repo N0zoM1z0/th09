@@ -16,8 +16,8 @@ LRESULT CALLBACK GameWindowProc(
         return 1;
 
     case 969:
-        if (g_Supervisor.midiOutput5BC != NULL)
-            g_Supervisor.midiOutput5BC->UnprepareHeader(
+        if (g_Supervisor.midiOutput != NULL)
+            g_Supervisor.midiOutput->UnprepareHeader(
                 reinterpret_cast<LPMIDIHDR>(lParam));
         break;
 

@@ -10,16 +10,16 @@ void FrontFactoryConstructView::InitializeMessageRuntime()
     if (g_GameManager.IsGameMode0() || g_GameManager.IsGameMode1())
     {
         messageRuntimeE944.Setup(
-            g_GameManager.value100 == 0
-                ? g_GameManager.frontMessageInitSourceF0->messageIndex06
+            g_GameManager.rankMin == 0
+                ? g_GameManager.frontMessageInitSource->messageIndex06
                 : 201,
             0);
     }
     else
     {
         messageRuntimeE944.Setup(
-            g_GameManager.value100 == 0
-                ? g_GameManager.frontMessageInitSourceF0->messageIndex06
+            g_GameManager.rankMin == 0
+                ? g_GameManager.frontMessageInitSource->messageIndex06
                 : 201,
             0);
     }

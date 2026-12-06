@@ -50,18 +50,18 @@ int __fastcall EffectUpdateCallbackType3Type4(Effect *effect)
         return 1;
     }
 
-    if (g_GameManager.frontFactoryA8->GetTransitionBlockFlag() == 0 &&
-        EffectTrailOpponent(state)->enemyManager10->rewardEnemyCount2AC3B8 < 10)
+    if (g_GameManager.frontFactory->GetTransitionBlockFlag() == 0 &&
+        EffectTrailOpponent(state)->enemyManager->rewardEnemyCount2AC3B8 < 10)
     {
         EnemyView *enemy = reinterpret_cast<EnemyView *>(
             static_cast<EnemyManagerCardAttackSpawnView *>(
-                EffectTrailOpponent(state)->enemyManager10)->SpawnEnemyRecord(
+                EffectTrailOpponent(state)->enemyManager)->SpawnEnemyRecord(
                     state->subroutineA4,
                     reinterpret_cast<CardAttackSpawnPosition *>(&state->velocity18),
                     20, -2, 1000, 0, 0));
         enemy->secondaryFlagBits3380.movement.effectCategory06_08 = state->colorA6;
         enemy->acceleration2DF8 += state->speedA0;
-        int range = EffectTrailOpponent(state)->character20 != 7 ? 5 : 4;
+        int range = EffectTrailOpponent(state)->characterId != 7 ? 5 : 4;
         if (g_ReplayRng.GetRandomU32InRange(range) != 0)
         {
             enemy->movementAngle2DE0 =
@@ -70,7 +70,7 @@ int __fastcall EffectUpdateCallbackType3Type4(Effect *effect)
         else
         {
             float angle = reinterpret_cast<PlayerAngleView *>(
-                EffectTrailOpponent(state)->player04)->AngleToPoint(
+                EffectTrailOpponent(state)->playerLifecycle)->AngleToPoint(
                     reinterpret_cast<PlayerAngleFloat3View *>(&enemy->worldPosition2DD4));
             enemy->movementAngle2DE0 =
                 angle + g_ReplayRng.GetRandomF32SignedInRange(0.3926991f);

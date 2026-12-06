@@ -187,8 +187,8 @@ int SaveTitleScoreData()
     vrsm.base.runtimeMarker = 0;
     strcpy(vrsm.version, "0150a");
     Supervisor *supervisor = &g_Supervisor;
-    vrsm.exeSize = supervisor->exeSize7A4;
-    vrsm.exeChecksum = supervisor->exeChecksum7A0;
+    vrsm.exeSize = supervisor->exeSize;
+    vrsm.exeChecksum = supervisor->exeChecksum;
     memcpy(scoreData + currentOffset, &vrsm, sizeof(vrsm));
     currentOffset += sizeof(vrsm);
 

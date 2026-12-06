@@ -362,7 +362,7 @@ int Background::OnDrawHighPrio(Background *background)
 
     if (background->clearPending != 0)
     {
-        supervisor->d3dDevice08->Clear(
+        supervisor->d3dDevice->Clear(
             0, NULL, D3DCLEAR_TARGET, 0xFF000000, 1.0f, 0);
         background->clearPending = 0;
     }
@@ -391,7 +391,7 @@ int Background::OnDrawHighPrio(Background *background)
             colorChannels->alpha =
                 MixRenderColor(colorChannels->alpha, mixChannels->alpha);
         }
-        supervisor->d3dDevice08->Clear(
+        supervisor->d3dDevice->Clear(
             0, NULL, D3DCLEAR_TARGET | D3DCLEAR_ZBUFFER,
             color, 1.0f, 0);
     }
@@ -401,12 +401,12 @@ int Background::OnDrawHighPrio(Background *background)
         {
             ScreenEffectRect rect = {32.0f, 16.0f, 416.0f, 464.0f};
             ScreenEffect::DrawSquare(&rect, background->skyFog.color);
-            supervisor->d3dDevice08->Clear(
+            supervisor->d3dDevice->Clear(
                 0, NULL, D3DCLEAR_ZBUFFER, background->clearColor, 1.0f, 0);
         }
         else
         {
-            supervisor->d3dDevice08->Clear(
+            supervisor->d3dDevice->Clear(
                 0, NULL, D3DCLEAR_ZBUFFER, 0, 1.0f, 0);
         }
     }

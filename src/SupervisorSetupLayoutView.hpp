@@ -27,5 +27,5 @@ struct SupervisorSetupLayout : SupervisorLoadingSetupView
 
 typedef char SupervisorSetupLayoutNativeLoadingView[
     (sizeof(SupervisorSetupLayout) == sizeof(Supervisor) &&
-     offsetof(SupervisorSetupLayout, loadingAnm5D0) == 0x5D0 &&
+     offsetof(SupervisorSetupLayout, loadingAnm) == 0x5D0 &&
      offsetof(SupervisorSetupLayout, loadingVmsHaveBeenSetup) == 0x740) ? 1 : -1];

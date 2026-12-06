@@ -69,10 +69,10 @@ typedef char PlayerSelectorNativeReplayProtocolOffsets[
 // projection is not needed for the selector's original 38 global call sites.
 typedef char PlayerSelectorNativePlayfieldBounds[
     (sizeof(AsciiGameManagerView) == 0x390 &&
-     offsetof(AsciiGameManagerView, coordinate360) == 0x360 &&
-     offsetof(AsciiGameManagerView, coordinate364) == 0x364 &&
-     offsetof(AsciiGameManagerView, coordinate368) == 0x368 &&
-     offsetof(AsciiGameManagerView, coordinate36C) == 0x36C) ? 1 : -1];
+     offsetof(AsciiGameManagerView, playfieldMinX) == 0x360 &&
+     offsetof(AsciiGameManagerView, playfieldMinY) == 0x364 &&
+     offsetof(AsciiGameManagerView, playfieldClampWidth) == 0x368 &&
+     offsetof(AsciiGameManagerView, playfieldClampHeight) == 0x36C) ? 1 : -1];
 
 // The original Player selector's offset resolver traverses the same native
 // PlayerLifecycleView as the 1,900-byte movement boss.  Its scale dwords and
@@ -295,7 +295,7 @@ int g_PlayerPatternAlternates[18] = {
 // pointer is an element of that manager's real enemy pool.  This is not a
 // new Player-facing copy of the 0x2AC450-byte manager.
 typedef char PlayerSelectorNativeEnemyOwnerFields[
-    (offsetof(PlayerSideStateView, enemyManager10) == 0x10 &&
+    (offsetof(PlayerSideStateView, enemyManager) == 0x10 &&
      offsetof(EnemyManagerView, activeEnemyCount2AC3AC) == 0x2AC3AC &&
      offsetof(EnemyManagerView, rewardEnemyCount2AC3B8) == 0x2AC3B8 &&
      offsetof(EnemyManagerView, priorityEnemy2AC444) == 0x2AC444 &&
@@ -352,21 +352,21 @@ void __fastcall PlayerUpdateSelectorState(void *state)
     float offsetY;
     PlayerPositionView candidate;
 
-    if (g_GameManager.frontFactoryA8->transitionVmCount1095C != 0 ||
-        g_GameManager.frontFactoryA8->IsBlocked())
+    if (g_GameManager.frontFactory->transitionVmCount1095C != 0 ||
+        g_GameManager.frontFactory->IsBlocked())
         return;
 
     // Preserve the initial receiver across the mode and timer calls.
     PlayerLifecycleView *initialPlayer = static_cast<PlayerLifecycleView *>(header->selfLink78);
     PlayerPatternConfig *config =
-        &g_PlayerPatternConfigs[initialPlayer->sideState->characterIndex2C];
+        &g_PlayerPatternConfigs[initialPlayer->sideState->selectedParameter];
     if (g_GameManager.IsGameMode1())
     {
         // Configured interval frames are a live signed DWORD; original
         // gameplay uses native i386 multiply/subtract wrap before sending
         // its signed remaining-frame value to the front display.
         int openingTime = static_cast<int>(header->timer5C);
-        initialPlayer->opponentState->frontSide18->SetTimingDigits(
+        initialPlayer->opponentState->frontSide->SetTimingDigits(
             static_cast<int>(
                 static_cast<unsigned int>(config->openingShort08) * 60u -
                 static_cast<unsigned int>(openingTime)));
@@ -374,8 +374,8 @@ void __fastcall PlayerUpdateSelectorState(void *state)
 
     if ((header->flags74 & 1U) == 0)
     {
-        if ((static_cast<PlayerLifecycleView *>(header->selfLink78)->sideState->flags34 & 1U) == 0 &&
-            static_cast<PlayerLifecycleView *>(header->selfLink78)->opponentState->player04->ownerState30410.activeFrameCounter3C <= 360)
+        if ((static_cast<PlayerLifecycleView *>(header->selfLink78)->sideState->flags & 1U) == 0 &&
+            static_cast<PlayerLifecycleView *>(header->selfLink78)->opponentState->playerLifecycle->ownerState30410.activeFrameCounter3C <= 360)
             header->timer5C++;
 
         PlayerLifecycleView *phasePlayer = static_cast<PlayerLifecycleView *>(header->selfLink78);
@@ -395,8 +395,8 @@ void __fastcall PlayerUpdateSelectorState(void *state)
             header->flags74 |= 1U;
             if (g_GameManager.IsGameMode1())
             {
-                static_cast<PlayerLifecycleView *>(header->selfLink78)->opponentState->frontSide18->ResetPatternTiming();
-                static_cast<PlayerLifecycleView *>(header->selfLink78)->opponentState->frontSide18->SetTimingDigits(-1);
+                static_cast<PlayerLifecycleView *>(header->selfLink78)->opponentState->frontSide->ResetPatternTiming();
+                static_cast<PlayerLifecycleView *>(header->selfLink78)->opponentState->frontSide->SetTimingDigits(-1);
             }
         }
     }
@@ -445,7 +445,7 @@ void __fastcall PlayerUpdateSelectorState(void *state)
     halfSizes[2] = static_cast<PlayerLifecycleView *>(header->selfLink78)->hurtboxHalfSize;
 
     {
-        EnemyManagerView *manager = static_cast<PlayerLifecycleView *>(header->selfLink78)->sideState->enemyManager10;
+        EnemyManagerView *manager = static_cast<PlayerLifecycleView *>(header->selfLink78)->sideState->enemyManager;
         if (manager->rewardEnemyCount2AC3B8 >= 4)
         {
             g_ReplayInputStates[static_cast<PlayerLifecycleView *>(header->selfLink78)->sideIndex].historyCurrent |= 4U;
@@ -456,7 +456,7 @@ void __fastcall PlayerUpdateSelectorState(void *state)
     g_PlayerPatternGrid[cell][1] = patternState.currentPattern54;
 
     if ((header->flags74 & 2U) == 0 ||
-        static_cast<PlayerLifecycleView *>(header->selfLink78)->opponentState->player04->ownerState30410.activeFrameCounter3C > 300)
+        static_cast<PlayerLifecycleView *>(header->selfLink78)->opponentState->playerLifecycle->ownerState30410.activeFrameCounter3C > 300)
     {
         if (patternState.retryCooldown50 != 0)
         {
@@ -473,14 +473,14 @@ void __fastcall PlayerUpdateSelectorState(void *state)
                     candidate = candidatePlayer->position1B88;
                     candidate.x += offsetX;
                     candidate.y += offsetY;
-                    if (candidate.x < g_GameManager.coordinate360)
-                        candidate.x = g_GameManager.coordinate360;
-                    else if (candidate.x > g_GameManager.coordinate360 + g_GameManager.coordinate368)
-                        candidate.x = g_GameManager.coordinate360 + g_GameManager.coordinate368;
-                    if (candidate.y < g_GameManager.coordinate364)
-                        candidate.y = g_GameManager.coordinate364;
-                    else if (candidate.y > g_GameManager.coordinate364 + g_GameManager.coordinate36C)
-                        candidate.y = g_GameManager.coordinate364 + g_GameManager.coordinate36C;
+                    if (candidate.x < g_GameManager.playfieldMinX)
+                        candidate.x = g_GameManager.playfieldMinX;
+                    else if (candidate.x > g_GameManager.playfieldMinX + g_GameManager.playfieldClampWidth)
+                        candidate.x = g_GameManager.playfieldMinX + g_GameManager.playfieldClampWidth;
+                    if (candidate.y < g_GameManager.playfieldMinY)
+                        candidate.y = g_GameManager.playfieldMinY;
+                    else if (candidate.y > g_GameManager.playfieldMinY + g_GameManager.playfieldClampHeight)
+                        candidate.y = g_GameManager.playfieldMinY + g_GameManager.playfieldClampHeight;
                 }
                 if (!((candidatePlayer)->collisionQuery36C.FindCollision(candidate, halfSizes[halfSizeIndex], radii[halfSizeIndex]) != NULL))
                     goto pattern_selected;
@@ -508,14 +508,14 @@ void __fastcall PlayerUpdateSelectorState(void *state)
                         candidate = candidatePlayer->position1B88;
                         candidate.x += offsetX;
                         candidate.y += offsetY;
-                        if (candidate.x < g_GameManager.coordinate360)
-                            candidate.x = g_GameManager.coordinate360;
-                        else if (candidate.x > g_GameManager.coordinate360 + g_GameManager.coordinate368)
-                            candidate.x = g_GameManager.coordinate360 + g_GameManager.coordinate368;
-                        if (candidate.y < g_GameManager.coordinate364)
-                            candidate.y = g_GameManager.coordinate364;
-                        else if (candidate.y > g_GameManager.coordinate364 + g_GameManager.coordinate36C)
-                            candidate.y = g_GameManager.coordinate364 + g_GameManager.coordinate36C;
+                        if (candidate.x < g_GameManager.playfieldMinX)
+                            candidate.x = g_GameManager.playfieldMinX;
+                        else if (candidate.x > g_GameManager.playfieldMinX + g_GameManager.playfieldClampWidth)
+                            candidate.x = g_GameManager.playfieldMinX + g_GameManager.playfieldClampWidth;
+                        if (candidate.y < g_GameManager.playfieldMinY)
+                            candidate.y = g_GameManager.playfieldMinY;
+                        else if (candidate.y > g_GameManager.playfieldMinY + g_GameManager.playfieldClampHeight)
+                            candidate.y = g_GameManager.playfieldMinY + g_GameManager.playfieldClampHeight;
                     }
                     if (!((candidatePlayer)->collisionQuery36C.FindCollision(candidate, *gridHalfSize, *gridRadius) != NULL))
                         goto pattern_selected;
@@ -589,14 +589,14 @@ pattern_selected:
                     candidate = candidatePlayer->position1B88;
                     candidate.x += offsetX;
                     candidate.y += offsetY;
-                    if (candidate.x < g_GameManager.coordinate360)
-                        candidate.x = g_GameManager.coordinate360;
-                    else if (candidate.x > g_GameManager.coordinate360 + g_GameManager.coordinate368)
-                        candidate.x = g_GameManager.coordinate360 + g_GameManager.coordinate368;
-                    if (candidate.y < g_GameManager.coordinate364)
-                        candidate.y = g_GameManager.coordinate364;
-                    else if (candidate.y > g_GameManager.coordinate364 + g_GameManager.coordinate36C)
-                        candidate.y = g_GameManager.coordinate364 + g_GameManager.coordinate36C;
+                    if (candidate.x < g_GameManager.playfieldMinX)
+                        candidate.x = g_GameManager.playfieldMinX;
+                    else if (candidate.x > g_GameManager.playfieldMinX + g_GameManager.playfieldClampWidth)
+                        candidate.x = g_GameManager.playfieldMinX + g_GameManager.playfieldClampWidth;
+                    if (candidate.y < g_GameManager.playfieldMinY)
+                        candidate.y = g_GameManager.playfieldMinY;
+                    else if (candidate.y > g_GameManager.playfieldMinY + g_GameManager.playfieldClampHeight)
+                        candidate.y = g_GameManager.playfieldMinY + g_GameManager.playfieldClampHeight;
                 }
                 int testHalfSize = halfSizeIndex < 2
                 ? halfSizeIndex + 1
@@ -635,7 +635,7 @@ pattern_selected:
                     }
                     else
                     {
-                        EnemyManagerView *manager = player->sideState->enemyManager10;
+                        EnemyManagerView *manager = player->sideState->enemyManager;
                         EnemyView *enemy = manager->priorityEnemy2AC444;
                         if (enemy != NULL)
                         {
@@ -682,14 +682,14 @@ pattern_selected:
                                     pattern, alternate, &offsetX, &offsetY);
                                 candidate.x += offsetX;
                                 candidate.y += offsetY;
-                                if (candidate.x < g_GameManager.coordinate360)
-                                    candidate.x = g_GameManager.coordinate360;
-                                else if (candidate.x > g_GameManager.coordinate360 + g_GameManager.coordinate368)
-                                    candidate.x = g_GameManager.coordinate360 + g_GameManager.coordinate368;
-                                if (candidate.y < g_GameManager.coordinate364)
-                                    candidate.y = g_GameManager.coordinate364;
-                                else if (candidate.y > g_GameManager.coordinate364 + g_GameManager.coordinate36C)
-                                    candidate.y = g_GameManager.coordinate364 + g_GameManager.coordinate36C;
+                                if (candidate.x < g_GameManager.playfieldMinX)
+                                    candidate.x = g_GameManager.playfieldMinX;
+                                else if (candidate.x > g_GameManager.playfieldMinX + g_GameManager.playfieldClampWidth)
+                                    candidate.x = g_GameManager.playfieldMinX + g_GameManager.playfieldClampWidth;
+                                if (candidate.y < g_GameManager.playfieldMinY)
+                                    candidate.y = g_GameManager.playfieldMinY;
+                                else if (candidate.y > g_GameManager.playfieldMinY + g_GameManager.playfieldClampHeight)
+                                    candidate.y = g_GameManager.playfieldMinY + g_GameManager.playfieldClampHeight;
                             }
                             if (trackingPlayer->collisionQuery36C.FindCollision(candidate, halfSizes[1], 0.0f) == NULL)
                                 g_ReplayInputStates[static_cast<PlayerLifecycleView *>(header->selfLink78)->sideIndex].historyCurrent |=
@@ -710,14 +710,14 @@ pattern_selected:
                                     selectedPattern, alternate, &offsetX, &offsetY);
                                 candidate.x += offsetX;
                                 candidate.y += offsetY;
-                                if (candidate.x < g_GameManager.coordinate360)
-                                    candidate.x = g_GameManager.coordinate360;
-                                else if (candidate.x > g_GameManager.coordinate360 + g_GameManager.coordinate368)
-                                    candidate.x = g_GameManager.coordinate360 + g_GameManager.coordinate368;
-                                if (candidate.y < g_GameManager.coordinate364)
-                                    candidate.y = g_GameManager.coordinate364;
-                                else if (candidate.y > g_GameManager.coordinate364 + g_GameManager.coordinate36C)
-                                    candidate.y = g_GameManager.coordinate364 + g_GameManager.coordinate36C;
+                                if (candidate.x < g_GameManager.playfieldMinX)
+                                    candidate.x = g_GameManager.playfieldMinX;
+                                else if (candidate.x > g_GameManager.playfieldMinX + g_GameManager.playfieldClampWidth)
+                                    candidate.x = g_GameManager.playfieldMinX + g_GameManager.playfieldClampWidth;
+                                if (candidate.y < g_GameManager.playfieldMinY)
+                                    candidate.y = g_GameManager.playfieldMinY;
+                                else if (candidate.y > g_GameManager.playfieldMinY + g_GameManager.playfieldClampHeight)
+                                    candidate.y = g_GameManager.playfieldMinY + g_GameManager.playfieldClampHeight;
                             }
                             if (trackingPlayer->collisionQuery36C.FindCollision(candidate, halfSizes[1], 0.0f) == NULL)
                                 g_ReplayInputStates[static_cast<PlayerLifecycleView *>(header->selfLink78)->sideIndex].historyCurrent |=
@@ -755,7 +755,7 @@ pattern_selected:
             history[0] = g_PlayerPatternFlags[selectedPattern];
         }
 
-        EnemyManagerView *manager = player->sideState->enemyManager10;
+        EnemyManagerView *manager = player->sideState->enemyManager;
         EnemyView *targetEnemy = manager->priorityEnemy2AC444;
         if ((targetEnemy != NULL &&
             (targetEnemy->secondaryFlagBits3380.category.sideCategory10_11 == 3 ||
@@ -770,7 +770,7 @@ pattern_selected:
         }
 
         if (g_GameManager.IsGameMode1() && (header->flags74 & 2U) != 0 &&
-            static_cast<PlayerLifecycleView *>(header->selfLink78)->opponentState->player04->ownerState30410.activeFrameCounter3C <= 300)
+            static_cast<PlayerLifecycleView *>(header->selfLink78)->opponentState->playerLifecycle->ownerState30410.activeFrameCounter3C <= 300)
             g_ReplayInputStates[static_cast<PlayerLifecycleView *>(header->selfLink78)->sideIndex].historyPressed &= ~1U;
 
         patternState.currentPattern54 = selectedPattern;

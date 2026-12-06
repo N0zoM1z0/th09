@@ -75,7 +75,7 @@ int __fastcall ExAttackUpdateCallbackType20(ExAttackRecord *base)
             descriptor->transformFlags = 0;
 
             g_GameManager.sides[record->opponentSide04]
-                .etama08->SpawnBulletPatternSecondary(descriptor);
+                .etama->SpawnBulletPatternSecondary(descriptor);
 
             extra->angle50 += extra->angleStep54;
             ++extra->counter58;

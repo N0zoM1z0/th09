@@ -46,7 +46,7 @@ int __fastcall EffectUpdateCallbackPlayerOffsetFan(Effect *effect)
         state->radius7C += 4.0f;
     float yOffset = state->radius7C * 1.5f;
     effect->position = *reinterpret_cast<const EffectFloat3 *>(
-        &g_GameManager.sides[effect->manager->sideIndex].player04->position1B88);
+        &g_GameManager.sides[effect->manager->sideIndex].playerLifecycle->position1B88);
     effect->position.y -= yOffset;
     return 1;
 }
@@ -94,7 +94,7 @@ int __fastcall EffectUpdateCallbackType18(Effect *effect)
     if (state->radius7C < 144.0f)
         state->radius7C += 0.7f;
     effect->position = *reinterpret_cast<const EffectFloat3 *>(
-        &g_GameManager.sides[effect->manager->sideIndex].player04->position1B88);
+        &g_GameManager.sides[effect->manager->sideIndex].playerLifecycle->position1B88);
     return 1;
 }
 
@@ -141,7 +141,7 @@ int __fastcall EffectUpdateCallbackType10(Effect *effect)
     if (state->radius7C < 96.0f)
         state->radius7C += 4.0f;
     effect->position = *reinterpret_cast<const EffectFloat3 *>(
-        &g_GameManager.sides[effect->manager->sideIndex].player04->position1B88);
+        &g_GameManager.sides[effect->manager->sideIndex].playerLifecycle->position1B88);
     return 1;
 }
 
@@ -187,7 +187,7 @@ int __fastcall EffectUpdateCallbackType24(Effect *effect)
     if (state->radius7C < 48.0f)
         state->radius7C += 8.0f;
     effect->position = *reinterpret_cast<const EffectFloat3 *>(
-        &g_GameManager.sides[effect->manager->sideIndex].player04->position1B88);
+        &g_GameManager.sides[effect->manager->sideIndex].playerLifecycle->position1B88);
     return 1;
 }
 
@@ -233,7 +233,7 @@ int __fastcall EffectUpdateCallbackType33(Effect *effect)
     if (state->radius7C < 96.0f)
         state->radius7C += 16.0f;
     effect->position = *reinterpret_cast<const EffectFloat3 *>(
-        &g_GameManager.sides[effect->manager->sideIndex].player04->position1B88);
+        &g_GameManager.sides[effect->manager->sideIndex].playerLifecycle->position1B88);
     return 1;
 }
 

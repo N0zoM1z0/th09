@@ -3,8 +3,8 @@
 
 struct PlayerPreloadSideTailView
 {
-    int shotType20;
-    int previousShotType24;
+    int characterId;
+    int previousCharacterId;
     unsigned char unknown28[0x08];
     int mode30;
     unsigned char unknown34[0x24];
@@ -38,7 +38,7 @@ int PreloadPlayerAnmResources()
     PlayerAnmManagerRawView *rawView =
         reinterpret_cast<PlayerAnmManagerRawView *>(anmManager);
     int slot = 5;
-    PlayerPreloadSideTailView *side = reinterpret_cast<PlayerPreloadSideTailView *>(&g_GameManager.sides[0].character20);
+    PlayerPreloadSideTailView *side = reinterpret_cast<PlayerPreloadSideTailView *>(&g_GameManager.sides[0].characterId);
 
     // Two genuine 0x38-byte GameManager side records drive resource slots
     // five and six. Retail advances the live side pointer by its native
@@ -50,7 +50,7 @@ int PreloadPlayerAnmResources()
          ++*reinterpret_cast<unsigned int *>(&slot))
     {
         if (rawView->GetAnmRawData(slot) != 0 &&
-            side->shotType20 == side->previousShotType24)
+            side->characterId == side->previousCharacterId)
             continue;
 
         int pathIndex = side->mode30 != 0 ? 5 : 1;
@@ -59,7 +59,7 @@ int PreloadPlayerAnmResources()
         if (anmManager->PreloadAnm(
                 slot, (*reinterpret_cast<const char *const *>(
         reinterpret_cast<unsigned int>(&g_PlayerResourcePaths[0][0]) +
-        static_cast<unsigned int>(side->shotType20) * sizeof(g_PlayerResourcePaths[0]) +
+        static_cast<unsigned int>(side->characterId) * sizeof(g_PlayerResourcePaths[0]) +
         static_cast<unsigned int>(pathIndex) * sizeof(g_PlayerResourcePaths[0][0])))) == 0)
             return -1;
 

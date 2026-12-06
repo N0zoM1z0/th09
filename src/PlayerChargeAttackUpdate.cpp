@@ -111,9 +111,9 @@ int PlayerLifecycleView::UpdateChargeAttack()
     // Both focus-mode tests and the post-charge test reread the real
     // two-byte configuration row, without caching the mode across calls.
     if ((g_ReplayInputStates[side].WasPressed(PLAYER_CHARGE_BUTTON_SHOOT) &&
-         !(ReadFocusMode(side, g_GameManager.configurationE8) == PLAYER_CHARGE_FROM_FOCUS_INPUT &&
+         !(ReadFocusMode(side, g_GameManager.configuration) == PLAYER_CHARGE_FROM_FOCUS_INPUT &&
            g_ReplayInputStates[side].IsHeld(PLAYER_CHARGE_BUTTON_FOCUS))) ||
-        ((modeSnapshot = ReadFocusMode(side, g_GameManager.configurationE8),
+        ((modeSnapshot = ReadFocusMode(side, g_GameManager.configuration),
           sideMode = modeSnapshot, modeSnapshot == PLAYER_CHARGE_FROM_FOCUS_INPUT) &&
          g_ReplayInputStates[side].IsHeld(PLAYER_CHARGE_BUTTON_SHOOT) &&
          !g_ReplayInputStates[side].IsHeld(PLAYER_CHARGE_BUTTON_FOCUS)))
@@ -139,7 +139,7 @@ int PlayerLifecycleView::UpdateChargeAttack()
         {
             timer303B0--;
         }
-        if (g_GameManager.configurationE8->sideFocusMode[sideIndex] != PLAYER_CHARGE_FROM_FOCUS_INPUT)
+        if (g_GameManager.configuration->sideFocusMode[sideIndex] != PLAYER_CHARGE_FROM_FOCUS_INPUT)
         {
             goto afterCharge;
         }
@@ -153,11 +153,11 @@ int PlayerLifecycleView::UpdateChargeAttack()
             if (scalar30384 == 0.0f)
             {
                 g_SoundPlayer.PlaySoundByIdx(SOUND_CHARGE_0, sideIndex != 0 ? 500 : -500);
-                sideState->frontSide18->ActivateMeterVms();
+                sideState->frontSide->ActivateMeterVms();
             }
             previousLevel = static_cast<int>(scalar30384) / PLAYER_CHARGE_METER_INTERVAL;
             scalar30384 +=
-                g_Supervisor.framerateMultiplier5B8 * primaryShtFile->chargeRate24;
+                g_Supervisor.framerateMultiplier * primaryShtFile->chargeRate24;
             if (scalar30384 >= scalar30388)
             {
                 ZunTimer &maxHoldTimer = timer3038C;
@@ -186,9 +186,9 @@ resolveAttack:
         timer30398 = 0;
         timer1B74 = PLAYER_CHARGE_EFFECT_FRAMES;
         if (scalar30384 >= static_cast<float>(PLAYER_CHARGE_THIRD_ATTACK_LEVEL) &&
-            opponentState->enemyManager10->FindActiveEnemyBySideCategory(3) == NULL)
+            opponentState->enemyManager->FindActiveEnemyBySideCategory(3) == NULL)
         {
-            opponentState->cardAttack14->StartAttack(
+            opponentState->cardAttack->StartAttack(
                         2, 2, 0, primaryShtFile->modePath2);
             SubtractResourceClamped(static_cast<float>(PLAYER_CHARGE_THIRD_ATTACK_COST));
             timer1B74 = PLAYER_CHARGE_EFFECT_FRAMES;
@@ -196,7 +196,7 @@ resolveAttack:
         }
         else if (scalar30384 >= static_cast<float>(PLAYER_CHARGE_SECOND_ATTACK_LEVEL))
         {
-            opponentState->cardAttack14->StartAttack(
+            opponentState->cardAttack->StartAttack(
                         1, 1, 0, primaryShtFile->modePath1);
             SubtractResourceClamped(static_cast<float>(PLAYER_CHARGE_SECOND_ATTACK_COST));
             timer1B74 = PLAYER_CHARGE_EFFECT_FRAMES;
@@ -204,14 +204,14 @@ resolveAttack:
         }
         else if (scalar30384 >= static_cast<float>(PLAYER_CHARGE_FIRST_ATTACK_LEVEL))
         {
-            opponentState->cardAttack14->StartAttack(
+            opponentState->cardAttack->StartAttack(
                         0, 0, 0, primaryShtFile->modePath0);
             timer1B74 = PLAYER_CHARGE_EFFECT_FRAMES;
             SubtractResourceClamped(static_cast<float>(PLAYER_CHARGE_FIRST_ATTACK_COST));
             ConfigureState3Effect13();
         }
     }
-    sideState->frontSide18->DeactivateMeterVms();
+    sideState->frontSide->DeactivateMeterVms();
     timer303BC = -1;
     scalar30384 = 0.0f;
     if (timer303B0 > 0)

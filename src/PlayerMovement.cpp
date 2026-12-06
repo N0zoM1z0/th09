@@ -18,9 +18,9 @@ typedef unsigned short u16;
 // The Player side-state +0x0C effect owner is the same 0x38-byte
 // GameManager side slot used by the lifecycle and death controllers.
 typedef char PlayerMovementSideEffectAt0C[
-    (offsetof(PlayerSideStateView, effectManager0C) == 0x0C) ? 1 : -1];
+    (offsetof(PlayerSideStateView, effectManager) == 0x0C) ? 1 : -1];
 typedef char PlayerMovementSideShotAt20[
-    (offsetof(PlayerSideStateView, shotType20) == 0x20) ? 1 : -1];
+    (offsetof(PlayerSideStateView, characterId) == 0x20) ? 1 : -1];
 
 // Consume the actual Player option record at +0x1CEC; do not maintain a
 // second unrelated 0x2F4-byte view for the movement interpreter.
@@ -63,13 +63,13 @@ enum PlayerMovementInputMask
 // Actual playfield bounds are four fields within the exact GameManager
 // coordinate initializer owner, not four independent retail globals.
 typedef char PlayerMovementPlayfieldMinXAt360[
-    (offsetof(AsciiGameManagerView, coordinate360) == 0x360) ? 1 : -1];
+    (offsetof(AsciiGameManagerView, playfieldMinX) == 0x360) ? 1 : -1];
 typedef char PlayerMovementPlayfieldMinYAt364[
-    (offsetof(AsciiGameManagerView, coordinate364) == 0x364) ? 1 : -1];
+    (offsetof(AsciiGameManagerView, playfieldMinY) == 0x364) ? 1 : -1];
 typedef char PlayerMovementPlayfieldWidthAt368[
-    (offsetof(AsciiGameManagerView, coordinate368) == 0x368) ? 1 : -1];
+    (offsetof(AsciiGameManagerView, playfieldClampWidth) == 0x368) ? 1 : -1];
 typedef char PlayerMovementPlayfieldHeightAt36C[
-    (offsetof(AsciiGameManagerView, coordinate36C) == 0x36C) ? 1 : -1];
+    (offsetof(AsciiGameManagerView, playfieldClampHeight) == 0x36C) ? 1 : -1];
 int g_PlayerFocusEffectIds[16] = {
     10, 16, 17, 18, 26, 24, 27, 25,
     28, 29, 30, 31, 32, 33, 36, 37
@@ -113,7 +113,7 @@ int PlayerLifecycleView::UpdateMovementAndOptions()
     // Read the live configuration and side after the directional input calls.
     // The configuration pointer belongs to GameManager at +0xE8.
     int focused;
-    if (g_GameManager.configurationE8->sideFocusMode[player->sideIndex] == 1)
+    if (g_GameManager.configuration->sideFocusMode[player->sideIndex] == 1)
         // Retail rereads the input record here instead of reusing input.
         focused = g_ReplayInputStates[inputSide].auxiliary2A >= 8;
     else
@@ -134,17 +134,17 @@ int PlayerLifecycleView::UpdateMovementAndOptions()
             // manager receiver. The second call still reloads the side slot.
             int spawnSide = player->sideIndex;
             player->focusEffect364 =
-                player->sideState->effectManager0C->SpawnEffectInFixedSlot(
+                player->sideState->effectManager->SpawnEffectInFixedSlot(
                     TH09_EFFECT_PLAYER_FOCUS_RING,
                     effectPosition,
                     spawnSide,
                     static_cast<unsigned int>(-1));
             player->secondaryEffect368 =
-                player->sideState->effectManager0C->SpawnEffectInFixedSlot(
+                player->sideState->effectManager->SpawnEffectInFixedSlot(
                     // Index the native focus-effect table with the live
                     // shot type, without adding a new range clamp.
                     g_PlayerFocusEffectIds[static_cast<unsigned int>(
-                        player->sideState->shotType20)],
+                        player->sideState->characterId)],
                     effectPosition,
                     static_cast<int>(
                         static_cast<unsigned int>(player->sideIndex) + 2u),
@@ -322,9 +322,9 @@ int PlayerLifecycleView::UpdateMovementAndOptions()
     player->verticalSpeed30360 = verticalSpeed;
 
     player->movementFields1CCC.velocity1CCC.x =
-        horizontalSpeed * g_Supervisor.framerateMultiplier5B8;
+        horizontalSpeed * g_Supervisor.framerateMultiplier;
     player->movementFields1CCC.velocity1CCC.y =
-        verticalSpeed * g_Supervisor.framerateMultiplier5B8;
+        verticalSpeed * g_Supervisor.framerateMultiplier;
 
     // Keep retail's separate exact operator float*() call at this site,
     // but name the genuine Player position's x/y members instead of
@@ -334,15 +334,15 @@ int PlayerLifecycleView::UpdateMovementAndOptions()
     position.x += player->movementFields1CCC.velocity1CCC.x;
     position.y += runtime.velocity1CCC.y;
 
-    if (position.x < g_GameManager.coordinate360)
-        position.x = g_GameManager.coordinate360;
-    else if (position.x > g_GameManager.coordinate360 + g_GameManager.coordinate368)
-        position.x = g_GameManager.coordinate360 + g_GameManager.coordinate368;
+    if (position.x < g_GameManager.playfieldMinX)
+        position.x = g_GameManager.playfieldMinX;
+    else if (position.x > g_GameManager.playfieldMinX + g_GameManager.playfieldClampWidth)
+        position.x = g_GameManager.playfieldMinX + g_GameManager.playfieldClampWidth;
 
-    if (position.y < g_GameManager.coordinate364)
-        position.y = g_GameManager.coordinate364;
-    else if (position.y > g_GameManager.coordinate364 + g_GameManager.coordinate36C)
-        position.y = g_GameManager.coordinate364 + g_GameManager.coordinate36C;
+    if (position.y < g_GameManager.playfieldMinY)
+        position.y = g_GameManager.playfieldMinY;
+    else if (position.y > g_GameManager.playfieldMinY + g_GameManager.playfieldClampHeight)
+        position.y = g_GameManager.playfieldMinY + g_GameManager.playfieldClampHeight;
 
     const Float3 &positionVector =
         reinterpret_cast<const Float3 &>(player->position1B88);

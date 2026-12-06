@@ -36,9 +36,9 @@ void SupervisorSetupLayout::SetupLoadingVmsAndInitCapture(
 {
     if (loadingVmsHaveBeenSetup == 0)
     {
-        loadingAnm5D0->ExecuteAnmIdx(&g_SupervisorLoadingVms[0], 0);
-        loadingAnm5D0->ExecuteAnmIdx(&g_SupervisorLoadingVms[1], 1);
-        loadingAnm5D0->ExecuteAnmIdx(&g_SupervisorLoadingVms[2], 2);
+        loadingAnm->ExecuteAnmIdx(&g_SupervisorLoadingVms[0], 0);
+        loadingAnm->ExecuteAnmIdx(&g_SupervisorLoadingVms[1], 1);
+        loadingAnm->ExecuteAnmIdx(&g_SupervisorLoadingVms[2], 2);
         loadingVmsHaveBeenSetup = 1;
 
         g_SupervisorLoadingVms[0].pos =

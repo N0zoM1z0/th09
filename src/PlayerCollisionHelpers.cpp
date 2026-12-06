@@ -26,7 +26,7 @@ typedef char PlayerCancelNativeEffectPayload[
      offsetof(EffectCancelPayloadA0, extraAttribute) == 0x0A) ? 1 : -1];
 
 typedef char PlayerCancelGameManagerCoordinateAt358[
-    (offsetof(AsciiGameManagerView, coordinate358) == 0x358) ? 1 : -1];
+    (offsetof(AsciiGameManagerView, playfieldWidth) == 0x358) ? 1 : -1];
 
 typedef char PlayerCollisionActiveRegionCursorCountIs514[
     (sizeof(((PlayerLifecycleView *)0)->activeB100) /
@@ -160,7 +160,7 @@ int PlayerLifecycleView::CheckBulletCollision(
                 1u - static_cast<unsigned int>(this->sideIndex)));
 
             scratch.reward.velocity.x = g_ReplayRng.GetRandomF32SignedInRange(
-                g_GameManager.coordinate358 * 0.5f - 8.0f);
+                g_GameManager.playfieldWidth * 0.5f - 8.0f);
             scratch.reward.velocity.y = g_ReplayRng.GetRandomF32InRange(128.0f);
             scratch.reward.velocity.z = 0.0f;
 
@@ -168,7 +168,7 @@ int PlayerLifecycleView::CheckBulletCollision(
                 reinterpret_cast<GameManagerSetupLayout &>(g_GameManager);
             Effect *effectBase =
                 gameManager.sides[GameplaySetupNativeSides::SharedEffectIndex]
-                    .effectManager0C->SpawnEffectWithVelocity(
+                    .effectManager->SpawnEffectWithVelocity(
                         static_cast<int>(static_cast<unsigned int>(this->sideIndex) + 1u),
                         &scratch.reward.effectPosition, &scratch.reward.velocity,
                         1, static_cast<unsigned int>(-1));
@@ -185,7 +185,7 @@ int PlayerLifecycleView::CheckBulletCollision(
             g_SoundPlayer.PlaySoundByIdx(
                 SOUND_BULLET_ERASE, this->sideIndex != 0 ? 500 : -500);
 
-            int rewardMode = (g_GameManager.difficulty11C >= 3) + 2;
+            int rewardMode = (g_GameManager.difficulty >= 3) + 2;
             int rewardValue =
                 this->ownerState30410.state38;
             if (rewardValue > 100)

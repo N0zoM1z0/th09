@@ -6,7 +6,7 @@
 struct ResetRenderSupervisorView
 {
     unsigned char unknown000[0x08];
-    IDirect3DDevice8 *d3dDevice08;
+    IDirect3DDevice8 *d3dDevice;
     unsigned char unknown00C[0x5FC - 0x0C];
     DWORD rasterCaps5FC;
 };
@@ -30,7 +30,7 @@ struct ResetRenderGameManagerView
 
 extern ResetRenderGameManagerView g_GameManager;
 
-#define RESET_RENDER_DEVICE     (reinterpret_cast<ResetRenderSupervisorView *>(&g_Supervisor)->d3dDevice08)
+#define RESET_RENDER_DEVICE     (reinterpret_cast<ResetRenderSupervisorView *>(&g_Supervisor)->d3dDevice)
 
 void ResetRenderState()
 {

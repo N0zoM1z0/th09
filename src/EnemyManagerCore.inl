@@ -80,7 +80,7 @@ void EnemyView::AppendPlayerCollisionBox(
     Float3 scaledSize;
     scaledSize = *size / 1.5f;
 
-    manager00->sideState320->playerLifecycle04->collisionQuery36C.AppendBoxRecord(
+    manager00->sideState320->playerLifecycle->collisionQuery36C.AppendBoxRecord(
             reinterpret_cast<const PlayerPositionView *>(position),
             reinterpret_cast<const PlayerPositionView *>(&scaledSize),
             0);
@@ -139,17 +139,17 @@ struct EnemyCoreView;
 typedef char EnemyCoreRealGameManagerSpawnSide[
     (sizeof(AsciiGameManagerSideView) == 0x38 &&
      sizeof(EnemySideStateView) == 0x38 &&
-     offsetof(AsciiGameManagerSideView, etama08) == 0x08 &&
-     offsetof(AsciiGameManagerSideView, character20) == 0x20 &&
-     offsetof(EnemySideStateView, etama08) == 0x08 &&
-     offsetof(EnemySideStateView, characterIndex20) == 0x20 &&
+     offsetof(AsciiGameManagerSideView, etama) == 0x08 &&
+     offsetof(AsciiGameManagerSideView, characterId) == 0x20 &&
+     offsetof(EnemySideStateView, etama) == 0x08 &&
+     offsetof(EnemySideStateView, characterId) == 0x20 &&
      offsetof(EnemyManagerView, sideState320) == 0x320) ? 1 : -1];
 
 typedef char EnemyCoreSideStateSizeIs38[
     (sizeof(EnemyCoreSideStateView) == 0x38 &&
-     offsetof(EnemyCoreSideStateView, owner14) == 0x14 &&
-     offsetof(EnemyCoreSideStateView, characterIndex20) == 0x20 &&
-     offsetof(EnemyCoreSideStateView, flags34) == 0x34) ? 1 : -1];
+     offsetof(EnemyCoreSideStateView, cardAttack) == 0x14 &&
+     offsetof(EnemyCoreSideStateView, characterId) == 0x20 &&
+     offsetof(EnemyCoreSideStateView, flags) == 0x34) ? 1 : -1];
 
 // The reset copy and the native Etama call use the same 0x214-byte payload.
 // Keep the independently reviewed offsets without a second descriptor class.
@@ -337,7 +337,7 @@ int __fastcall EnemyManagerView::OnUpdate(EnemyManagerView *manager)
     if ((g_GameManager.flags & 0x1800) != 0)
         return 1;
 
-    g_GameManager.frontFactoryA8->SetSideEnemyIndicatorPosition(
+    g_GameManager.frontFactory->SetSideEnemyIndicatorPosition(
         manager->sideIndex31C, &Float3(-999.0f, 0.0f, 0.0f));
     g_Supervisor.SelectSide(manager->sideIndex31C);
 
@@ -346,7 +346,7 @@ int __fastcall EnemyManagerView::OnUpdate(EnemyManagerView *manager)
     manager->drawGroupHeads2AC410[1] = 0;
     manager->drawGroupHeads2AC410[0] = 0;
 
-    if (g_GameManager.frontFactoryA8->transitionVmCount1095C == 0)
+    if (g_GameManager.frontFactory->transitionVmCount1095C == 0)
     {
         if (manager->scheduledSubroutine2AC400 != 0)
         {
@@ -374,7 +374,7 @@ int __fastcall EnemyManagerView::OnUpdate(EnemyManagerView *manager)
     manager->rewardEnemyCount2AC3B8 = 0;
 
     EnemyView *enemy = manager->enemies5758;
-    if (manager->sideState320->playerLifecycle04->focusEffect364 != NULL)
+    if (manager->sideState320->playerLifecycle->focusEffect364 != NULL)
         manager->sideTimer2AC3C8 = 0;
     else
         manager->sideTimer2AC3C8++;
@@ -392,13 +392,13 @@ int __fastcall EnemyManagerView::OnUpdate(EnemyManagerView *manager)
         if (primaryFlags.active00 == 0)
         {
             // The shared native Player owns the tracking record at +0x30364.
-            if (manager->sideState320->playerLifecycle04->tracking30364.homingTarget18 == enemy)
-                manager->sideState320->playerLifecycle04->tracking30364.homingTarget18 = NULL;
+            if (manager->sideState320->playerLifecycle->tracking30364.homingTarget18 == enemy)
+                manager->sideState320->playerLifecycle->tracking30364.homingTarget18 = NULL;
             continue;
         }
 
         // The native side +0x34 gate is the shared GameManager bitfield.
-        if (manager->sideState320->flagBits34.bit0 != 0)
+        if (manager->sideState320->flagBits.bit0 != 0)
         {
             const unsigned int sideCategory =
                 enemy->secondaryFlagBits3380.category.sideCategory10_11;
@@ -443,7 +443,7 @@ int __fastcall EnemyManagerView::OnUpdate(EnemyManagerView *manager)
             {
                 if (enemy->specialAttackTimer5424.HasTickedEvery(2))
                 {
-                    manager->sideState320->effectManager0C->SpawnEffect(
+                    manager->sideState320->effectManager->SpawnEffect(
                         TH09_EFFECT_SPECIAL_ATTACK_TRAIL,
                         reinterpret_cast<EffectFloat3 *>(&enemy->position2D74),
                         1,
@@ -463,9 +463,9 @@ int __fastcall EnemyManagerView::OnUpdate(EnemyManagerView *manager)
                     descriptor.aimMode = 0;
                     descriptor.bulletType = 1;
                     descriptor.count1 =
-                        static_cast<short>(spawnSide.characterIndex20 == 13 ? 1 : 3);
+                        static_cast<short>(spawnSide.characterId == 13 ? 1 : 3);
                     descriptor.speed1 =
-                        static_cast<float>(g_GameManager.valueB4) * 0.1f +
+                        static_cast<float>(g_GameManager.rankLevel) * 0.1f +
                         1.0f;
                     descriptor.count2 = 1;
                     descriptor.angle = 0.0f;
@@ -474,7 +474,7 @@ int __fastcall EnemyManagerView::OnUpdate(EnemyManagerView *manager)
                     descriptor.unknown1FA = 0;
                     descriptor.transformFlags = 4;
                     descriptor.color = 2;
-                    spawnSide.etama08->SpawnBulletPatternPrimary(
+                    spawnSide.etama->SpawnBulletPatternPrimary(
                         &descriptor);
                     enemy->primaryFlagBits337C.active00 = 0;
                     enemy->CleanupAfterDeactivation();
@@ -483,7 +483,7 @@ int __fastcall EnemyManagerView::OnUpdate(EnemyManagerView *manager)
             }
 
             if ((enemy->primaryFlagBits337C.pauseWithPlayer27 != 0 &&
-                 manager->sideState320->playerLifecycle04->GetUpdateState() != 0) ||
+                 manager->sideState320->playerLifecycle->GetUpdateState() != 0) ||
                 enemy->secondaryFlagBits3380.movement.bossTimerPause04 != 0)
             {
                 enemy->bossTimer2E64--;
@@ -612,7 +612,7 @@ int __fastcall EnemyManagerView::OnUpdate(EnemyManagerView *manager)
             {
                 if (enemy->primaryFlagBits337C.collision02 != 0 &&
                     (enemy->secondaryFlagBits3380.movement.effectCategory06_08 == 0 ||
-                     manager->sideState320->characterIndex20 != 11))
+                     manager->sideState320->characterId != 11))
                 {
                     enemy->AppendPlayerCollisionBox(
                             reinterpret_cast<const Float3 *>(
@@ -661,7 +661,7 @@ int __fastcall EnemyManagerView::OnUpdate(EnemyManagerView *manager)
                 enemy->lastDamage33AC = 0;
                 if (enemy->primaryFlagBits337C.acceptsDamage06 != 0)
                 {
-                    int damage = manager->sideState320->playerLifecycle04->CalcDamageToEnemy(
+                    int damage = manager->sideState320->playerLifecycle->CalcDamageToEnemy(
                         reinterpret_cast<PlayerDamageFloat3 *>(
                             &enemy->worldPosition2DD4),
                         reinterpret_cast<PlayerDamageFloat3 *>(
@@ -671,7 +671,7 @@ int __fastcall EnemyManagerView::OnUpdate(EnemyManagerView *manager)
                         &enemy->secondaryDamageAccumulator2E60);
                     if (enemy->secondaryHitboxDimensions2DC8.x > 0.0f)
                     {
-                        manager->sideState320->playerLifecycle04->CalcDamageToEnemy(
+                        manager->sideState320->playerLifecycle->CalcDamageToEnemy(
                             reinterpret_cast<PlayerDamageFloat3 *>(
                                 &enemy->worldPosition2DD4),
                             reinterpret_cast<PlayerDamageFloat3 *>(
@@ -726,10 +726,10 @@ int __fastcall EnemyManagerView::OnUpdate(EnemyManagerView *manager)
                     EnemyCoreSideStateView *side = manager->sideState320;
                     Float3 oldTargetDelta =
                         reinterpret_cast<const Float3 &>(
-                            side->playerLifecycle04->tracking30364.trackedX00) -
+                            side->playerLifecycle->tracking30364.trackedX00) -
                         reinterpret_cast<const Float3 &>(
-                            side->playerLifecycle04->position1B88);
-                    PlayerLifecycleView *player = side->playerLifecycle04;
+                            side->playerLifecycle->position1B88);
+                    PlayerLifecycleView *player = side->playerLifecycle;
                     Float3 newTargetDelta =
                         reinterpret_cast<const Float3 &>(enemy->worldPosition2DD4) -
                         reinterpret_cast<const Float3 &>(player->position1B88);
@@ -743,7 +743,7 @@ int __fastcall EnemyManagerView::OnUpdate(EnemyManagerView *manager)
                             reinterpret_cast<const Float3 &>(enemy->worldPosition2DD4);
                     }
 
-                    player = manager->sideState320->playerLifecycle04;
+                    player = manager->sideState320->playerLifecycle;
                     if (static_cast<float>(AnmProjectionAbs(
                             enemy->worldPosition2DD4.x -
                             player->position1B88.x)) < 64.0f)
@@ -803,30 +803,30 @@ int __fastcall EnemyManagerView::OnUpdate(EnemyManagerView *manager)
                 enemy->life2E48 = 1;
                 if (enemy->deathEffectVariant3368 >= 0)
                 {
-                    manager->sideState320->effectManager0C->SpawnEffect(
+                    manager->sideState320->effectManager->SpawnEffect(
                         enemy->deathEffectVariant3368 + 20,
                         reinterpret_cast<EffectFloat3 *>(
                             &enemy->worldPosition2DD4),
                         1,
                         static_cast<unsigned int>(-1));
-                    manager->sideState320->effectManager0C->SpawnEffect(
+                    manager->sideState320->effectManager->SpawnEffect(
                         enemy->deathEffectVariant3368 + 20,
                         reinterpret_cast<EffectFloat3 *>(
                             &enemy->worldPosition2DD4),
                         1,
                         static_cast<unsigned int>(-1));
-                    manager->sideState320->effectManager0C->SpawnEffect(
+                    manager->sideState320->effectManager->SpawnEffect(
                         enemy->deathEffectVariant3368 + 20,
                         reinterpret_cast<EffectFloat3 *>(
                             &enemy->worldPosition2DD4),
                         1,
                         static_cast<unsigned int>(-1));
                 }
-                PlayerLifecycleView *player = manager->sideState320->playerLifecycle04;
+                PlayerLifecycleView *player = manager->sideState320->playerLifecycle;
                 if (player->GetUpdateState() == 0)
                 {
                     player->timer303C8 = 90;
-                    manager->sideState320->playerLifecycle04->SetUpdateState(3);
+                    manager->sideState320->playerLifecycle->SetUpdateState(3);
                 }
                 enemy->primaryFlagBits337C.pauseWithPlayer27 = 0;
                 enemy->primaryFlagBits337C.noDamageDuringStop28 = 0;
@@ -950,7 +950,7 @@ int __fastcall EnemyManagerView::OnUpdate(EnemyManagerView *manager)
                 manager->firstActiveEnemy2AC448 = enemy;
             if (enemy->secondaryFlagBits3380.category.sideCategory10_11 == 3)
             {
-                g_GameManager.frontFactoryA8->SetSideEnemyIndicatorPosition(
+                g_GameManager.frontFactory->SetSideEnemyIndicatorPosition(
                     manager->sideIndex31C, reinterpret_cast<const Float3 *>(&enemy->position2D74));
                 manager->priorityEnemy2AC444 = enemy;
             }

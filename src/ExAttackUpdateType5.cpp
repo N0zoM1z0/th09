@@ -51,7 +51,7 @@ int __fastcall ExAttackUpdateCallbackType5(ExAttackRecord *base)
         if (record->timer10 > 12)
         {
             if (g_GameManager.sides[record->opponentSide04]
-                    .player04->CheckBulletCollision(
+                    .playerLifecycle->CheckBulletCollision(
                     reinterpret_cast<PlayerPositionView *>(&record->position20),
                     reinterpret_cast<PlayerPositionView *>(&collisionSize),
                     0) == 2)
@@ -70,7 +70,7 @@ int __fastcall ExAttackUpdateCallbackType5(ExAttackRecord *base)
                 extra->vector04.y = 4.5f;
 
             g_GameManager.sides[record->opponentSide04]
-                .player04->collisionQuery36C.AppendBoxRecord(
+                .playerLifecycle->collisionQuery36C.AppendBoxRecord(
                     reinterpret_cast<PlayerPositionView *>(&record->position20),
                     reinterpret_cast<PlayerPositionView *>(&collisionSize),
                     0);
@@ -93,7 +93,7 @@ int __fastcall ExAttackUpdateCallbackType5(ExAttackRecord *base)
         if (record->timer10 > 40)
         {
             g_GameManager.sides[record->side08]
-                .player04->header24.anmFile98->ExecuteAnmIdx(
+                .playerLifecycle->header24.anmFile98->ExecuteAnmIdx(
                     reinterpret_cast<AnmVm *>(record->dynamicData1C), 9);
             ++extra->state00;
             record->position20 = extra->spawn4C;

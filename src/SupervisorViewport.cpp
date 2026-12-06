@@ -16,10 +16,10 @@ float __cdecl SupervisorCameraTan(float value);
 typedef SupervisorCtorArrayElement SupervisorViewportConfiguration;
 typedef char SupervisorViewportNativeMemberLayout[
     (sizeof(SupervisorViewportConfiguration) == 0xF0 &&
-     offsetof(SupervisorViewportConfiguration, cameraPosition00) == 0 &&
-     offsetof(SupervisorViewportConfiguration, viewMatrix4C) == 0x4C &&
-     offsetof(SupervisorViewportConfiguration, viewportCC) == 0xCC &&
-     offsetof(SupervisorViewportConfiguration, screenShakeOffsetE8) == 0xE8) ? 1 : -1];
+     offsetof(SupervisorViewportConfiguration, cameraPosition) == 0 &&
+     offsetof(SupervisorViewportConfiguration, viewMatrix) == 0x4C &&
+     offsetof(SupervisorViewportConfiguration, viewport) == 0xCC &&
+     offsetof(SupervisorViewportConfiguration, screenShakeOffset) == 0xE8) ? 1 : -1];
 
 struct SupervisorViewportView
 {
@@ -54,13 +54,13 @@ void SupervisorViewportView::ApplyScreenCamera(
     if (g_AnmManager != NULL)
         g_AnmManager->FlushVertexBuffer();
 
-    viewportMiddleWidth = (float)configuration->viewportCC.Width / 2.0f;
-    viewportMiddleHeight = (float)configuration->viewportCC.Height / 2.0f;
-    aspectRatio = (float)configuration->viewportCC.Width /
-                  (float)configuration->viewportCC.Height;
+    viewportMiddleWidth = (float)configuration->viewport.Width / 2.0f;
+    viewportMiddleHeight = (float)configuration->viewport.Height / 2.0f;
+    aspectRatio = (float)configuration->viewport.Width /
+                  (float)configuration->viewport.Height;
     fov = 3.1415927f / 10.0f;
     D3DXMatrixLookAtLH(
-        reinterpret_cast<D3DXMATRIX *>(&configuration->viewMatrix4C),
+        reinterpret_cast<D3DXMATRIX *>(&configuration->viewMatrix),
         reinterpret_cast<D3DXVECTOR3 *>(
             &Float3(viewportMiddleWidth, viewportMiddleHeight,
                     viewportMiddleHeight / SupervisorCameraTan(fov / 2.0f))),
@@ -68,18 +68,18 @@ void SupervisorViewportView::ApplyScreenCamera(
             &Float3(viewportMiddleWidth, viewportMiddleHeight, 0.0f)),
         reinterpret_cast<D3DXVECTOR3 *>(&Float3(0.0f, -1.0f, 0.0f)));
     D3DXMatrixPerspectiveFovLH(
-        reinterpret_cast<D3DXMATRIX *>(&configuration->projectionMatrix8C),
+        reinterpret_cast<D3DXMATRIX *>(&configuration->projectionMatrix),
         fov,
         aspectRatio,
         1.0f,
         10000.0f);
-    g_Supervisor.d3dDevice08->SetTransform(D3DTS_VIEW, &configuration->viewMatrix4C);
-    g_Supervisor.d3dDevice08->SetTransform(
-            D3DTS_PROJECTION, &configuration->projectionMatrix8C);
+    g_Supervisor.d3dDevice->SetTransform(D3DTS_VIEW, &configuration->viewMatrix);
+    g_Supervisor.d3dDevice->SetTransform(
+            D3DTS_PROJECTION, &configuration->projectionMatrix);
 
     if (g_AnmManager != NULL) {
-        g_AnmManager->frameShakeX1C = configuration->screenShakeOffsetE8.x;
-        g_AnmManager->frameShakeY20 = configuration->screenShakeOffsetE8.y;
+        g_AnmManager->frameShakeX1C = configuration->screenShakeOffset.x;
+        g_AnmManager->frameShakeY20 = configuration->screenShakeOffset.y;
     }
 }
 
@@ -89,37 +89,37 @@ void SupervisorViewportView::ApplyGameplayViewport(
     if (g_AnmManager != NULL)
         g_AnmManager->FlushVertexBuffer();
 
-    Float3 lookAt = configuration->cameraLookAtOffset0C +
-                    configuration->cameraPosition00;
-    Float3 eye = configuration->cameraPositionOffset3C +
-                 configuration->cameraPosition00;
+    Float3 lookAt = configuration->cameraLookAtOffset +
+                    configuration->cameraPosition;
+    Float3 eye = configuration->cameraPositionOffset +
+                 configuration->cameraPosition;
 
     D3DXMatrixLookAtLH(
-        reinterpret_cast<D3DXMATRIX *>(&configuration->viewMatrix4C),
+        reinterpret_cast<D3DXMATRIX *>(&configuration->viewMatrix),
         reinterpret_cast<D3DXVECTOR3 *>(&eye),
         reinterpret_cast<D3DXVECTOR3 *>(&lookAt),
-        reinterpret_cast<D3DXVECTOR3 *>(&configuration->cameraUp18));
+        reinterpret_cast<D3DXVECTOR3 *>(&configuration->cameraUp));
     D3DXMatrixPerspectiveFovLH(
-        reinterpret_cast<D3DXMATRIX *>(&configuration->projectionMatrix8C),
-        configuration->fieldOfView48,
-        (float)configuration->viewportCC.Width /
-            (float)configuration->viewportCC.Height,
+        reinterpret_cast<D3DXMATRIX *>(&configuration->projectionMatrix),
+        configuration->fieldOfView,
+        (float)configuration->viewport.Width /
+            (float)configuration->viewport.Height,
         30.0f,
         1800.0f);
-    g_Supervisor.d3dDevice08->SetTransform(D3DTS_VIEW, &configuration->viewMatrix4C);
-    g_Supervisor.d3dDevice08->SetTransform(
-            D3DTS_PROJECTION, &configuration->projectionMatrix8C);
+    g_Supervisor.d3dDevice->SetTransform(D3DTS_VIEW, &configuration->viewMatrix);
+    g_Supervisor.d3dDevice->SetTransform(
+            D3DTS_PROJECTION, &configuration->projectionMatrix);
     D3DXVec3Cross(
-        reinterpret_cast<D3DXVECTOR3 *>(&configuration->cameraRight30),
-        reinterpret_cast<D3DXVECTOR3 *>(&configuration->cameraLookAtOffset0C),
-        reinterpret_cast<D3DXVECTOR3 *>(&configuration->cameraUp18));
+        reinterpret_cast<D3DXVECTOR3 *>(&configuration->cameraRight),
+        reinterpret_cast<D3DXVECTOR3 *>(&configuration->cameraLookAtOffset),
+        reinterpret_cast<D3DXVECTOR3 *>(&configuration->cameraUp));
     D3DXVec3Normalize(
-        reinterpret_cast<D3DXVECTOR3 *>(&configuration->cameraRight30),
-        reinterpret_cast<D3DXVECTOR3 *>(&configuration->cameraRight30));
+        reinterpret_cast<D3DXVECTOR3 *>(&configuration->cameraRight),
+        reinterpret_cast<D3DXVECTOR3 *>(&configuration->cameraRight));
 
     if (g_AnmManager != NULL) {
-        g_AnmManager->frameShakeX1C = configuration->screenShakeOffsetE8.x;
-        g_AnmManager->frameShakeY20 = configuration->screenShakeOffsetE8.y;
+        g_AnmManager->frameShakeX1C = configuration->screenShakeOffset.x;
+        g_AnmManager->frameShakeY20 = configuration->screenShakeOffset.y;
     }
 }
 
@@ -128,55 +128,55 @@ void Supervisor::InitializeViewports()
     SupervisorViewportView *supervisor =
         reinterpret_cast<SupervisorViewportView *>(&g_Supervisor);
 
-    supervisor->configurations[2].cameraPosition00 =
+    supervisor->configurations[2].cameraPosition =
         Float3(0.0f, 0.0f, 1000.0f);
-    supervisor->configurations[2].cameraLookAtOffset0C =
+    supervisor->configurations[2].cameraLookAtOffset =
         Float3(0.0f, 0.0f, 0.0f);
-    supervisor->configurations[2].cameraUp18 =
+    supervisor->configurations[2].cameraUp =
         Float3(0.0f, 1.0f, 0.0f);
-    supervisor->configurations[2].fieldOfView48 = 3.1415927f / 6.0f;
-    supervisor->configurations[2].viewportCC.X = 0;
-    supervisor->configurations[2].viewportCC.Y = 0;
-    supervisor->configurations[2].viewportCC.Width = 640;
-    supervisor->configurations[2].viewportCC.Height = 480;
-    supervisor->configurations[2].viewportCC.MinZ = 0.0f;
-    supervisor->configurations[2].viewportCC.MaxZ = 1.0f;
-    supervisor->configurations[2].viewportModeE4 = 2;
-    supervisor->configurations[2].cameraPositionOffset3C =
+    supervisor->configurations[2].fieldOfView = 3.1415927f / 6.0f;
+    supervisor->configurations[2].viewport.X = 0;
+    supervisor->configurations[2].viewport.Y = 0;
+    supervisor->configurations[2].viewport.Width = 640;
+    supervisor->configurations[2].viewport.Height = 480;
+    supervisor->configurations[2].viewport.MinZ = 0.0f;
+    supervisor->configurations[2].viewport.MaxZ = 1.0f;
+    supervisor->configurations[2].viewportMode = 2;
+    supervisor->configurations[2].cameraPositionOffset =
         Float3(0.0f, 0.0f, 0.0f);
 
-    supervisor->configurations[0].cameraPosition00 =
+    supervisor->configurations[0].cameraPosition =
         Float3(0.0f, 0.0f, 1000.0f);
-    supervisor->configurations[0].cameraLookAtOffset0C =
+    supervisor->configurations[0].cameraLookAtOffset =
         Float3(0.0f, 0.0f, 0.0f);
-    supervisor->configurations[0].cameraUp18 =
+    supervisor->configurations[0].cameraUp =
         Float3(0.0f, 1.0f, 0.0f);
-    supervisor->configurations[0].fieldOfView48 = 3.1415927f / 6.0f;
-    supervisor->configurations[0].viewportCC.X = 16;
-    supervisor->configurations[0].viewportCC.Y = 16;
-    supervisor->configurations[0].viewportCC.Width = 288;
-    supervisor->configurations[0].viewportCC.Height = 448;
-    supervisor->configurations[0].viewportCC.MinZ = 0.0f;
-    supervisor->configurations[0].viewportCC.MaxZ = 1.0f;
-    supervisor->configurations[0].viewportModeE4 = 0;
-    supervisor->configurations[0].cameraPositionOffset3C =
+    supervisor->configurations[0].fieldOfView = 3.1415927f / 6.0f;
+    supervisor->configurations[0].viewport.X = 16;
+    supervisor->configurations[0].viewport.Y = 16;
+    supervisor->configurations[0].viewport.Width = 288;
+    supervisor->configurations[0].viewport.Height = 448;
+    supervisor->configurations[0].viewport.MinZ = 0.0f;
+    supervisor->configurations[0].viewport.MaxZ = 1.0f;
+    supervisor->configurations[0].viewportMode = 0;
+    supervisor->configurations[0].cameraPositionOffset =
         Float3(0.0f, 0.0f, 0.0f);
 
-    supervisor->configurations[1].cameraPosition00 =
+    supervisor->configurations[1].cameraPosition =
         Float3(0.0f, 0.0f, 1000.0f);
-    supervisor->configurations[1].cameraLookAtOffset0C =
+    supervisor->configurations[1].cameraLookAtOffset =
         Float3(0.0f, 0.0f, 0.0f);
-    supervisor->configurations[1].cameraUp18 =
+    supervisor->configurations[1].cameraUp =
         Float3(0.0f, 1.0f, 0.0f);
-    supervisor->configurations[1].fieldOfView48 = 3.1415927f / 6.0f;
-    supervisor->configurations[1].viewportCC.X = 336;
-    supervisor->configurations[1].viewportCC.Y = 16;
-    supervisor->configurations[1].viewportCC.Width = 288;
-    supervisor->configurations[1].viewportCC.Height = 448;
-    supervisor->configurations[1].viewportCC.MinZ = 0.0f;
-    supervisor->configurations[1].viewportCC.MaxZ = 1.0f;
-    supervisor->configurations[1].viewportModeE4 = 1;
-    supervisor->configurations[1].cameraPositionOffset3C =
+    supervisor->configurations[1].fieldOfView = 3.1415927f / 6.0f;
+    supervisor->configurations[1].viewport.X = 336;
+    supervisor->configurations[1].viewport.Y = 16;
+    supervisor->configurations[1].viewport.Width = 288;
+    supervisor->configurations[1].viewport.Height = 448;
+    supervisor->configurations[1].viewport.MinZ = 0.0f;
+    supervisor->configurations[1].viewport.MaxZ = 1.0f;
+    supervisor->configurations[1].viewportMode = 1;
+    supervisor->configurations[1].cameraPositionOffset =
         Float3(0.0f, 0.0f, 0.0f);
 }
 
@@ -197,7 +197,7 @@ void Supervisor::ConfigureScreenViewport(int index)
         reinterpret_cast<SupervisorViewportView *>(this);
     supervisor->current = &TH09_VIEWPORT_NATIVE_AT(supervisor, index);
     supervisor->ApplyScreenCamera(supervisor->current);
-    supervisor->d3dDevice->SetViewport(&supervisor->current->viewportCC);
+    supervisor->d3dDevice->SetViewport(&supervisor->current->viewport);
     supervisor->currentIndex = index;
 }
 
@@ -207,7 +207,7 @@ void Supervisor::ConfigureGameplayViewport(int index)
         reinterpret_cast<SupervisorViewportView *>(this);
     supervisor->current = &TH09_VIEWPORT_NATIVE_AT(supervisor, index);
     supervisor->ApplyGameplayViewport(supervisor->current);
-    supervisor->d3dDevice->SetViewport(&supervisor->current->viewportCC);
+    supervisor->d3dDevice->SetViewport(&supervisor->current->viewport);
     supervisor->currentIndex = index;
 }
 
@@ -216,7 +216,7 @@ void Supervisor::ApplyCameraMode0()
     SupervisorViewportView *supervisor =
         reinterpret_cast<SupervisorViewportView *>(this);
     supervisor->ApplyScreenCamera(supervisor->current);
-    supervisor->d3dDevice->SetViewport(&supervisor->current->viewportCC);
+    supervisor->d3dDevice->SetViewport(&supervisor->current->viewport);
 }
 
 void Supervisor::ApplyCameraMode1()
@@ -224,7 +224,7 @@ void Supervisor::ApplyCameraMode1()
     SupervisorViewportView *supervisor =
         reinterpret_cast<SupervisorViewportView *>(this);
     supervisor->ApplyGameplayViewport(supervisor->current);
-    supervisor->d3dDevice->SetViewport(&supervisor->current->viewportCC);
+    supervisor->d3dDevice->SetViewport(&supervisor->current->viewport);
 }
 
 #undef TH09_VIEWPORT_NATIVE_AT

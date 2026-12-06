@@ -32,9 +32,9 @@ typedef char ScreenEffectNativeSideFlagsAt34[
      offsetof(AsciiGameManagerSideView, flags) == 0x34) ? 1 : -1];
 
 typedef char ScreenEffectNativeSupervisorShakeOffsets[
-    (offsetof(Supervisor, ctorArray078) +
+    (offsetof(Supervisor, cameras) +
          offsetof(SupervisorCtorArrayElement, frameOffsetX) == 0x160 &&
-     offsetof(Supervisor, ctorArray078) +
+     offsetof(Supervisor, cameras) +
          offsetof(SupervisorCtorArrayElement, frameOffsetY) == 0x164 &&
      sizeof(SupervisorCtorArrayElement) == 0xF0) ? 1 : -1];
 
@@ -47,14 +47,14 @@ ScreenEffect::ScreenEffect()
 
 void ScreenEffect::Clear(unsigned int color)
 {
-    g_Supervisor.d3dDevice08->Clear(
+    g_Supervisor.d3dDevice->Clear(
         0, NULL, D3DCLEAR_TARGET | D3DCLEAR_ZBUFFER, color, 1.0f, 0);
-    if (g_Supervisor.d3dDevice08->Present(NULL, NULL, NULL, NULL) < 0)
-        g_Supervisor.d3dDevice08->Reset(&g_Supervisor.presentParameters350);
-    g_Supervisor.d3dDevice08->Clear(
+    if (g_Supervisor.d3dDevice->Present(NULL, NULL, NULL, NULL) < 0)
+        g_Supervisor.d3dDevice->Reset(&g_Supervisor.presentParameters);
+    g_Supervisor.d3dDevice->Clear(
         0, NULL, D3DCLEAR_TARGET | D3DCLEAR_ZBUFFER, color, 1.0f, 0);
-    if (g_Supervisor.d3dDevice08->Present(NULL, NULL, NULL, NULL) < 0)
-        g_Supervisor.d3dDevice08->Reset(&g_Supervisor.presentParameters350);
+    if (g_Supervisor.d3dDevice->Present(NULL, NULL, NULL, NULL) < 0)
+        g_Supervisor.d3dDevice->Reset(&g_Supervisor.presentParameters);
 }
 
 void ScreenEffect::SetViewport(unsigned int clearColor)
@@ -215,26 +215,26 @@ int ScreenEffect::CalcShake(ScreenEffect *screenEffect)
     switch (g_ReplayRng.GetRandomU32InRange(SCREEN_SHAKE_AXIS_CHOICES))
     {
     case SCREEN_SHAKE_AXIS_ZERO:
-        g_Supervisor.ctorArray078[screenEffect->contextIndex].frameOffsetX = 0.0f;
+        g_Supervisor.cameras[screenEffect->contextIndex].frameOffsetX = 0.0f;
         break;
     case SCREEN_SHAKE_AXIS_POSITIVE:
-        g_Supervisor.ctorArray078[screenEffect->contextIndex].frameOffsetX = shakeAmount;
+        g_Supervisor.cameras[screenEffect->contextIndex].frameOffsetX = shakeAmount;
         break;
     case SCREEN_SHAKE_AXIS_NEGATIVE:
-        g_Supervisor.ctorArray078[screenEffect->contextIndex].frameOffsetX = -shakeAmount;
+        g_Supervisor.cameras[screenEffect->contextIndex].frameOffsetX = -shakeAmount;
         break;
     }
 
     switch (g_ReplayRng.GetRandomU32InRange(SCREEN_SHAKE_AXIS_CHOICES))
     {
     case SCREEN_SHAKE_AXIS_ZERO:
-        g_Supervisor.ctorArray078[screenEffect->contextIndex].frameOffsetY = 0.0f;
+        g_Supervisor.cameras[screenEffect->contextIndex].frameOffsetY = 0.0f;
         break;
     case SCREEN_SHAKE_AXIS_POSITIVE:
-        g_Supervisor.ctorArray078[screenEffect->contextIndex].frameOffsetY = shakeAmount;
+        g_Supervisor.cameras[screenEffect->contextIndex].frameOffsetY = shakeAmount;
         break;
     case SCREEN_SHAKE_AXIS_NEGATIVE:
-        g_Supervisor.ctorArray078[screenEffect->contextIndex].frameOffsetY = -shakeAmount;
+        g_Supervisor.cameras[screenEffect->contextIndex].frameOffsetY = -shakeAmount;
         break;
     }
 
@@ -245,7 +245,7 @@ int ScreenEffect::CalcShakeEnvelope(ScreenEffect *screenEffect)
 {
     float shakeAmount;
 
-    if (g_GameManager.value348 <= 1)
+    if (g_GameManager.stageFrameCount <= 1)
         return CHAIN_CALLBACK_RESULT_CONTINUE_AND_REMOVE_JOB;
 
     screenEffect->timer++;
@@ -368,18 +368,18 @@ void ScreenEffect::DrawSquare(ScreenEffectRect *rect, unsigned int color)
     vertices[1].diffuse = vertices[2].diffuse;
     vertices[0].diffuse = vertices[1].diffuse;
 
-    g_Supervisor.d3dDevice08->SetTextureStageState(
+    g_Supervisor.d3dDevice->SetTextureStageState(
         0, D3DTSS_ALPHAOP, D3DTOP_SELECTARG1);
-    g_Supervisor.d3dDevice08->SetTextureStageState(
+    g_Supervisor.d3dDevice->SetTextureStageState(
         0, D3DTSS_COLOROP, D3DTOP_SELECTARG1);
-    g_Supervisor.d3dDevice08->SetTextureStageState(
+    g_Supervisor.d3dDevice->SetTextureStageState(
         0, D3DTSS_ALPHAARG1, D3DTA_DIFFUSE);
-    g_Supervisor.d3dDevice08->SetTextureStageState(
+    g_Supervisor.d3dDevice->SetTextureStageState(
         0, D3DTSS_COLORARG1, D3DTA_DIFFUSE);
-    g_Supervisor.d3dDevice08->SetRenderState(D3DRS_ZWRITEENABLE, FALSE);
-    g_Supervisor.d3dDevice08->SetRenderState(D3DRS_DESTBLEND, D3DBLEND_INVSRCALPHA);
-    g_Supervisor.d3dDevice08->SetVertexShader(D3DFVF_XYZRHW | D3DFVF_DIFFUSE);
-    g_Supervisor.d3dDevice08->DrawPrimitiveUP(
+    g_Supervisor.d3dDevice->SetRenderState(D3DRS_ZWRITEENABLE, FALSE);
+    g_Supervisor.d3dDevice->SetRenderState(D3DRS_DESTBLEND, D3DBLEND_INVSRCALPHA);
+    g_Supervisor.d3dDevice->SetVertexShader(D3DFVF_XYZRHW | D3DFVF_DIFFUSE);
+    g_Supervisor.d3dDevice->DrawPrimitiveUP(
         D3DPT_TRIANGLESTRIP, 2, vertices, sizeof(VertexDiffuseXyzrhw));
 
     g_AnmManager->ClearVertexShader();
@@ -389,13 +389,13 @@ void ScreenEffect::DrawSquare(ScreenEffectRect *rect, unsigned int color)
     g_AnmManager->ClearBlendMode();
     g_AnmManager->ClearZWrite();
 
-    g_Supervisor.d3dDevice08->SetTextureStageState(
+    g_Supervisor.d3dDevice->SetTextureStageState(
         0, D3DTSS_ALPHAOP, D3DTOP_MODULATE);
-    g_Supervisor.d3dDevice08->SetTextureStageState(
+    g_Supervisor.d3dDevice->SetTextureStageState(
         0, D3DTSS_COLOROP, D3DTOP_MODULATE);
-    g_Supervisor.d3dDevice08->SetTextureStageState(
+    g_Supervisor.d3dDevice->SetTextureStageState(
         0, D3DTSS_ALPHAARG1, D3DTA_TEXTURE);
-    g_Supervisor.d3dDevice08->SetTextureStageState(
+    g_Supervisor.d3dDevice->SetTextureStageState(
         0, D3DTSS_COLORARG1, D3DTA_TEXTURE);
 }
 

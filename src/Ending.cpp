@@ -422,14 +422,14 @@ int Ending::OnDraw(Ending *ending)
 int Ending::DeletedCallback(Ending *ending)
 {
     g_AnmManager->ReleaseAnm(19);
-    g_Supervisor.curState590 = 6;
+    g_Supervisor.curState = 6;
     g_AnmManager->ReleaseSurface(0);
     g_ZunMemory.Free(ending->scriptData);
     g_Chain.Cut(ending->drawChain);
     ending->drawChain = NULL;
     operator delete(ending);
     g_Supervisor.flags &= ~0x400u;
-    g_Supervisor.startupField5A8 = 0;
+    g_Supervisor.suppressFpsDisplay = 0;
     return 0;
 }
 

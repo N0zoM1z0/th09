@@ -90,7 +90,7 @@ typedef char EclOperandEnemyLifeThresholdsAt33B0[
 
 // Opcode 0x2739 reads the native GameManager's +0xB4 signed word.
 typedef char EclOperandNativeGameManagerB4[
-    (offsetof(AsciiGameManagerView, valueB4) == 0x00B4) ? 1 : -1];
+    (offsetof(AsciiGameManagerView, rankLevel) == 0x00B4) ? 1 : -1];
 
 } // namespace
 
@@ -135,10 +135,10 @@ int __fastcall ResolveInt(EnemyView *enemy, int rawValue)
     case TH09_ECL_OPERAND_RANDOM_SIGNED_UNIT_FLOAT: return static_cast<int>(g_ReplayRng.GetRandomF32Signed());
 
     case TH09_ECL_OPERAND_DIFFICULTY: return g_GameManager.difficulty;
-    case TH09_ECL_OPERAND_GAME_MANAGER_VALUE_B4: return g_GameManager.valueB4;
+    case TH09_ECL_OPERAND_GAME_MANAGER_VALUE_B4: return g_GameManager.rankLevel;
     case TH09_ECL_OPERAND_BOSS_TIMER: return enemy->bossTimer2E64.current;
     case TH09_ECL_OPERAND_LIFE: return enemy->life2E48;
-    case TH09_ECL_OPERAND_CHARACTER_INDEX: return enemy->manager00->sideState320->characterIndex20;
+    case TH09_ECL_OPERAND_CHARACTER_INDEX: return enemy->manager00->sideState320->characterId;
 
     case TH09_ECL_OPERAND_EXTRA_FLOAT_0: return static_cast<int>(enemy->activeContext2CE0->floatVariables6C[0]);
     case TH09_ECL_OPERAND_EXTRA_FLOAT_1: return static_cast<int>(enemy->activeContext2CE0->floatVariables6C[1]);
@@ -178,9 +178,9 @@ int __fastcall ResolveInt(EnemyView *enemy, int rawValue)
     case TH09_ECL_OPERAND_ENEMY_POSITION_X: return static_cast<int>(enemy->worldPosition2DD4.x);
     case TH09_ECL_OPERAND_ENEMY_POSITION_Y: return static_cast<int>(enemy->worldPosition2DD4.y);
     case TH09_ECL_OPERAND_ENEMY_POSITION_Z: return static_cast<int>(enemy->worldPosition2DD4.z);
-    case TH09_ECL_OPERAND_PLAYER_POSITION_X: return static_cast<int>(enemy->manager00->sideState320->rewardPlayer04->position1B88.x);
-    case TH09_ECL_OPERAND_PLAYER_POSITION_Y: return static_cast<int>(enemy->manager00->sideState320->rewardPlayer04->position1B88.y);
-    case TH09_ECL_OPERAND_PLAYER_POSITION_Z: return static_cast<int>(enemy->manager00->sideState320->rewardPlayer04->position1B88.z);
+    case TH09_ECL_OPERAND_PLAYER_POSITION_X: return static_cast<int>(enemy->manager00->sideState320->rewardPlayer->position1B88.x);
+    case TH09_ECL_OPERAND_PLAYER_POSITION_Y: return static_cast<int>(enemy->manager00->sideState320->rewardPlayer->position1B88.y);
+    case TH09_ECL_OPERAND_PLAYER_POSITION_Z: return static_cast<int>(enemy->manager00->sideState320->rewardPlayer->position1B88.z);
 
     case TH09_ECL_OPERAND_MOVEMENT_ORIGIN_X: return static_cast<int>(enemy->movementOrigin2E1C.x);
     case TH09_ECL_OPERAND_MOVEMENT_ORIGIN_Y: return static_cast<int>(enemy->movementOrigin2E1C.y);
@@ -210,16 +210,16 @@ int __fastcall ResolveInt(EnemyView *enemy, int rawValue)
 
     case TH09_ECL_OPERAND_OPPOSING_PLAYER_INITIAL_STATE:
         return enemy->secondaryFlagBits3380.category.sideCategory10_11 < 3
-                   ? enemy->manager00->opposingSideState324->rewardPlayer04->initialStateA0[0]
-                   : enemy->manager00->opposingSideState324->rewardPlayer04->initialStateA0[1];
+                   ? enemy->manager00->opposingSideState324->rewardPlayer->initialStateA0[0]
+                   : enemy->manager00->opposingSideState324->rewardPlayer->initialStateA0[1];
 
     case TH09_ECL_OPERAND_ANGLE_TO_PLAYER:
-        return static_cast<int>(reinterpret_cast<PlayerAngleView *>(enemy->manager00->sideState320->rewardPlayer04)->AngleToPoint(
+        return static_cast<int>(reinterpret_cast<PlayerAngleView *>(enemy->manager00->sideState320->rewardPlayer)->AngleToPoint(
             reinterpret_cast<PlayerAngleFloat3View *>(&enemy->worldPosition2DD4)));
 
     case TH09_ECL_OPERAND_DISTANCE_TO_PLAYER:
     {
-        EclOperandFloat3View delta = enemy->manager00->sideState320->rewardPlayer04->position1B88 - reinterpret_cast<const EclOperandFloat3View &>(enemy->worldPosition2DD4);
+        EclOperandFloat3View delta = enemy->manager00->sideState320->rewardPlayer->position1B88 - reinterpret_cast<const EclOperandFloat3View &>(enemy->worldPosition2DD4);
         return static_cast<int>(D3DXVec3Length(reinterpret_cast<const D3DXVECTOR3 *>(&delta)));
     }
 
@@ -267,7 +267,7 @@ int *__fastcall ResolveIntLValue(
     case TH09_ECL_OPERAND_EXTRA_INT_3: return &enemy->activeContext2CE0->intVariables5C[3];
 
     case TH09_ECL_OPERAND_DIFFICULTY: return &g_GameManager.difficulty;
-    case TH09_ECL_OPERAND_GAME_MANAGER_VALUE_B4: return &g_GameManager.valueB4;
+    case TH09_ECL_OPERAND_GAME_MANAGER_VALUE_B4: return &g_GameManager.rankLevel;
     case TH09_ECL_OPERAND_BOSS_TIMER: return &enemy->bossTimer2E64.current;
     case TH09_ECL_OPERAND_LIFE: return &enemy->life2E48;
     case TH09_ECL_OPERAND_ITEM_DROP_TYPE: return &enemy->itemDropType335C;
@@ -319,9 +319,9 @@ float *__fastcall ResolveFloatLValue(
     case TH09_ECL_OPERAND_ENEMY_POSITION_X: return &enemy->position2D74.x;
     case TH09_ECL_OPERAND_ENEMY_POSITION_Y: return &enemy->position2D74.y;
     case TH09_ECL_OPERAND_ENEMY_POSITION_Z: return &enemy->position2D74.z;
-    case TH09_ECL_OPERAND_PLAYER_POSITION_X: return &enemy->manager00->sideState320->rewardPlayer04->position1B88.x;
-    case TH09_ECL_OPERAND_PLAYER_POSITION_Y: return &enemy->manager00->sideState320->rewardPlayer04->position1B88.y;
-    case TH09_ECL_OPERAND_PLAYER_POSITION_Z: return &enemy->manager00->sideState320->rewardPlayer04->position1B88.z;
+    case TH09_ECL_OPERAND_PLAYER_POSITION_X: return &enemy->manager00->sideState320->rewardPlayer->position1B88.x;
+    case TH09_ECL_OPERAND_PLAYER_POSITION_Y: return &enemy->manager00->sideState320->rewardPlayer->position1B88.y;
+    case TH09_ECL_OPERAND_PLAYER_POSITION_Z: return &enemy->manager00->sideState320->rewardPlayer->position1B88.z;
 
     case TH09_ECL_OPERAND_EXTRA_FLOAT_0: return &enemy->activeContext2CE0->floatVariables6C[0];
     case TH09_ECL_OPERAND_EXTRA_FLOAT_1: return &enemy->activeContext2CE0->floatVariables6C[1];
@@ -393,10 +393,10 @@ float EnemyView::ResolveFloat(float rawValue)
     case TH09_ECL_OPERAND_RANDOM_ANGLE: return Th09EclRunControl::g_ReplayRng.GetRandomF32InRange(6.2831855f) - 3.1415927f;
 
     case TH09_ECL_OPERAND_DIFFICULTY: return static_cast<float>(g_GameManager.difficulty);
-    case TH09_ECL_OPERAND_GAME_MANAGER_VALUE_B4: return static_cast<float>(g_GameManager.valueB4);
+    case TH09_ECL_OPERAND_GAME_MANAGER_VALUE_B4: return static_cast<float>(g_GameManager.rankLevel);
     case TH09_ECL_OPERAND_BOSS_TIMER: return static_cast<float>(this->bossTimer2E64.current);
     case TH09_ECL_OPERAND_LIFE: return static_cast<float>(this->life2E48);
-    case TH09_ECL_OPERAND_CHARACTER_INDEX: return static_cast<float>(this->manager00->sideState320->characterIndex20);
+    case TH09_ECL_OPERAND_CHARACTER_INDEX: return static_cast<float>(this->manager00->sideState320->characterId);
     case TH09_ECL_OPERAND_ITEM_DROP_TYPE: return static_cast<float>(this->itemDropType335C);
     case TH09_ECL_OPERAND_ENEMY_VALUE_2E54: return static_cast<float>(this->operandValue2E54);
 
@@ -435,9 +435,9 @@ float EnemyView::ResolveFloat(float rawValue)
     case TH09_ECL_OPERAND_ENEMY_POSITION_X: return this->worldPosition2DD4.x;
     case TH09_ECL_OPERAND_ENEMY_POSITION_Y: return this->worldPosition2DD4.y;
     case TH09_ECL_OPERAND_ENEMY_POSITION_Z: return this->worldPosition2DD4.z;
-    case TH09_ECL_OPERAND_PLAYER_POSITION_X: return this->manager00->sideState320->rewardPlayer04->position1B88.x;
-    case TH09_ECL_OPERAND_PLAYER_POSITION_Y: return this->manager00->sideState320->rewardPlayer04->position1B88.y;
-    case TH09_ECL_OPERAND_PLAYER_POSITION_Z: return this->manager00->sideState320->rewardPlayer04->position1B88.z;
+    case TH09_ECL_OPERAND_PLAYER_POSITION_X: return this->manager00->sideState320->rewardPlayer->position1B88.x;
+    case TH09_ECL_OPERAND_PLAYER_POSITION_Y: return this->manager00->sideState320->rewardPlayer->position1B88.y;
+    case TH09_ECL_OPERAND_PLAYER_POSITION_Z: return this->manager00->sideState320->rewardPlayer->position1B88.z;
 
     case TH09_ECL_OPERAND_EXTRA_FLOAT_0: return this->activeContext2CE0->floatVariables6C[0];
     case TH09_ECL_OPERAND_EXTRA_FLOAT_1: return this->activeContext2CE0->floatVariables6C[1];
@@ -460,7 +460,7 @@ float EnemyView::ResolveFloat(float rawValue)
     case TH09_ECL_OPERAND_LIFE_CALLBACK_THRESHOLD_3: return static_cast<float>(this->lifeCallbackThresholds33B0[3]);
 
     case TH09_ECL_OPERAND_ANGLE_TO_PLAYER:
-        return reinterpret_cast<PlayerAngleView *>(this->manager00->sideState320->rewardPlayer04)->AngleToPoint(
+        return reinterpret_cast<PlayerAngleView *>(this->manager00->sideState320->rewardPlayer)->AngleToPoint(
             reinterpret_cast<PlayerAngleFloat3View *>(&this->worldPosition2DD4));
 
     case TH09_ECL_OPERAND_MOVEMENT_ANGLE: return this->movementAngle2DE0;
@@ -476,10 +476,10 @@ float EnemyView::ResolveFloat(float rawValue)
         if (this->secondaryFlagBits3380.category.sideCategory10_11 < 3)
         {
             return static_cast<float>(
-                this->manager00->opposingSideState324->rewardPlayer04->initialStateA0[0]);
+                this->manager00->opposingSideState324->rewardPlayer->initialStateA0[0]);
         }
         return static_cast<float>(
-            this->manager00->opposingSideState324->rewardPlayer04->initialStateA0[1]);
+            this->manager00->opposingSideState324->rewardPlayer->initialStateA0[1]);
     }
 
     case TH09_ECL_OPERAND_BOSS_SLOT: return static_cast<float>(this->bossSlot336B);
@@ -487,7 +487,7 @@ float EnemyView::ResolveFloat(float rawValue)
 
     case TH09_ECL_OPERAND_DISTANCE_TO_PLAYER:
     {
-        EclOperandFloat3View delta = this->manager00->sideState320->rewardPlayer04->position1B88 - reinterpret_cast<const EclOperandFloat3View &>(this->worldPosition2DD4);
+        EclOperandFloat3View delta = this->manager00->sideState320->rewardPlayer->position1B88 - reinterpret_cast<const EclOperandFloat3View &>(this->worldPosition2DD4);
         return D3DXVec3Length(reinterpret_cast<const D3DXVECTOR3 *>(&delta));
     }
 
