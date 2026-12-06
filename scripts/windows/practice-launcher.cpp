@@ -7,11 +7,11 @@
 namespace
 {
 // Fixed addresses from the reviewed trial-playable.map at image base 0x400000.
-const DWORD CollisionDispatch = 0x00419256;
-const DWORD NoHit = 0x00419277;
-const DWORD CollisionOwner = 0x0041925D;
+const DWORD CollisionDispatch = 0x00418776;
+const DWORD NoHit = 0x00418797;
+const DWORD CollisionOwner = 0x0041877D;
 const BYTE ExpectedDispatch[] = {0x85, 0xC0, 0x74, 0x1D, 0x8B, 0x40, 0x2C};
-const char ExpectedSha256[] = "6f28f7e6aa44529e61112c46b0ca5befc82598faf8675a964edd527ef94348e5";
+const char ExpectedSha256[] = "cfed7ec29190f51505e3b22572150178461d1ae21e511d9e4dcb6182675eb586";
 
 bool VerifyImage(HANDLE file)
 {
@@ -81,20 +81,20 @@ bool InstallPracticePatch(HANDLE process)
     BYTE code[] = {
         0x83, 0x7E, 0x08, 0x00,                   // cmp dword ptr [esi+8], 0
         0x75, Stock - 6,                          // jne stock
-        0xF6, 0x05, 0x14, 0x70, 0x4A, 0x00, 0x0A, // test byte ptr [g_GameManager+134h], 0Ah
+        0xF6, 0x05, 0xC4, 0x0C, 0x4E, 0x00, 0x0A, // test byte ptr [g_GameManager+134h], 0Ah
         0x75, Stock - 15,                         // jne stock
         0x52,                                     // push edx
-        0x8B, 0x15, 0x20, 0x34, 0x4B, 0x00,       // mov edx, [g_SupervisorNetworkState]
+        0x8B, 0x15, 0x4C, 0x09, 0x4E, 0x00,       // mov edx, [g_SupervisorNetworkState]
         0x85, 0xD2,                               // test edx, edx
         0x74, RestoreStock - 26,                  // jz restore_stock
         0x83, 0xBA, 0xA8, 0x00, 0x00, 0x00, 0x00, // cmp dword ptr [edx+0A8h], 0
         0x5A,                                     // pop edx
         0x75, Stock - 36,                         // jne stock
-        0x83, 0x3D, 0xF8, 0x6F, 0x4A, 0x00, 0x00, // cmp dword ptr [g_GameManager+118h], 0
+        0x83, 0x3D, 0xA8, 0x0C, 0x4E, 0x00, 0x00, // cmp dword ptr [g_GameManager+118h], 0
         0x75, ProtectPlayer - 45,                 // jne protect_player
-        0x83, 0x3D, 0xDC, 0x6F, 0x4A, 0x00, 0x08, // cmp dword ptr [g_GameStageValue], 8
+        0x83, 0x3D, 0x8C, 0x0C, 0x4E, 0x00, 0x08, // cmp dword ptr [g_GameManager+0FCh], 8
         0x75, ProtectPlayer - 54,                 // jne protect_player
-        0x83, 0x3D, 0xE0, 0x6F, 0x4A, 0x00, 0x00, // cmp dword ptr [g_FrontRuntimeValues90], 0
+        0x83, 0x3D, 0x90, 0x0C, 0x4E, 0x00, 0x00, // cmp dword ptr [g_GameManager+100h], 0
         0x74, Stock - 63,                         // je stock
         0xE9, 0, 0, 0, 0,                         // protect_player: jmp NoHit
         0x5A,                                     // restore_stock: pop edx
