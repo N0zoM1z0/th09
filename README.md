@@ -15,16 +15,13 @@ VC7.1 compiler (`13.10.3077`). A function counts as exact only when its
 complete comparison extent — code bytes, switch tables, literal data, and all
 relocations — cold-builds byte-identical to the original.
 
-<!-- TODO: Replace VIDEO_ID once the YouTube upload finishes -->
-<!--
 <p align="center">
-  <a href="https://www.youtube.com/watch?v=VIDEO_ID">
-    <img src="https://i.ytimg.com/vi/VIDEO_ID/maxresdefault.jpg" width="640" alt="Watch Sakuya's TH09 Lunatic Story Mode clear on YouTube">
+  <a href="https://www.youtube.com/watch?v=HBqDcc6HYSg">
+    <img src="https://i.ytimg.com/vi/HBqDcc6HYSg/maxresdefault.jpg" width="640" alt="Watch Sakuya's TH09 Lunatic Story Mode clear on YouTube">
   </a>
 </p>
--->
 
-▶ **YouTube playthrough (upload in progress — link coming soon)** · Sakuya Izayoi · Full Story Mode (Stages 1–9) · Lunatic · Local P1 invincibility practice launcher enabled
+[▶ Watch on YouTube](https://youtu.be/HBqDcc6HYSg) · Sakuya Izayoi · Full Story Mode (Stages 1–9) · Lunatic · Local P1 invincibility practice launcher enabled
 
 <p align="center">
   <img
