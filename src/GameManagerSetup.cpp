@@ -12,11 +12,6 @@
 #include "EnemyManagerCardAttackSpawn.hpp"
 #include "PlayerLifecycleView.hpp"
 #include "PlayerRegisterChain.hpp"
-// Partial target-facing reconstruction of the TH09 gameplay setup thread.
-// The local layout views name only fields exercised by this bounded packet;
-// they do not claim the complete original GameManager or Supervisor layouts.
-// Provisional helper names describe observed call-site roles only.
-
 #include "AnmCaptureRequest.hpp"
 #include "AsciiManager.hpp"
 #include "GameManagerRuntimeView.hpp"
@@ -30,13 +25,25 @@
 #include "SupervisorThreadStartView.hpp"
 #include "SupervisorSetupLayoutView.hpp"
 #include "PlayerSharedRuntimeView.hpp"
-
 #include <windows.h>
 #include <mmsystem.h>
 #include <new>
 #include <stdlib.h>
 #include <string.h>
 #include <time.h>
+#include "GameManagerSetupView.hpp"
+#include "GameDifficulty.hpp"
+#include "GameplaySetupNativeSides.hpp"
+#include "AsciiGameManagerView.hpp"
+
+// --- Merged from src/GameManagerSetup.cpp ---
+
+// Partial target-facing reconstruction of the TH09 gameplay setup thread.
+// The local layout views name only fields exercised by this bounded packet;
+// they do not claim the complete original GameManager or Supervisor layouts.
+// Provisional helper names describe observed call-site roles only.
+
+
 
 void __fastcall ResetExAttackRecords(ExAttackController *controller);
 
@@ -69,9 +76,6 @@ typedef char SetupNativeSpawnedEnemyFields[
 typedef char SetupScoreRecordViewSizeCheck[
     (sizeof(TitleScoreRecordView) == 0x2C) ? 1 : -1];
 
-#include "GameManagerSetupView.hpp"
-#include "GameDifficulty.hpp"
-#include "GameplaySetupNativeSides.hpp"
 
 // The same original-bound SupervisorSetupLayout is declared in
 // SupervisorSetupLayoutView.hpp and shared with the Title loading callback.
@@ -1055,4 +1059,20 @@ void __fastcall FormatCurrentDateString(char *buffer)
     time_t now;
     time(&now);
     strftime(buffer, 10, "%y/%m/%d", localtime(&now));
+}
+
+// --- Merged from src/GameManagerPlayfield.cpp ---
+
+int GameManager::IsWithinPlayfield(
+    float x, float y, float width, float height)
+{
+    if (width / 2.0f + x < -144.0f)
+        return 0;
+    if (144.0f < x - width / 2.0f)
+        return 0;
+    if (height / 2.0f + y < 0.0f)
+        return 0;
+    if (448.0f < y - height / 2.0f)
+        return 0;
+    return 1;
 }

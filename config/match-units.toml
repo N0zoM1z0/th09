@@ -498,8 +498,8 @@ relocations = [
 ]
 
 [units.chain-run-calc]
-source = "src/ChainRun.cpp"
-object = "build/matching/ChainRun.obj"
+source = "src/Chain.cpp"
+object = "build/matching/Chain.obj"
 profile = ["/MT", "/EHsc", "/Gs", "/DNDEBUG", "/Zi", "/Gy", "/GF", "/Oi", "/Gr", "/O2", "/Ob1", "/Oy-", "/I", "src"]
 functions = ["Chain::RunCalcChain"]
 symbol = "?RunCalcChain@Chain@@QAEHXZ"
@@ -531,8 +531,8 @@ relocations = [
 ]
 
 [units.chain-run-draw]
-source = "src/ChainRun.cpp"
-object = "build/matching/ChainRun.obj"
+source = "src/Chain.cpp"
+object = "build/matching/Chain.obj"
 profile = ["/MT", "/EHsc", "/Gs", "/DNDEBUG", "/Zi", "/Gy", "/GF", "/Oi", "/Gr", "/O2", "/Ob1", "/Oy-", "/I", "src"]
 functions = ["Chain::RunDrawChain"]
 symbol = "?RunDrawChain@Chain@@QAEHXZ"
@@ -1150,8 +1150,8 @@ size = 0x1A
 relocations = []
 
 [units.anm-loaded-execute-anm-idx]
-source = "src/AnmLoadedExecute.cpp"
-object = "build/matching/AnmLoadedExecute.obj"
+source = "src/AnmManagerDraw.cpp"
+object = "build/matching/AnmManagerDraw.obj"
 profile = ["/MT", "/EHsc", "/Gs", "/DNDEBUG", "/Zi", "/Gy", "/GF", "/Oi", "/Gr", "/O2", "/Ob1", "/Oy-", "/I", "src"]
 functions = ["AnmLoaded::ExecuteAnmIdx"]
 symbol = "?ExecuteAnmIdx@AnmLoaded@@QAEXPAUAnmVm@@H@Z"
@@ -1164,8 +1164,8 @@ relocations = [
 ]
 
 [units.anm-loaded-set-and-execute-script-idx]
-source = "src/AnmLoadedExecute.cpp"
-object = "build/matching/AnmLoadedExecute.obj"
+source = "src/AnmManagerDraw.cpp"
+object = "build/matching/AnmManagerDraw.obj"
 profile = ["/MT", "/EHsc", "/Gs", "/DNDEBUG", "/Zi", "/Gy", "/GF", "/Oi", "/Gr", "/O2", "/Ob1", "/Oy-", "/I", "src"]
 functions = ["AnmLoaded::SetAndExecuteScriptIdx"]
 symbol = "?SetAndExecuteScriptIdx@AnmLoaded@@QAEXPAUAnmVm@@H@Z"
@@ -3294,8 +3294,8 @@ relocations = [
 ]
 
 [units.anm-vm-is-visible]
-source = "src/AnmVmVisibility.cpp"
-object = "build/matching/AnmVmVisibility.obj"
+source = "src/AnmManagerDraw.cpp"
+object = "build/matching/AnmManagerDraw.obj"
 profile = ["/MT", "/EHsc", "/Gs", "/DNDEBUG", "/Zi", "/Gy", "/GF", "/Oi", "/Gr", "/O2", "/Ob1", "/Oy-", "/I", "src"]
 functions = ["AnmVm::IsVisible"]
 symbol = "?IsVisible@AnmVm@@QAEHXZ"
@@ -3304,8 +3304,8 @@ size = 0x0A
 relocations = []
 
 [units.anm-vm-set-invisible]
-source = "src/AnmVmVisibility.cpp"
-object = "build/matching/AnmVmVisibility.obj"
+source = "src/AnmManagerDraw.cpp"
+object = "build/matching/AnmManagerDraw.obj"
 profile = ["/MT", "/EHsc", "/Gs", "/DNDEBUG", "/Zi", "/Gy", "/GF", "/Oi", "/Gr", "/O2", "/Ob1", "/Oy-", "/I", "src"]
 functions = ["AnmVm::SetInvisible"]
 symbol = "?SetInvisible@AnmVm@@QAEXXZ"
@@ -3565,8 +3565,8 @@ relocations = [
 ]
 
 [units.game-manager-transform-popup-x]
-source = "src/GameManagerCoordinates.cpp"
-object = "build/matching/GameManagerCoordinates.obj"
+source = "src/GameManager.cpp"
+object = "build/matching/GameManager.obj"
 profile = ["/MT", "/EHsc", "/Gs", "/DNDEBUG", "/Zi", "/Gy", "/GF", "/Oi", "/Gr", "/O2", "/Ob1", "/Oy-", "/I", "src"]
 functions = ["GameManager::TransformPopupX"]
 symbol = "?TransformPopupX@GameManager@@QAEMM@Z"
@@ -3578,8 +3578,8 @@ relocations = [
 ]
 
 [units.game-manager-transform-popup-y]
-source = "src/GameManagerCoordinates.cpp"
-object = "build/matching/GameManagerCoordinates.obj"
+source = "src/GameManager.cpp"
+object = "build/matching/GameManager.obj"
 profile = ["/MT", "/EHsc", "/Gs", "/DNDEBUG", "/Zi", "/Gy", "/GF", "/Oi", "/Gr", "/O2", "/Ob1", "/Oy-", "/I", "src"]
 functions = ["GameManager::TransformPopupY"]
 symbol = "?TransformPopupY@GameManager@@QAEMM@Z"
@@ -3628,8 +3628,8 @@ relocations = [
 ]
 
 [units.anm-loaded-get-sprite]
-source = "src/AnmLoadedHelpers.cpp"
-object = "build/matching/AnmLoadedHelpers.obj"
+source = "src/AnmManagerDraw.cpp"
+object = "build/matching/AnmManagerDraw.obj"
 profile = ["/MT", "/EHsc", "/Gs", "/DNDEBUG", "/Zi", "/Gy", "/GF", "/Oi", "/Gr", "/O2", "/Ob1", "/Oy-", "/I", "src"]
 functions = ["AnmLoaded::GetSprite"]
 symbol = "?GetSprite@AnmLoaded@@QAEPAVAnmLoadedSprite@@H@Z"
@@ -5569,8 +5569,8 @@ relocations = [
 ]
 
 [units.anm-manager-execute-script]
-source = "src/AnmManagerExecuteScript.cpp"
-object = "build/matching/AnmManagerExecuteScriptExact.obj"
+source = "src/AnmVmExecute.cpp"
+object = "build/matching/AnmVmExecute.obj"
 profile = ["/MT", "/EHsc", "/Gs", "/DNDEBUG", "/Zi", "/Gy", "/GF", "/Oi", "/Gr", "/O2", "/Ob0", "/Oy-", "/I", "src"]
 functions = ["AnmManager::ExecuteScript"]
 symbol = "?ExecuteScript@AnmManager@@QAEHPAUAnmVm@@@Z"
@@ -5949,8 +5949,8 @@ relocations = [
 ]
 
 [units.anm-vm-get-int-var]
-source = "src/AnmManagerExecuteScript.cpp"
-object = "build/matching/AnmManagerExecuteScriptExact.obj"
+source = "src/AnmVmExecute.cpp"
+object = "build/matching/AnmVmExecute.obj"
 profile = ["/MT", "/EHsc", "/Gs", "/DNDEBUG", "/Zi", "/Gy", "/GF", "/Oi", "/Gr", "/O2", "/Ob0", "/Oy-", "/I", "src"]
 functions = ["AnmVm::GetIntVar"]
 symbol = "?GetIntVar@AnmVm@@QAEHH@Z"
@@ -5976,8 +5976,8 @@ relocations = [
 ]
 
 [units.anm-vm-get-float-var-ptr]
-source = "src/AnmManagerExecuteScript.cpp"
-object = "build/matching/AnmManagerExecuteScriptExact.obj"
+source = "src/AnmVmExecute.cpp"
+object = "build/matching/AnmVmExecute.obj"
 profile = ["/MT", "/EHsc", "/Gs", "/DNDEBUG", "/Zi", "/Gy", "/GF", "/Oi", "/Gr", "/O2", "/Ob0", "/Oy-", "/I", "src"]
 functions = ["AnmVm::GetFloatVarPtr"]
 symbol = "?GetFloatVarPtr@AnmVm@@QAEPAMPAMGI@Z"
@@ -5994,8 +5994,8 @@ relocations = [
 ]
 
 [units.anm-vm-get-int-var-ptr]
-source = "src/AnmManagerExecuteScript.cpp"
-object = "build/matching/AnmManagerExecuteScriptExact.obj"
+source = "src/AnmVmExecute.cpp"
+object = "build/matching/AnmVmExecute.obj"
 profile = ["/MT", "/EHsc", "/Gs", "/DNDEBUG", "/Zi", "/Gy", "/GF", "/Oi", "/Gr", "/O2", "/Ob0", "/Oy-", "/I", "src"]
 functions = ["AnmVm::GetIntVarPtr"]
 symbol = "?GetIntVarPtr@AnmVm@@QAEPAHPAHGI@Z"
@@ -6017,8 +6017,8 @@ relocations = [
 ]
 
 [units.anm-vm-get-float-var]
-source = "src/AnmManagerExecuteScript.cpp"
-object = "build/matching/AnmManagerExecuteScriptExact.obj"
+source = "src/AnmVmExecute.cpp"
+object = "build/matching/AnmVmExecute.obj"
 profile = ["/MT", "/EHsc", "/Gs", "/DNDEBUG", "/Zi", "/Gy", "/GF", "/Oi", "/Gr", "/O2", "/Ob0", "/Oy-", "/I", "src"]
 functions = ["AnmVm::GetFloatVar"]
 symbol = "?GetFloatVar@AnmVm@@QAEMM@Z"
@@ -6390,8 +6390,8 @@ relocations = [
 ]
 
 [units.anm-manager-draw-text-inner]
-source = "src/AnmManagerUtility.cpp"
-object = "build/matching/AnmManagerUtility.obj"
+source = "src/AnmManagerDraw.cpp"
+object = "build/matching/AnmManagerDraw.obj"
 profile = ["/MT", "/EHsc", "/Gs", "/DNDEBUG", "/Zi", "/Gy", "/GF", "/Oi", "/Gr", "/O2", "/Ob1", "/Oy-", "/I", "src"]
 functions = ["AnmManager::DrawTextInner"]
 symbol = "?DrawTextInner@AnmManager@@QAEXPAUIDirect3DTexture8@@HHHHHHKKPBDMM@Z"
@@ -6405,8 +6405,8 @@ relocations = [
 ]
 
 [units.anm-manager-draw-text-left]
-source = "src/AnmManagerUtility.cpp"
-object = "build/matching/AnmManagerUtility.obj"
+source = "src/AnmManagerDraw.cpp"
+object = "build/matching/AnmManagerDraw.obj"
 profile = ["/MT", "/EHsc", "/Gs", "/DNDEBUG", "/Zi", "/Gy", "/GF", "/Oi", "/Gr", "/O2", "/Ob1", "/Oy-", "/I", "src"]
 functions = ["AnmManager::DrawTextLeft"]
 symbol = "?DrawTextLeft@AnmManager@@QAAXPAUAnmVm@@KKPBDZZ"
@@ -6422,8 +6422,8 @@ relocations = [
 ]
 
 [units.anm-manager-draw-text-centered]
-source = "src/AnmManagerUtility.cpp"
-object = "build/matching/AnmManagerUtility.obj"
+source = "src/AnmManagerDraw.cpp"
+object = "build/matching/AnmManagerDraw.obj"
 profile = ["/MT", "/EHsc", "/Gs", "/DNDEBUG", "/Zi", "/Gy", "/GF", "/Oi", "/Gr", "/O2", "/Ob1", "/Oy-", "/I", "src"]
 functions = ["AnmManager::DrawTextCentered"]
 symbol = "?DrawTextCentered@AnmManager@@QAAXPAUAnmVm@@KKPBDZZ"
@@ -6442,8 +6442,8 @@ relocations = [
 ]
 
 [units.anm-manager-release-surface]
-source = "src/AnmManagerUtility.cpp"
-object = "build/matching/AnmManagerUtility.obj"
+source = "src/AnmManagerDraw.cpp"
+object = "build/matching/AnmManagerDraw.obj"
 profile = ["/MT", "/EHsc", "/Gs", "/DNDEBUG", "/Zi", "/Gy", "/GF", "/Oi", "/Gr", "/O2", "/Ob1", "/Oy-", "/I", "src"]
 functions = ["AnmManager::ReleaseSurface"]
 symbol = "?ReleaseSurface@AnmManager@@QAEXH@Z"
@@ -6455,8 +6455,8 @@ relocations = [
 ]
 
 [units.anm-manager-copy-surface-to-backbuffer]
-source = "src/AnmManagerUtility.cpp"
-object = "build/matching/AnmManagerUtility.obj"
+source = "src/AnmManagerDraw.cpp"
+object = "build/matching/AnmManagerDraw.obj"
 profile = ["/MT", "/EHsc", "/Gs", "/DNDEBUG", "/Zi", "/Gy", "/GF", "/Oi", "/Gr", "/O2", "/Ob1", "/Oy-", "/I", "src"]
 functions = ["AnmManager::CopySurfaceToBackbuffer"]
 symbol = "?CopySurfaceToBackbuffer@AnmManager@@QAEXHHHHH@Z"
@@ -6473,8 +6473,8 @@ relocations = [
 ]
 
 [units.anm-manager-copy-surface-to-backbuffer2]
-source = "src/AnmManagerUtility.cpp"
-object = "build/matching/AnmManagerUtility.obj"
+source = "src/AnmManagerDraw.cpp"
+object = "build/matching/AnmManagerDraw.obj"
 profile = ["/MT", "/EHsc", "/Gs", "/DNDEBUG", "/Zi", "/Gy", "/GF", "/Oi", "/Gr", "/O2", "/Ob1", "/Oy-", "/I", "src"]
 functions = ["AnmManager::CopySurfaceToBackbuffer2"]
 symbol = "?CopySurfaceToBackbuffer2@AnmManager@@QAEXHHHHHHH@Z"
@@ -6491,8 +6491,8 @@ relocations = [
 ]
 
 [units.anm-manager-capture-to-texture]
-source = "src/AnmManagerUtility.cpp"
-object = "build/matching/AnmManagerUtility.obj"
+source = "src/AnmManagerDraw.cpp"
+object = "build/matching/AnmManagerDraw.obj"
 profile = ["/MT", "/EHsc", "/Gs", "/DNDEBUG", "/Zi", "/Gy", "/GF", "/Oi", "/Gr", "/O2", "/Ob1", "/Oy-", "/I", "src"]
 functions = ["AnmManager::CaptureToTexture"]
 symbol = "?CaptureToTexture@AnmManager@@QAEXHHHHHHHHH@Z"
@@ -6505,8 +6505,8 @@ relocations = [
 ]
 
 [units.anm-manager-capture-to-surface]
-source = "src/AnmManagerUtility.cpp"
-object = "build/matching/AnmManagerUtility.obj"
+source = "src/AnmManagerDraw.cpp"
+object = "build/matching/AnmManagerDraw.obj"
 profile = ["/MT", "/EHsc", "/Gs", "/DNDEBUG", "/Zi", "/Gy", "/GF", "/Oi", "/Gr", "/O2", "/Ob1", "/Oy-", "/I", "src"]
 functions = ["AnmManager::CaptureToSurface"]
 symbol = "?CaptureToSurface@AnmManager@@QAEXHHHHHHHHH@Z"
@@ -6527,8 +6527,8 @@ relocations = [
 ]
 
 [units.anm-manager-clear-blend-mode]
-source = "src/AnmManagerPrimitiveDraw.cpp"
-object = "build/matching/AnmManagerPrimitiveDraw.obj"
+source = "src/AnmManagerDraw.cpp"
+object = "build/matching/AnmManagerDraw.obj"
 profile = ["/MT", "/EHsc", "/Gs", "/DNDEBUG", "/Zi", "/Gy", "/GF", "/Oi", "/Gr", "/O2", "/Ob1", "/Oy-", "/I", "src"]
 functions = ["AnmManager::ClearBlendMode"]
 symbol = "?ClearBlendMode@AnmManager@@QAEXXZ"
@@ -6536,8 +6536,8 @@ target_address = 0x0040E370
 size = 0x8
 
 [units.anm-manager-clear-vertex-shader]
-source = "src/AnmManagerPrimitiveDraw.cpp"
-object = "build/matching/AnmManagerPrimitiveDraw.obj"
+source = "src/AnmManagerDraw.cpp"
+object = "build/matching/AnmManagerDraw.obj"
 profile = ["/MT", "/EHsc", "/Gs", "/DNDEBUG", "/Zi", "/Gy", "/GF", "/Oi", "/Gr", "/O2", "/Ob1", "/Oy-", "/I", "src"]
 functions = ["AnmManager::ClearVertexShader"]
 symbol = "?ClearVertexShader@AnmManager@@QAEXXZ"
@@ -6545,8 +6545,8 @@ target_address = 0x0040E380
 size = 0x8
 
 [units.anm-manager-clear-color-op]
-source = "src/AnmManagerPrimitiveDraw.cpp"
-object = "build/matching/AnmManagerPrimitiveDraw.obj"
+source = "src/AnmManagerDraw.cpp"
+object = "build/matching/AnmManagerDraw.obj"
 profile = ["/MT", "/EHsc", "/Gs", "/DNDEBUG", "/Zi", "/Gy", "/GF", "/Oi", "/Gr", "/O2", "/Ob1", "/Oy-", "/I", "src"]
 functions = ["AnmManager::ClearColorOp"]
 symbol = "?ClearColorOp@AnmManager@@QAEXXZ"
@@ -6554,8 +6554,8 @@ target_address = 0x00415D00
 size = 0x8
 
 [units.anm-manager-clear-z-write]
-source = "src/AnmManagerPrimitiveDraw.cpp"
-object = "build/matching/AnmManagerPrimitiveDraw.obj"
+source = "src/AnmManagerDraw.cpp"
+object = "build/matching/AnmManagerDraw.obj"
 profile = ["/MT", "/EHsc", "/Gs", "/DNDEBUG", "/Zi", "/Gy", "/GF", "/Oi", "/Gr", "/O2", "/Ob1", "/Oy-", "/I", "src"]
 functions = ["AnmManager::ClearZWrite"]
 symbol = "?ClearZWrite@AnmManager@@QAEXXZ"
@@ -6563,8 +6563,8 @@ target_address = 0x00415D10
 size = 0x8
 
 [units.anm-manager-draw-vertices]
-source = "src/AnmManagerPrimitiveDraw.cpp"
-object = "build/matching/AnmManagerPrimitiveDraw.obj"
+source = "src/AnmManagerDraw.cpp"
+object = "build/matching/AnmManagerDraw.obj"
 profile = ["/MT", "/EHsc", "/Gs", "/DNDEBUG", "/Zi", "/Gy", "/GF", "/Oi", "/Gr", "/O2", "/Ob1", "/Oy-", "/I", "src"]
 functions = ["AnmManager::DrawVertices"]
 symbol = "?DrawVertices@AnmManager@@QAEHPAUAnmVm@@PAUVertexTex1DiffuseXyzrhw@@H@Z"
@@ -6582,8 +6582,8 @@ relocations = [
 ]
 
 [units.anm-manager-queue-sprite-quad]
-source = "src/AnmManagerPrimitiveDraw.cpp"
-object = "build/matching/AnmManagerPrimitiveDraw.obj"
+source = "src/AnmManagerDraw.cpp"
+object = "build/matching/AnmManagerDraw.obj"
 profile = ["/MT", "/EHsc", "/Gs", "/DNDEBUG", "/Zi", "/Gy", "/GF", "/Oi", "/Gr", "/O2", "/Ob1", "/Oy-", "/I", "src"]
 functions = ["AnmManager::QueueSpriteQuad"]
 symbol = "?QueueSpriteQuad@AnmManager@@QAEHPAUAnmVm@@PAUVertexTex1DiffuseXyzrhw@@@Z"
@@ -6599,8 +6599,8 @@ relocations = [
 ]
 
 [units.anm-manager-draw-triangle-strip]
-source = "src/AnmManagerPrimitiveDraw.cpp"
-object = "build/matching/AnmManagerPrimitiveDraw.obj"
+source = "src/AnmManagerDraw.cpp"
+object = "build/matching/AnmManagerDraw.obj"
 profile = ["/MT", "/EHsc", "/Gs", "/DNDEBUG", "/Zi", "/Gy", "/GF", "/Oi", "/Gr", "/O2", "/Ob1", "/Oy-", "/I", "src"]
 functions = ["AnmManager::DrawTriangleStrip"]
 symbol = "?DrawTriangleStrip@AnmManager@@QAEHPAUAnmVm@@PAUVertexDiffuseXyzrhw@@H@Z"
@@ -6632,8 +6632,8 @@ relocations = [
 ]
 
 [units.anm-manager-draw-triangle-fan]
-source = "src/AnmManagerPrimitiveDraw.cpp"
-object = "build/matching/AnmManagerPrimitiveDraw.obj"
+source = "src/AnmManagerDraw.cpp"
+object = "build/matching/AnmManagerDraw.obj"
 profile = ["/MT", "/EHsc", "/Gs", "/DNDEBUG", "/Zi", "/Gy", "/GF", "/Oi", "/Gr", "/O2", "/Ob1", "/Oy-", "/I", "src"]
 functions = ["AnmManager::DrawTriangleFan"]
 symbol = "?DrawTriangleFan@AnmManager@@QAEHPAUAnmVm@@PAUVertexDiffuseXyzrhw@@H@Z"
@@ -6665,8 +6665,8 @@ relocations = [
 ]
 
 [units.anm-manager-draw-textured-triangle-fan]
-source = "src/AnmManagerPrimitiveDraw.cpp"
-object = "build/matching/AnmManagerPrimitiveDraw.obj"
+source = "src/AnmManagerDraw.cpp"
+object = "build/matching/AnmManagerDraw.obj"
 profile = ["/MT", "/EHsc", "/Gs", "/DNDEBUG", "/Zi", "/Gy", "/GF", "/Oi", "/Gr", "/O2", "/Ob1", "/Oy-", "/I", "src"]
 functions = ["AnmManager::DrawTexturedTriangleFan"]
 symbol = "?DrawTexturedTriangleFan@AnmManager@@QAEHPAUAnmVm@@PAUVertexTex1DiffuseXyzrhw@@H@Z"
@@ -6685,8 +6685,8 @@ relocations = [
 ]
 
 [units.anm-manager-setup-vertex-buffer]
-source = "src/AnmManagerPrimitiveDraw.cpp"
-object = "build/matching/AnmManagerPrimitiveDraw.obj"
+source = "src/AnmManagerDraw.cpp"
+object = "build/matching/AnmManagerDraw.obj"
 profile = ["/MT", "/EHsc", "/Gs", "/DNDEBUG", "/Zi", "/Gy", "/GF", "/Oi", "/Gr", "/O2", "/Ob1", "/Oy-", "/I", "src"]
 functions = ["AnmManager::SetupVertexBuffer"]
 symbol = "?SetupVertexBuffer@AnmManager@@QAEXXZ"
@@ -6912,8 +6912,8 @@ size = 0x14
 relocations = []
 
 [units.anm-manager-clear-texture]
-source = "src/AnmManagerPrimitiveDraw.cpp"
-object = "build/matching/AnmManagerPrimitiveDraw.obj"
+source = "src/AnmManagerDraw.cpp"
+object = "build/matching/AnmManagerDraw.obj"
 profile = ["/MT", "/EHsc", "/Gs", "/DNDEBUG", "/Zi", "/Gy", "/GF", "/Oi", "/Gr", "/O2", "/Ob1", "/Oy-", "/I", "src"]
 functions = ["AnmManager::ClearTexture"]
 symbol = "?ClearTexture@AnmManager@@QAEXXZ"
@@ -6922,8 +6922,8 @@ size = 0xB
 relocations = []
 
 [units.anm-manager-clear-sprite]
-source = "src/AnmManagerPrimitiveDraw.cpp"
-object = "build/matching/AnmManagerPrimitiveDraw.obj"
+source = "src/AnmManagerDraw.cpp"
+object = "build/matching/AnmManagerDraw.obj"
 profile = ["/MT", "/EHsc", "/Gs", "/DNDEBUG", "/Zi", "/Gy", "/GF", "/Oi", "/Gr", "/O2", "/Ob1", "/Oy-", "/I", "src"]
 functions = ["AnmManager::ClearSprite"]
 symbol = "?ClearSprite@AnmManager@@QAEXXZ"
@@ -8095,8 +8095,8 @@ relocations = [
 ]
 
 [units.anm-manager-set-camera-mode]
-source = "src/AnmManagerBackground.cpp"
-object = "build/matching/AnmManagerBackground.obj"
+source = "src/AnmManagerDraw.cpp"
+object = "build/matching/AnmManagerDraw.obj"
 profile = ["/MT", "/EHsc", "/Gs", "/DNDEBUG", "/Zi", "/Gy", "/GF", "/Oi", "/Gr", "/O2", "/Ob1", "/Oy-", "/I", "src"]
 functions = ["AnmManager::SetCameraMode"]
 symbol = "?SetCameraMode@AnmManager@@QAEXH@Z"
@@ -8105,8 +8105,8 @@ size = 0x10
 relocations = []
 
 [units.anm-manager-set-mix-color-default]
-source = "src/AnmManagerBackground.cpp"
-object = "build/matching/AnmManagerBackground.obj"
+source = "src/AnmManagerDraw.cpp"
+object = "build/matching/AnmManagerDraw.obj"
 profile = ["/MT", "/EHsc", "/Gs", "/DNDEBUG", "/Zi", "/Gy", "/GF", "/Oi", "/Gr", "/O2", "/Ob1", "/Oy-", "/I", "src"]
 functions = ["AnmManager::SetMixColorDefault"]
 symbol = "?SetMixColorDefault@AnmManager@@QAEXXZ"
@@ -8115,8 +8115,8 @@ size = 0x0E
 relocations = []
 
 [units.anm-manager-set-mix-color]
-source = "src/AnmManagerBackground.cpp"
-object = "build/matching/AnmManagerBackground.obj"
+source = "src/AnmManagerDraw.cpp"
+object = "build/matching/AnmManagerDraw.obj"
 profile = ["/MT", "/EHsc", "/Gs", "/DNDEBUG", "/Zi", "/Gy", "/GF", "/Oi", "/Gr", "/O2", "/Ob1", "/Oy-", "/I", "src"]
 functions = ["AnmManager::SetMixColor"]
 symbol = "?SetMixColor@AnmManager@@QAEXK@Z"
@@ -8125,8 +8125,8 @@ size = 0x13
 relocations = []
 
 [units.anm-manager-draw-2d-and-flush]
-source = "src/AnmManagerBackground.cpp"
-object = "build/matching/AnmManagerBackground.obj"
+source = "src/AnmManagerDraw.cpp"
+object = "build/matching/AnmManagerDraw.obj"
 profile = ["/MT", "/EHsc", "/Gs", "/DNDEBUG", "/Zi", "/Gy", "/GF", "/Oi", "/Gr", "/O2", "/Ob1", "/Oy-", "/I", "src"]
 functions = ["AnmManager::Draw2DAndFlush"]
 symbol = "?Draw2DAndFlush@AnmManager@@QAEXPAUAnmVm@@@Z"
@@ -8148,8 +8148,8 @@ size = 0x14
 relocations = []
 
 [units.anm-vm-base-constructor]
-source = "src/AnmVmLifecycle.cpp"
-object = "build/matching/AnmVmLifecycleBase.obj"
+source = "src/AnmVmExecute.cpp"
+object = "build/matching/AnmVmExecute.obj"
 profile = ["/MT", "/EHsc", "/Gs", "/DNDEBUG", "/Zi", "/Gy", "/GF", "/Oi", "/Gr", "/O2", "/Ob0", "/Oy-", "/I", "src"]
 functions = ["AnmVmBase::AnmVmBase"]
 symbol = "??0AnmVmBase@@QAE@XZ"
@@ -8165,8 +8165,8 @@ relocations = [
 ]
 
 [units.anm-vm-constructor]
-source = "src/AnmVmLifecycle.cpp"
-object = "build/matching/AnmVmLifecycleBase.obj"
+source = "src/AnmVmExecute.cpp"
+object = "build/matching/AnmVmExecute.obj"
 profile = ["/MT", "/EHsc", "/Gs", "/DNDEBUG", "/Zi", "/Gy", "/GF", "/Oi", "/Gr", "/O2", "/Ob0", "/Oy-", "/I", "src"]
 functions = ["AnmVm::AnmVm"]
 symbol = "??0AnmVm@@QAE@XZ"
@@ -8289,8 +8289,8 @@ size = 0x0B
 relocations = []
 
 [units.stage-resource-release-policy]
-source = "src/FrontRelease.cpp"
-object = "build/matching/FrontRelease.obj"
+source = "src/FrontManager.cpp"
+object = "build/matching/FrontManager.obj"
 profile = ["/MT", "/EHsc", "/Gs", "/DNDEBUG", "/Zi", "/Gy", "/GF", "/Oi", "/Gr", "/O2", "/Ob1", "/Oy-", "/I", "src"]
 functions = ["ShouldReleaseStageResources"]
 symbol = "?ShouldReleaseStageResources@@YIHXZ"
@@ -9333,8 +9333,8 @@ relocations = [
 # profile; the manager constructor requires /Ob0 to preserve member constructor
 # calls. These are match-unit facts only; original TU partition/flags remain unknown.
 [units.enemy-manager-release-core]
-source = "src/EnemyManagerRelease.cpp"
-object = "build/matching/EnemyManagerRelease.obj"
+source = "src/EnemyManager.cpp"
+object = "build/matching/EnemyManager.obj"
 profile = ["/MT", "/EHsc", "/Gs", "/DNDEBUG", "/Zi", "/Gy", "/GF", "/Oi", "/Gr", "/O2", "/Ob1", "/Oy-", "/I", "src"]
 functions = ["EnemyManagerReleaseCore"]
 symbol = "?EnemyManagerReleaseCore@@YIHPAUEnemyManager@@@Z"
@@ -9349,8 +9349,8 @@ relocations = [
 ]
 
 [units.enemy-manager-reset-for-gameplay-cleanup]
-source = "src/EnemyManagerRelease.cpp"
-object = "build/matching/EnemyManagerRelease.obj"
+source = "src/EnemyManager.cpp"
+object = "build/matching/EnemyManager.obj"
 profile = ["/MT", "/EHsc", "/Gs", "/DNDEBUG", "/Zi", "/Gy", "/GF", "/Oi", "/Gr", "/O2", "/Ob1", "/Oy-", "/I", "src"]
 functions = ["EnemyManager::ResetForGameplayCleanup"]
 symbol = "?ResetForGameplayCleanup@EnemyManager@@QAEXXZ"
@@ -9374,8 +9374,8 @@ relocations = [
 
 
 [units.enemy-manager-release-subsystem4]
-source = "src/EnemyManagerRelease.cpp"
-object = "build/matching/EnemyManagerRelease.obj"
+source = "src/EnemyManager.cpp"
+object = "build/matching/EnemyManager.obj"
 profile = ["/MT", "/EHsc", "/Gs", "/DNDEBUG", "/Zi", "/Gy", "/GF", "/Oi", "/Gr", "/O2", "/Ob1", "/Oy-", "/I", "src"]
 functions = ["ReleaseSubsystem4"]
 symbol = "?ReleaseSubsystem4@@YIXPAX@Z"
@@ -9394,8 +9394,8 @@ relocations = [
 
 
 [units.enemy-core-release-child-ecl-blocks]
-source = "src/EnemyCoreReleaseChildEclBlocks.cpp"
-object = "build/matching/EnemyCoreReleaseChildEclBlocks.obj"
+source = "src/EnemyRuntime.cpp"
+object = "build/matching/EnemyRuntime.obj"
 profile = ["/MT", "/EHsc", "/Gs", "/DNDEBUG", "/Zi", "/Gy", "/GF", "/Oi", "/Gr", "/O2", "/Ob1", "/Oy-", "/I", "src"]
 functions = ["EnemyCoreReleaseChildEclBlocks"]
 symbol = "?EnemyCoreReleaseChildEclBlocks@@YIXPAUEnemy@@@Z"
@@ -9505,8 +9505,8 @@ relocations = [
 # The complete 1,758-byte shared file-static Enemy renderer and its wrappers
 # now have separate strict canonical exact owners. Original C++ spelling is unknown.
 [units.enemy-manager-draw-impl]
-source = "src/EnemyManagerDraw.cpp"
-object = "build/matching/EnemyManagerDraw.obj"
+source = "src/EnemyManager.cpp"
+object = "build/matching/EnemyManager.obj"
 profile = ["/MT", "/EHsc", "/Gs", "/DNDEBUG", "/Zi", "/Gy", "/GF", "/Oi", "/Gr", "/O2", "/Ob1", "/Oy-", "/I", "src"]
 functions = ["EnemyManagerDrawImpl"]
 symbol = "?EnemyManagerDrawImpl@@YIHPAUEnemyManager@@HH@Z"
@@ -9569,8 +9569,8 @@ relocations = [
 ]
 
 [units.enemy-manager-draw-high-prio]
-source = "src/EnemyManagerDraw.cpp"
-object = "build/matching/EnemyManagerDraw.obj"
+source = "src/EnemyManager.cpp"
+object = "build/matching/EnemyManager.obj"
 profile = ["/MT", "/EHsc", "/Gs", "/DNDEBUG", "/Zi", "/Gy", "/GF", "/Oi", "/Gr", "/O2", "/Ob1", "/Oy-", "/I", "src"]
 functions = ["EnemyManager::OnDrawHighPrio"]
 symbol = "?OnDrawHighPrio@EnemyManager@@SIHPAU1@@Z"
@@ -9583,8 +9583,8 @@ relocations = [
 ]
 
 [units.enemy-manager-draw-low-prio]
-source = "src/EnemyManagerDraw.cpp"
-object = "build/matching/EnemyManagerDraw.obj"
+source = "src/EnemyManager.cpp"
+object = "build/matching/EnemyManager.obj"
 profile = ["/MT", "/EHsc", "/Gs", "/DNDEBUG", "/Zi", "/Gy", "/GF", "/Oi", "/Gr", "/O2", "/Ob1", "/Oy-", "/I", "src"]
 functions = ["EnemyManager::OnDrawLowPrio"]
 symbol = "?OnDrawLowPrio@EnemyManager@@SIHPAU1@@Z"
@@ -10355,8 +10355,8 @@ size = 0xF
 relocations = []
 
 [units.front-reset]
-source = "src/FrontSupport.cpp"
-object = "build/matching/FrontSupport.obj"
+source = "src/FrontManager.cpp"
+object = "build/matching/FrontManager.obj"
 profile = ["/MT", "/EHsc", "/Gs", "/DNDEBUG", "/Zi", "/Gy", "/GF", "/Oi", "/Gr", "/O2", "/Ob1", "/Oy-", "/I", "src"]
 functions = ["FrontFactoryConstructView::Reset"]
 symbol = "?Reset@FrontFactoryConstructView@@QAEHXZ"
@@ -10390,8 +10390,8 @@ relocations = [
 ]
 
 [units.anm-matrix-runtime-set-identity]
-source = "src/AnmMatrixRuntime.cpp"
-object = "build/matching/AnmMatrixRuntime.obj"
+source = "src/AnmManagerDraw.cpp"
+object = "build/matching/AnmManagerDraw.obj"
 profile = ["/MT", "/EHsc", "/Gs", "/DNDEBUG", "/Zi", "/Gy", "/GF", "/Oi", "/Gr", "/O2", "/Ob1", "/Oy-", "/I", "src"]
 functions = ["AnmMatrixRuntime::SetIdentity"]
 symbol = "?SetIdentity@AnmMatrixRuntime@@QAEPAU1@XZ"
@@ -10713,8 +10713,8 @@ size = 0xD
 relocations = []
 
 [units.anm-manager-reset-frame-debug-info]
-source = "src/AnmManagerStateReset.cpp"
-object = "build/matching/AnmManagerStateReset.obj"
+source = "src/AnmManagerDraw.cpp"
+object = "build/matching/AnmManagerDraw.obj"
 profile = ["/MT", "/EHsc", "/Gs", "/DNDEBUG", "/Zi", "/Gy", "/GF", "/Oi", "/Gr", "/O2", "/Ob1", "/Oy-", "/I", "src"]
 functions = ["AnmManager::ResetFrameDebugInfo"]
 symbol = "?ResetFrameDebugInfo@AnmManager@@QAEXXZ"
@@ -10723,8 +10723,8 @@ size = 0xF
 relocations = []
 
 [units.anm-manager-clear-camera-settings]
-source = "src/AnmManagerStateReset.cpp"
-object = "build/matching/AnmManagerStateReset.obj"
+source = "src/AnmManagerDraw.cpp"
+object = "build/matching/AnmManagerDraw.obj"
 profile = ["/MT", "/EHsc", "/Gs", "/DNDEBUG", "/Zi", "/Gy", "/GF", "/Oi", "/Gr", "/O2", "/Ob1", "/Oy-", "/I", "src"]
 functions = ["AnmManager::ClearCameraSettings"]
 symbol = "?ClearCameraSettings@AnmManager@@QAEXXZ"
@@ -11103,8 +11103,8 @@ relocations = [
 ]
 
 [units.anm-manager-release-vertex-buffer]
-source = "src/AnmManagerVertexBuffer.cpp"
-object = "build/matching/AnmManagerVertexBuffer.obj"
+source = "src/AnmManagerDraw.cpp"
+object = "build/matching/AnmManagerDraw.obj"
 profile = ["/MT", "/EHsc", "/Gs", "/DNDEBUG", "/Zi", "/Gy", "/GF", "/Oi", "/Gr", "/O2", "/Ob1", "/Oy-", "/I", "src"]
 functions = ["AnmManager::ReleaseVertexBuffer"]
 symbol = "?ReleaseVertexBuffer@AnmManager@@QAEXXZ"
@@ -11113,8 +11113,8 @@ size = 0x1F
 relocations = []
 
 [units.preload-front-startup]
-source = "src/FrontStartupLifecycle.cpp"
-object = "build/matching/FrontStartupLifecycle.obj"
+source = "src/FrontManager.cpp"
+object = "build/matching/FrontManager.obj"
 profile = ["/MT", "/EHsc", "/Gs", "/DNDEBUG", "/Zi", "/Gy", "/GF", "/Oi", "/Gr", "/O2", "/Ob1", "/Oy-", "/I", "src"]
 functions = ["PreloadFrontStartup"]
 symbol = "?PreloadFrontStartup@@YIHXZ"
@@ -11127,8 +11127,8 @@ relocations = [
 ]
 
 [units.release-front-anm]
-source = "src/FrontStartupLifecycle.cpp"
-object = "build/matching/FrontStartupLifecycle.obj"
+source = "src/FrontManager.cpp"
+object = "build/matching/FrontManager.obj"
 profile = ["/MT", "/EHsc", "/Gs", "/DNDEBUG", "/Zi", "/Gy", "/GF", "/Oi", "/Gr", "/O2", "/Ob1", "/Oy-", "/I", "src"]
 functions = ["SupervisorDeletedReleaseSubsystemC"]
 symbol = "?SupervisorDeletedReleaseSubsystemC@@YIXXZ"
@@ -11260,8 +11260,8 @@ relocations = [
 ]
 
 [units.front-release-core]
-source = "src/FrontRelease.cpp"
-object = "build/matching/FrontRelease.obj"
+source = "src/FrontManager.cpp"
+object = "build/matching/FrontManager.obj"
 profile = ["/MT", "/EHsc", "/Gs", "/DNDEBUG", "/Zi", "/Gy", "/GF", "/Oi", "/Gr", "/O2", "/Ob1", "/Oy-", "/I", "src"]
 functions = ["FrontFactoryConstructView::ReleaseCore"]
 symbol = "?ReleaseCore@FrontFactoryConstructView@@QAEHXZ"
@@ -11275,8 +11275,8 @@ relocations = [
 
 
 [units.front-release-game-subsystem]
-source = "src/FrontRelease.cpp"
-object = "build/matching/FrontRelease.obj"
+source = "src/FrontManager.cpp"
+object = "build/matching/FrontManager.obj"
 profile = ["/MT", "/EHsc", "/Gs", "/DNDEBUG", "/Zi", "/Gy", "/GF", "/Oi", "/Gr", "/O2", "/Ob1", "/Oy-", "/I", "src"]
 functions = ["ReleaseGameSubsystem"]
 symbol = "?ReleaseGameSubsystem@@YIXPAX@Z"
@@ -11403,8 +11403,8 @@ size = 0x19
 relocations = []
 
 [units.game-manager-side-add-score]
-source = "src/GameManagerSideScore.cpp"
-object = "build/matching/GameManagerSideScore.obj"
+source = "src/GameManager.cpp"
+object = "build/matching/GameManager.obj"
 profile = ["/MT", "/EHsc", "/Gs", "/DNDEBUG", "/Zi", "/Gy", "/GF", "/Oi", "/Gr", "/O2", "/Ob1", "/Oy-", "/I", "src"]
 functions = ["GameManagerSide::AddScore"]
 symbol = "?AddScore@GameManagerSide@@QAEXH@Z"
@@ -12022,8 +12022,8 @@ size = 0x11
 relocations = []
 
 [units.anm-projection-abs]
-source = "src/AnmProjectionAbs.cpp"
-object = "build/matching/AnmProjectionAbs.obj"
+source = "src/AnmManagerDraw.cpp"
+object = "build/matching/AnmManagerDraw.obj"
 profile = ["/MT", "/EHsc", "/Gs", "/DNDEBUG", "/Zi", "/Gy", "/GF", "/Oi", "/Gr", "/O2", "/Ob1", "/Oy-", "/I", "src"]
 functions = ["AnmProjectionAbs"]
 symbol = "?AnmProjectionAbs@@YGOM@Z"
@@ -12032,8 +12032,8 @@ size = 0x0C
 relocations = []
 
 [units.enemy-ecl-get-subroutine-count]
-source = "src/EnemySmallLeaves.cpp"
-object = "build/matching/EnemySmallLeaves.obj"
+source = "src/EnemyRuntime.cpp"
+object = "build/matching/EnemyRuntime.obj"
 profile = ["/MT", "/EHsc", "/Gs", "/DNDEBUG", "/Zi", "/Gy", "/GF", "/Oi", "/Gr", "/O2", "/Ob1", "/Oy-", "/I", "src"]
 functions = ["EclManager::GetSubroutineCount"]
 symbol = "?GetSubroutineCount@EclManager@@QAEHXZ"
@@ -12042,8 +12042,8 @@ size = 0x07
 relocations = []
 
 [units.enemy-ecl-get-subroutine]
-source = "src/EnemySmallLeaves.cpp"
-object = "build/matching/EnemySmallLeaves.obj"
+source = "src/EnemyRuntime.cpp"
+object = "build/matching/EnemyRuntime.obj"
 profile = ["/MT", "/EHsc", "/Gs", "/DNDEBUG", "/Zi", "/Gy", "/GF", "/Oi", "/Gr", "/O2", "/Ob1", "/Oy-", "/I", "src"]
 functions = ["EclManager::GetSubroutine"]
 symbol = "?GetSubroutine@EclManager@@QAEPAXH@Z"
@@ -12052,8 +12052,8 @@ size = 0x10
 relocations = []
 
 [units.enemy-reset-bullet-rank-influence]
-source = "src/EnemySmallLeaves.cpp"
-object = "build/matching/EnemySmallLeaves.obj"
+source = "src/EnemyRuntime.cpp"
+object = "build/matching/EnemyRuntime.obj"
 profile = ["/MT", "/EHsc", "/Gs", "/DNDEBUG", "/Zi", "/Gy", "/GF", "/Oi", "/Gr", "/O2", "/Ob1", "/Oy-", "/I", "src"]
 functions = ["Enemy::ResetBulletRankInfluence"]
 symbol = "?ResetBulletRankInfluence@Enemy@@QAEXXZ"
@@ -12110,8 +12110,8 @@ relocations = [
 ]
 
 [units.enemy-manager-find-active-by-side-category]
-source = "src/EnemyManagerLookup.cpp"
-object = "build/matching/EnemyManagerLookup.obj"
+source = "src/EnemyManager.cpp"
+object = "build/matching/EnemyManager.obj"
 profile = ["/MT", "/EHsc", "/Gs", "/DNDEBUG", "/Zi", "/Gy", "/GF", "/Oi", "/Gr", "/O2", "/Ob1", "/Oy-", "/I", "src"]
 functions = ["EnemyManager::FindActiveEnemyBySideCategory"]
 symbol = "?FindActiveEnemyBySideCategory@EnemyManager@@QAEPAUEnemy@@H@Z"
@@ -12329,8 +12329,8 @@ size = 0x12
 relocations = []
 
 [units.anm-manager-release-surfaces]
-source = "src/AnmManagerReleaseSurfaces.cpp"
-object = "build/matching/AnmManagerReleaseSurfaces.obj"
+source = "src/AnmManagerDraw.cpp"
+object = "build/matching/AnmManagerDraw.obj"
 profile = ["/MT", "/EHsc", "/Gs", "/DNDEBUG", "/Zi", "/Gy", "/GF", "/Oi", "/Gr", "/O2", "/Ob1", "/Oy-", "/I", "src"]
 functions = ["AnmManager::ReleaseSurfaces"]
 symbol = "?ReleaseSurfaces@AnmManager@@QAEXXZ"
@@ -12468,8 +12468,8 @@ relocations = [
 ]
 
 [units.enemy-spawn-exattack-type1]
-source = "src/EnemyExAttackLeaves.cpp"
-object = "build/matching/EnemyExAttackLeaves.obj"
+source = "src/EnemyRuntime.cpp"
+object = "build/matching/EnemyRuntime.obj"
 profile = ["/MT", "/EHsc", "/Gs", "/DNDEBUG", "/Zi", "/Gy", "/GF", "/Oi", "/Gr", "/O2", "/Ob1", "/Oy-", "/I", "src"]
 functions = ["EnemyEclExInstruction0"]
 symbol = "?EnemyEclExInstruction0@@YIXPAUEnemy@@PAUEnemyEclExInstructionView@@@Z"
@@ -12481,8 +12481,8 @@ relocations = [
 ]
 
 [units.enemy-spawn-exattack-type7]
-source = "src/EnemyExAttackLeaves.cpp"
-object = "build/matching/EnemyExAttackLeaves.obj"
+source = "src/EnemyRuntime.cpp"
+object = "build/matching/EnemyRuntime.obj"
 profile = ["/MT", "/EHsc", "/Gs", "/DNDEBUG", "/Zi", "/Gy", "/GF", "/Oi", "/Gr", "/O2", "/Ob1", "/Oy-", "/I", "src"]
 functions = ["EnemyEclExInstruction3"]
 symbol = "?EnemyEclExInstruction3@@YIXPAUEnemy@@PAUEnemyEclExInstructionView@@@Z"
@@ -12494,8 +12494,8 @@ relocations = [
 ]
 
 [units.enemy-spawn-exattack-type8]
-source = "src/EnemyExAttackLeaves.cpp"
-object = "build/matching/EnemyExAttackLeaves.obj"
+source = "src/EnemyRuntime.cpp"
+object = "build/matching/EnemyRuntime.obj"
 profile = ["/MT", "/EHsc", "/Gs", "/DNDEBUG", "/Zi", "/Gy", "/GF", "/Oi", "/Gr", "/O2", "/Ob1", "/Oy-", "/I", "src"]
 functions = ["EnemyEclExInstruction5"]
 symbol = "?EnemyEclExInstruction5@@YIXPAUEnemy@@PAUEnemyEclExInstructionView@@@Z"
@@ -12507,8 +12507,8 @@ relocations = [
 ]
 
 [units.enemy-spawn-exattack-type9]
-source = "src/EnemyExAttackLeaves.cpp"
-object = "build/matching/EnemyExAttackLeaves.obj"
+source = "src/EnemyRuntime.cpp"
+object = "build/matching/EnemyRuntime.obj"
 profile = ["/MT", "/EHsc", "/Gs", "/DNDEBUG", "/Zi", "/Gy", "/GF", "/Oi", "/Gr", "/O2", "/Ob1", "/Oy-", "/I", "src"]
 functions = ["EnemyEclExInstruction4"]
 symbol = "?EnemyEclExInstruction4@@YIXPAUEnemy@@PAUEnemyEclExInstructionView@@@Z"
@@ -12520,8 +12520,8 @@ relocations = [
 ]
 
 [units.enemy-spawn-exattack-type23]
-source = "src/EnemyExAttackLeaves.cpp"
-object = "build/matching/EnemyExAttackLeaves.obj"
+source = "src/EnemyRuntime.cpp"
+object = "build/matching/EnemyRuntime.obj"
 profile = ["/MT", "/EHsc", "/Gs", "/DNDEBUG", "/Zi", "/Gy", "/GF", "/Oi", "/Gr", "/O2", "/Ob1", "/Oy-", "/I", "src"]
 functions = ["EnemyEclExInstruction10"]
 symbol = "?EnemyEclExInstruction10@@YIXPAUEnemy@@PAUEnemyEclExInstructionView@@@Z"
@@ -12533,8 +12533,8 @@ relocations = [
 ]
 
 [units.enemy-spawn-exattack-type24]
-source = "src/EnemyExAttackLeaves.cpp"
-object = "build/matching/EnemyExAttackLeaves.obj"
+source = "src/EnemyRuntime.cpp"
+object = "build/matching/EnemyRuntime.obj"
 profile = ["/MT", "/EHsc", "/Gs", "/DNDEBUG", "/Zi", "/Gy", "/GF", "/Oi", "/Gr", "/O2", "/Ob1", "/Oy-", "/I", "src"]
 functions = ["EnemyEclExInstruction11"]
 symbol = "?EnemyEclExInstruction11@@YIXPAUEnemy@@PAUEnemyEclExInstructionView@@@Z"
@@ -12556,8 +12556,8 @@ size = 0x29
 relocations = []
 
 [units.enemy-ecl-opcode1]
-source = "src/EnemyEclOpcode1.cpp"
-object = "build/matching/EnemyEclOpcode1.obj"
+source = "src/EnemyRuntime.cpp"
+object = "build/matching/EnemyRuntime.obj"
 profile = ["/MT", "/EHsc", "/Gs", "/DNDEBUG", "/Zi", "/Gy", "/GF", "/Oi", "/Gr", "/O2", "/Ob1", "/Oy-", "/I", "src"]
 functions = ["EnemyEclExInstruction1"]
 symbol = "?EnemyEclExInstruction1@@YIXPAUEnemy@@PAUEnemyEclExInstructionView@@@Z"
@@ -12569,8 +12569,8 @@ relocations = [
 ]
 
 [units.enemy-spawn-exattack-type10]
-source = "src/EnemyExAttackMoreLeaves.cpp"
-object = "build/matching/EnemyExAttackMoreLeaves.obj"
+source = "src/EnemyRuntime.cpp"
+object = "build/matching/EnemyRuntime.obj"
 profile = ["/MT", "/EHsc", "/Gs", "/DNDEBUG", "/Zi", "/Gy", "/GF", "/Oi", "/Gr", "/O2", "/Ob1", "/Oy-", "/I", "src"]
 functions = ["EnemyEclExInstruction6"]
 symbol = "?EnemyEclExInstruction6@@YIXPAUEnemy@@PAUEnemyEclExInstructionView@@@Z"
@@ -12582,8 +12582,8 @@ relocations = [
 ]
 
 [units.enemy-spawn-exattack-type11]
-source = "src/EnemyExAttackMoreLeaves.cpp"
-object = "build/matching/EnemyExAttackMoreLeaves.obj"
+source = "src/EnemyRuntime.cpp"
+object = "build/matching/EnemyRuntime.obj"
 profile = ["/MT", "/EHsc", "/Gs", "/DNDEBUG", "/Zi", "/Gy", "/GF", "/Oi", "/Gr", "/O2", "/Ob1", "/Oy-", "/I", "src"]
 functions = ["EnemyEclExInstruction7"]
 symbol = "?EnemyEclExInstruction7@@YIXPAUEnemy@@PAUEnemyEclExInstructionView@@@Z"
@@ -12595,8 +12595,8 @@ relocations = [
 ]
 
 [units.enemy-spawn-exattack-type12]
-source = "src/EnemyExAttackMoreLeaves.cpp"
-object = "build/matching/EnemyExAttackMoreLeaves.obj"
+source = "src/EnemyRuntime.cpp"
+object = "build/matching/EnemyRuntime.obj"
 profile = ["/MT", "/EHsc", "/Gs", "/DNDEBUG", "/Zi", "/Gy", "/GF", "/Oi", "/Gr", "/O2", "/Ob1", "/Oy-", "/I", "src"]
 functions = ["EnemyEclExInstruction8"]
 symbol = "?EnemyEclExInstruction8@@YIXPAUEnemy@@PAUEnemyEclExInstructionView@@@Z"
@@ -12608,8 +12608,8 @@ relocations = [
 ]
 
 [units.enemy-spawn-exattack-type22-burst]
-source = "src/EnemyExAttackMoreLeaves.cpp"
-object = "build/matching/EnemyExAttackMoreLeaves.obj"
+source = "src/EnemyRuntime.cpp"
+object = "build/matching/EnemyRuntime.obj"
 profile = ["/MT", "/EHsc", "/Gs", "/DNDEBUG", "/Zi", "/Gy", "/GF", "/Oi", "/Gr", "/O2", "/Ob1", "/Oy-", "/I", "src"]
 functions = ["EnemyEclExInstruction9"]
 symbol = "?EnemyEclExInstruction9@@YIXPAUEnemy@@PAUEnemyEclExInstructionView@@@Z"
@@ -12817,8 +12817,8 @@ relocations = [
 ]
 
 [units.frontside-begin-aux-transition]
-source = "src/FrontSideAuxTransition.cpp"
-object = "build/matching/FrontSideAuxTransition.obj"
+source = "src/FrontManager.cpp"
+object = "build/matching/FrontManager.obj"
 profile = ["/MT", "/EHsc", "/Gs", "/DNDEBUG", "/Zi", "/Gy", "/GF", "/Oi", "/Gr", "/O2", "/Ob1", "/Oy-", "/I", "src"]
 functions = ["FrontSide::BeginAuxTransition"]
 symbol = "?BeginAuxTransition@FrontSide@@QAEXXZ"
@@ -12829,8 +12829,8 @@ relocations = [
 ]
 
 [units.front-message-runtime-reset]
-source = "src/FrontMessageRuntimeReset.cpp"
-object = "build/matching/FrontMessageRuntimeReset.obj"
+source = "src/FrontMessage.cpp"
+object = "build/matching/FrontMessage.obj"
 profile = ["/MT", "/EHsc", "/Gs", "/DNDEBUG", "/Zi", "/Gy", "/GF", "/Oi", "/Gr", "/O2", "/Ob1", "/Oy-", "/I", "src"]
 functions = ["FrontMessageRuntimeView::Reset"]
 symbol = "?Reset@FrontMessageRuntimeView@@QAEHXZ"
@@ -12839,8 +12839,8 @@ size = 0x17
 relocations = []
 
 [units.enemy-ecl-opcode2]
-source = "src/EnemyEclOpcode2.cpp"
-object = "build/matching/EnemyEclOpcode2.obj"
+source = "src/EnemyRuntime.cpp"
+object = "build/matching/EnemyRuntime.obj"
 profile = ["/MT", "/EHsc", "/Gs", "/DNDEBUG", "/Zi", "/Gy", "/GF", "/Oi", "/Gr", "/O2", "/Ob1", "/Oy-", "/I", "src"]
 functions = ["EnemyEclExInstruction2"]
 symbol = "?EnemyEclExInstruction2@@YIXPAUEnemy@@PAUEnemyEclExInstructionView@@@Z"
@@ -12868,8 +12868,8 @@ relocations = [
 ]
 
 [units.enemy-ecl-release-attached-effects]
-source = "src/EnemyEclStateEffects.cpp"
-object = "build/matching/EnemyEclStateEffects.obj"
+source = "src/EnemyRuntime.cpp"
+object = "build/matching/EnemyRuntime.obj"
 profile = ["/MT", "/EHsc", "/Gs", "/DNDEBUG", "/Zi", "/Gy", "/GF", "/Oi", "/Gr", "/O2", "/Ob1", "/Oy-", "/I", "src"]
 functions = ["Th09EclRunState::ReleaseAttachedEffects"]
 symbol = "?ReleaseAttachedEffects@Th09EclRunState@@YIXPAUEnemy@@@Z"
@@ -12878,8 +12878,8 @@ size = 0x40
 relocations = []
 
 [units.enemy-draw-interpolate-wrapped-angle]
-source = "src/EnemyManagerDraw.cpp"
-object = "build/matching/EnemyManagerDraw.obj"
+source = "src/EnemyManager.cpp"
+object = "build/matching/EnemyManager.obj"
 profile = ["/MT", "/EHsc", "/Gs", "/DNDEBUG", "/Zi", "/Gy", "/GF", "/Oi", "/Gr", "/O2", "/Ob1", "/Oy-", "/I", "src"]
 functions = ["EnemyDrawInterpolateWrappedAngle"]
 symbol = "?EnemyDrawInterpolateWrappedAngle@@YGMMMM@Z"
@@ -12946,8 +12946,8 @@ size = 0x10
 relocations = []
 
 [units.enemy-ecl-manager-release-raw-file]
-source = "src/EnemyEclManagerReleaseRawFile.cpp"
-object = "build/matching/EnemyEclManagerReleaseRawFile.obj"
+source = "src/EnemyRuntime.cpp"
+object = "build/matching/EnemyRuntime.obj"
 profile = ["/MT", "/EHsc", "/Gs", "/DNDEBUG", "/Zi", "/Gy", "/GF", "/Oi", "/Gr", "/O2", "/Ob1", "/Oy-", "/I", "src"]
 functions = ["EnemyEclManagerReleaseView::ReleaseRawFile"]
 symbol = "?ReleaseRawFile@EnemyEclManagerReleaseView@@QAEXXZ"
@@ -13300,8 +13300,8 @@ relocations = [
 ]
 
 [units.enemy-manager-card-attack-spawn]
-source = "src/EnemyManagerCardAttackSpawn.cpp"
-object = "build/matching/EnemyManagerCardAttackSpawn.obj"
+source = "src/EnemyManager.cpp"
+object = "build/matching/EnemyManager.obj"
 profile = ["/MT", "/EHsc", "/Gs", "/DNDEBUG", "/Zi", "/Gy", "/GF", "/Oi", "/Gr", "/O2", "/Ob1", "/Oy-", "/I", "src"]
 functions = ["EnemyManagerCardAttackSpawnView::SpawnFromCardAttack"]
 symbol = "?SpawnFromCardAttack@EnemyManagerCardAttackSpawnView@@QAEPAXHPAUCardAttackSpawnPosition@@HHHH@Z"
@@ -13611,8 +13611,8 @@ relocations = [
 ]
 
 [units.game-manager-valuecc-subtract-saturating]
-source = "src/GameManagerValueCC.cpp"
-object = "build/matching/GameManagerValueCC.obj"
+source = "src/GameManager.cpp"
+object = "build/matching/GameManager.obj"
 profile = ["/MT", "/EHsc", "/Gs", "/DNDEBUG", "/Zi", "/Gy", "/GF", "/Oi", "/Gr", "/O2", "/Ob1", "/Oy-", "/I", "src"]
 functions = ["GameManagerValueCCView::SubtractSaturating"]
 symbol = "?SubtractSaturating@GameManagerValueCCView@@QAEXH@Z"
@@ -13644,8 +13644,8 @@ relocations = [
 ]
 
 [units.chain-release]
-source = "src/ChainRelease.cpp"
-object = "build/matching/ChainReleaseSingle.obj"
+source = "src/ChainCut.cpp"
+object = "build/matching/ChainCut.obj"
 profile = ["/MT", "/EHsc", "/Gs", "/DNDEBUG", "/Zi", "/Gy", "/GF", "/Oi", "/Gr", "/O2", "/Ob0", "/Oy-", "/I", "src"]
 functions = ["Chain::Release"]
 symbol = "?Release@Chain@@QAEXXZ"
@@ -13685,8 +13685,8 @@ relocations = [
 ]
 
 [units.game-manager-inverse-transform-popup-x]
-source = "src/GameManagerCoordinates.cpp"
-object = "build/matching/GameManagerCoordinates.obj"
+source = "src/GameManager.cpp"
+object = "build/matching/GameManager.obj"
 profile = ["/MT", "/EHsc", "/Gs", "/DNDEBUG", "/Zi", "/Gy", "/GF", "/Oi", "/Gr", "/O2", "/Ob1", "/Oy-", "/I", "src"]
 functions = ["GameManager::InverseTransformPopupX"]
 symbol = "?InverseTransformPopupX@GameManager@@QAEMM@Z"
@@ -13698,8 +13698,8 @@ relocations = [
 ]
 
 [units.game-manager-inverse-transform-popup-y]
-source = "src/GameManagerCoordinates.cpp"
-object = "build/matching/GameManagerCoordinates.obj"
+source = "src/GameManager.cpp"
+object = "build/matching/GameManager.obj"
 profile = ["/MT", "/EHsc", "/Gs", "/DNDEBUG", "/Zi", "/Gy", "/GF", "/Oi", "/Gr", "/O2", "/Ob1", "/Oy-", "/I", "src"]
 functions = ["GameManager::InverseTransformPopupY"]
 symbol = "?InverseTransformPopupY@GameManager@@QAEMM@Z"
@@ -13711,8 +13711,8 @@ relocations = [
 ]
 
 [units.enemy-manager-spawn-opposing-ecl]
-source = "src/EnemyManagerSpawnOpposingEcl.cpp"
-object = "build/matching/EnemyManagerSpawnOpposingEcl.obj"
+source = "src/EnemyManager.cpp"
+object = "build/matching/EnemyManager.obj"
 profile = ["/MT", "/EHsc", "/Gs", "/DNDEBUG", "/Zi", "/Gy", "/GF", "/Oi", "/Gr", "/O2", "/Ob1", "/Oy-", "/I", "src"]
 functions = ["EnemyManager::SpawnEnemyUsingOpposingEcl"]
 symbol = "?SpawnEnemyUsingOpposingEcl@EnemyManager@@QAEPAUEnemy@@HPAUEnemyFloat3@@HHHPAH@Z"
@@ -14214,8 +14214,8 @@ relocations = [
 ]
 
 [units.enemy-position-clamp]
-source = "src/EnemyClampPosition.cpp"
-object = "build/matching/EnemyClampPosition.obj"
+source = "src/EnemyRuntime.cpp"
+object = "build/matching/EnemyRuntime.obj"
 profile = ["/MT", "/EHsc", "/Gs", "/DNDEBUG", "/Zi", "/Gy", "/GF", "/Oi", "/Gr", "/O2", "/Ob1", "/Oy-", "/I", "src"]
 functions = ["Enemy::ClampPositionToMovementBounds"]
 symbol = "?ClampPositionToMovementBounds@Enemy@@QAEXXZ"
@@ -14239,8 +14239,8 @@ relocations = [
 ]
 
 [units.enemy-ecl-load]
-source = "src/EnemyEclLoad.cpp"
-object = "build/matching/EnemyEclLoad.obj"
+source = "src/EnemyRuntime.cpp"
+object = "build/matching/EnemyRuntime.obj"
 profile = ["/MT", "/EHsc", "/Gs", "/DNDEBUG", "/Zi", "/Gy", "/GF", "/Oi", "/Gr", "/O2", "/Ob1", "/Oy-", "/I", "src"]
 functions = ["EclManager::Load"]
 symbol = "?Load@EclManager@@QAEHPAD@Z"
@@ -14381,8 +14381,8 @@ relocations = [
 ]
 
 [units.front-enemy-indicator]
-source = "src/FrontEnemyIndicator.cpp"
-object = "build/matching/FrontEnemyIndicator.obj"
+source = "src/FrontManager.cpp"
+object = "build/matching/FrontManager.obj"
 profile = ["/MT", "/EHsc", "/Gs", "/DNDEBUG", "/Zi", "/Gy", "/GF", "/Oi", "/Gr", "/O2", "/Ob1", "/Oy-", "/I", "src"]
 functions = ["FrontFactoryConstructView::SetSideEnemyIndicatorPosition"]
 symbol = "?SetSideEnemyIndicatorPosition@FrontFactoryConstructView@@QAEXHPBUFloat3@@@Z"
@@ -14402,8 +14402,8 @@ relocations = [
 ]
 
 [units.anm-capture-service]
-source = "src/AnmCaptureService.cpp"
-object = "build/matching/AnmCaptureService.obj"
+source = "src/AnmManagerDraw.cpp"
+object = "build/matching/AnmManagerDraw.obj"
 profile = ["/MT", "/EHsc", "/Gs", "/DNDEBUG", "/Zi", "/Gy", "/GF", "/Oi", "/Gr", "/O2", "/Ob1", "/Oy-", "/I", "src"]
 functions = ["AnmManager::ServiceCaptureRequests"]
 symbol = "?ServiceCaptureRequests@AnmManager@@QAEXXZ"
@@ -14474,8 +14474,8 @@ relocations = [
 ]
 
 [units.front-factory]
-source = "src/FrontFactory.cpp"
-object = "build/matching/FrontFactory.obj"
+source = "src/FrontManager.cpp"
+object = "build/matching/FrontManager.obj"
 profile = ["/MT", "/EHsc", "/Gs", "/DNDEBUG", "/Zi", "/Gy", "/GF", "/Oi", "/Gr", "/O2", "/Ob1", "/Oy-", "/I", "src"]
 functions = ["CreateGameSubsystem"]
 symbol = "?CreateGameSubsystem@@YIPAXXZ"
@@ -14569,8 +14569,8 @@ relocations = [
 ]
 
 [units.anm-texture-strip-horizontal]
-source = "src/AnmTextureStrip.cpp"
-object = "build/matching/AnmTextureStrip.obj"
+source = "src/AnmManagerDraw.cpp"
+object = "build/matching/AnmManagerDraw.obj"
 profile = ["/MT", "/EHsc", "/Gs", "/DNDEBUG", "/Zi", "/Gy", "/GF", "/Oi", "/Gr", "/O2", "/Ob1", "/Oy-", "/I", "src"]
 functions = ["AnmManager::InitializeHorizontalTextureStrip"]
 symbol = "?InitializeHorizontalTextureStrip@AnmManager@@QAEHPAUAnmVm@@PAUVertexTex1DiffuseXyzrhw@@H@Z"
@@ -14579,8 +14579,8 @@ size = 0xC7
 relocations = []
 
 [units.anm-texture-strip-vertical]
-source = "src/AnmTextureStrip.cpp"
-object = "build/matching/AnmTextureStrip.obj"
+source = "src/AnmManagerDraw.cpp"
+object = "build/matching/AnmManagerDraw.obj"
 profile = ["/MT", "/EHsc", "/Gs", "/DNDEBUG", "/Zi", "/Gy", "/GF", "/Oi", "/Gr", "/O2", "/Ob1", "/Oy-", "/I", "src"]
 functions = ["AnmManager::InitializeVerticalTextureStrip"]
 symbol = "?InitializeVerticalTextureStrip@AnmManager@@QAEHPAUAnmVm@@PAUVertexTex1DiffuseXyzrhw@@H@Z"
@@ -14798,8 +14798,8 @@ relocations = [
 ]
 
 [units.front-death-transition]
-source = "src/FrontDeathTransition.cpp"
-object = "build/matching/FrontDeathTransition.obj"
+source = "src/FrontManager.cpp"
+object = "build/matching/FrontManager.obj"
 profile = ["/MT", "/EHsc", "/Gs", "/DNDEBUG", "/Zi", "/Gy", "/GF", "/Oi", "/Gr", "/O2", "/Ob1", "/Oy-", "/I", "src"]
 functions = ["FrontFactoryConstructView::SelectOpponentSide"]
 symbol = "?SelectOpponentSide@FrontFactoryConstructView@@QAEXH@Z"
@@ -15780,8 +15780,8 @@ relocations = [
   { offset = 0x198, type = "DIR32", symbol = "$L3401", target = 0x00404838 },
 ]
 [units.front-line-strip]
-source = "src/FrontLineStrip.cpp"
-object = "build/matching/FrontLineStrip.obj"
+source = "src/FrontManager.cpp"
+object = "build/matching/FrontManager.obj"
 profile = ["/MT", "/EHsc", "/Gs", "/DNDEBUG", "/Zi", "/Gy", "/GF", "/Oi", "/Gr", "/O2", "/Ob1", "/Oy-", "/I", "src"]
 functions = ["FrontDrawLineStrip"]
 symbol = "?FrontDrawLineStrip@@YIHPAUFrontPanelVertexView@@H@Z"
@@ -15817,8 +15817,8 @@ relocations = [
 ]
 
 [units.front-message-setup]
-source = "src/FrontMessageSetup.cpp"
-object = "build/matching/FrontMessageSetup.obj"
+source = "src/FrontMessage.cpp"
+object = "build/matching/FrontMessage.obj"
 profile = ["/MT", "/EHsc", "/Gs", "/DNDEBUG", "/Zi", "/Gy", "/GF", "/Oi", "/Gr", "/O2", "/Ob1", "/Oy-", "/I", "src"]
 functions = ["FrontMessageRuntimeView::Setup"]
 symbol = "?Setup@FrontMessageRuntimeView@@QAEXHH@Z"
@@ -16061,8 +16061,8 @@ relocations = [
 ]
 
 [units.enemy-manager-spawn-record]
-source = "src/EnemyManagerSpawnRecord.cpp"
-object = "build/matching/EnemyManagerSpawnRecord.obj"
+source = "src/EnemyManager.cpp"
+object = "build/matching/EnemyManager.obj"
 profile = ["/MT", "/EHsc", "/Gs", "/DNDEBUG", "/Zi", "/Gy", "/GF", "/Oi", "/Gr", "/O2", "/Ob1", "/Oy-", "/I", "src"]
 functions = ["EnemyManagerCardAttackSpawnView::SpawnEnemyRecord"]
 symbol = "?SpawnEnemyRecord@EnemyManagerCardAttackSpawnView@@QAEPAXHPAUCardAttackSpawnPosition@@HDHHH@Z"
@@ -16076,8 +16076,8 @@ relocations = [
 ]
 
 [units.enemy-manager-spawn-enemy]
-source = "src/EnemyManagerSpawnEnemy.cpp"
-object = "build/matching/EnemyManagerSpawnEnemy.obj"
+source = "src/EnemyManager.cpp"
+object = "build/matching/EnemyManager.obj"
 profile = ["/MT", "/EHsc", "/Gs", "/DNDEBUG", "/Zi", "/Gy", "/GF", "/Oi", "/Gr", "/O2", "/Ob1", "/Oy-", "/I", "src"]
 functions = ["EnemyManager::SpawnEnemy"]
 symbol = "?SpawnEnemy@EnemyManager@@QAEPAUEnemy@@FPAUEnemyFloat3@@HCHPAHH@Z"
@@ -16431,8 +16431,8 @@ relocations = [
 ]
 
 [units.front-draw-callback]
-source = "src/FrontDrawCallback.cpp"
-object = "build/matching/FrontDrawCallback.obj"
+source = "src/FrontManager.cpp"
+object = "build/matching/FrontManager.obj"
 profile = ["/MT", "/EHsc", "/Gs", "/DNDEBUG", "/Zi", "/Gy", "/GF", "/Oi", "/Gr", "/O2", "/Ob1", "/Oy-", "/I", "src"]
 functions = ["FrontDrawCallback"]
 symbol = "?FrontDrawCallback@@YIHPAX@Z"
@@ -18268,8 +18268,8 @@ relocations = [
 ]
 
 [units.game-manager-is-within-playfield]
-source = "src/GameManagerPlayfield.cpp"
-object = "build/matching/GameManagerPlayfield.obj"
+source = "src/GameManagerSetup.cpp"
+object = "build/matching/GameManagerSetup.obj"
 profile = ["/MT", "/EHsc", "/Gs", "/DNDEBUG", "/Zi", "/Gy", "/GF", "/Oi", "/Gr", "/O2", "/Os", "/Ob1", "/Oy-", "/I", "src"]
 functions = ["GameManager::IsWithinPlayfield"]
 symbol = "?IsWithinPlayfield@GameManager@@QAEHMMMM@Z"
@@ -18339,8 +18339,8 @@ size = 0xBF
 relocations = []
 
 [units.enemy-cleanup-after-deactivation]
-source = "src/EnemyCleanupAfterDeactivation.cpp"
-object = "build/matching/EnemyCleanupAfterDeactivation.obj"
+source = "src/EnemyRuntime.cpp"
+object = "build/matching/EnemyRuntime.obj"
 profile = ["/MT", "/EHsc", "/Gs", "/DNDEBUG", "/Zi", "/Gy", "/GF", "/Oi", "/Gr", "/O2", "/Ob1", "/Oy-", "/I", "src"]
 functions = ["Enemy::CleanupAfterDeactivation"]
 symbol = "?CleanupAfterDeactivation@Enemy@@QAEXXZ"
@@ -18375,8 +18375,8 @@ relocations = [
 ]
 
 [units.chain-release-single-chain]
-source = "src/ChainRelease.cpp"
-object = "build/matching/ChainReleaseSingle.obj"
+source = "src/ChainCut.cpp"
+object = "build/matching/ChainCut.obj"
 profile = ["/MT", "/EHsc", "/Gs", "/DNDEBUG", "/Zi", "/Gy", "/GF", "/Oi", "/Gr", "/O2", "/Ob0", "/Oy-", "/I", "src"]
 functions = ["Chain::ReleaseSingleChain"]
 symbol = "?ReleaseSingleChain@Chain@@QAEXPAVChainElem@@@Z"
@@ -19116,8 +19116,8 @@ relocations = [
 
 
 [units.front-message-initialize-runtime]
-source = "src/FrontMessageInitializeRuntime.cpp"
-object = "build/matching/FrontMessageInitializeRuntime.obj"
+source = "src/FrontMessage.cpp"
+object = "build/matching/FrontMessage.obj"
 profile = ["/MT", "/EHsc", "/Gs", "/DNDEBUG", "/Zi", "/Gy", "/GF", "/Oi", "/Gr", "/O2", "/Ob1", "/Oy-", "/I", "src"]
 functions = ["FrontFactoryConstructView::InitializeMessageRuntime"]
 symbol = "?InitializeMessageRuntime@FrontFactoryConstructView@@QAEXXZ"
@@ -19137,8 +19137,8 @@ relocations = [
 
 
 [units.enemy-manager-kill-all-non-boss]
-source = "src/EnemyManagerClear.cpp"
-object = "build/matching/EnemyManagerClear.obj"
+source = "src/EnemyManager.cpp"
+object = "build/matching/EnemyManager.obj"
 profile = ["/MT", "/EHsc", "/Gs", "/DNDEBUG", "/Zi", "/Gy", "/GF", "/Oi", "/Gr", "/O2", "/Ob1", "/Oy-", "/I", "src"]
 functions = ["EnemyManagerCoreView::KillAllNonBossEnemies"]
 symbol = "?KillAllNonBossEnemies@EnemyManagerCoreView@@QAEHHH@Z"
@@ -19155,8 +19155,8 @@ relocations = [
 
 
 [units.enemy-integrate-motion]
-source = "src/EnemyIntegrateMotion.cpp"
-object = "build/matching/EnemyIntegrateMotion.obj"
+source = "src/EnemyRuntime.cpp"
+object = "build/matching/EnemyRuntime.obj"
 profile = ["/MT", "/EHsc", "/Gs", "/DNDEBUG", "/Zi", "/Gy", "/GF", "/Oi", "/Gr", "/O2", "/Ob1", "/Oy-", "/I", "src"]
 functions = ["Enemy::IntegrateMotion"]
 symbol = "?IntegrateMotion@Enemy@@QAEXXZ"
@@ -19498,8 +19498,8 @@ relocations = [
 ]
 
 [units.front-message-runtime-draw]
-source = "src/FrontMessageRuntimeDraw.cpp"
-object = "build/matching/FrontMessageRuntimeDraw.obj"
+source = "src/FrontSide.cpp"
+object = "build/matching/FrontSide.obj"
 profile = ["/MT", "/EHsc", "/Gs", "/DNDEBUG", "/Zi", "/Gy", "/GF", "/Oi", "/Gr", "/O2", "/Ob0", "/Oy-", "/I", "src"]
 functions = ["FrontMessageRuntimeView::Draw"]
 symbol = "?Draw@FrontMessageRuntimeView@@QAEHXZ"
@@ -19765,8 +19765,8 @@ relocations = [
 ]
 
 [units.front-result-initialize-bonus]
-source = "src/FrontResultBonus.cpp"
-object = "build/matching/FrontResultBonus.obj"
+source = "src/FrontManager.cpp"
+object = "build/matching/FrontManager.obj"
 profile = ["/MT", "/EHsc", "/Gs", "/DNDEBUG", "/Zi", "/Gy", "/GF", "/Oi", "/Gr", "/O2", "/Ob1", "/Oy-", "/I", "src"]
 functions = ["FrontFactoryConstructView::InitializeResultBonus"]
 symbol = "?InitializeResultBonus@FrontFactoryConstructView@@QAEXXZ"
@@ -21391,8 +21391,8 @@ relocations = [
 ]
 
 [units.enemy-handle-death-rewards]
-source = "src/EnemyManagerUpdate.cpp"
-object = "build/matching/EnemyManagerUpdate.obj"
+source = "src/EnemyManager.cpp"
+object = "build/matching/EnemyManager.obj"
 profile = ["/MT", "/EHsc", "/Gs", "/DNDEBUG", "/Zi", "/Gy", "/GF", "/Oi", "/Gr", "/O2", "/Ob1", "/Oy-", "/I", "src"]
 functions = ["Enemy::HandleDeathRewards"]
 symbol = "?HandleDeathRewards@Enemy@@QAEXH@Z"
@@ -21696,8 +21696,8 @@ relocations = [
 ]
 
 [units.game-manager-select-opponent]
-source = "src/GameManagerSelectOpponent.cpp"
-object = "build/matching/GameManagerSelectOpponent.obj"
+source = "src/GameManager.cpp"
+object = "build/matching/GameManager.obj"
 profile = ["/MT", "/EHsc", "/Gs", "/DNDEBUG", "/Zi", "/Gy", "/GF", "/Oi", "/Gr", "/O2", "/Ob1", "/Oy-", "/I", "src"]
 functions = ["GameManager::SelectOpponentConfiguration"]
 symbol = "?SelectOpponentConfiguration@GameManager@@QAEXXZ"
@@ -21819,8 +21819,8 @@ relocations = [
 ]
 
 [units.front-side-draw]
-source = "src/FrontSideDraw.cpp"
-object = "build/matching/FrontSideDraw.obj"
+source = "src/FrontSide.cpp"
+object = "build/matching/FrontSide.obj"
 profile = ["/MT", "/EHsc", "/Gs", "/DNDEBUG", "/Zi", "/Gy", "/GF", "/Oi", "/Gr", "/O2", "/Ob0", "/Oy-", "/I", "src"]
 functions = ["FrontSide::OnDraw"]
 symbol = "?OnDraw@FrontSide@@SIHPAU1@@Z"
@@ -23000,8 +23000,8 @@ relocations = [
 ]
 
 [units.front-calc-callback]
-source = "src/FrontCalcCallback.cpp"
-object = "build/matching/FrontCalcCallback.obj"
+source = "src/FrontManager.cpp"
+object = "build/matching/FrontManager.obj"
 profile = ["/MT", "/EHsc", "/Gs", "/DNDEBUG", "/Zi", "/Gy", "/GF", "/Oi", "/Gr", "/O2", "/Ob1", "/Oy-", "/I", "src"]
 functions = ["FrontCalcCallback"]
 symbol = "?FrontCalcCallback@@YIHPAX@Z"
@@ -23310,8 +23310,8 @@ relocations = [
 ]
 
 [units.front-message-release-for-side-count]
-source = "src/FrontMessageReleaseForSideCount.cpp"
-object = "build/matching/FrontMessageReleaseForSideCount.obj"
+source = "src/FrontMessage.cpp"
+object = "build/matching/FrontMessage.obj"
 profile = ["/MT", "/EHsc", "/Gs", "/DNDEBUG", "/Zi", "/Gy", "/GF", "/Oi", "/Gr", "/O2", "/Ob1", "/Oy-", "/I", "src"]
 functions = ["FrontMessageRuntimeView::ReleaseForSideCount"]
 symbol = "?ReleaseForSideCount@FrontMessageRuntimeView@@QAEXH@Z"
@@ -23335,8 +23335,8 @@ relocations = [
 ]
 
 [units.front-message-load-for-side-count]
-source = "src/FrontMessageLoad.cpp"
-object = "build/matching/FrontMessageLoad.obj"
+source = "src/FrontMessage.cpp"
+object = "build/matching/FrontMessage.obj"
 profile = ["/MT", "/EHsc", "/Gs", "/DNDEBUG", "/Zi", "/Gy", "/GF", "/Oi", "/Gr", "/O2", "/Ob1", "/Oy-", "/I", "src"]
 functions = ["FrontMessageRuntimeView::LoadForSideCount"]
 symbol = "?LoadForSideCount@FrontMessageRuntimeView@@QAEHPAD0H@Z"
@@ -26247,8 +26247,8 @@ relocations = [
 
 
 [units.front-message-random-setup]
-source = "src/FrontMessageRandomSetup.cpp"
-object = "build/matching/FrontMessageRandomSetup.obj"
+source = "src/FrontMessage.cpp"
+object = "build/matching/FrontMessage.obj"
 profile = ["/MT", "/EHsc", "/Gs", "/DNDEBUG", "/Zi", "/Gy", "/GF", "/Oi", "/Gr", "/O2", "/Ob1", "/Oy-", "/I", "src"]
 functions = ["FrontMessageRuntimeView::SetupRandomForSide"]
 symbol = "?SetupRandomForSide@FrontMessageRuntimeView@@QAEXH@Z"
@@ -26273,8 +26273,8 @@ relocations = [
 ]
 
 [units.front-added-callback]
-source = "src/FrontAddedCallback.cpp"
-object = "build/matching/FrontAddedCallback.obj"
+source = "src/FrontSide.cpp"
+object = "build/matching/FrontSide.obj"
 profile = ["/MT", "/EHsc", "/Gs", "/DNDEBUG", "/Zi", "/Gy", "/GF", "/Oi", "/Gr", "/O2", "/Ob0", "/Oy-", "/I", "src"]
 functions = ["FrontAddedCallback"]
 symbol = "?FrontAddedCallback@@YIHPAX@Z"

@@ -1,9 +1,35 @@
+#include "AsciiGameManagerView.hpp"
+#include "Supervisor.hpp"
 #include "GameManagerRuntimeView.hpp"
 #include "PlayStats.hpp"
 #include "RngRuntimeLeaves.hpp"
 #include "SupervisorNetworkState.hpp"
-
 #include "GameManagerOpponentSelectionView.hpp"
+#include "GameManagerValueCC.hpp"
+
+// --- Merged from src/GameManagerCoordinates.cpp ---
+
+float GameManager::TransformPopupX(float value)
+{
+    return (float)g_Supervisor.renderCoordinateOrigin->x + value - this->coordinateOffsetX;
+}
+
+float GameManager::TransformPopupY(float value)
+{
+    return (float)g_Supervisor.renderCoordinateOrigin->y + value - this->coordinateOffsetY;
+}
+
+float GameManager::InverseTransformPopupX(float value)
+{
+    return value - (float)g_Supervisor.renderCoordinateOrigin->x + this->coordinateOffsetX;
+}
+
+float GameManager::InverseTransformPopupY(float value)
+{
+    return value - (float)g_Supervisor.renderCoordinateOrigin->y + this->coordinateOffsetY;
+}
+
+// --- Merged from src/GameManagerSelectOpponent.cpp ---
 
 extern RngRuntimeView g_ReplayRng;
 OpponentSelectionEntry g_OpponentEntries[17] = {
@@ -691,4 +717,26 @@ void GameManager::SelectOpponentConfiguration()
     sides[1].selectedParameter = g_OpponentModeValues[mode];
     valueF4 = selected->valueF4_02;
     selectedEntry = selected;
+}
+
+// --- Merged from src/GameManagerSideScore.cpp ---
+
+void GameManagerSide::AddScore(int score)
+{
+    // Original ADD DWORD accumulates the signed score quotient modulo 2^32.
+    this->state->score = static_cast<int>(
+        static_cast<unsigned int>(this->state->score) +
+        static_cast<unsigned int>(score / 10));
+}
+
+// --- Merged from src/GameManagerValueCC.cpp ---
+
+void GameManagerValueCCView::SubtractSaturating(int amount)
+{
+    // Original SUB DWORD wraps before the native signed nonnegative clamp.
+    value1C = static_cast<int>(
+        static_cast<unsigned int>(value1C) -
+        static_cast<unsigned int>(amount));
+    if (value1C < 0)
+        value1C = 0;
 }

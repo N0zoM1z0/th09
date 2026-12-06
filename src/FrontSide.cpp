@@ -1,17 +1,28 @@
-// Target-bound TH09 FrontSide HUD owner; OnUpdate's complete 2381-byte
-// replay includes every field/call relocation under pinned VC7.1 O2/Ob1.
 #include "FrontSide.hpp"
-#define TH09_GAME_MANAGER_TYPES_ONLY
 #include "GameManagerRuntimeView.hpp"
-#undef TH09_GAME_MANAGER_TYPES_ONLY
 #include "Supervisor.hpp"
-
 #include "AnmManager.hpp"
 #include "ZunMemory.hpp"
-
 #include <new>
 #include <stdlib.h>
 #include <string.h>
+#include "Float3.hpp"
+#include <d3d8.h>
+#include <stddef.h>
+#include "AsciiManager.hpp"
+#include "FrontFactoryConstructView.hpp"
+#include "FrontNativePanelVertices.hpp"
+#include "ZunTimer.hpp"
+#include "FrontMessageRuntimeView.hpp"
+
+// --- Merged from src/FrontSide.cpp ---
+
+// Target-bound TH09 FrontSide HUD owner; OnUpdate's complete 2381-byte
+// replay includes every field/call relocation under pinned VC7.1 O2/Ob1.
+#define TH09_GAME_MANAGER_TYPES_ONLY
+#undef TH09_GAME_MANAGER_TYPES_ONLY
+
+
 
 // Each HUD VM is the shared 0x2A4-byte ANM object, rather than a
 // second opaque 0x2A4-byte layout with duplicate scalar and color names.
@@ -489,4 +500,616 @@ int FrontSide::OnUpdate(FrontSide *frontSide)
     }
     frontSide->updateTimer++;
     return 1;
+}
+
+// --- Merged from src/FrontSideDraw.cpp ---
+
+typedef unsigned char u8;
+typedef unsigned int u32;
+
+typedef char FrontSideDrawFloat3SizeIs0C[
+    (sizeof(Float3) == 0x0C) ? 1 : -1];
+
+// HUD cursors are the +0x208 position member of the real AnmVm.
+typedef char FrontSideDrawNativePositionCursor[
+    (sizeof(AnmVm) == 0x2A4 &&
+     offsetof(AnmVm, pos) == 0x208 &&
+     offsetof(AnmVm, pos2) == 0x288 &&
+     offsetof(AnmVm, pos2) - offsetof(AnmVm, pos) == 0x80)
+        ? 1 : -1];
+
+// The HUD stores the genuine shared 0x38-byte side record at +A670,
+// whose native Player points to the original position at +1B88.
+typedef char FrontSideDrawNativeSideAndPlayer[
+    (offsetof(FrontSide, sideState) == 0xA670 &&
+     offsetof(GameManagerSide, playerLifecycle) == 0x04 &&
+     offsetof(Player, position) == 0x1B88) ? 1 : -1];
+
+
+typedef char FrontSideDrawSupervisorDeviceAt08[
+    (offsetof(Supervisor, d3dDevice) == 0x08) ? 1 : -1];
+typedef char FrontSideDrawSupervisorViewportsAt78[
+    (offsetof(Supervisor, cameras) == 0x78) ? 1 : -1];
+typedef char FrontSideDrawShakeAt160[
+    (offsetof(Supervisor, cameras) +
+     offsetof(SupervisorCtorArrayElement, screenShakeOffset) ==
+     0x160) ? 1 : -1];
+
+struct FrontSideDrawVertex
+{
+    FrontSideDrawVertex();
+    Float3 pos;
+    float rhw;
+    u32 diffuse;
+};
+typedef char FrontSideDrawVertexSizeIs14[
+    (sizeof(FrontSideDrawVertex) == 0x14) ? 1 : -1];
+
+// Each HUD cursor is the genuine +0x208 AnmVm::pos subobject.
+// Recover its owning native VM through the verified member offset;
+// every pos2 access remains a member of that same original VM.
+
+
+// HUD position cursors advance through the original 0x2A4-byte
+// AnmVm allocation; the Supervisor viewport uses the genuine native
+// 0xF0-byte camera array and unchanged unsigned side index.
+int FrontSide::OnDraw(FrontSide *frontSide)
+{
+    int i;
+
+    g_Supervisor.cameras[static_cast<unsigned int>(frontSide->sideIndex)].screenShakeOffset.x = 0.0f;
+    g_Supervisor.cameras[static_cast<unsigned int>(frontSide->sideIndex)].screenShakeOffset.y = 0.0f;
+    g_Supervisor.ConfigureScreenViewport(frontSide->sideIndex);
+
+    AnmVm *statusVm = &frontSide->statusVms[0];
+    for (i = 0; i < 11; ++i, statusVm = statusVm + 1)
+    {
+        statusVm->pos.x = g_GameManager.TransformPopupX(statusVm->pos2.x);
+        statusVm->pos.y = g_GameManager.TransformPopupY(statusVm->pos2.y);
+        statusVm->pos.z = 0.0f;
+        g_AnmManager->Draw2D(statusVm);
+    }
+
+    Float3 *cursor = &frontSide->stockVms[0].pos;
+    for (i = 0; i < 5; ++i, cursor = reinterpret_cast<Float3 *>(reinterpret_cast<unsigned char *>(cursor) + sizeof(AnmVm)))
+    {
+        cursor->x = g_GameManager.TransformPopupX(reinterpret_cast<AnmVm *>(reinterpret_cast<unsigned char *>(cursor) - offsetof(AnmVm, pos))->pos2.x);
+        cursor->y = g_GameManager.TransformPopupY(reinterpret_cast<AnmVm *>(reinterpret_cast<unsigned char *>(cursor) - offsetof(AnmVm, pos))->pos2.y);
+        cursor->z = 0.0f;
+        g_AnmManager->Draw2D(reinterpret_cast<AnmVm *>(reinterpret_cast<unsigned char *>(cursor) - offsetof(AnmVm, pos)));
+    }
+
+    cursor = &frontSide->gaugeVms[0].pos;
+    for (i = 0; i < 7; ++i, cursor = reinterpret_cast<Float3 *>(reinterpret_cast<unsigned char *>(cursor) + sizeof(AnmVm)))
+    {
+        cursor->x = g_GameManager.TransformPopupX(reinterpret_cast<AnmVm *>(reinterpret_cast<unsigned char *>(cursor) - offsetof(AnmVm, pos))->pos2.x);
+        cursor->y = g_GameManager.TransformPopupY(reinterpret_cast<AnmVm *>(reinterpret_cast<unsigned char *>(cursor) - offsetof(AnmVm, pos))->pos2.y);
+        cursor->z = 0.0f;
+        g_AnmManager->Draw2D(reinterpret_cast<AnmVm *>(reinterpret_cast<unsigned char *>(cursor) - offsetof(AnmVm, pos)));
+    }
+
+    cursor = &frontSide->aux.vms[0].pos;
+    for (i = 0; i < 2; ++i, cursor = reinterpret_cast<Float3 *>(reinterpret_cast<unsigned char *>(cursor) + sizeof(AnmVm)))
+    {
+        cursor->x = g_GameManager.TransformPopupX(reinterpret_cast<AnmVm *>(reinterpret_cast<unsigned char *>(cursor) - offsetof(AnmVm, pos))->pos2.x);
+        cursor->y = g_GameManager.TransformPopupY(reinterpret_cast<AnmVm *>(reinterpret_cast<unsigned char *>(cursor) - offsetof(AnmVm, pos))->pos2.y);
+        cursor->z = 0.0f;
+        g_AnmManager->DrawNoRotation(reinterpret_cast<AnmVm *>(reinterpret_cast<unsigned char *>(cursor) - offsetof(AnmVm, pos)));
+    }
+
+    frontSide->vm3CBC.pos.x = g_GameManager.TransformPopupX(frontSide->vm3CBC.pos2.x);
+    frontSide->vm3CBC.pos.y = g_GameManager.TransformPopupY(frontSide->vm3CBC.pos2.y);
+    frontSide->vm3CBC.pos.z = 0.0f;
+    g_AnmManager->DrawNoRotation(&frontSide->vm3CBC);
+
+    cursor = &frontSide->scoreVms[0].pos;
+    for (i = 0; i < 10; ++i, cursor = reinterpret_cast<Float3 *>(reinterpret_cast<unsigned char *>(cursor) + sizeof(AnmVm)))
+    {
+        cursor->x = g_GameManager.TransformPopupX(reinterpret_cast<AnmVm *>(reinterpret_cast<unsigned char *>(cursor) - offsetof(AnmVm, pos))->pos2.x);
+        cursor->y = g_GameManager.TransformPopupY(reinterpret_cast<AnmVm *>(reinterpret_cast<unsigned char *>(cursor) - offsetof(AnmVm, pos))->pos2.y);
+        cursor->z = 0.0f;
+        g_AnmManager->DrawNoRotation(reinterpret_cast<AnmVm *>(reinterpret_cast<unsigned char *>(cursor) - offsetof(AnmVm, pos)));
+    }
+
+    frontSide->vm59C8.pos.x = g_GameManager.TransformPopupX(frontSide->vm59C8.pos2.x);
+    frontSide->vm59C8.pos.y = g_GameManager.TransformPopupY(frontSide->vm59C8.pos2.y);
+    g_AnmManager->DrawNoRotation(&frontSide->vm59C8);
+
+    cursor = &frontSide->meterVms[0].pos;
+    for (i = 0; i < 4; ++i, cursor = reinterpret_cast<Float3 *>(reinterpret_cast<unsigned char *>(cursor) + sizeof(AnmVm)))
+    {
+        cursor->x = g_GameManager.TransformPopupX(
+            frontSide->sideState->playerLifecycle->position.x +
+            reinterpret_cast<AnmVm *>(reinterpret_cast<unsigned char *>(cursor) - offsetof(AnmVm, pos))->pos2.x);
+        cursor->y = g_GameManager.TransformPopupY(
+            frontSide->sideState->playerLifecycle->position.y +
+            reinterpret_cast<AnmVm *>(reinterpret_cast<unsigned char *>(cursor) - offsetof(AnmVm, pos))->pos2.y);
+        g_AnmManager->DrawNoRotation(reinterpret_cast<AnmVm *>(reinterpret_cast<unsigned char *>(cursor) - offsetof(AnmVm, pos)));
+    }
+
+    cursor = &frontSide->markerVms[0].pos;
+    for (i = 0; i < 3; ++i, cursor = reinterpret_cast<Float3 *>(reinterpret_cast<unsigned char *>(cursor) + sizeof(AnmVm)))
+    {
+        cursor->x = g_GameManager.TransformPopupX(
+            frontSide->sideState->playerLifecycle->position.x +
+            reinterpret_cast<AnmVm *>(reinterpret_cast<unsigned char *>(cursor) - offsetof(AnmVm, pos))->pos2.x);
+        cursor->y = g_GameManager.TransformPopupY(
+            frontSide->sideState->playerLifecycle->position.y +
+            reinterpret_cast<AnmVm *>(reinterpret_cast<unsigned char *>(cursor) - offsetof(AnmVm, pos))->pos2.y);
+        if (frontSide->transitionState != 0)
+            cursor->y -= 24.0f;
+        g_AnmManager->DrawNoRotation(reinterpret_cast<AnmVm *>(reinterpret_cast<unsigned char *>(cursor) - offsetof(AnmVm, pos)));
+    }
+
+    cursor = &frontSide->timingVms[0].pos;
+    for (i = 0; i < 6; ++i, cursor = reinterpret_cast<Float3 *>(reinterpret_cast<unsigned char *>(cursor) + sizeof(AnmVm)))
+    {
+        cursor->x = g_GameManager.TransformPopupX(
+            frontSide->sideState->playerLifecycle->position.x +
+            reinterpret_cast<AnmVm *>(reinterpret_cast<unsigned char *>(cursor) - offsetof(AnmVm, pos))->pos2.x);
+        cursor->y = g_GameManager.TransformPopupY(
+            frontSide->sideState->playerLifecycle->position.y +
+            reinterpret_cast<AnmVm *>(reinterpret_cast<unsigned char *>(cursor) - offsetof(AnmVm, pos))->pos2.y);
+        g_AnmManager->DrawNoRotation(reinterpret_cast<AnmVm *>(reinterpret_cast<unsigned char *>(cursor) - offsetof(AnmVm, pos)));
+    }
+
+    cursor = &frontSide->stateVms[0].pos;
+    for (i = 0; i < 2; ++i, cursor = reinterpret_cast<Float3 *>(reinterpret_cast<unsigned char *>(cursor) + sizeof(AnmVm)))
+    {
+        cursor->x = g_GameManager.TransformPopupX(
+            frontSide->sideState->playerLifecycle->position.x +
+            reinterpret_cast<AnmVm *>(reinterpret_cast<unsigned char *>(cursor) - offsetof(AnmVm, pos))->pos2.x);
+        cursor->y = g_GameManager.TransformPopupY(
+            frontSide->sideState->playerLifecycle->position.y +
+            reinterpret_cast<AnmVm *>(reinterpret_cast<unsigned char *>(cursor) - offsetof(AnmVm, pos))->pos2.y);
+        g_AnmManager->DrawNoRotation(reinterpret_cast<AnmVm *>(reinterpret_cast<unsigned char *>(cursor) - offsetof(AnmVm, pos)));
+    }
+
+    cursor = &frontSide->vm7430.pos;
+    GameManagerSide *singleSide = frontSide->sideState;
+    cursor->x = g_GameManager.TransformPopupX(
+        singleSide->playerLifecycle->position.x +
+        frontSide->vm7430.pos2.x);
+    cursor->y = g_GameManager.TransformPopupY(
+        singleSide->playerLifecycle->position.y +
+        frontSide->vm7430.pos2.y);
+    g_AnmManager->DrawNoRotation(&frontSide->vm7430);
+
+    cursor = &frontSide->rankVms[0].pos;
+    for (i = 0; i < 7; ++i, cursor = reinterpret_cast<Float3 *>(reinterpret_cast<unsigned char *>(cursor) + sizeof(AnmVm)))
+    {
+        cursor->x = g_GameManager.TransformPopupX(reinterpret_cast<AnmVm *>(reinterpret_cast<unsigned char *>(cursor) - offsetof(AnmVm, pos))->pos2.x);
+        cursor->y = g_GameManager.TransformPopupY(reinterpret_cast<AnmVm *>(reinterpret_cast<unsigned char *>(cursor) - offsetof(AnmVm, pos))->pos2.y);
+        g_AnmManager->DrawNoRotation(reinterpret_cast<AnmVm *>(reinterpret_cast<unsigned char *>(cursor) - offsetof(AnmVm, pos)));
+    }
+
+    cursor = &frontSide->counterVms[0].pos;
+    for (i = 0; i < 5; ++i, cursor = reinterpret_cast<Float3 *>(reinterpret_cast<unsigned char *>(cursor) + sizeof(AnmVm)))
+    {
+        cursor->x = g_GameManager.TransformPopupX(reinterpret_cast<AnmVm *>(reinterpret_cast<unsigned char *>(cursor) - offsetof(AnmVm, pos))->pos2.x);
+        cursor->y = g_GameManager.TransformPopupY(reinterpret_cast<AnmVm *>(reinterpret_cast<unsigned char *>(cursor) - offsetof(AnmVm, pos))->pos2.y);
+        g_AnmManager->Draw2D(reinterpret_cast<AnmVm *>(reinterpret_cast<unsigned char *>(cursor) - offsetof(AnmVm, pos)));
+    }
+
+    if (frontSide->aux.unknown554 != 0)
+    {
+        FrontSideDrawVertex vertices[4];
+
+        float transitionTime;
+        if (static_cast<float>(frontSide->transitionTimer) >= 30.0f)
+            transitionTime = 30.0f;
+        else
+            transitionTime = static_cast<float>(frontSide->transitionTimer);
+
+        float direction = 1.0f;
+        if (frontSide->aux.unknown554 != 1)
+            direction = -1.0f;
+
+        g_AnmManager->FlushVertexBuffer();
+
+        g_Supervisor.d3dDevice->SetTextureStageState(
+            0, D3DTSS_ALPHAOP, D3DTOP_SELECTARG1);
+        g_Supervisor.d3dDevice->SetTextureStageState(
+            0, D3DTSS_COLOROP, D3DTOP_SELECTARG1);
+        g_Supervisor.d3dDevice->SetTextureStageState(
+            0, D3DTSS_ALPHAARG1, D3DTA_DIFFUSE);
+        g_Supervisor.d3dDevice->SetTextureStageState(
+            0, D3DTSS_COLORARG1, D3DTA_DIFFUSE);
+        g_Supervisor.SetRenderState(D3DRS_ZWRITEENABLE, FALSE);
+        g_Supervisor.d3dDevice->SetVertexShader(
+            D3DFVF_XYZRHW | D3DFVF_DIFFUSE);
+
+        transitionTime *= 14.933333f;
+        float edgeX = direction * -144.0f;
+
+        // Keep these two vertical strips in one built-in-comma full-expression.
+        // Each Float3 is copied immediately, but its lifetime lasts through
+        // the second draw. Casts to void ensure the comma operators are built-in.
+        // This is a reconstruction boundary, not a claim about original macros.
+        (void)(vertices[0].pos = Float3(
+            g_GameManager.TransformPopupX(edgeX),
+            g_GameManager.TransformPopupY(0.0f),
+            0.0f)),
+        (void)(direction *= 144.0f),
+        (void)(vertices[1].pos = Float3(
+            g_GameManager.TransformPopupX(direction),
+            g_GameManager.TransformPopupY(0.0f),
+            0.0f)),
+        (void)(vertices[2].pos = Float3(
+            g_GameManager.TransformPopupX(edgeX),
+            g_GameManager.TransformPopupY(transitionTime),
+            0.0f)),
+        (void)(vertices[0].diffuse =
+            vertices[1].diffuse =
+            vertices[2].diffuse = 0xFF000000u),
+        (void)(vertices[0].rhw =
+            vertices[1].rhw =
+            vertices[2].rhw = 1.0f),
+        (void)(g_Supervisor.d3dDevice->DrawPrimitiveUP(
+            D3DPT_TRIANGLESTRIP, 1, vertices, sizeof(FrontSideDrawVertex))),
+        (void)(transitionTime =
+            448.0f -
+            static_cast<float>(frontSide->transitionTimer) * 14.933333f),
+        (void)(vertices[0].pos = Float3(
+            g_GameManager.TransformPopupX(edgeX),
+            g_GameManager.TransformPopupY(448.0f),
+            0.0f)),
+        (void)(vertices[1].pos = Float3(
+            g_GameManager.TransformPopupX(direction),
+            g_GameManager.TransformPopupY(448.0f),
+            0.0f)),
+        (void)(vertices[2].pos = Float3(
+            g_GameManager.TransformPopupX(direction),
+            g_GameManager.TransformPopupY(transitionTime),
+            0.0f)),
+        (void)(vertices[0].diffuse =
+            vertices[1].diffuse =
+            vertices[2].diffuse = 0xFF000000u),
+        (void)(vertices[0].rhw =
+            vertices[1].rhw =
+            vertices[2].rhw = 1.0f),
+        (void)(g_Supervisor.d3dDevice->DrawPrimitiveUP(
+            D3DPT_TRIANGLESTRIP, 1, vertices, sizeof(FrontSideDrawVertex)));
+
+        transitionTime =
+            static_cast<float>(frontSide->transitionTimer) * 9.6000004f -
+            144.0f;
+
+        if (frontSide->aux.unknown554 == 1)
+        {
+            // One full-expression keeps this triangle's three Float3
+            // temporaries alive until all three immediate copies finish.
+            (void)(vertices[0].pos = Float3(
+                g_GameManager.TransformPopupX(-144.0f),
+                g_GameManager.TransformPopupY(0.0f),
+                0.0f)),
+            (void)(vertices[1].pos = Float3(
+                g_GameManager.TransformPopupX(-144.0f),
+                g_GameManager.TransformPopupY(448.0f),
+                0.0f)),
+            (void)(vertices[2].pos = Float3(
+                g_GameManager.TransformPopupX(transitionTime),
+                g_GameManager.TransformPopupY(448.0f),
+                0.0f));
+        }
+        else
+        {
+            // One full-expression keeps this triangle's three Float3
+            // temporaries alive until all three immediate copies finish.
+            (void)(vertices[0].pos = Float3(
+                g_GameManager.TransformPopupX(-144.0f),
+                g_GameManager.TransformPopupY(448.0f),
+                0.0f)),
+            (void)(vertices[1].pos = Float3(
+                g_GameManager.TransformPopupX(-144.0f),
+                g_GameManager.TransformPopupY(0.0f),
+                0.0f)),
+            (void)(vertices[2].pos = Float3(
+                g_GameManager.TransformPopupX(transitionTime),
+                g_GameManager.TransformPopupY(0.0f),
+                0.0f));
+        }
+
+        vertices[0].diffuse =
+            vertices[1].diffuse =
+            vertices[2].diffuse = 0xFF000000u;
+        vertices[0].rhw =
+            vertices[1].rhw =
+            vertices[2].rhw = 1.0f;
+
+        g_Supervisor.d3dDevice->DrawPrimitiveUP(
+            D3DPT_TRIANGLESTRIP, 1, vertices, sizeof(FrontSideDrawVertex));
+
+        transitionTime =
+            144.0f -
+            static_cast<float>(frontSide->transitionTimer) * 9.6000004f;
+
+        if (frontSide->aux.unknown554 == 1)
+        {
+            // One full-expression keeps this triangle's three Float3
+            // temporaries alive until all three immediate copies finish.
+            (void)(vertices[0].pos = Float3(
+                g_GameManager.TransformPopupX(144.0f),
+                g_GameManager.TransformPopupY(448.0f),
+                0.0f)),
+            (void)(vertices[1].pos = Float3(
+                g_GameManager.TransformPopupX(144.0f),
+                g_GameManager.TransformPopupY(0.0f),
+                0.0f)),
+            (void)(vertices[2].pos = Float3(
+                g_GameManager.TransformPopupX(transitionTime),
+                g_GameManager.TransformPopupY(0.0f),
+                0.0f));
+        }
+        else
+        {
+            // One full-expression keeps this triangle's three Float3
+            // temporaries alive until all three immediate copies finish.
+            (void)(vertices[0].pos = Float3(
+                g_GameManager.TransformPopupX(144.0f),
+                g_GameManager.TransformPopupY(0.0f),
+                0.0f)),
+            (void)(vertices[1].pos = Float3(
+                g_GameManager.TransformPopupX(144.0f),
+                g_GameManager.TransformPopupY(448.0f),
+                0.0f)),
+            (void)(vertices[2].pos = Float3(
+                g_GameManager.TransformPopupX(transitionTime),
+                g_GameManager.TransformPopupY(448.0f),
+                0.0f));
+        }
+
+        vertices[0].diffuse =
+            vertices[1].diffuse =
+            vertices[2].diffuse = 0xFF000000u;
+        vertices[0].rhw =
+            vertices[1].rhw =
+            vertices[2].rhw = 1.0f;
+
+        g_Supervisor.d3dDevice->DrawPrimitiveUP(
+            D3DPT_TRIANGLESTRIP, 1, vertices, sizeof(FrontSideDrawVertex));
+
+        g_AnmManager->ClearVertexShader();
+        g_AnmManager->ClearColorOp();
+        g_AnmManager->ClearBlendMode();
+        g_AnmManager->ClearZWrite();
+
+        g_Supervisor.d3dDevice->SetTextureStageState(
+            0, D3DTSS_ALPHAOP, D3DTOP_MODULATE);
+        g_Supervisor.d3dDevice->SetTextureStageState(
+            0, D3DTSS_COLOROP, D3DTOP_MODULATE);
+        g_Supervisor.d3dDevice->SetTextureStageState(
+            0, D3DTSS_ALPHAARG1, D3DTA_TEXTURE);
+        g_Supervisor.d3dDevice->SetTextureStageState(
+            0, D3DTSS_COLORARG1, D3DTA_TEXTURE);
+    }
+
+    return 1;
+}
+
+// --- Merged from src/FrontAddedCallback.cpp ---
+
+// SPDX-License-Identifier: GPL-3.0-only
+// Adapted from Cirno-Labs/th09 src/gui.cpp Gui::AddedCallback,
+// commit d7653152becabb8c86f2f43d49015ecc11bd0652.
+// Original MIT portions retain their grant in LICENSE; see THIRD_PARTY_NOTICES.md.
+
+
+extern AsciiManager g_AsciiManager;
+extern const char *g_PlayerResourcePaths[][6];
+
+int FrontAddedCallback(void *frontArg)
+{
+    FrontFactoryConstructView *gui = static_cast<FrontFactoryConstructView *>(frontArg);
+    int i;
+    int j;
+    AnmManager *se = g_AnmManager;
+    AnmLoaded *anm = se->GetAnm(10);
+
+    if (anm->rawData04 == NULL)
+    {
+        gui->frontAnm08 = se->PreloadAnm(10, "front.anm");
+    }
+    else
+    {
+        gui->frontAnm08 = anm;
+    }
+    if (gui->frontAnm08 == NULL)
+    {
+        return -1;
+    }
+    gui->frontAnm08->ExecuteAnmIdx(&gui->frontVms00C[0], 0);
+    gui->frontAnm08->ExecuteAnmIdx(&gui->frontVms00C[1], 1);
+    gui->frontAnm08->ExecuteAnmIdx(&gui->frontVms00C[2], 2);
+    gui->frontAnm08->ExecuteAnmIdx(&gui->frontVms00C[3], 3);
+    gui->frontAnm08->ExecuteAnmIdx(&gui->frontVms00C[4], 4);
+    gui->frontAnm08->ExecuteAnmIdx(&gui->frontVms00C[5], 5);
+    gui->frontAnm08->ExecuteAnmIdx(&gui->frontVms00C[6], 6);
+    g_AsciiManager.asciiAnm->ExecuteAnmIdx(&gui->markerVms123F4[0], 0);
+    g_AsciiManager.asciiAnm->ExecuteAnmIdx(&gui->markerVms123F4[1], 0);
+    gui->markerVms123F4[0].color1Script.a = 0;
+    gui->markerVms123F4[1].color1Script.a = 0;
+    if (g_GameManager.IsGameMode0() || g_GameManager.IsGameMode1())
+    {
+        gui->frontAnm08->ExecuteAnmIdx(&gui->resultVms11EAC[0], 0x55);
+        gui->frontAnm08->ExecuteAnmIdx(&gui->resultVms11EAC[1], 0x56);
+        gui->frontAnm08->SetSprite(&gui->resultVms11EAC[1], g_GameManager.stageNumber + 0x49);
+    }
+    for (i = 0; i < 2; i++)
+    {
+        for (j = 0; j < 5; j++)
+        {
+            FRONT_NATIVE_VERTEX(gui, i, j).rhw = 1.0f;
+            FRONT_NATIVE_VERTEX(gui, i, j).diffuse = 0x80ffffff;
+        }
+    }
+    FRONT_NATIVE_VERTEX(gui, 0, 0).pos.x = 15.0f;
+    FRONT_NATIVE_VERTEX(gui, 0, 0).pos.y = 15.0f;
+    FRONT_NATIVE_VERTEX(gui, 0, 0).pos.z = 0.0f;
+    FRONT_NATIVE_VERTEX(gui, 0, 1).pos.x = 15.0f;
+    FRONT_NATIVE_VERTEX(gui, 0, 1).pos.y = 464.0f;
+    FRONT_NATIVE_VERTEX(gui, 0, 1).pos.z = 0.0f;
+    FRONT_NATIVE_VERTEX(gui, 0, 2).pos.x = 304.0f;
+    FRONT_NATIVE_VERTEX(gui, 0, 2).pos.y = 464.0f;
+    FRONT_NATIVE_VERTEX(gui, 0, 2).pos.z = 0.0f;
+    FRONT_NATIVE_VERTEX(gui, 0, 3).pos.x = 304.0f;
+    FRONT_NATIVE_VERTEX(gui, 0, 3).pos.y = 15.0f;
+    FRONT_NATIVE_VERTEX(gui, 0, 3).pos.z = 0.0f;
+    FRONT_NATIVE_VERTEX(gui, 0, 4).pos = FRONT_NATIVE_VERTEX(gui, 0, 0).pos;
+    FRONT_NATIVE_VERTEX(gui, 1, 0).pos.x = 335.0f;
+    FRONT_NATIVE_VERTEX(gui, 1, 0).pos.y = 15.0f;
+    FRONT_NATIVE_VERTEX(gui, 1, 0).pos.z = 0.0f;
+    FRONT_NATIVE_VERTEX(gui, 1, 1).pos.x = 335.0f;
+    FRONT_NATIVE_VERTEX(gui, 1, 1).pos.y = 464.0f;
+    FRONT_NATIVE_VERTEX(gui, 1, 1).pos.z = 0.0f;
+    FRONT_NATIVE_VERTEX(gui, 1, 2).pos.x = 624.0f;
+    FRONT_NATIVE_VERTEX(gui, 1, 2).pos.y = 464.0f;
+    FRONT_NATIVE_VERTEX(gui, 1, 2).pos.z = 0.0f;
+    FRONT_NATIVE_VERTEX(gui, 1, 3).pos.x = 624.0f;
+    FRONT_NATIVE_VERTEX(gui, 1, 3).pos.y = 15.0f;
+    FRONT_NATIVE_VERTEX(gui, 1, 3).pos.z = 0.0f;
+    FRONT_NATIVE_VERTEX(gui, 1, 4).pos = FRONT_NATIVE_VERTEX(gui, 1, 0).pos;
+    gui->messageRuntimeE944.Reset();
+    if (g_GameManager.IsGameMode0() || g_GameManager.IsGameMode1())
+    {
+        if (gui->messageRuntimeE944.LoadForSideCount(const_cast<char *>(g_PlayerResourcePaths[g_GameManager.sides[0].characterId][3]), NULL,
+                          g_GameManager.sides[1].characterId * 10) != 0)
+        {
+            return -1;
+        }
+    }
+    else
+    {
+        if (gui->messageRuntimeE944.LoadForSideCount(const_cast<char *>(g_PlayerResourcePaths[g_GameManager.sides[0].characterId][4]),
+                          const_cast<char *>(g_PlayerResourcePaths[g_GameManager.sides[1].characterId][4]), 0) != 0)
+        {
+            return -1;
+        }
+    }
+    gui->InitializeMessageRuntime();
+    return 0;
+}
+
+// --- Merged from src/FrontMessageRuntimeDraw.cpp ---
+
+struct FrontMessageDrawVertex
+{
+    FrontMessageDrawVertex();
+
+    Float3 pos;
+    float rhw;
+    unsigned long diffuse;
+};
+typedef char FrontMessageDrawVertexSizeIs14[
+    (sizeof(FrontMessageDrawVertex) == 0x14) ? 1 : -1];
+
+// The actual Supervisor has its D3D8 device pointer at native +0x08.
+// Use that full original-PE-proven object rather than a second prefix view.
+typedef char FrontMessageSupervisorNativeD3D8Device[
+    (offsetof(Supervisor, d3dDevice) == 0x08) ? 1 : -1];
+
+int FrontMessageRuntimeView::Draw()
+{
+    if (currentIndex08 < 0)
+        return -1;
+
+    if (colorIndex1D64 < 2)
+    {
+        g_AnmManager->DrawNoRotation(&messageVms14[6]);
+        g_AnmManager->DrawNoRotation(&messageVms14[7]);
+        g_AnmManager->DrawNoRotation(&messageVms14[4]);
+        g_AnmManager->DrawNoRotation(&messageVms14[5]);
+        g_AnmManager->DrawNoRotation(&messageVms14[0]);
+        g_AnmManager->DrawNoRotation(&messageVms14[1]);
+    }
+    else if (colorIndex1D64 == 2)
+    {
+        g_AnmManager->DrawNoRotation(&messageVms14[6]);
+        g_AnmManager->DrawNoRotation(&messageVms14[7]);
+        g_AnmManager->DrawNoRotation(&messageVms14[0]);
+        g_AnmManager->DrawNoRotation(&messageVms14[1]);
+        g_AnmManager->DrawNoRotation(&messageVms14[4]);
+        g_AnmManager->DrawNoRotation(&messageVms14[5]);
+    }
+    else
+    {
+        g_AnmManager->DrawNoRotation(&messageVms14[4]);
+        g_AnmManager->DrawNoRotation(&messageVms14[5]);
+        g_AnmManager->DrawNoRotation(&messageVms14[0]);
+        g_AnmManager->DrawNoRotation(&messageVms14[1]);
+        g_AnmManager->DrawNoRotation(&messageVms14[6]);
+        g_AnmManager->DrawNoRotation(&messageVms14[7]);
+    }
+
+    g_AnmManager->DrawNoRotationFlippedX(&messageVms14[2]);
+    g_AnmManager->DrawNoRotationFlippedX(&messageVms14[3]);
+
+    float height;
+    if (secondaryTimer1D58 < 40)
+        height = static_cast<float>(secondaryTimer1D58) * 1.5f;
+    else
+        height = 60.0f;
+
+    if (height > 0.0f)
+    {
+        FrontMessageDrawVertex vertices[4];
+
+    vertices[0].pos = Float3(64.0f, 364.0f, 0.0f);
+    vertices[1].pos = Float3(576.0f, 364.0f, 0.0f);
+
+    height += 364.0f;
+    vertices[2].pos = Float3(64.0f, height, 0.0f);
+    vertices[3].pos = Float3(576.0f, height, 0.0f);
+
+    vertices[0].diffuse = vertices[1].diffuse = 0xD0000000UL;
+    vertices[2].diffuse = vertices[3].diffuse = 0x90000000UL;
+
+    vertices[0].rhw =
+        vertices[1].rhw =
+        vertices[2].rhw =
+        vertices[3].rhw = 1.0f;
+
+    g_AnmManager->FlushVertexBuffer();
+
+    if (textBoxVisible1D6D != 0)
+    {
+        g_Supervisor.d3dDevice->SetTextureStageState(
+            0, D3DTSS_ALPHAOP, D3DTOP_SELECTARG1);
+        g_Supervisor.d3dDevice->SetTextureStageState(
+            0, D3DTSS_COLOROP, D3DTOP_SELECTARG1);
+        g_Supervisor.d3dDevice->SetTextureStageState(
+            0, D3DTSS_ALPHAARG1, D3DTA_DIFFUSE);
+        g_Supervisor.d3dDevice->SetTextureStageState(
+            0, D3DTSS_COLORARG1, D3DTA_DIFFUSE);
+
+        g_Supervisor.SetRenderState(D3DRS_ZWRITEENABLE, FALSE);
+
+        g_Supervisor.d3dDevice->SetVertexShader(
+            D3DFVF_XYZRHW | D3DFVF_DIFFUSE);
+        g_Supervisor.d3dDevice->DrawPrimitiveUP(
+            D3DPT_TRIANGLESTRIP,
+            2,
+            vertices,
+            sizeof(FrontMessageDrawVertex));
+
+        g_AnmManager->ClearVertexShader();
+        g_AnmManager->ClearColorOp();
+        g_AnmManager->ClearBlendMode();
+        g_AnmManager->ClearZWrite();
+
+        g_Supervisor.d3dDevice->SetTextureStageState(
+            0, D3DTSS_ALPHAOP, D3DTOP_MODULATE);
+        g_Supervisor.d3dDevice->SetTextureStageState(
+            0, D3DTSS_COLOROP, D3DTOP_MODULATE);
+        g_Supervisor.d3dDevice->SetTextureStageState(
+            0, D3DTSS_ALPHAARG1, D3DTA_TEXTURE);
+        g_Supervisor.d3dDevice->SetTextureStageState(
+            0, D3DTSS_COLORARG1, D3DTA_TEXTURE);
+        }
+    }
+
+    g_AnmManager->DrawNoRotation(&textVms1534[0]);
+    g_AnmManager->DrawNoRotation(&textVms1534[1]);
+    g_AnmManager->DrawNoRotation(&introVm1A7C);
+    return 0;
 }

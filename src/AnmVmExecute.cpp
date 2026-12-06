@@ -1,15 +1,20 @@
-// Target-bound TH09 ANM script execution view.
-// The TH08 family supplies source shape; TH09 target evidence fixes the ABI,
-// VM layout, opcode domain, out-of-line operand helpers, and physical boundary.
-
 #include "Float3.hpp"
 #include "AnmManager.hpp"
 #include "AnmVmLifecycle.hpp"
 #include "RngRuntimeLeaves.hpp"
 #include "Supervisor.hpp"
-
 #include <math.h>
 #include <stddef.h>
+#include "ZunTimer.hpp"
+#include <string.h>
+
+// --- Merged from src/AnmManagerExecuteScript.cpp ---
+
+// Target-bound TH09 ANM script execution view.
+// The TH08 family supplies source shape; TH09 target evidence fixes the ABI,
+// VM layout, opcode domain, out-of-line operand helpers, and physical boundary.
+
+
 
 typedef unsigned char u8;
 typedef unsigned short u16;
@@ -24,7 +29,6 @@ typedef int ZunBool;
 #define FALSE 0
 #endif
 
-#include "ZunTimer.hpp"
 
 enum AnmVariable
 {
@@ -1013,4 +1017,20 @@ stop:
     ++this->scriptsExecutedThisFrame10;
 
     return FALSE;
+}
+
+// --- Merged from src/AnmVmLifecycle.cpp ---
+
+// The original constructor writes the native VM sprite-index word at +0x214.
+typedef char AnmVmNativeActiveSpriteIndexAt214[
+    (offsetof(AnmVmBase, activeSpriteIndex) == 0x214) ? 1 : -1];
+
+AnmVmBase::AnmVmBase()
+{
+}
+
+AnmVm::AnmVm()
+{
+    memset(this, 0, sizeof(AnmVm));
+    activeSpriteIndex = -1;
 }

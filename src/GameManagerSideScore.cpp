@@ -1,9 +1,0 @@
-#include "GameManagerRuntimeView.hpp"
-
-void GameManagerSide::AddScore(int score)
-{
-    // Original ADD DWORD accumulates the signed score quotient modulo 2^32.
-    this->state->score = static_cast<int>(
-        static_cast<unsigned int>(this->state->score) +
-        static_cast<unsigned int>(score / 10));
-}

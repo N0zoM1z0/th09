@@ -63,7 +63,7 @@ for P2/CPU), plus a third shared viewport and shared `EffectManager`:
 | Cross-side attacks | `ExAttack` (27 attack families) and `CardAttack` (spell/boss attacks) | [ExAttackController.hpp](../src/ExAttackController.hpp), [CardAttack.cpp](../src/CardAttack.cpp) |
 | Effects | Per-side `EffectManager` plus shared `EffectManager` | [EffectManager.hpp](../src/EffectManager.hpp), [EffectIds.hpp](../src/EffectIds.hpp) |
 | HUD, portraits & dialogue | Per-side `FrontSide` + `FrontMessage` script engine | [FrontSide.hpp](../src/FrontSide.hpp), [FrontMessageRuntimeView.hpp](../src/FrontMessageRuntimeView.hpp), [FrontMessageUpdate.cpp](../src/FrontMessageUpdate.cpp) |
-| Animation & rendering | Shared `AnmManager` and `AsciiManager` | [AnmManager.hpp](../src/AnmManager.hpp), [AnmManagerExecuteScript.cpp](../src/AnmManagerExecuteScript.cpp), [AsciiManager.hpp](../src/AsciiManager.hpp) |
+| Animation & rendering | Shared `AnmManager` and `AsciiManager` | [AnmManager.hpp](../src/AnmManager.hpp), [AnmManagerExecuteScript.cpp](../src/AnmVmExecute.cpp), [AsciiManager.hpp](../src/AsciiManager.hpp) |
 | Audio | Shared `SoundPlayer` (54 SFX slots, 39 WAV buffers) & `MidiOutput` | [SoundPlayer.hpp](../src/SoundPlayer.hpp), [SoundIds.hpp](../src/SoundIds.hpp), [Midi.hpp](../src/Midi.hpp) |
 | Replays & input | 3 `ReplayInputState` records (P1, P2, shared UI/dialogue) | [ReplayInput.cpp](../src/ReplayInput.cpp), [TitleScreenReplayView.hpp](../src/TitleScreenReplayView.hpp) |
 
