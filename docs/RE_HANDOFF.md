@@ -225,7 +225,7 @@ latest cold build reproduced the recorded frontier. [PlayerMovement.cpp](../src/
 
 | Owner | Target address | Current comparison | Remaining work |
 | --- | --- | --- | --- |
-| PlayerLifecycleView::UpdateMovementAndOptions | 0x0041C170 | 1,900/1,900 bytes, 4 differences with relocation bytes masked, 8 after relocation replay | Recover the original order of the two loads at 0x0041C296. [Compiler evidence](KNOWLEDGE_BASE.md#2026-11-20-player-movement-focus-loads) |
+| Player::UpdateMovementAndOptions | 0x0041C170 | 1,900/1,900 bytes, 4 differences with relocation bytes masked, 8 after relocation replay | Recover the original order of the two loads at 0x0041C296. [Compiler evidence](KNOWLEDGE_BASE.md#2026-11-20-player-movement-focus-loads) |
 
 The original loads configuration into ECX, then the live Player side into
 EAX. The maintained build emits the same two loads in reverse order. The
@@ -281,22 +281,22 @@ reaching that state is currently known.
   Block-local seed and prediction outputs let VC7.1 reuse the original
   stack slots and keep the input loads in EDI and EBX.
   [Network service proof](KNOWLEDGE_BASE.md#2026-11-21-network-service-retry-and-input-context)
-- `PlayerLifecycleView::CheckBulletCollision` matches 862 bytes and 26
+- `Player::CheckBulletCollision` matches 862 bytes and 26
   relocations. The inner scan and common hit-count exit recover the original
   dispatcher layout and cursor lifetime.
   [Collision proof](KNOWLEDGE_BASE.md#2026-11-21-checkbulletcollision-reward-storage-and-ordered-bounds)
-- `PlayerLifecycleView::UpdateChargeAttack` matches 1,210 bytes and 70
+- `Player::UpdateChargeAttack` matches 1,210 bytes and 70
   relocations. Two row-end lookups recover the early base/index encodings.
   [Charge input proof](KNOWLEDGE_BASE.md#2026-11-21-chargeattack-input-and-timer-allocation)
-- `TitleScreenView::OnUpdateResult` reproduces the original byte load and
+- `TitleScreen::OnUpdateResult` reproduces the original byte load and
   sign extension when VC7.1 merges the two cursor-direction calls.
   [Result update proof](KNOWLEDGE_BASE.md#2026-11-21-title-result-cursor-direction)
 - `RunEcl` recovered its final register choices by restoring natural source
   in other handlers. [RunEcl context](KNOWLEDGE_BASE.md#runecl-register-coupling-across-handlers)
-- `EnemyManagerView::OnUpdate` needed the exact timer definition visible in
+- `EnemyManager::OnUpdate` needed the exact timer definition visible in
   its carrier and the authentic draw-list control flow.
   [Enemy update proof](KNOWLEDGE_BASE.md#2026-11-21-enemy-update-exact)
-- `ReplayManagerView::BeginPlaybackStage` needed the visible, byte-identical
+- `ReplayManager::BeginPlaybackStage` needed the visible, byte-identical
   `RngRuntimeView::SetSeed` body to recover scheduling across the restore
   block. [Replay seed proof](KNOWLEDGE_BASE.md#2026-11-21-co-visible-replay-seed-and-exact-playback)
 - `DrawReplayMenu` needed separate caption-table ownership and a shared

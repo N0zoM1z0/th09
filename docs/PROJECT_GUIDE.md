@@ -56,14 +56,14 @@ for P2/CPU), plus a third shared viewport and shared `EffectManager`:
 | --- | --- | --- |
 | Runtime control & netplay | Shared (`g_Supervisor`) | [Supervisor.hpp](../src/Supervisor.hpp), [SupervisorUpdate.cpp](../src/SupervisorUpdate.cpp), [SupervisorNetworkService.hpp](../src/SupervisorNetworkService.hpp) |
 | Match & side state | Shared manager + 2 playable `0x38`-byte side records | [GameManagerSideState.hpp](../src/GameManagerSideState.hpp), [GameManagerSetup.cpp](../src/GameManagerSetup.cpp) |
-| Playfields & backgrounds | One `Background` per side (`viewportIndex` 0 / 1) | [Background.hpp](../src/Background.hpp), [BackgroundStageScript.cpp](../src/BackgroundStageScript.cpp), [BackgroundRender.cpp](../src/Background.cpp) |
-| Players, shots, charge attacks | One `0x30F70`-byte `PlayerLifecycleView` per side | [PlayerLifecycleView.hpp](../src/PlayerLifecycleView.hpp), [PlayerRuntime.cpp](../src/PlayerRuntime.cpp), [PlayerMovement.cpp](../src/PlayerMovement.cpp) |
+| Playfields & backgrounds | One `Background` per side (`viewportIndex` 0 / 1) | [Background.hpp](../src/Background.hpp), [BackgroundStageScript.cpp](../src/BackgroundStageScript.cpp), [Background.cpp](../src/Background.cpp) |
+| Players, shots, charge attacks | One `0x30F70`-byte `Player` per side | [PlayerLifecycleView.hpp](../src/PlayerLifecycleView.hpp), [PlayerCore.cpp](../src/PlayerCore.cpp), [PlayerRuntime.cpp](../src/PlayerRuntime.cpp), [PlayerMovement.cpp](../src/PlayerMovement.cpp) |
 | Enemies & ECL scripts | One `0x2AC450`-byte `EnemyManager` per side | [EnemyManager.hpp](../src/EnemyManager.hpp), [EclManager.cpp](../src/EclManager.cpp), [EclOperands.cpp](../src/EclOperands.cpp) |
 | Bullets & lasers | One `EtamaController` per side | [BulletManager.hpp](../src/BulletManager.hpp), [EtamaControllerDraw.cpp](../src/EtamaControllerDraw.cpp) |
 | Cross-side attacks | `ExAttack` (27 attack families) and `CardAttack` (spell/boss attacks) | [ExAttackController.hpp](../src/ExAttackController.hpp), [CardAttack.cpp](../src/CardAttack.cpp) |
 | Effects | Per-side `EffectManager` plus shared `EffectManager` | [EffectManager.hpp](../src/EffectManager.hpp), [EffectIds.hpp](../src/EffectIds.hpp) |
 | HUD, portraits & dialogue | Per-side `FrontSide` + `FrontMessage` script engine | [FrontSide.hpp](../src/FrontSide.hpp), [FrontMessageRuntimeView.hpp](../src/FrontMessageRuntimeView.hpp), [FrontMessageUpdate.cpp](../src/FrontMessageUpdate.cpp) |
-| Animation & rendering | Shared `AnmManager` and `AsciiManager` | [AnmManager.hpp](../src/AnmManager.hpp), [AnmManagerExecuteScript.cpp](../src/AnmVmExecute.cpp), [AsciiManager.hpp](../src/AsciiManager.hpp) |
+| Animation & rendering | Shared `AnmManager` and `AsciiManager` | [AnmManager.hpp](../src/AnmManager.hpp), [AnmVmExecute.cpp](../src/AnmVmExecute.cpp), [AsciiManager.hpp](../src/AsciiManager.hpp) |
 | Audio | Shared `SoundPlayer` (54 SFX slots, 39 WAV buffers) & `MidiOutput` | [SoundPlayer.hpp](../src/SoundPlayer.hpp), [SoundIds.hpp](../src/SoundIds.hpp), [Midi.hpp](../src/Midi.hpp) |
 | Replays & input | 3 `ReplayInputState` records (P1, P2, shared UI/dialogue) | [ReplayInput.cpp](../src/ReplayInput.cpp), [TitleScreenReplayView.hpp](../src/TitleScreenReplayView.hpp) |
 
