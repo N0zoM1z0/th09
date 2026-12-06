@@ -8,7 +8,7 @@
 // pointer. ReleaseForSideCount consumes only already-converted entries.
 struct FrontMessageInstructionView
 {
-    unsigned short time00;
+    unsigned short time;
     unsigned char opcode02;
     unsigned char size03;
     int argument04;

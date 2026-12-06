@@ -46,33 +46,33 @@ typedef char EnemyEclPlayerCallbackAt30408[
 typedef EnemyView EnemyPostEclRuntimeView;
 
 typedef char EnemyPostEclPrimaryVmAt0008[
-    (offsetof(EnemyPostEclRuntimeView, primaryAnmVm0008) == 0x0008)
+    (offsetof(EnemyPostEclRuntimeView, primaryAnmVm) == 0x0008)
         ? 1
         : -1];
 typedef char EnemyPostEclPositionAt2D74[
-    (offsetof(EnemyPostEclRuntimeView, position2D74) == 0x2D74) ? 1 : -1];
+    (offsetof(EnemyPostEclRuntimeView, position) == 0x2D74) ? 1 : -1];
 typedef char EnemyPostEclVelocityAt2D8C[
-    (offsetof(EnemyPostEclRuntimeView, velocity2D8C) == 0x2D8C) ? 1 : -1];
+    (offsetof(EnemyPostEclRuntimeView, velocity) == 0x2D8C) ? 1 : -1];
 typedef char EnemyPostEclMovementTimerAt2E28[
-    (offsetof(EnemyPostEclRuntimeView, movementTimer2E28) == 0x2E28)
+    (offsetof(EnemyPostEclRuntimeView, movementTimer) == 0x2E28)
         ? 1
         : -1];
 typedef char EnemyPostEclLifeAt2E48[
-    (offsetof(EnemyPostEclRuntimeView, life2E48) == 0x2E48) ? 1 : -1];
+    (offsetof(EnemyPostEclRuntimeView, life) == 0x2E48) ? 1 : -1];
 typedef char EnemyPostEclPendingShotAt3088[
-    (offsetof(EnemyPostEclRuntimeView, pendingShotInstruction3088) == 0x3088)
+    (offsetof(EnemyPostEclRuntimeView, pendingShotInstruction) == 0x3088)
         ? 1
         : -1];
 typedef char EnemyPostEclFlagsAt337C[
-    (offsetof(EnemyPostEclRuntimeView, primaryFlags337C) == 0x337C)
+    (offsetof(EnemyPostEclRuntimeView, primaryFlags) == 0x337C)
         ? 1
         : -1];
 typedef char EnemyPostEclDirectionAt3386[
-    (offsetof(EnemyPostEclRuntimeView, anmDirection3386) == 0x3386)
+    (offsetof(EnemyPostEclRuntimeView, anmDirection) == 0x3386)
         ? 1
         : -1];
 typedef char EnemyPostEclMoveLeftAt3390[
-    (offsetof(EnemyPostEclRuntimeView, moveLeftAnm3390) == 0x3390)
+    (offsetof(EnemyPostEclRuntimeView, moveLeftAnm) == 0x3390)
         ? 1
         : -1];
 
@@ -99,7 +99,7 @@ static __forceinline EnemyEclPlayerView *PostEclPlayer(
     EnemyPostEclRuntimeView *enemy)
 {
     return reinterpret_cast<EnemyEclPlayerView *>(
-        enemy->manager00->sideState320->playerLifecycle);
+        enemy->manager->sideState->playerLifecycle);
 }
 
 enum EnemyPostEclMovementMode
@@ -132,58 +132,58 @@ static void EnemyPostEclUpdateMovement(EnemyView *thisEnemy)
 {
     EnemyPostEclRuntimeView *enemy = PostEclView(thisEnemy);
 
-    switch (enemy->primaryFlagBits337C.movementMode09_10)
+    switch (enemy->primaryFlagBits.movementMode09_10)
     {
     case ENEMY_MOVEMENT_MODE_ORBIT:
     {
         float polarVelocity[3];
 
-        enemy->orbitAngle2DE8 = Th09EclRunControl::AddNormalizeAngle(
-            enemy->orbitAngle2DE8,
+        enemy->orbitAngle = Th09EclRunControl::AddNormalizeAngle(
+            enemy->orbitAngle,
             g_Supervisor.framerateMultiplier *
-                enemy->orbitAngularVelocity2DEC);
-        enemy->orbitRadius2DFC =
-            g_GameManager.speed * enemy->radialVelocity2E00 *
+                enemy->orbitAngularVelocity);
+        enemy->orbitRadius =
+            g_GameManager.speed * enemy->radialVelocity *
                 g_Supervisor.framerateMultiplier +
-            enemy->orbitRadius2DFC;
+            enemy->orbitRadius;
         SetPolar2D(reinterpret_cast<Float2 *>(reinterpret_cast<Float3 *>(polarVelocity)),
-            enemy->orbitAngle2DE8, enemy->orbitRadius2DFC);
-        enemy->velocity2D8C.x =
-            polarVelocity[0] + enemy->movementOrigin2E1C.x -
-            enemy->position2D74.x;
-        enemy->velocity2D8C.y =
-            polarVelocity[1] + enemy->movementOrigin2E1C.y -
-            enemy->position2D74.y;
-        enemy->movementAngle2DE0 = Th09EclRunControl::VectorAngle(
-            enemy->velocity2D8C.y, enemy->velocity2D8C.x);
-        if (enemy->movementDuration2E34 > 0)
+            enemy->orbitAngle, enemy->orbitRadius);
+        enemy->velocity.x =
+            polarVelocity[0] + enemy->movementOrigin.x -
+            enemy->position.x;
+        enemy->velocity.y =
+            polarVelocity[1] + enemy->movementOrigin.y -
+            enemy->position.y;
+        enemy->movementAngle = Th09EclRunControl::VectorAngle(
+            enemy->velocity.y, enemy->velocity.x);
+        if (enemy->movementDuration > 0)
         {
-            enemy->movementTimer2E28 -= g_GameManager.speed;
-            if (enemy->movementTimer2E28 <= 0)
-                enemy->primaryFlagBits337C.movementMode09_10 = ENEMY_MOVEMENT_MODE_NONE;
+            enemy->movementTimer -= g_GameManager.speed;
+            if (enemy->movementTimer <= 0)
+                enemy->primaryFlagBits.movementMode09_10 = ENEMY_MOVEMENT_MODE_NONE;
         }
         break;
     }
 
     case ENEMY_MOVEMENT_MODE_POLAR_VELOCITY:
-        enemy->movementAngle2DE0 = Th09EclRunControl::AddNormalizeAngle(
-            enemy->movementAngle2DE0,
-            g_Supervisor.framerateMultiplier * enemy->angularVelocity2DE4);
-        enemy->speed2DF4 =
-            g_Supervisor.framerateMultiplier * enemy->acceleration2DF8 +
-            enemy->speed2DF4;
-        SetPolar2D(reinterpret_cast<Float2 *>(&(reinterpret_cast<Float3 &>(enemy->velocity2D8C))),
-            enemy->movementAngle2DE0, enemy->speed2DF4);
+        enemy->movementAngle = Th09EclRunControl::AddNormalizeAngle(
+            enemy->movementAngle,
+            g_Supervisor.framerateMultiplier * enemy->angularVelocity);
+        enemy->speed =
+            g_Supervisor.framerateMultiplier * enemy->acceleration +
+            enemy->speed;
+        SetPolar2D(reinterpret_cast<Float2 *>(&(reinterpret_cast<Float3 &>(enemy->velocity))),
+            enemy->movementAngle, enemy->speed);
         // Preserve the original Float3::operator float* conversion, then
         // write the z member of that real three-float native vector. The
         // returned first-float pointer does not own an independent float[3].
         reinterpret_cast<Float3 *>(
-            reinterpret_cast<Float3 &>(enemy->velocity2D8C).operator float *())->z = 0.0f;
-        if (enemy->movementDuration2E34 > 0)
+            reinterpret_cast<Float3 &>(enemy->velocity).operator float *())->z = 0.0f;
+        if (enemy->movementDuration > 0)
         {
-            enemy->movementTimer2E28--;
-            if (enemy->movementTimer2E28 <= 0)
-                enemy->primaryFlagBits337C.movementMode09_10 = ENEMY_MOVEMENT_MODE_NONE;
+            enemy->movementTimer--;
+            if (enemy->movementTimer <= 0)
+                enemy->primaryFlagBits.movementMode09_10 = ENEMY_MOVEMENT_MODE_NONE;
         }
         break;
 
@@ -191,15 +191,15 @@ static void EnemyPostEclUpdateMovement(EnemyView *thisEnemy)
     {
         float progress;
 
-        enemy->movementTimer2E28--;
+        enemy->movementTimer--;
         progress = 1.0f -
-            static_cast<float>(enemy->movementTimer2E28) /
-                enemy->movementDuration2E34;
+            static_cast<float>(enemy->movementTimer) /
+                enemy->movementDuration;
         if (progress < 0.0f)
             progress = 0.0f;
 
-        unsigned int movementFlags = enemy->primaryFlags337C;
-        switch (enemy->primaryFlagBits337C.movementEasing11_13)
+        unsigned int movementFlags = enemy->primaryFlags;
+        switch (enemy->primaryFlagBits.movementEasing11_13)
         {
         case ENEMY_EASING_IN_QUAD:
             progress *= progress;
@@ -229,22 +229,22 @@ static void EnemyPostEclUpdateMovement(EnemyView *thisEnemy)
             break;
         }
 
-        reinterpret_cast<Float3 &>(enemy->velocity2D8C) =
-            reinterpret_cast<const Float3 &>(enemy->movementOrigin2E1C) +
-            reinterpret_cast<const Float3 &>(enemy->movementDelta2E10) * progress -
-            reinterpret_cast<const Float3 &>(enemy->position2D74);
+        reinterpret_cast<Float3 &>(enemy->velocity) =
+            reinterpret_cast<const Float3 &>(enemy->movementOrigin) +
+            reinterpret_cast<const Float3 &>(enemy->movementDelta) * progress -
+            reinterpret_cast<const Float3 &>(enemy->position);
         if ((movementFlags & ENEMY_MIRROR_MOVEMENT_X) != 0)
-            enemy->velocity2D8C.x = -enemy->velocity2D8C.x;
-        enemy->movementAngle2DE0 = Th09EclRunControl::VectorAngle(
-            enemy->velocity2D8C.y, enemy->velocity2D8C.x);
-        if (enemy->movementTimer2E28 <= 0)
+            enemy->velocity.x = -enemy->velocity.x;
+        enemy->movementAngle = Th09EclRunControl::VectorAngle(
+            enemy->velocity.y, enemy->velocity.x);
+        if (enemy->movementTimer <= 0)
         {
             movementFlags &= ~ENEMY_MOVEMENT_MODE_MASK;
-            enemy->primaryFlags337C = movementFlags;
-            reinterpret_cast<Float3 &>(enemy->position2D74) =
-                reinterpret_cast<const Float3 &>(enemy->movementOrigin2E1C) +
-                reinterpret_cast<const Float3 &>(enemy->movementDelta2E10);
-            reinterpret_cast<Float3 &>(enemy->velocity2D8C) = Float3(0.0f, 0.0f, 0.0f);
+            enemy->primaryFlags = movementFlags;
+            reinterpret_cast<Float3 &>(enemy->position) =
+                reinterpret_cast<const Float3 &>(enemy->movementOrigin) +
+                reinterpret_cast<const Float3 &>(enemy->movementDelta);
+            reinterpret_cast<Float3 &>(enemy->velocity) = Float3(0.0f, 0.0f, 0.0f);
         }
         break;
     }
@@ -253,28 +253,28 @@ static void EnemyPostEclUpdateMovement(EnemyView *thisEnemy)
         break;
     }
 
-    if ((enemy->secondaryFlags3380 & ENEMY_INTERACTION_KIND_MASK) != 0)
+    if ((enemy->secondaryFlags & ENEMY_INTERACTION_KIND_MASK) != 0)
     {
-        if ((enemy->secondaryFlags3380 & ENEMY_INTERACTION_TRIGGERED) == 0)
+        if ((enemy->secondaryFlags & ENEMY_INTERACTION_TRIGGERED) == 0)
         {
             EnemyEclPlayerView *player = PostEclPlayer(enemy);
             if (player->interactionState364 != 0 &&
                 reinterpret_cast<PlayerPositionCallbackView *>(player)
                     ->InvokePositionCallback(
-                        reinterpret_cast<PlayerPositionView *>(&enemy->position2D74)))
+                        reinterpret_cast<PlayerPositionView *>(&enemy->position)))
             {
-                enemy->secondaryFlags3380 |= ENEMY_INTERACTION_TRIGGERED;
-                enemy->manager00->enemyAnm2AC420->SetAndExecuteScriptIdx(
-                    &thisEnemy->primaryAnmVm0008,
-                    ((enemy->secondaryFlags3380 >>
+                enemy->secondaryFlags |= ENEMY_INTERACTION_TRIGGERED;
+                enemy->manager->enemyAnm->SetAndExecuteScriptIdx(
+                    &thisEnemy->primaryAnmVm,
+                    ((enemy->secondaryFlags >>
                       ENEMY_INTERACTION_KIND_SHIFT) & 7) + 22);
-                thisEnemy->moveLeftAnm3390 = -1;
+                thisEnemy->moveLeftAnm = -1;
                 g_SoundPlayer.PlaySoundByIdx(
-                    SOUND_SPIRIT_ACTIVATE, enemy->manager00->sideIndex31C != 0 ? 500 : -500);
+                    SOUND_SPIRIT_ACTIVATE, enemy->manager->sideIndex != 0 ? 500 : -500);
             }
         }
 
-        if ((enemy->secondaryFlags3380 & ENEMY_INTERACTION_TRIGGERED) != 0)
+        if ((enemy->secondaryFlags & ENEMY_INTERACTION_TRIGGERED) != 0)
         {
             EnemyEclPlayerView *player = PostEclPlayer(enemy);
             player->interactionCallback30408(player, thisEnemy);
@@ -289,77 +289,77 @@ static void EnemyPostEclUpdateShotAndAnm(EnemyView *thisEnemy)
     float horizontalVelocity;
     AnmLoaded *anm;
 
-    if (enemy->life2E48 <= 0)
+    if (enemy->life <= 0)
         return;
 
-    if (enemy->shootIntervalFrames30B4 > 0)
+    if (enemy->shootIntervalFrames > 0)
     {
-        enemy->shootIntervalTimer30B8++;
-        if (enemy->shootIntervalTimer30B8 >=
-            enemy->shootIntervalFrames30B4)
+        enemy->shootIntervalTimer++;
+        if (enemy->shootIntervalTimer >=
+            enemy->shootIntervalFrames)
         {
             Th09EclRunBullet::DispatchShotInstruction(
                 thisEnemy,
                 reinterpret_cast<Th09EclRawInstructionHeaderView *>(
-                    enemy->pendingShotInstruction3088));
-            enemy->shootIntervalTimer30B8 = 0;
+                    enemy->pendingShotInstruction));
+            enemy->shootIntervalTimer = 0;
         }
     }
 
-    if (thisEnemy->moveLeftAnm3390 < 0)
+    if (thisEnemy->moveLeftAnm < 0)
         return;
 
     direction = 0;
-    horizontalVelocity = enemy->velocity2D8C.x;
-    if (enemy->primaryFlagBits337C.mirrorMovementX15 != 0)
+    horizontalVelocity = enemy->velocity.x;
+    if (enemy->primaryFlagBits.mirrorMovementX15 != 0)
         horizontalVelocity = -horizontalVelocity;
     if (horizontalVelocity < -0.01f)
         direction = 1;
     else if (horizontalVelocity > 0.01f)
         direction = 2;
 
-    if (static_cast<unsigned char>(enemy->anmDirection3386) == direction)
+    if (static_cast<unsigned char>(enemy->anmDirection) == direction)
         return;
 
-    anm = enemy->primaryFlagBits337C.alternateAnmBank31 != 0
-        ? enemy->manager00->opposingEnemyAnm2AC424
-        : enemy->manager00->enemyAnm2AC420;
+    anm = enemy->primaryFlagBits.alternateAnmBank31 != 0
+        ? enemy->manager->opposingEnemyAnm
+        : enemy->manager->enemyAnm;
 
     switch (direction)
     {
     case ENEMY_FACING_IDLE:
-        if (static_cast<unsigned char>(enemy->anmDirection3386) == 0xFF)
+        if (static_cast<unsigned char>(enemy->anmDirection) == 0xFF)
         {
             anm->SetAndExecuteScriptIdx(
-                &thisEnemy->primaryAnmVm0008, thisEnemy->idleInitialAnm338A);
+                &thisEnemy->primaryAnmVm, thisEnemy->idleInitialAnm);
         }
-        else if (enemy->anmDirection3386 == ENEMY_FACING_LEFT)
+        else if (enemy->anmDirection == ENEMY_FACING_LEFT)
         {
             anm->SetAndExecuteScriptIdx(
-                &thisEnemy->primaryAnmVm0008, thisEnemy->idleFromLeftAnm338C);
+                &thisEnemy->primaryAnmVm, thisEnemy->idleFromLeftAnm);
         }
         else
         {
             anm->SetAndExecuteScriptIdx(
-                &thisEnemy->primaryAnmVm0008, thisEnemy->idleFromRightAnm338E);
+                &thisEnemy->primaryAnmVm, thisEnemy->idleFromRightAnm);
         }
         break;
 
     case ENEMY_FACING_LEFT:
         anm->SetAndExecuteScriptIdx(
-            &thisEnemy->primaryAnmVm0008, thisEnemy->moveLeftAnm3390);
+            &thisEnemy->primaryAnmVm, thisEnemy->moveLeftAnm);
         break;
 
     case ENEMY_FACING_RIGHT:
         anm->SetAndExecuteScriptIdx(
-            &thisEnemy->primaryAnmVm0008, thisEnemy->moveRightAnm3392);
+            &thisEnemy->primaryAnmVm, thisEnemy->moveRightAnm);
         break;
 
     default:
         break;
     }
 
-    enemy->anmDirection3386 = static_cast<unsigned char>(direction);
+    enemy->anmDirection = static_cast<unsigned char>(direction);
 }
 
 namespace Th09EclRunBullet
@@ -386,45 +386,45 @@ static void DispatchShotInstruction(
     // The shot packet occupies the original variable-length ECL tail.
     ShotInstructionArgs *args =
         reinterpret_cast<ShotInstructionArgs *>(instruction->arguments);
-    BulletSpawnDescriptor *descriptor = &view->bulletDescriptor2E74;
+    BulletSpawnDescriptor *descriptor = &view->bulletDescriptor;
 
     // The native Enemy fields are POD XYZ storage; the exact bullet math
     // still uses the real Float3 addition contract on those same bytes.
     descriptor->position =
-        reinterpret_cast<const Float3 &>(view->worldPosition2DD4) +
-        reinterpret_cast<const Float3 &>(view->shootOffset2E04);
+        reinterpret_cast<const Float3 &>(view->worldPosition) +
+        reinterpret_cast<const Float3 &>(view->shootOffset);
     int bulletType = args->bulletType00;
     descriptor->bulletType = static_cast<short>(
-        (instruction->parameterMask0A & 1)
+        (instruction->parameterMask & 1)
             ? Th09EclRunControl::ResolveInt(enemy, bulletType)
             : bulletType);
     descriptor->aimMode =
-        instruction->opcode04 - TH09_ECL_OPCODE_SHOOT_FAN_AIMED;
+        instruction->opcode - TH09_ECL_OPCODE_SHOOT_FAN_AIMED;
     descriptor->count1 = static_cast<short>(
-        (instruction->parameterMask0A & 4)
+        (instruction->parameterMask & 4)
             ? Th09EclRunControl::ResolveInt(enemy, args->count104)
             : args->count104);
     descriptor->count2 = static_cast<short>(
-        (instruction->parameterMask0A & 8)
+        (instruction->parameterMask & 8)
             ? Th09EclRunControl::ResolveInt(enemy, args->count208)
             : args->count208);
-    descriptor->angle = (instruction->parameterMask0A & 0x40)
+    descriptor->angle = (instruction->parameterMask & 0x40)
                             ? enemy->ResolveFloat(args->angle)
                             : args->angle;
-    descriptor->speed1 = (instruction->parameterMask0A & 0x10)
+    descriptor->speed1 = (instruction->parameterMask & 0x10)
                              ? enemy->ResolveFloat(args->speed10C)
                              : args->speed10C;
-    descriptor->angleStep = (instruction->parameterMask0A & 0x80)
+    descriptor->angleStep = (instruction->parameterMask & 0x80)
                                 ? enemy->ResolveFloat(args->angleStep18)
                                 : args->angleStep18;
-    descriptor->speed2 = (instruction->parameterMask0A & 0x20)
+    descriptor->speed2 = (instruction->parameterMask & 0x20)
                              ? enemy->ResolveFloat(args->speed210)
                              : args->speed210;
     descriptor->unknown1FA = 0;
     descriptor->transformFlags = args->transformFlags1C;
     int color = args->color02;
     descriptor->color = static_cast<short>(
-        (instruction->parameterMask0A & 2)
+        (instruction->parameterMask & 2)
             ? Th09EclRunControl::ResolveInt(enemy, color)
             : color);
     Controller(enemy)->SpawnBulletPatternSecondary(descriptor);

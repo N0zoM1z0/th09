@@ -296,12 +296,12 @@ int g_PlayerPatternAlternates[18] = {
 // new Player-facing copy of the 0x2AC450-byte manager.
 typedef char PlayerSelectorNativeEnemyOwnerFields[
     (offsetof(PlayerSideStateView, enemyManager) == 0x10 &&
-     offsetof(EnemyManagerView, activeEnemyCount2AC3AC) == 0x2AC3AC &&
-     offsetof(EnemyManagerView, rewardEnemyCount2AC3B8) == 0x2AC3B8 &&
-     offsetof(EnemyManagerView, priorityEnemy2AC444) == 0x2AC444 &&
-     offsetof(EnemyManagerView, firstActiveEnemy2AC448) == 0x2AC448 &&
-     offsetof(EnemyView, position2D74) == 0x2D74 &&
-     offsetof(EnemyView, secondaryFlags3380) == 0x3380 &&
+     offsetof(EnemyManagerView, activeEnemyCount) == 0x2AC3AC &&
+     offsetof(EnemyManagerView, rewardEnemyCount) == 0x2AC3B8 &&
+     offsetof(EnemyManagerView, priorityEnemy) == 0x2AC444 &&
+     offsetof(EnemyManagerView, firstActiveEnemy) == 0x2AC448 &&
+     offsetof(EnemyView, position) == 0x2D74 &&
+     offsetof(EnemyView, secondaryFlags) == 0x3380 &&
      offsetof(PlayerLifecycleView, targetOverride) == 0x30F64) ? 1 : -1];
 // EnemyFloat3 and PlayerPositionView are separate C++ types with the same
 // proven 0x0C XYZ layout. Copy the physical vector bytes without type-punning.
@@ -446,7 +446,7 @@ void __fastcall PlayerUpdateSelectorState(void *state)
 
     {
         EnemyManagerView *manager = static_cast<PlayerLifecycleView *>(header->selfLink)->sideState->enemyManager;
-        if (manager->rewardEnemyCount2AC3B8 >= 4)
+        if (manager->rewardEnemyCount >= 4)
         {
             g_ReplayInputStates[static_cast<PlayerLifecycleView *>(header->selfLink)->sideIndex].historyCurrent |= 4U;
             alternate = 1;
@@ -636,21 +636,21 @@ pattern_selected:
                     else
                     {
                         EnemyManagerView *manager = player->sideState->enemyManager;
-                        EnemyView *enemy = manager->priorityEnemy2AC444;
+                        EnemyView *enemy = manager->priorityEnemy;
                         if (enemy != NULL)
                         {
-                            memcpy(&target, &enemy->position2D74, sizeof(target));
+                            memcpy(&target, &enemy->position, sizeof(target));
                             target.y += 128.0f;
-                            unsigned int flags = enemy->secondaryFlags3380;
+                            unsigned int flags = enemy->secondaryFlags;
                             if ((flags & 0xC00U) == 0xC00U || (flags & 0x2000U) != 0)
                                 target.y = 400.0f;
                             goto opponent_target_resolved;
                         }
 
-                        enemy = manager->firstActiveEnemy2AC448;
+                        enemy = manager->firstActiveEnemy;
                         if (enemy != NULL)
                         {
-                            memcpy(&target, &enemy->position2D74, sizeof(target));
+                            memcpy(&target, &enemy->position, sizeof(target));
                             target.y += 128.0f;
                         }
                     }
@@ -756,13 +756,13 @@ pattern_selected:
         }
 
         EnemyManagerView *manager = player->sideState->enemyManager;
-        EnemyView *targetEnemy = manager->priorityEnemy2AC444;
+        EnemyView *targetEnemy = manager->priorityEnemy;
         if ((targetEnemy != NULL &&
-            (targetEnemy->secondaryFlagBits3380.category.sideCategory10_11 == 3 ||
-            targetEnemy->secondaryFlagBits3380.category.cardAttackIndicator13 != 0)) ||
+            (targetEnemy->secondaryFlagBits.category.sideCategory10_11 == 3 ||
+            targetEnemy->secondaryFlagBits.category.cardAttackIndicator13 != 0)) ||
             reinterpret_cast<const PlayerCollisionRegionCreateView *>(player)->activeCountC110 == 0)
         {
-            int emitEvent = manager->activeEnemyCount2AC3AC != 0
+            int emitEvent = manager->activeEnemyCount != 0
             ? header->timer00.HasTickedEvery(10)
                 : header->timer00.HasTickedEvery(30);
             if (emitEvent)

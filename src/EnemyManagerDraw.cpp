@@ -45,13 +45,13 @@ typedef char EnemyDrawVmPos2At288[(offsetof(AnmVm, pos2) == 0x288) ? 1 : -1];
 typedef EnemyTrailVertexView EnemyDrawVertex;
 typedef char EnemyDrawVertexSizeIs1C[(sizeof(EnemyTrailVertexView) == 0x1C) ? 1 : -1];
 typedef char EnemyDrawNativeVertexLayoutAt3E68[
-    (offsetof(EnemyView, trailVertices3E68) == 0x3E68 &&
-     sizeof(((EnemyView *)0)->trailVertices3E68) == 194 * 0x1C &&
+    (offsetof(EnemyView, trailVertices) == 0x3E68 &&
+     sizeof(((EnemyView *)0)->trailVertices) == 194 * 0x1C &&
      offsetof(EnemyTrailVertexView, position00) == 0x00 &&
-     offsetof(EnemyTrailVertexView, rhw0C) == 0x0C &&
-     offsetof(EnemyTrailVertexView, diffuse10) == 0x10 &&
-     offsetof(EnemyTrailVertexView, u14) == 0x14 &&
-     offsetof(EnemyTrailVertexView, v18) == 0x18) ? 1 : -1];
+     offsetof(EnemyTrailVertexView, rhw) == 0x0C &&
+     offsetof(EnemyTrailVertexView, diffuse) == 0x10 &&
+     offsetof(EnemyTrailVertexView, u) == 0x14 &&
+     offsetof(EnemyTrailVertexView, v) == 0x18) ? 1 : -1];
 
 typedef char EnemyDrawTrailSampleSizeIs1C[
     (sizeof(EnemyTrailSampleView) == 0x1C) ? 1 : -1];
@@ -60,12 +60,12 @@ typedef char EnemyDrawTrailSampleSizeIs1C[
 // objects already owned by the exact ECL, Enemy calc and post-ECL callbacks.
 typedef EnemyView EnemyDrawView;
 typedef char EnemyDrawViewSizeIs5430[(sizeof(EnemyDrawView) == 0x5430) ? 1 : -1];
-typedef char EnemyDrawSecondaryAt2AC[(offsetof(EnemyDrawView, secondaryVms2AC) == 0x2AC) ? 1 : -1];
-typedef char EnemyDrawWorldAt2DD4[(offsetof(EnemyDrawView, worldPosition2DD4) == 0x2DD4) ? 1 : -1];
-typedef char EnemyDrawFlagsAt337C[(offsetof(EnemyDrawView, flags337C) == 0x337C) ? 1 : -1];
-typedef char EnemyDrawTrailAt33E8[(offsetof(EnemyView, trailSamples33E8) == 0x33E8) ? 1 : -1];
-typedef char EnemyDrawVerticesAt3E68[(offsetof(EnemyView, trailVertices3E68) == 0x3E68) ? 1 : -1];
-typedef char EnemyDrawTrailFlagsAt53A0[(offsetof(EnemyView, trailFlags53A0) == 0x53A0) ? 1 : -1];
+typedef char EnemyDrawSecondaryAt2AC[(offsetof(EnemyDrawView, secondaryVms) == 0x2AC) ? 1 : -1];
+typedef char EnemyDrawWorldAt2DD4[(offsetof(EnemyDrawView, worldPosition) == 0x2DD4) ? 1 : -1];
+typedef char EnemyDrawFlagsAt337C[(offsetof(EnemyDrawView, primaryFlags) == 0x337C) ? 1 : -1];
+typedef char EnemyDrawTrailAt33E8[(offsetof(EnemyView, trailSamples) == 0x33E8) ? 1 : -1];
+typedef char EnemyDrawVerticesAt3E68[(offsetof(EnemyView, trailVertices) == 0x3E68) ? 1 : -1];
+typedef char EnemyDrawTrailFlagsAt53A0[(offsetof(EnemyView, trailFlags) == 0x53A0) ? 1 : -1];
 
 // All ANM rendering methods in this 1,758-byte owner use the exact
 // native AnmManager receiver and its true Draw2D/DrawVertices ABI.
@@ -111,22 +111,22 @@ static int EnemyManagerDrawImpl(
     for (int group = drawGroup; group < chainPriority;
          ++group)
     {
-        EnemyDrawView *enemy = enemyManager->drawGroupHeads2AC410[group];
+        EnemyDrawView *enemy = enemyManager->drawGroupHeads[group];
         while (enemy != NULL)
         {
-            EnemyDrawVmView *vm = &enemy->secondaryVms2AC[0];
+            EnemyDrawVmView *vm = &enemy->secondaryVms[0];
             for (int k = 0; k < 1; ++k,
                  ++vm)
             {
                 if (vm->scriptIndex >= 0)
                 {
                     if (vm->type != 0)
-                        vm->SetZRotation(enemy->movementAngle2DE0);
+                        vm->SetZRotation(enemy->movementAngle);
 
-                    if (enemy->secondaryFlagBits3380.movement.extraAnmFixedOffset05 == 0)
-                        vm->pos = reinterpret_cast<const Float3 &>(enemy->worldPosition2DD4) + vm->pos2;
+                    if (enemy->secondaryFlagBits.movement.extraAnmFixedOffset05 == 0)
+                        vm->pos = reinterpret_cast<const Float3 &>(enemy->worldPosition) + vm->pos2;
                     else
-                        vm->pos = reinterpret_cast<const Float3 &>(enemy->worldPosition2DD4) + enemy->primaryAnmVm0008.pos2;
+                        vm->pos = reinterpret_cast<const Float3 &>(enemy->worldPosition) + enemy->primaryAnmVm.pos2;
 
                     vm->pos.z = 0.3f;
                     vm->pos.x = g_GameManager.TransformPopupX(vm->pos.x);
@@ -135,112 +135,112 @@ static int EnemyManagerDrawImpl(
                 }
             }
 
-            if (enemy->primaryFlagBits337C.anmRotation22 != 0)
-                enemy->primaryAnmVm0008.SetZRotation(enemy->movementAngle2DE0);
+            if (enemy->primaryFlagBits.anmRotation22 != 0)
+                enemy->primaryAnmVm.SetZRotation(enemy->movementAngle);
 
-            enemy->primaryAnmVm0008.pos = reinterpret_cast<const Float3 &>(enemy->worldPosition2DD4) + enemy->primaryAnmVm0008.pos2;
-            enemy->primaryAnmVm0008.pos.x = g_GameManager.TransformPopupX(enemy->primaryAnmVm0008.pos.x);
-            enemy->primaryAnmVm0008.pos.y = g_GameManager.TransformPopupY(enemy->primaryAnmVm0008.pos.y);
-            enemy->primaryAnmVm0008.pos.z = 0.25f;
+            enemy->primaryAnmVm.pos = reinterpret_cast<const Float3 &>(enemy->worldPosition) + enemy->primaryAnmVm.pos2;
+            enemy->primaryAnmVm.pos.x = g_GameManager.TransformPopupX(enemy->primaryAnmVm.pos.x);
+            enemy->primaryAnmVm.pos.y = g_GameManager.TransformPopupY(enemy->primaryAnmVm.pos.y);
+            enemy->primaryAnmVm.pos.z = 0.25f;
 
-            if (enemy->trailFlags53A0 != 0)
+            if (enemy->trailFlags != 0)
             {
                 int k;
                 // The two scale components are one snapshot of the actual Float2 field.
-                Float2 savedScale = enemy->primaryAnmVm0008.scale;
+                Float2 savedScale = enemy->primaryAnmVm.scale;
                 AnmVmScriptColor savedColor;
-                savedColor.d3dColor = enemy->primaryAnmVm0008.color1;
+                savedColor.d3dColor = enemy->primaryAnmVm.color1;
 
-                if ((enemy->trailFlags53A0 & ENEMY_TRAIL_RENDER_AS_STRIP) == 0)
+                if ((enemy->trailFlags & ENEMY_TRAIL_RENDER_AS_STRIP) == 0)
                 {
-                    for (k = enemy->trailHistoryLength53A2 - 1; k > 0;
+                    for (k = enemy->trailHistoryLength - 1; k > 0;
                          k = static_cast<int>(
                              static_cast<unsigned int>(k) -
-                             static_cast<unsigned int>(enemy->trailSampleStride53A6)))
+                             static_cast<unsigned int>(enemy->trailSampleStride)))
                     {
-                        if (enemy->trailSamples33E8[k].position00.x < -990.0f)
+                        if (enemy->trailSamples[k].position00.x < -990.0f)
                             continue;
 
-                        if (enemy->primaryFlagBits337C.anmRotation22 != 0)
-                            enemy->primaryAnmVm0008.SetZRotation(
-                                enemy->trailSamples33E8[k].angle18);
+                        if (enemy->primaryFlagBits.anmRotation22 != 0)
+                            enemy->primaryAnmVm.SetZRotation(
+                                enemy->trailSamples[k].angle);
 
-                        if ((enemy->trailFlags53A0 & ENEMY_TRAIL_TAPER) != 0)
-                            enemy->primaryAnmVm0008.scale.x =
+                        if ((enemy->trailFlags & ENEMY_TRAIL_TAPER) != 0)
+                            enemy->primaryAnmVm.scale.x =
                                 savedScale.x -
                                 static_cast<float>(k) * savedScale.x /
-                                    static_cast<float>(enemy->trailHistoryLength53A2);
+                                    static_cast<float>(enemy->trailHistoryLength);
 
-                        if ((enemy->trailFlags53A0 & ENEMY_TRAIL_FADE) != 0)
-                            enemy->primaryAnmVm0008.color1Script.a =
+                        if ((enemy->trailFlags & ENEMY_TRAIL_FADE) != 0)
+                            enemy->primaryAnmVm.color1Script.a =
                                 savedColor.a -
                                 savedColor.a * k /
-                                    enemy->trailHistoryLength53A2;
+                                    enemy->trailHistoryLength;
 
-                        enemy->primaryAnmVm0008.pos =
-                            enemy->trailSamples33E8[k].position00 + enemy->primaryAnmVm0008.pos2;
-                        enemy->primaryAnmVm0008.pos.z = 0.3f;
-                        enemy->primaryAnmVm0008.pos.x =
-                            g_GameManager.TransformPopupX(enemy->primaryAnmVm0008.pos.x);
-                        enemy->primaryAnmVm0008.pos.y =
-                            g_GameManager.TransformPopupY(enemy->primaryAnmVm0008.pos.y);
-                        g_AnmManager->Draw2D(&enemy->primaryAnmVm0008);
+                        enemy->primaryAnmVm.pos =
+                            enemy->trailSamples[k].position00 + enemy->primaryAnmVm.pos2;
+                        enemy->primaryAnmVm.pos.z = 0.3f;
+                        enemy->primaryAnmVm.pos.x =
+                            g_GameManager.TransformPopupX(enemy->primaryAnmVm.pos.x);
+                        enemy->primaryAnmVm.pos.y =
+                            g_GameManager.TransformPopupY(enemy->primaryAnmVm.pos.y);
+                        g_AnmManager->Draw2D(&enemy->primaryAnmVm);
                     }
                 }
                 else
                 {
                     int vertexCount = 0;
-                    for (k = 0; k < enemy->trailHistoryLength53A2;
+                    for (k = 0; k < enemy->trailHistoryLength;
                          k = static_cast<int>(
                              static_cast<unsigned int>(k) +
-                             static_cast<unsigned int>(enemy->trailSampleStride53A6)))
+                             static_cast<unsigned int>(enemy->trailSampleStride)))
                     {
-                        if (enemy->trailSamples33E8[k].position00.x < -990.0f)
+                        if (enemy->trailSamples[k].position00.x < -990.0f)
                             break;
                         vertexCount += EnemyNativeTrailRenderCapacity::VerticesPerSample;
                     }
 
                     if (vertexCount > EnemyNativeTrailRenderCapacity::VerticesPerSample)
                     {
-                        AnmLoadedSprite *sprite = enemy->primaryAnmVm0008.loadedSprite;
+                        AnmLoadedSprite *sprite = enemy->primaryAnmVm.loadedSprite;
                         float uvSpan = sprite->uvEndX - sprite->uvStartX;
                         float uvStep = uvSpan / (static_cast<int>(static_cast<unsigned int>(vertexCount) + 1u) /
                             EnemyNativeTrailRenderCapacity::VerticesPerSample - 1);
-                        float uv = sprite->uvEndX + enemy->primaryAnmVm0008.uvScrollPos.x;
-                        EnemyDrawVertex *vertices = enemy->trailVertices3E68;
+                        float uv = sprite->uvEndX + enemy->primaryAnmVm.uvScrollPos.x;
+                        EnemyDrawVertex *vertices = enemy->trailVertices;
                         float previousAngle;
 
-                        for (k = 0; k < enemy->trailHistoryLength53A2;
+                        for (k = 0; k < enemy->trailHistoryLength;
                              k = static_cast<int>(
                                  static_cast<unsigned int>(k) +
-                                 static_cast<unsigned int>(enemy->trailSampleStride53A6)),
+                                 static_cast<unsigned int>(enemy->trailSampleStride)),
                              uv -= uvStep)
                         {
-                            if (enemy->trailSamples33E8[k].position00.x < -990.0f)
+                            if (enemy->trailSamples[k].position00.x < -990.0f)
                                 break;
 
                             float angle;
                             if (k == 0)
                             {
-                                angle = enemy->trailSamples33E8[0].angle18;
+                                angle = enemy->trailSamples[0].angle;
                             }
                             else
                             {
                                 angle = EnemyDrawInterpolateWrappedAngle(
-                                    enemy->trailSamples33E8[k - 1].angle18,
-                                    enemy->trailSamples33E8[k].angle18, 0.5f);
+                                    enemy->trailSamples[k - 1].angle,
+                                    enemy->trailSamples[k].angle, 0.5f);
                             }
 
                             unsigned char taperFlag =
-                                enemy->trailFlags53A0 & ENEMY_TRAIL_TAPER;
+                                enemy->trailFlags & ENEMY_TRAIL_TAPER;
                             if (taperFlag != 0 && k > 0)
                             {
                                 // Both indices survive the first absolute-value call in TH09.
-                                int sampleStride = enemy->trailSampleStride53A6;
+                                int sampleStride = enemy->trailSampleStride;
                                 int nextSample = static_cast<int>(
                                     static_cast<unsigned int>(k) +
                                     static_cast<unsigned int>(sampleStride));
-                                if (nextSample < enemy->trailHistoryLength53A2)
+                                if (nextSample < enemy->trailHistoryLength)
                                 {
                                     // Preserve strict short-circuit sampling, including NaNs.
                                     if (static_cast<float>(AnmProjectionAbs(previousAngle - angle)) <
@@ -250,8 +250,8 @@ static int EnemyManagerDrawImpl(
                                         // then the distinct long-double difference lifetime.
                                         const float interpolated =
                                             EnemyDrawInterpolateWrappedAngle(
-                                                enemy->trailSamples33E8[nextSample - 1].angle18,
-                                                enemy->trailSamples33E8[static_cast<unsigned int>(sampleStride)].angle18,
+                                                enemy->trailSamples[nextSample - 1].angle,
+                                                enemy->trailSamples[static_cast<unsigned int>(sampleStride)].angle,
                                                 0.5f);
                                         long double delta = angle - interpolated;
                                         if (static_cast<float>(AnmProjectionAbs(
@@ -270,69 +270,69 @@ static int EnemyManagerDrawImpl(
                             float halfCenter = 0.0f;
                             float halfWidth =
                                 savedScale.y *
-                                enemy->primaryAnmVm0008.loadedSprite->heightPx * 0.5f;
+                                enemy->primaryAnmVm.loadedSprite->heightPx * 0.5f;
                             if (taperFlag != 0)
                             {
                                 float taper = 1.0f -
                                     static_cast<float>(k) /
-                                        static_cast<float>(enemy->trailHistoryLength53A2);
+                                        static_cast<float>(enemy->trailHistoryLength);
                                 halfCenter *= taper;
                                 halfWidth *= taper;
                             }
 
-                            vertices[1].diffuse10 = enemy->primaryAnmVm0008.color1;
-                            vertices[0].diffuse10 = vertices[1].diffuse10;
-                            if ((enemy->trailFlags53A0 & ENEMY_TRAIL_FADE) != 0)
+                            vertices[1].diffuse = enemy->primaryAnmVm.color1;
+                            vertices[0].diffuse = vertices[1].diffuse;
+                            if ((enemy->trailFlags & ENEMY_TRAIL_FADE) != 0)
                             {
-                                reinterpret_cast<unsigned char *>(&(vertices[1].diffuse10))[3] =
+                                reinterpret_cast<unsigned char *>(&(vertices[1].diffuse))[3] =
                                     savedColor.a -
                                     savedColor.a * k /
-                                        enemy->trailHistoryLength53A2;
-                                reinterpret_cast<unsigned char *>(&(vertices[0].diffuse10))[3] =
-                                    reinterpret_cast<unsigned char *>(&(vertices[1].diffuse10))[3];
+                                        enemy->trailHistoryLength;
+                                reinterpret_cast<unsigned char *>(&(vertices[0].diffuse))[3] =
+                                    reinterpret_cast<unsigned char *>(&(vertices[1].diffuse))[3];
                             }
 
-                            vertices[0].position00 = enemy->trailSamples33E8[k].position00;
+                            vertices[0].position00 = enemy->trailSamples[k].position00;
                             vertices[0].position00.x +=
                                 cosAngle * halfCenter - sinAngle * halfWidth + 32.0f;
                             vertices[0].position00.y +=
                                 sinAngle * halfCenter + cosAngle * halfWidth + 16.0f;
-                            vertices[0].u14 = uv;
-                            vertices[0].v18 =
-                                enemy->primaryAnmVm0008.loadedSprite->uvStartY +
-                                enemy->primaryAnmVm0008.uvScrollPos.y;
+                            vertices[0].u = uv;
+                            vertices[0].v =
+                                enemy->primaryAnmVm.loadedSprite->uvStartY +
+                                enemy->primaryAnmVm.uvScrollPos.y;
                             ++vertices;
 
-                            vertices[0].position00 = enemy->trailSamples33E8[k].position00;
+                            vertices[0].position00 = enemy->trailSamples[k].position00;
                             vertices[0].position00.x +=
                                 cosAngle * halfCenter + sinAngle * halfWidth + 32.0f;
                             vertices[0].position00.y +=
                                 sinAngle * halfCenter - cosAngle * halfWidth + 16.0f;
-                            vertices[0].u14 = uv;
-                            vertices[0].v18 =
-                                enemy->primaryAnmVm0008.loadedSprite->uvEndY +
-                                enemy->primaryAnmVm0008.uvScrollPos.y;
+                            vertices[0].u = uv;
+                            vertices[0].v =
+                                enemy->primaryAnmVm.loadedSprite->uvEndY +
+                                enemy->primaryAnmVm.uvScrollPos.y;
                             ++vertices;
                         }
 
                         if (vertexCount > EnemyNativeTrailRenderCapacity::VerticesPerSample)
                             g_AnmManager->DrawVertices(
-                                &enemy->primaryAnmVm0008,
+                                &enemy->primaryAnmVm,
                                 reinterpret_cast<VertexTex1DiffuseXyzrhw *>(
-                                    enemy->trailVertices3E68),
+                                    enemy->trailVertices),
                                 vertexCount);
                     }
                 }
 
-                enemy->primaryAnmVm0008.scale.x = savedScale.x;
-                enemy->primaryAnmVm0008.scale.y = savedScale.y;
-                enemy->primaryAnmVm0008.color1 = savedColor.d3dColor;
+                enemy->primaryAnmVm.scale.x = savedScale.x;
+                enemy->primaryAnmVm.scale.y = savedScale.y;
+                enemy->primaryAnmVm.color1 = savedColor.d3dColor;
             }
 
-            if ((enemy->trailFlags53A0 & ENEMY_TRAIL_HIDE_HEAD) == 0 &&
-                enemy->primaryFlagBits337C.hidePrimary05 == 0)
+            if ((enemy->trailFlags & ENEMY_TRAIL_HIDE_HEAD) == 0 &&
+                enemy->primaryFlagBits.hidePrimary05 == 0)
             {
-                g_AnmManager->Draw2D(&enemy->primaryAnmVm0008);
+                g_AnmManager->Draw2D(&enemy->primaryAnmVm);
             }
 
             for (int k = 1; k < EnemyNativeTrailRenderCapacity::SecondaryVmCount;
@@ -342,12 +342,12 @@ static int EnemyManagerDrawImpl(
                 if (vm->scriptIndex >= 0)
                 {
                     if (vm->type != 0)
-                        vm->SetZRotation(-enemy->movementAngle2DE0);
+                        vm->SetZRotation(-enemy->movementAngle);
 
-                    if (enemy->secondaryFlagBits3380.movement.extraAnmFixedOffset05 == 0)
-                        vm->pos = reinterpret_cast<const Float3 &>(enemy->worldPosition2DD4) + vm->pos2;
+                    if (enemy->secondaryFlagBits.movement.extraAnmFixedOffset05 == 0)
+                        vm->pos = reinterpret_cast<const Float3 &>(enemy->worldPosition) + vm->pos2;
                     else
-                        vm->pos = reinterpret_cast<const Float3 &>(enemy->worldPosition2DD4) + enemy->primaryAnmVm0008.pos2;
+                        vm->pos = reinterpret_cast<const Float3 &>(enemy->worldPosition) + enemy->primaryAnmVm.pos2;
 
                     vm->pos.z = 0.3f;
                     vm->pos.x = g_GameManager.TransformPopupX(vm->pos.x);
@@ -356,7 +356,7 @@ static int EnemyManagerDrawImpl(
                 }
             }
 
-            enemy = enemy->nextInDrawGroup04;
+            enemy = enemy->nextInDrawGroup;
         }
     }
 
@@ -365,12 +365,12 @@ static int EnemyManagerDrawImpl(
 
 int __fastcall EnemyManagerView::OnDrawHighPrio(EnemyManagerView *enemyManager)
 {
-    g_Supervisor.ConfigureScreenViewport(enemyManager->sideIndex31C);
+    g_Supervisor.ConfigureScreenViewport(enemyManager->sideIndex);
     return EnemyManagerDrawImpl(enemyManager, 0, EnemyNativeTrailRenderCapacity::DrawGroupCount / 2);
 }
 
 int __fastcall EnemyManagerView::OnDrawLowPrio(EnemyManagerView *enemyManager)
 {
-    g_Supervisor.ConfigureScreenViewport(enemyManager->sideIndex31C);
+    g_Supervisor.ConfigureScreenViewport(enemyManager->sideIndex);
     return EnemyManagerDrawImpl(enemyManager, EnemyNativeTrailRenderCapacity::DrawGroupCount / 2, EnemyNativeTrailRenderCapacity::DrawGroupCount);
 }

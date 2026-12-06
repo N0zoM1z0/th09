@@ -11,7 +11,7 @@ int EnemyEclManagerView::Load(char *path)
     EnemyEclRawFileView *file =
         reinterpret_cast<EnemyEclRawFileView *>(
             FileSystem::OpenFile(path, 0, 0));
-    this->rawFile00 = file;
+    this->rawFile = file;
     if (file == 0)
     {
         g_GameErrorContext.Log(g_EnemyEclLoadError);
@@ -27,33 +27,33 @@ int EnemyEclManagerView::Load(char *path)
     // The on-disk ECL header declares only the first offset, but retail
     // relocates a variable-length table through native 32-bit byte addresses.
     for (int i = 0;
-         i < this->rawFile00->subroutineCount;
+         i < this->rawFile->subroutineCount;
          ++i)
     {
         unsigned int *offset = reinterpret_cast<unsigned int *>(
-            reinterpret_cast<unsigned int>(&this->rawFile00->subroutineOffsets[0]) +
-            static_cast<unsigned int>(i) * sizeof(this->rawFile00->subroutineOffsets[0]));
-        *offset += reinterpret_cast<unsigned int>(this->rawFile00);
+            reinterpret_cast<unsigned int>(&this->rawFile->subroutineOffsets[0]) +
+            static_cast<unsigned int>(i) * sizeof(this->rawFile->subroutineOffsets[0]));
+        *offset += reinterpret_cast<unsigned int>(this->rawFile);
     }
 
     // The secondary table begins immediately after the signed-count primary
     // table. Keep signed loop gates and live file/manager field reloads.
-    EnemyEclRawFileView *raw = this->rawFile00;
-    this->subroutineTable04 = reinterpret_cast<Th09EclRawInstructionHeaderView **>(
+    EnemyEclRawFileView *raw = this->rawFile;
+    this->subroutineTable = reinterpret_cast<Th09EclRawInstructionHeaderView **>(
         reinterpret_cast<unsigned int>(
             &raw->subroutineOffsets[0]) +
             static_cast<unsigned int>(raw->subroutineCount) *
             sizeof(raw->subroutineOffsets[0]));
 
     for (int i = 0;
-         i < this->rawFile00->secondaryTableCount;
+         i < this->rawFile->secondaryTableCount;
          ++i)
     {
         unsigned int *offset =
             reinterpret_cast<unsigned int *>(
-                reinterpret_cast<unsigned int>(this->subroutineTable04) +
+                reinterpret_cast<unsigned int>(this->subroutineTable) +
                 static_cast<unsigned int>(i) * sizeof(unsigned int));
-        *offset += reinterpret_cast<unsigned int>(this->rawFile00);
+        *offset += reinterpret_cast<unsigned int>(this->rawFile);
     }
 
     return 0;

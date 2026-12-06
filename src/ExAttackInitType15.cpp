@@ -24,13 +24,13 @@ typedef char ExAttackType2InitExtraSizeIs4C[
 struct ExAttackType2InitRecord
 {
     int state00;
-    int opponentSide04;
-    int side08;
+    int opponentSide;
+    int side;
     int active0C;
     ZunTimer timer10;
-    void *dynamicData1C;
+    void *dynamicData;
     Float3 position20;
-    int vmCount2C;
+    int vmCount;
     int unknown30;
     ExAttackType2InitExtra *extra34;
 };
@@ -50,7 +50,7 @@ int __fastcall ExAttackInitializeCallbackType15(ExAttackRecord *base)
         ->effectManager
         ->effectAnm
         ->ExecuteAnmIdx(
-            reinterpret_cast<AnmVm *>(record->dynamicData1C), 37);
+            reinterpret_cast<AnmVm *>(record->dynamicData), 37);
 
     ExAttackType2InitExtra *extra = record->extra34;
 
@@ -79,13 +79,13 @@ int __fastcall ExAttackInitializeCallbackType15(ExAttackRecord *base)
         g_ReplayRng.GetRandomF32InRange(200.0f) + 128.0f;
     extra->spawnPosition40.z = 0.0f;
 
-    g_Supervisor.SelectSide(record->opponentSide04);
+    g_Supervisor.SelectSide(record->opponentSide);
     extra->point1C.x =
         g_GameManager.TransformPopupX(extra->spawnPosition40.x);
     extra->point1C.y =
         g_GameManager.TransformPopupY(extra->spawnPosition40.y);
     extra->point1C.z = 0.0f;
-    g_Supervisor.SelectSide(record->side08);
+    g_Supervisor.SelectSide(record->side);
 
     return 0;
 }

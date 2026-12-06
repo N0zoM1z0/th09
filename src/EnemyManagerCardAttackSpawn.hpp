@@ -35,7 +35,7 @@ struct EnemyManagerCardAttackSpawnView : EnemyManagerView
 
 typedef char EnemyCardAttackSpawnNativeReceiver[
     (sizeof(EnemyManagerCardAttackSpawnView) == sizeof(EnemyManagerView) &&
-     offsetof(EnemyManagerCardAttackSpawnView, spawnTemplate328) == 0x328 &&
-     offsetof(EnemyManagerCardAttackSpawnView, enemies5758) == 0x5758 &&
-     offsetof(EnemyManagerCardAttackSpawnView, spawnFailure2AC42C) == 0x2AC42C)
+     offsetof(EnemyManagerCardAttackSpawnView, spawnTemplate) == 0x328 &&
+     offsetof(EnemyManagerCardAttackSpawnView, enemies) == 0x5758 &&
+     offsetof(EnemyManagerCardAttackSpawnView, spawnFailure) == 0x2AC42C)
         ? 1 : -1];

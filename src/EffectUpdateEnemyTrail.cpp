@@ -16,10 +16,10 @@ extern RngRuntimeView g_ReplayRng;
 // secondary flag allocation without changing the other protocol bits.
 typedef char EffectTrailNativeEnemyStorage[
     (sizeof(EnemyView) == 0x5430 &&
-     offsetof(EnemyView, worldPosition2DD4) == 0x2DD4 &&
-     offsetof(EnemyView, movementAngle2DE0) == 0x2DE0 &&
-     offsetof(EnemyView, acceleration2DF8) == 0x2DF8 &&
-     offsetof(EnemyView, secondaryFlags3380) == 0x3380 &&
+     offsetof(EnemyView, worldPosition) == 0x2DD4 &&
+     offsetof(EnemyView, movementAngle) == 0x2DE0 &&
+     offsetof(EnemyView, acceleration) == 0x2DF8 &&
+     offsetof(EnemyView, secondaryFlags) == 0x3380 &&
      sizeof(Th09EclEnemySecondaryFlagBits) == 4 &&
      sizeof(PlayerAngleFloat3View) == sizeof(EnemyFloat3)) ? 1 : -1];
 
@@ -51,7 +51,7 @@ int __fastcall EffectUpdateCallbackType3Type4(Effect *effect)
     }
 
     if (g_GameManager.frontFactory->GetTransitionBlockFlag() == 0 &&
-        EffectTrailOpponent(state)->enemyManager->rewardEnemyCount2AC3B8 < 10)
+        EffectTrailOpponent(state)->enemyManager->rewardEnemyCount < 10)
     {
         EnemyView *enemy = reinterpret_cast<EnemyView *>(
             static_cast<EnemyManagerCardAttackSpawnView *>(
@@ -59,20 +59,20 @@ int __fastcall EffectUpdateCallbackType3Type4(Effect *effect)
                     state->subroutineA4,
                     reinterpret_cast<CardAttackSpawnPosition *>(&state->velocity18),
                     20, -2, 1000, 0, 0));
-        enemy->secondaryFlagBits3380.movement.effectCategory06_08 = state->colorA6;
-        enemy->acceleration2DF8 += state->speedA0;
+        enemy->secondaryFlagBits.movement.effectCategory06_08 = state->colorA6;
+        enemy->acceleration += state->speedA0;
         int range = EffectTrailOpponent(state)->characterId != 7 ? 5 : 4;
         if (g_ReplayRng.GetRandomU32InRange(range) != 0)
         {
-            enemy->movementAngle2DE0 =
+            enemy->movementAngle =
                 g_ReplayRng.GetRandomF32SignedInRange(0.015707964f) + 1.5707964f;
         }
         else
         {
             float angle = reinterpret_cast<PlayerAngleView *>(
                 EffectTrailOpponent(state)->playerLifecycle)->AngleToPoint(
-                    reinterpret_cast<PlayerAngleFloat3View *>(&enemy->worldPosition2DD4));
-            enemy->movementAngle2DE0 =
+                    reinterpret_cast<PlayerAngleFloat3View *>(&enemy->worldPosition));
+            enemy->movementAngle =
                 angle + g_ReplayRng.GetRandomF32SignedInRange(0.3926991f);
         }
     }

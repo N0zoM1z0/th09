@@ -23,7 +23,7 @@ int __fastcall ExAttackInitializeCallbackType22(ExAttackRecord *base)
         ->effectManager
         ->effectAnm
         ->ExecuteAnmIdx(
-            reinterpret_cast<AnmVm *>(record->common00.dynamicData1C), 37);
+            reinterpret_cast<AnmVm *>(record->common00.dynamicData), 37);
 
     Float3 parameter = *record->parameter38;
     ExAttackType22Extra *extra = record->common00.extra34;
@@ -49,7 +49,7 @@ int __fastcall ExAttackInitializeCallbackType22(ExAttackRecord *base)
     extra->spawn40.y = parameter.y;
     extra->spawn40.z = 0.0f;
 
-    g_Supervisor.SelectSide(record->common00.opponentSide04);
+    g_Supervisor.SelectSide(record->common00.opponentSide);
     extra->point1C.x =
         g_GameManager.TransformPopupX(extra->spawn40.x);
     extra->point1C.y =

@@ -138,7 +138,7 @@ void PlayerOwnerStateView::ApplyReward(
                static_cast<int>(60u - static_cast<unsigned int>(
                    static_cast<int>(3u * static_cast<unsigned int>(g_GameManager.rankLevel)) / 2)))
         {
-            if (state->playerOwner->opponentState->enemyManager->rewardEnemyCount2AC3B8 < 25)
+            if (state->playerOwner->opponentState->enemyManager->rewardEnemyCount < 25)
             {
                 effectPosition.x =
                     g_GameManager.TransformPopupX(position->x) +

@@ -76,13 +76,13 @@ typedef char ExAttackType1422DrawPendingAt4C[
 struct ExAttackType1422RecordView
 {
     union { int state00; int unknown00; };
-    int opponentSide04;
-    int side08;
+    int opponentSide;
+    int side;
     int active0C;
     ZunTimer timer10;
-    AnmVm *dynamicData1C;
+    AnmVm *dynamicData;
     Float3 position20;
-    int vmCount2C;
+    int vmCount;
     int unknown30;
     ExAttackType1422Extra *extra34;
 };
@@ -91,7 +91,7 @@ typedef char ExAttackType1422RecordSizeIs38[
 typedef char ExAttackType1422RecordTimerAt10[
     (offsetof(ExAttackType1422RecordView, timer10) == 0x10) ? 1 : -1];
 typedef char ExAttackType1422RecordVmAt1C[
-    (offsetof(ExAttackType1422RecordView, dynamicData1C) == 0x1C) ? 1 : -1];
+    (offsetof(ExAttackType1422RecordView, dynamicData) == 0x1C) ? 1 : -1];
 typedef char ExAttackType1422RecordPositionAt20[
     (offsetof(ExAttackType1422RecordView, position20) == 0x20) ? 1 : -1];
 typedef char ExAttackType1422RecordExtraAt34[

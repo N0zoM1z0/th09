@@ -6,10 +6,10 @@
 #include "RngRuntimeLeaves.hpp"
 
 typedef char EnemyEclOpcode2NativeContextAndSideAt3C[
-    (offsetof(EnemyView, activeContext2CE0) == 0x2CE0 &&
+    (offsetof(EnemyView, activeContext) == 0x2CE0 &&
      offsetof(Th09EclContextView, floatVariables3C) == 0x3C &&
-     offsetof(EnemyManagerView, sideState320) == 0x320 &&
-     offsetof(EnemyManagerView, opposingSideState324) == 0x324 &&
+     offsetof(EnemyManagerView, sideState) == 0x320 &&
+     offsetof(EnemyManagerView, opposingSideState) == 0x324 &&
      offsetof(EnemySideStateView, etama) == 0x08) ? 1 : -1];
 
 struct BulletTransformResetView
@@ -22,7 +22,7 @@ extern RngRuntimeView g_ReplayRng;
 void __fastcall EnemyEclExInstruction2(
     EnemyView *enemy, EnemyEclExInstructionView *)
 {
-    EnemySideStateView *side = enemy->manager00->sideState320;
+    EnemySideStateView *side = enemy->manager->sideState;
 
     Bullet *bullet = side->etama->primaryBullets;
     int remaining = 536;
@@ -54,7 +54,7 @@ void __fastcall EnemyEclExInstruction2(
             bullet->InstallWaitTransform(0, 0, 60);
             bullet->InstallVectorAccelerationTransform(
                 1, 0, 60,
-                enemy->activeContext2CE0->floatVariables3C[0],
+                enemy->activeContext->floatVariables3C[0],
                 -999.0f);
         }
 
@@ -62,7 +62,7 @@ void __fastcall EnemyEclExInstruction2(
     }
     while (--remaining != 0);
 
-    EnemySideStateView *opposing = enemy->manager00->opposingSideState324;
+    EnemySideStateView *opposing = enemy->manager->opposingSideState;
 
     bullet = opposing->etama->primaryBullets;
     for (int i = 0; i < 536; ++i, ++bullet)
@@ -99,7 +99,7 @@ void __fastcall EnemyEclExInstruction2(
                 bullet->InstallWaitTransform(1, 0, 60);
                 bullet->InstallVectorAccelerationTransform(
                     2, 0, 60,
-                    enemy->activeContext2CE0->floatVariables3C[0],
+                    enemy->activeContext->floatVariables3C[0],
                     -999.0f);
             }
             else
@@ -107,7 +107,7 @@ void __fastcall EnemyEclExInstruction2(
                 bullet->InstallWaitTransform(0, 0, 60);
                 bullet->InstallVectorAccelerationTransform(
                     1, 0, 60,
-                    enemy->activeContext2CE0->floatVariables3C[0],
+                    enemy->activeContext->floatVariables3C[0],
                     -999.0f);
             }
         }

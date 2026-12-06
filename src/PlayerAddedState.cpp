@@ -38,7 +38,7 @@ struct PlayerAddedStateLayout
     unsigned char unknown00C[0x7C - 0x0C];
     float randomRange7C;
     unsigned char unknown080[0xA0 - 0x80];
-    int initialStateA0[2];
+    int initialState[2];
     int sideStateA8;
     unsigned char unknown0AC[0xBC - 0xAC];
     PlayerAddedAnmLoadedView *anmFileBC;
@@ -90,7 +90,7 @@ typedef char PlayerAddedStateLayoutSizeIs30F70[
 typedef char PlayerAddedRandomRangeAt7C[
     (offsetof(PlayerAddedStateLayout, randomRange7C) == 0x7C) ? 1 : -1];
 typedef char PlayerAddedInitialStateAtA0[
-    (offsetof(PlayerAddedStateLayout, initialStateA0) == 0xA0) ? 1 : -1];
+    (offsetof(PlayerAddedStateLayout, initialState) == 0xA0) ? 1 : -1];
 typedef char PlayerAddedSideStateAtA8[
     (offsetof(PlayerAddedStateLayout, sideStateA8) == 0xA8) ? 1 : -1];
 typedef char PlayerAddedPositionAt1B88[

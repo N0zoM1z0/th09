@@ -47,7 +47,7 @@ int __fastcall ExAttackUpdateCallbackType3(ExAttackRecord *base)
         s[0] = 12.0f;
         s[1] = 12.0f;
         s[2] = 0.0f;
-        g_Supervisor.SelectSide(attack->opponentSide04);
+        g_Supervisor.SelectSide(attack->opponentSide);
         pos0.x = g_GameManager.InverseTransformPopupX(attack->position20.x);
         pos0.y = g_GameManager.InverseTransformPopupY(attack->position20.y);
         pos0.z = 0.0f;
@@ -57,9 +57,9 @@ int __fastcall ExAttackUpdateCallbackType3(ExAttackRecord *base)
         pos2.x = g_GameManager.InverseTransformPopupX(data->history10[24].x);
         pos2.y = g_GameManager.InverseTransformPopupY(data->history10[24].y);
         pos2.z = 0.0f;
-        if (reinterpret_cast<PlayerLifecycleView *>(g_GameManager.sides[attack->opponentSide04].player)->CheckBulletCollision(&pos0, &size, NULL) == 2 ||
-            reinterpret_cast<PlayerLifecycleView *>(g_GameManager.sides[attack->opponentSide04].player)->CheckBulletCollision(&pos1, &size, NULL) == 2 ||
-            reinterpret_cast<PlayerLifecycleView *>(g_GameManager.sides[attack->opponentSide04].player)->CheckBulletCollision(&pos2, &size, NULL) == 2)
+        if (reinterpret_cast<PlayerLifecycleView *>(g_GameManager.sides[attack->opponentSide].player)->CheckBulletCollision(&pos0, &size, NULL) == 2 ||
+            reinterpret_cast<PlayerLifecycleView *>(g_GameManager.sides[attack->opponentSide].player)->CheckBulletCollision(&pos1, &size, NULL) == 2 ||
+            reinterpret_cast<PlayerLifecycleView *>(g_GameManager.sides[attack->opponentSide].player)->CheckBulletCollision(&pos2, &size, NULL) == 2)
         {
             attack->timer10 = 0;
             data->state00 = 1;

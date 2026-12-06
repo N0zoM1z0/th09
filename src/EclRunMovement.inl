@@ -47,17 +47,17 @@ typedef char Th09EclEnemySecondaryFlagBitsSizeIs04[
 typedef ::EnemyView EnemyMovementView;
 
 typedef char Th09EclEnemyMovementAngleAt2DE0[
-    (offsetof(EnemyMovementView, movementAngle2DE0) == 0x2DE0) ? 1 : -1];
+    (offsetof(EnemyMovementView, movementAngle) == 0x2DE0) ? 1 : -1];
 typedef char Th09EclEnemyMovementTimerAt2E28[
-    (offsetof(EnemyMovementView, movementTimer2E28) == 0x2E28) ? 1 : -1];
+    (offsetof(EnemyMovementView, movementTimer) == 0x2E28) ? 1 : -1];
 typedef char Th09EclEnemyPrimaryFlagsAt337C[
-    (offsetof(EnemyMovementView, primaryFlags337C) == 0x337C) ? 1 : -1];
+    (offsetof(EnemyMovementView, primaryFlags) == 0x337C) ? 1 : -1];
 typedef char Th09EclEnemySpecialAnmAt3394[
-    (offsetof(EnemyMovementView, specialAnmScript3394) == 0x3394) ? 1 : -1];
+    (offsetof(EnemyMovementView, specialAnmScript) == 0x3394) ? 1 : -1];
 typedef char Th09EclEnemyMovementBoundsAt3398[
-    (offsetof(EnemyMovementView, movementLowerBounds3398) == 0x3398) ? 1 : -1];
+    (offsetof(EnemyMovementView, movementLowerBounds) == 0x3398) ? 1 : -1];
 typedef char Th09EclEnemyMinimumDistanceAt33A8[
-    (offsetof(EnemyMovementView, minimumPlayerDistanceSquared33A8) == 0x33A8)
+    (offsetof(EnemyMovementView, minimumPlayerDistanceSquared) == 0x33A8)
         ? 1
         : -1];
 
@@ -87,32 +87,32 @@ inline EnemyMovementView *View(EnemyView *enemy)
 
 inline AnmLoaded *PrimaryAnm(EnemyView *enemy)
 {
-    return enemy->manager00->enemyAnm2AC420;
+    return enemy->manager->enemyAnm;
 }
 
 inline AnmLoaded *AlternateAnm(EnemyView *enemy)
 {
-    return enemy->manager00->opposingEnemyAnm2AC424;
+    return enemy->manager->opposingEnemyAnm;
 }
 
 inline void *PrimaryAnmVm(EnemyView *enemy)
 {
-    return &enemy->primaryAnmVm0008;
+    return &enemy->primaryAnmVm;
 }
 
 inline EnemyRewardPlayerView *Player(EnemyView *enemy)
 {
-    return enemy->manager00->sideState320->rewardPlayer;
+    return enemy->manager->sideState->rewardPlayer;
 }
 
 inline EnemyPrimaryFlagBits *PrimaryFlagBits(EnemyView *enemy)
 {
-    return &enemy->primaryFlagBits337C;
+    return &enemy->primaryFlagBits;
 }
 
 inline EnemySecondaryFlagBits *SecondaryFlagBits(EnemyView *enemy)
 {
-    return &enemy->secondaryFlagBits3380;
+    return &enemy->secondaryFlagBits;
 }
 
 // Target-facing helper boundaries. Source ownership and private/public ABI are
@@ -162,17 +162,17 @@ static void BeginBoundaryAwareMove(
 // This is an empirically checked VC7.1 source form, not proof of original macros.
 #define TH09_EXPR_MOVEMENT_VIEW(owner) ((owner))
 #define TH09_EXPR_MOVEMENT_PRIMARY_ANM(owner) \
-    (static_cast<void *>((owner)->manager00->enemyAnm2AC420))
+    (static_cast<void *>((owner)->manager->enemyAnm))
 #define TH09_EXPR_MOVEMENT_ALTERNATE_ANM(owner) \
-    (static_cast<void *>((owner)->manager00->opposingEnemyAnm2AC424))
+    (static_cast<void *>((owner)->manager->opposingEnemyAnm))
 #define TH09_EXPR_MOVEMENT_PRIMARY_ANM_VM(owner) \
-    (static_cast<void *>(&(owner)->primaryAnmVm0008))
+    (static_cast<void *>(&(owner)->primaryAnmVm))
 #define TH09_EXPR_MOVEMENT_PLAYER(owner) \
-    (static_cast<void *>((owner)->manager00->sideState320->rewardPlayer))
+    (static_cast<void *>((owner)->manager->sideState->rewardPlayer))
 #define TH09_EXPR_MOVEMENT_PRIMARY_FLAG_BITS(owner) \
-    (&(owner)->primaryFlagBits337C)
+    (&(owner)->primaryFlagBits)
 #define TH09_EXPR_MOVEMENT_SECONDARY_FLAG_BITS(owner) \
-    (&(owner)->secondaryFlagBits3380)
+    (&(owner)->secondaryFlagBits)
 
     int movementInt;
     float aimedAngleOffset;
@@ -264,23 +264,23 @@ static void BeginBoundaryAwareMove(
             Th09EclRunMovement::SetAndExecuteAnmScript(
                 TH09_EXPR_MOVEMENT_PRIMARY_ANM(enemy),
                 TH09_EXPR_MOVEMENT_PRIMARY_ANM_VM(enemy),
-                TH09_EXPR_MOVEMENT_VIEW(enemy)->specialAnmScript3394);
+                TH09_EXPR_MOVEMENT_VIEW(enemy)->specialAnmScript);
         }
         else
         {
             Th09EclRunMovement::SetAndExecuteAnmScript(
                 TH09_EXPR_MOVEMENT_ALTERNATE_ANM(enemy),
                 TH09_EXPR_MOVEMENT_PRIMARY_ANM_VM(enemy),
-                TH09_EXPR_MOVEMENT_VIEW(enemy)->specialAnmScript3394);
+                TH09_EXPR_MOVEMENT_VIEW(enemy)->specialAnmScript);
         }
         break;
 
     case TH09_ECL_OPCODE_SET_POSITION:
-        TH09_EXPR_MOVEMENT_VIEW(enemy)->position2D74.x =
+        TH09_EXPR_MOVEMENT_VIEW(enemy)->position.x =
             Th09EclRunControl::ReadFloat(enemy, instruction, 0);
-        TH09_EXPR_MOVEMENT_VIEW(enemy)->position2D74.y =
+        TH09_EXPR_MOVEMENT_VIEW(enemy)->position.y =
             Th09EclRunControl::ReadFloat(enemy, instruction, 1);
-        TH09_EXPR_MOVEMENT_VIEW(enemy)->position2D74.z = 0.0f;
+        TH09_EXPR_MOVEMENT_VIEW(enemy)->position.z = 0.0f;
         enemy->ClampPositionToMovementBounds();
         break;
 
@@ -289,27 +289,27 @@ static void BeginBoundaryAwareMove(
         break;
 
     case TH09_ECL_OPCODE_SET_DIRECTION_AND_SPEED:
-        TH09_EXPR_MOVEMENT_VIEW(enemy)->movementAngle2DE0 =
+        TH09_EXPR_MOVEMENT_VIEW(enemy)->movementAngle =
             Th09EclRunControl::AddNormalizeAngle(
                 Th09EclRunControl::ReadFloat(enemy, instruction, 0), 0.0f);
-        TH09_EXPR_MOVEMENT_VIEW(enemy)->speed2DF4 =
+        TH09_EXPR_MOVEMENT_VIEW(enemy)->speed =
             Th09EclRunControl::ReadFloat(enemy, instruction, 1);
         TH09_EXPR_MOVEMENT_PRIMARY_FLAG_BITS(enemy)->movementMode09_10 = 1;
-        TH09_EXPR_MOVEMENT_VIEW(enemy)->movementDuration2E34 = 0;
-        TH09_EXPR_MOVEMENT_VIEW(enemy)->movementTimer2E28 = 0;
+        TH09_EXPR_MOVEMENT_VIEW(enemy)->movementDuration = 0;
+        TH09_EXPR_MOVEMENT_VIEW(enemy)->movementTimer = 0;
         break;
 
     case TH09_ECL_OPCODE_MOVE_IN_DIRECTION:
         if (Th09EclRunControl::ReadInt(enemy, instruction, 0) <= 0)
         {
-            TH09_EXPR_MOVEMENT_VIEW(enemy)->movementAngle2DE0 =
+            TH09_EXPR_MOVEMENT_VIEW(enemy)->movementAngle =
                 Th09EclRunControl::AddNormalizeAngle(
                     Th09EclRunControl::ReadFloat(enemy, instruction, 2), 0.0f);
-            TH09_EXPR_MOVEMENT_VIEW(enemy)->speed2DF4 =
+            TH09_EXPR_MOVEMENT_VIEW(enemy)->speed =
                 Th09EclRunControl::ReadFloat(enemy, instruction, 3);
             TH09_EXPR_MOVEMENT_PRIMARY_FLAG_BITS(enemy)->movementMode09_10 = 1;
-            TH09_EXPR_MOVEMENT_VIEW(enemy)->movementDuration2E34 = 0;
-            TH09_EXPR_MOVEMENT_VIEW(enemy)->movementTimer2E28 = 0;
+            TH09_EXPR_MOVEMENT_VIEW(enemy)->movementDuration = 0;
+            TH09_EXPR_MOVEMENT_VIEW(enemy)->movementTimer = 0;
         }
         else
         {
@@ -327,14 +327,14 @@ static void BeginBoundaryAwareMove(
 
     case TH09_ECL_OPCODE_SET_AIMED_DIRECTION_AND_SPEED:
         aimedAngleOffset = Th09EclRunControl::ReadFloat(enemy, instruction, 0);
-        TH09_EXPR_MOVEMENT_VIEW(enemy)->movementAngle2DE0 =
+        TH09_EXPR_MOVEMENT_VIEW(enemy)->movementAngle =
             Th09EclRunControl::AddNormalizeAngle(
                 aimedAngleOffset,
                 reinterpret_cast<PlayerAngleView *>(
                     TH09_EXPR_MOVEMENT_PLAYER(enemy))->AngleToPoint(
                         reinterpret_cast<PlayerAngleFloat3View *>(
-                            &TH09_EXPR_MOVEMENT_VIEW(enemy)->position2D74)));
-        TH09_EXPR_MOVEMENT_VIEW(enemy)->speed2DF4 =
+                            &TH09_EXPR_MOVEMENT_VIEW(enemy)->position)));
+        TH09_EXPR_MOVEMENT_VIEW(enemy)->speed =
             Th09EclRunControl::ReadFloat(enemy, instruction, 1);
         break;
 
@@ -343,19 +343,19 @@ static void BeginBoundaryAwareMove(
         {
             aimedMoveAngleOffset =
                 Th09EclRunControl::ReadFloat(enemy, instruction, 2);
-            TH09_EXPR_MOVEMENT_VIEW(enemy)->movementAngle2DE0 =
+            TH09_EXPR_MOVEMENT_VIEW(enemy)->movementAngle =
                 Th09EclRunControl::AddNormalizeAngle(
                     aimedMoveAngleOffset,
                     reinterpret_cast<PlayerAngleView *>(
                         TH09_EXPR_MOVEMENT_PLAYER(enemy))->AngleToPoint(
                             reinterpret_cast<PlayerAngleFloat3View *>(
-                                &TH09_EXPR_MOVEMENT_VIEW(enemy)->position2D74)));
-            TH09_EXPR_MOVEMENT_VIEW(enemy)->speed2DF4 =
+                                &TH09_EXPR_MOVEMENT_VIEW(enemy)->position)));
+            TH09_EXPR_MOVEMENT_VIEW(enemy)->speed =
                 Th09EclRunControl::ReadFloat(enemy, instruction, 3);
             TH09_EXPR_MOVEMENT_PRIMARY_FLAG_BITS(enemy)->movementMode09_10 = 1;
             movementInt = Th09EclRunControl::ReadInt(enemy, instruction, 0);
-            TH09_EXPR_MOVEMENT_VIEW(enemy)->movementDuration2E34 = movementInt;
-            TH09_EXPR_MOVEMENT_VIEW(enemy)->movementTimer2E28 =
+            TH09_EXPR_MOVEMENT_VIEW(enemy)->movementDuration = movementInt;
+            TH09_EXPR_MOVEMENT_VIEW(enemy)->movementTimer =
                 movementInt;
         }
         else
@@ -365,74 +365,74 @@ static void BeginBoundaryAwareMove(
         break;
 
     case TH09_ECL_OPCODE_SET_ANGULAR_VELOCITY:
-        TH09_EXPR_MOVEMENT_VIEW(enemy)->angularVelocity2DE4 =
+        TH09_EXPR_MOVEMENT_VIEW(enemy)->angularVelocity =
             Th09EclRunControl::ReadFloat(enemy, instruction, 0);
         TH09_EXPR_MOVEMENT_PRIMARY_FLAG_BITS(enemy)->movementMode09_10 = 1;
         break;
 
     case TH09_ECL_OPCODE_SET_ACCELERATION:
-        TH09_EXPR_MOVEMENT_VIEW(enemy)->acceleration2DF8 =
+        TH09_EXPR_MOVEMENT_VIEW(enemy)->acceleration =
             Th09EclRunControl::ReadFloat(enemy, instruction, 0);
         TH09_EXPR_MOVEMENT_PRIMARY_FLAG_BITS(enemy)->movementMode09_10 = 1;
         break;
 
     case TH09_ECL_OPCODE_ORBIT_AROUND_POINT:
         movementInt = Th09EclRunControl::ReadInt(enemy, instruction, 0);
-        TH09_EXPR_MOVEMENT_VIEW(enemy)->movementDuration2E34 = movementInt;
-        TH09_EXPR_MOVEMENT_VIEW(enemy)->movementTimer2E28 =
+        TH09_EXPR_MOVEMENT_VIEW(enemy)->movementDuration = movementInt;
+        TH09_EXPR_MOVEMENT_VIEW(enemy)->movementTimer =
             movementInt;
-        TH09_EXPR_MOVEMENT_VIEW(enemy)->movementOrigin2E1C.x =
+        TH09_EXPR_MOVEMENT_VIEW(enemy)->movementOrigin.x =
             Th09EclRunControl::ReadFloat(enemy, instruction, 1);
-        TH09_EXPR_MOVEMENT_VIEW(enemy)->movementOrigin2E1C.y =
+        TH09_EXPR_MOVEMENT_VIEW(enemy)->movementOrigin.y =
             Th09EclRunControl::ReadFloat(enemy, instruction, 2);
-        TH09_EXPR_MOVEMENT_VIEW(enemy)->orbitAngle2DE8 =
+        TH09_EXPR_MOVEMENT_VIEW(enemy)->orbitAngle =
             Th09EclRunControl::ReadFloat(enemy, instruction, 3);
-        TH09_EXPR_MOVEMENT_VIEW(enemy)->orbitAngularVelocity2DEC =
+        TH09_EXPR_MOVEMENT_VIEW(enemy)->orbitAngularVelocity =
             Th09EclRunControl::ReadFloat(enemy, instruction, 4);
-        TH09_EXPR_MOVEMENT_VIEW(enemy)->orbitRadius2DFC =
+        TH09_EXPR_MOVEMENT_VIEW(enemy)->orbitRadius =
             Th09EclRunControl::ReadFloat(enemy, instruction, 5);
-        TH09_EXPR_MOVEMENT_VIEW(enemy)->radialVelocity2E00 =
+        TH09_EXPR_MOVEMENT_VIEW(enemy)->radialVelocity =
             Th09EclRunControl::ReadFloat(enemy, instruction, 6);
         TH09_EXPR_MOVEMENT_PRIMARY_FLAG_BITS(enemy)->movementMode09_10 = 3;
         break;
 
     case TH09_ECL_OPCODE_ORBIT_AROUND_CURRENT_POSITION:
         movementInt = Th09EclRunControl::ReadInt(enemy, instruction, 0);
-        TH09_EXPR_MOVEMENT_VIEW(enemy)->movementDuration2E34 = movementInt;
-        TH09_EXPR_MOVEMENT_VIEW(enemy)->movementTimer2E28 =
+        TH09_EXPR_MOVEMENT_VIEW(enemy)->movementDuration = movementInt;
+        TH09_EXPR_MOVEMENT_VIEW(enemy)->movementTimer =
             movementInt;
-        TH09_EXPR_MOVEMENT_VIEW(enemy)->movementOrigin2E1C =
-            TH09_EXPR_MOVEMENT_VIEW(enemy)->position2D74;
-        TH09_EXPR_MOVEMENT_VIEW(enemy)->orbitAngle2DE8 =
+        TH09_EXPR_MOVEMENT_VIEW(enemy)->movementOrigin =
+            TH09_EXPR_MOVEMENT_VIEW(enemy)->position;
+        TH09_EXPR_MOVEMENT_VIEW(enemy)->orbitAngle =
             Th09EclRunControl::ReadFloat(enemy, instruction, 1);
-        TH09_EXPR_MOVEMENT_VIEW(enemy)->orbitAngularVelocity2DEC =
+        TH09_EXPR_MOVEMENT_VIEW(enemy)->orbitAngularVelocity =
             Th09EclRunControl::ReadFloat(enemy, instruction, 2);
-        TH09_EXPR_MOVEMENT_VIEW(enemy)->orbitRadius2DFC = 0.0f;
-        TH09_EXPR_MOVEMENT_VIEW(enemy)->radialVelocity2E00 =
+        TH09_EXPR_MOVEMENT_VIEW(enemy)->orbitRadius = 0.0f;
+        TH09_EXPR_MOVEMENT_VIEW(enemy)->radialVelocity =
             Th09EclRunControl::ReadFloat(enemy, instruction, 3);
         TH09_EXPR_MOVEMENT_PRIMARY_FLAG_BITS(enemy)->movementMode09_10 = 3;
         break;
 
     case TH09_ECL_OPCODE_SET_ORBIT_VELOCITIES:
         movementInt = Th09EclRunControl::ReadInt(enemy, instruction, 0);
-        TH09_EXPR_MOVEMENT_VIEW(enemy)->movementDuration2E34 = movementInt;
-        TH09_EXPR_MOVEMENT_VIEW(enemy)->movementTimer2E28 =
+        TH09_EXPR_MOVEMENT_VIEW(enemy)->movementDuration = movementInt;
+        TH09_EXPR_MOVEMENT_VIEW(enemy)->movementTimer =
             movementInt;
-        TH09_EXPR_MOVEMENT_VIEW(enemy)->orbitAngularVelocity2DEC =
+        TH09_EXPR_MOVEMENT_VIEW(enemy)->orbitAngularVelocity =
             Th09EclRunControl::ReadFloat(enemy, instruction, 1);
-        TH09_EXPR_MOVEMENT_VIEW(enemy)->radialVelocity2E00 =
+        TH09_EXPR_MOVEMENT_VIEW(enemy)->radialVelocity =
             Th09EclRunControl::ReadFloat(enemy, instruction, 2);
         TH09_EXPR_MOVEMENT_PRIMARY_FLAG_BITS(enemy)->movementMode09_10 = 3;
         break;
 
     case TH09_ECL_OPCODE_SET_MOVEMENT_BOUNDS:
-        TH09_EXPR_MOVEMENT_VIEW(enemy)->movementLowerBounds3398.x =
+        TH09_EXPR_MOVEMENT_VIEW(enemy)->movementLowerBounds.x =
             Th09EclRunControl::ReadFloat(enemy, instruction, 0);
-        TH09_EXPR_MOVEMENT_VIEW(enemy)->movementLowerBounds3398.y =
+        TH09_EXPR_MOVEMENT_VIEW(enemy)->movementLowerBounds.y =
             Th09EclRunControl::ReadFloat(enemy, instruction, 1);
-        TH09_EXPR_MOVEMENT_VIEW(enemy)->movementUpperBounds33A0.x =
+        TH09_EXPR_MOVEMENT_VIEW(enemy)->movementUpperBounds.x =
             Th09EclRunControl::ReadFloat(enemy, instruction, 2);
-        TH09_EXPR_MOVEMENT_VIEW(enemy)->movementUpperBounds33A0.y =
+        TH09_EXPR_MOVEMENT_VIEW(enemy)->movementUpperBounds.y =
             Th09EclRunControl::ReadFloat(enemy, instruction, 3);
         TH09_EXPR_MOVEMENT_PRIMARY_FLAG_BITS(enemy)->clampPosition16 = 1;
         break;
@@ -442,16 +442,16 @@ static void BeginBoundaryAwareMove(
         break;
 
     case TH09_ECL_OPCODE_SET_HITBOX:
-        TH09_EXPR_MOVEMENT_VIEW(enemy)->hitboxDimensions2DBC.x =
+        TH09_EXPR_MOVEMENT_VIEW(enemy)->hitboxDimensions.x =
             Th09EclRunControl::ReadFloat(enemy, instruction, 0);
-        TH09_EXPR_MOVEMENT_VIEW(enemy)->hitboxDimensions2DBC.y =
+        TH09_EXPR_MOVEMENT_VIEW(enemy)->hitboxDimensions.y =
             Th09EclRunControl::ReadFloat(enemy, instruction, 1);
         break;
 
     case TH09_ECL_OPCODE_SET_SECONDARY_HITBOX:
-        TH09_EXPR_MOVEMENT_VIEW(enemy)->secondaryHitboxDimensions2DC8.x =
+        TH09_EXPR_MOVEMENT_VIEW(enemy)->secondaryHitboxDimensions.x =
             Th09EclRunControl::ReadFloat(enemy, instruction, 0);
-        TH09_EXPR_MOVEMENT_VIEW(enemy)->secondaryHitboxDimensions2DC8.y =
+        TH09_EXPR_MOVEMENT_VIEW(enemy)->secondaryHitboxDimensions.y =
             Th09EclRunControl::ReadFloat(enemy, instruction, 1);
         break;
 
@@ -462,10 +462,10 @@ static void BeginBoundaryAwareMove(
         // interaction inputs have the original inverted polarity.
         movementInt = Th09EclRunControl::ReadInt(enemy, instruction, 0);
         const unsigned int previousSecondary =
-            TH09_EXPR_MOVEMENT_VIEW(enemy)->secondaryFlags3380;
+            TH09_EXPR_MOVEMENT_VIEW(enemy)->secondaryFlags;
         const unsigned int previousPrimary =
-            TH09_EXPR_MOVEMENT_VIEW(enemy)->primaryFlags337C;
-        TH09_EXPR_MOVEMENT_VIEW(enemy)->primaryFlags337C =
+            TH09_EXPR_MOVEMENT_VIEW(enemy)->primaryFlags;
+        TH09_EXPR_MOVEMENT_VIEW(enemy)->primaryFlags =
             (previousPrimary & ~0x0200005CU) |
             (static_cast<unsigned int>(
                 (movementInt & Th09EclRunMovement::ECL_INTERACTION_ACCEPTS_DAMAGE)
@@ -482,7 +482,7 @@ static void BeginBoundaryAwareMove(
             (static_cast<unsigned int>(
                 (movementInt & Th09EclRunMovement::ECL_INTERACTION_ALLOW_OFFSCREEN)
                     != 0) << 25);
-        TH09_EXPR_MOVEMENT_VIEW(enemy)->secondaryFlags3380 =
+        TH09_EXPR_MOVEMENT_VIEW(enemy)->secondaryFlags =
             (previousSecondary & ~0x08U) |
             (static_cast<unsigned int>(
                 (movementInt & Th09EclRunMovement::ECL_INTERACTION_NO_DEATH)

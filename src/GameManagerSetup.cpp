@@ -60,8 +60,8 @@ typedef char SetupLoadingPositionSizeCheck[
 // EnemyManager allocation. Its +0x335C and +0x3380 reward fields already
 // belong to that native 0x5430-byte record, not a separate spawn overlay.
 typedef char SetupNativeSpawnedEnemyFields[
-    (offsetof(EnemyView, itemDropType335C) == 0x335C &&
-     offsetof(EnemyView, secondaryFlags3380) == 0x3380) ? 1 : -1];
+    (offsetof(EnemyView, itemDropType) == 0x335C &&
+     offsetof(EnemyView, secondaryFlags) == 0x3380) ? 1 : -1];
 
 
 
@@ -298,15 +298,15 @@ int GameManagerSetupLayout::OnUpdate(GameManagerSetupLayout *gameManager)
                 static_cast<EnemyView *>(
                     static_cast<EnemyManagerCardAttackSpawnView *>(globalManager.sides[0].enemyManager)
                         ->SpawnEnemyRecord(19, &position, 830, -2, 10000, 0, 0));
-            object->itemDropType335C = lane;
-            object->secondaryFlags3380 |= 0x2000u;
+            object->itemDropType = lane;
+            object->secondaryFlags |= 0x2000u;
 
             object =
                 static_cast<EnemyView *>(
                     static_cast<EnemyManagerCardAttackSpawnView *>(globalManager.sides[1].enemyManager)
                         ->SpawnEnemyRecord(19, &position, 830, -2, 10000, 0, 0));
-            object->secondaryFlags3380 |= 0x2000u;
-            object->itemDropType335C = lane;
+            object->secondaryFlags |= 0x2000u;
+            object->itemDropType = lane;
 
             g_SoundPlayer.PlaySoundByIdx(SOUND_WARNING, 0);
             globalManager.sides[0].frontSide->ClearState(1);

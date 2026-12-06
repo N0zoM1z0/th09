@@ -471,7 +471,7 @@ Bullet *EtamaController::SpawnSingleBullet(
     bullet->unknown10BE = 0;
     bullet->speed = speed;
     bullet->angle = AddNormalizeAngle(angle, 0.0f);
-    bullet->extraAttribute10BD = descriptor->extraAttribute20C;
+    bullet->extraAttribute = descriptor->extraAttribute;
     bullet->position = descriptor->position;
     // Keep the retail Float3::operator float*() conversion; the returned
     // address belongs to this same real bullet position subobject.

@@ -7,15 +7,15 @@ int EnemyEclManagerView::InitializeSubroutine(
 {
     if (subroutineId >= 0)
     {
-        context->currentInstruction004 =
+        context->currentInstruction =
             *reinterpret_cast<Th09EclRawInstructionHeaderView *const *>(
-                reinterpret_cast<unsigned int>(subroutineTable04) +
+                reinterpret_cast<unsigned int>(subroutineTable) +
                 static_cast<unsigned int>(static_cast<int>(subroutineId)) *
-                sizeof(subroutineTable04[0]));
-        context->time008 = 0;
-        context->secondaryTime094 = 0;
-        context->subroutineId228 = subroutineId;
-        context->selectedManager000 = this;
+                sizeof(subroutineTable[0]));
+        context->time = 0;
+        context->secondaryTime = 0;
+        context->subroutineId = subroutineId;
+        context->selectedManager = this;
     }
     return 0;
 }

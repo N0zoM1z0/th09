@@ -15,7 +15,7 @@ void *EnemyManagerCardAttackSpawnView::SpawnEnemyRecord(
     int enemyIndex;
     EnemyView *enemy;
 
-    enemy = &manager->enemies5758[0];
+    enemy = &manager->enemies[0];
     // This original 128-slot scan walks the real contiguous Enemy pool.
     // Both the signed index and native pointer advance by one record;
     // the loop bound prevents a signed-index overflow.
@@ -24,56 +24,56 @@ void *EnemyManagerCardAttackSpawnView::SpawnEnemyRecord(
          ++enemyIndex,
          ++enemy)
     {
-        if (enemy->primaryFlagBits337C.active00 != 0)
+        if (enemy->primaryFlagBits.active00 != 0)
             continue;
 
-        *enemy = manager->spawnTemplate328;
-        enemy->sequenceIndex2E58 = enemyIndex;
-        enemy->primaryFlagBits337C.mirrorMovementX15 = mirrorMovementX;
+        *enemy = manager->spawnTemplate;
+        enemy->sequenceIndex = enemyIndex;
+        enemy->primaryFlagBits.mirrorMovementX15 = mirrorMovementX;
 
         if (life >= 0)
-            enemy->life2E48 = life;
+            enemy->life = life;
 
-        enemy->position2D74 = *reinterpret_cast<EnemyFloat3 *>(position);
+        enemy->position = *reinterpret_cast<EnemyFloat3 *>(position);
         if (mirrorMovementX)
-            enemy->position2D74.x = -enemy->position2D74.x;
+            enemy->position.x = -enemy->position.x;
 
         if (useOpposingEclManager == 0)
         {
-            manager->primaryEclManager000.InitializeSubroutine(
-                &enemy->mainContext07F4,
+            manager->primaryEclManager.InitializeSubroutine(
+                &enemy->mainContext,
                 subroutine);
-            if (manager->primaryEclManager000.RunEcl(
+            if (manager->primaryEclManager.RunEcl(
                     enemy) == -1)
             {
-                enemy->primaryFlagBits337C.active00 = 0;
+                enemy->primaryFlagBits.active00 = 0;
                 enemyIndex = EnemyNativePoolCapacity::FailureSentinelIndex;
                 break;
             }
         }
         else
         {
-            manager->opposingEclManager188.InitializeSubroutine(
-                &enemy->mainContext07F4,
+            manager->opposingEclManager.InitializeSubroutine(
+                &enemy->mainContext,
                 subroutine);
-            if (manager->opposingEclManager188.RunEcl(
+            if (manager->opposingEclManager.RunEcl(
                     enemy) == -1)
             {
-                enemy->primaryFlagBits337C.active00 = 0;
+                enemy->primaryFlagBits.active00 = 0;
                 enemyIndex = EnemyNativePoolCapacity::FailureSentinelIndex;
                 break;
             }
         }
 
-        enemy->displayColor2E70 = enemy->primaryAnmVm0008.color1;
-        enemy->defeatTokenType335C = defeatTokenType;
+        enemy->displayColor = enemy->primaryAnmVm.color1;
+        enemy->defeatTokenType = defeatTokenType;
         if (score >= 0)
-            enemy->score2E54 = score;
-        enemy->maxLife2E4C = enemy->life2E48;
-        enemy->phaseStartingLife2E50 = enemy->life2E48;
+            enemy->score = score;
+        enemy->maxLife = enemy->life;
+        enemy->phaseStartingLife = enemy->life;
         break;
     }
 
-    manager->spawnFailure2AC42C = enemyIndex == EnemyNativePoolCapacity::FailureSentinelIndex;
+    manager->spawnFailure = enemyIndex == EnemyNativePoolCapacity::FailureSentinelIndex;
     return enemy;
 }

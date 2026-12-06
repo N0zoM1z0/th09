@@ -19,13 +19,13 @@ typedef char ExAttackType4NativeVmLayout[
 struct ExAttackType4UpdateRecord
 {
     int unknown00;
-    int opponentSide04;
-    int side08;
+    int opponentSide;
+    int side;
     int active0C;
     ZunTimer timer10;
     AnmVm *vms1C;
     Float3 position20;
-    int vmCount2C;
+    int vmCount;
     int unknown30;
     ExAttackType4UpdateExtra *extra34;
     ExAttackRecord *parameter38;
@@ -113,27 +113,27 @@ int __fastcall ExAttackUpdateCallbackType4(ExAttackRecord *base)
         {
             *position += extra->motion04;
 
-            (g_GameManager.sides[record->opponentSide04])
+            (g_GameManager.sides[record->opponentSide])
                 .playerLifecycle->collisionQuery.AppendCircleRecord(
                     reinterpret_cast<const PlayerPositionView *>(position),
                     12.0f,
                     0);
-            (g_GameManager.sides[record->opponentSide04])
+            (g_GameManager.sides[record->opponentSide])
                 .playerLifecycle->collisionQuery.AppendCircleRecord(
                     reinterpret_cast<const PlayerPositionView *>(history6),
                     12.0f,
                     0);
-            (g_GameManager.sides[record->opponentSide04])
+            (g_GameManager.sides[record->opponentSide])
                 .playerLifecycle->collisionQuery.AppendCircleRecord(
                     reinterpret_cast<const PlayerPositionView *>(history12),
                     12.0f,
                     0);
-            (g_GameManager.sides[record->opponentSide04])
+            (g_GameManager.sides[record->opponentSide])
                 .playerLifecycle->collisionQuery.AppendCircleRecord(
                     reinterpret_cast<const PlayerPositionView *>(history18),
                     12.0f,
                     0);
-            (g_GameManager.sides[record->opponentSide04])
+            (g_GameManager.sides[record->opponentSide])
                 .playerLifecycle->collisionQuery.AppendCircleRecord(
                     reinterpret_cast<const PlayerPositionView *>(history24),
                     12.0f,

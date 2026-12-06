@@ -11,13 +11,13 @@ typedef int (__fastcall *ExAttackUpdateCallback)(void *record);
 struct ExAttackUpdateRecordView
 {
     int drawListIndex00;
-    int opponentSide04;
-    int side08;
+    int opponentSide;
+    int side;
     int active0C;
     ZunTimer timer10;
-    void *dynamicData1C;
+    void *dynamicData;
     ExAttackVec3 position20;
-    int vmCount2C;
+    int vmCount;
     ExAttackUpdateRecordView *next30;
     int unknown34;
     int parameter38;
@@ -73,17 +73,17 @@ int ExAttackController::OnUpdate(ExAttackController *controller)
                     if (record->releaseCallback48 != 0)
                         record->releaseCallback48(record);
 
-                    if (record->dynamicData1C != 0)
+                    if (record->dynamicData != 0)
                     {
-                        g_ZunMemory.Free(record->dynamicData1C);
-                        record->dynamicData1C = 0;
+                        g_ZunMemory.Free(record->dynamicData);
+                        record->dynamicData = 0;
                     }
                     record->active0C = 0;
                 }
                 else
                 {
                     int vmIndex = 0;
-                    if (record->vmCount2C > 0)
+                    if (record->vmCount > 0)
                     {
                         int vmOffset = 0;
                         do
@@ -91,11 +91,11 @@ int ExAttackController::OnUpdate(ExAttackController *controller)
                             g_AnmManager->ExecuteScript(
                                 reinterpret_cast<AnmVm *>(
                                     reinterpret_cast<unsigned char *>(
-                                        record->dynamicData1C) + vmOffset));
+                                        record->dynamicData) + vmOffset));
                             ++vmIndex;
                             vmOffset += sizeof(AnmVm);
                         }
-                        while (vmIndex < record->vmCount2C);
+                        while (vmIndex < record->vmCount);
                     }
 
                     if (view->tails4C74[record->drawListIndex00] != 0)
@@ -108,7 +108,7 @@ int ExAttackController::OnUpdate(ExAttackController *controller)
                         view->heads4C68[record->drawListIndex00] = record;
                     }
 
-                    ++view->activeCounts0C[record->side08];
+                    ++view->activeCounts0C[record->side];
                     view->tails4C74[record->drawListIndex00] = record;
                     record->next30 = 0;
                     record->timer10++;

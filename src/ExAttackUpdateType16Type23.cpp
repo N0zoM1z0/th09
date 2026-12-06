@@ -22,13 +22,13 @@ typedef char ExAttackType16UpdateExtraSizeIs50[
 struct ExAttackType16UpdateRecord
 {
     int unknown00;
-    int opponentSide04;
-    int side08;
+    int opponentSide;
+    int side;
     int active0C;
     ZunTimer timer10;
-    void *dynamicData1C;
+    void *dynamicData;
     Float3 position20;
-    int vmCount2C;
+    int vmCount;
     int unknown30;
     ExAttackType16UpdateExtra *extra34;
 };
@@ -52,7 +52,7 @@ int __fastcall ExAttackUpdateCallbackType16_23(ExAttackRecord *base)
     case 1:
         if (record->timer10 > 20)
         {
-            if (g_GameManager.sides[record->opponentSide04]
+            if (g_GameManager.sides[record->opponentSide]
                     .playerLifecycle->CheckBulletCollision(
                     reinterpret_cast<PlayerPositionView *>(&record->position20),
                     reinterpret_cast<PlayerPositionView *>(&collisionSize),
@@ -61,7 +61,7 @@ int __fastcall ExAttackUpdateCallbackType16_23(ExAttackRecord *base)
                 extra->state00 = 2;
                 record->timer10 = 0;
                 reinterpret_cast<AnmVm *>(
-                    record->dynamicData1C)->SetInterrupt(1);
+                    record->dynamicData)->SetInterrupt(1);
                 return 0;
             }
 
@@ -77,7 +77,7 @@ int __fastcall ExAttackUpdateCallbackType16_23(ExAttackRecord *base)
             if (record->position20.y >= 464.0f)
                 return 1;
 
-            g_GameManager.sides[record->opponentSide04]
+            g_GameManager.sides[record->opponentSide]
                 .playerLifecycle->collisionQuery.AppendCircleRecord(
                     reinterpret_cast<PlayerPositionView *>(&record->position20),
                     13.0f,
@@ -99,22 +99,22 @@ int __fastcall ExAttackUpdateCallbackType16_23(ExAttackRecord *base)
         {
             ++extra->state00;
             record->position20 = extra->spawn44;
-            record->unknown00 = record->opponentSide04;
+            record->unknown00 = record->opponentSide;
             record->timer10 = 0;
 
             if (record->position20.x < 0.0f)
             {
-                g_GameManager.sides[record->side08]
+                g_GameManager.sides[record->side]
                     .playerLifecycle->header.anmFile->ExecuteAnmIdx(
-                    reinterpret_cast<AnmVm *>(record->dynamicData1C),
+                    reinterpret_cast<AnmVm *>(record->dynamicData),
                     11);
                 extra->scalar10 = -0.03f;
             }
             else
             {
-                g_GameManager.sides[record->side08]
+                g_GameManager.sides[record->side]
                     .playerLifecycle->header.anmFile->ExecuteAnmIdx(
-                    reinterpret_cast<AnmVm *>(record->dynamicData1C),
+                    reinterpret_cast<AnmVm *>(record->dynamicData),
                     12);
                 extra->scalar10 = 0.03f;
             }

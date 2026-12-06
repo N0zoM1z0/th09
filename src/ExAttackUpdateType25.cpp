@@ -23,13 +23,13 @@ typedef char ExAttackType25ExtraSizeIs4C[
 struct ExAttackType25Record
 {
     int unknown00;
-    int opponentSide04;
-    int side08;
+    int opponentSide;
+    int side;
     int active0C;
     ZunTimer timer10;
-    void *dynamicData1C;
+    void *dynamicData;
     Float3 position20;
-    int vmCount2C;
+    int vmCount;
     int unknown30;
     ExAttackType25Extra *extra34;
 };
@@ -80,7 +80,7 @@ int __fastcall ExAttackUpdateCallbackType25(ExAttackRecord *base)
                 descriptor->unknown1FA = 0;
                 descriptor->transformFlags = 0x20;
 
-                g_GameManager.sides[record->opponentSide04]
+                g_GameManager.sides[record->opponentSide]
                     .etama->SpawnBulletPatternPrimary(descriptor);
             }
 
@@ -101,13 +101,13 @@ int __fastcall ExAttackUpdateCallbackType25(ExAttackRecord *base)
 
         if (record->timer10 > 90)
         {
-            g_GameManager.sides[record->side08]
+            g_GameManager.sides[record->side]
                 .playerLifecycle->header.anmFile->ExecuteAnmIdx(
-                    reinterpret_cast<AnmVm *>(record->dynamicData1C),
+                    reinterpret_cast<AnmVm *>(record->dynamicData),
                     8);
             ++extra->state00;
             record->position20 = extra->spawn40;
-            record->unknown00 = record->opponentSide04;
+            record->unknown00 = record->opponentSide;
             record->timer10 = 0;
         }
         break;

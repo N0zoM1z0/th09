@@ -23,13 +23,13 @@ typedef char ExAttackType16ExtraSizeIs50[
 struct ExAttackType16RecordView
 {
     int unknown00;
-    int opponentSide04;
-    int side08;
+    int opponentSide;
+    int side;
     int active0C;
     ZunTimer timer10;
-    void *dynamicData1C;
+    void *dynamicData;
     Float3 position20;
-    int vmCount2C;
+    int vmCount;
     int unknown30;
     ExAttackType16Extra *extra34;
 };
@@ -46,7 +46,7 @@ int __fastcall ExAttackInitializeCallbackType16(ExAttackRecord *base)
 
     reinterpret_cast<ExAttackRecordSideView *>(record)
         ->GetSideState()->effectManager->effectAnm->ExecuteAnmIdx(
-            reinterpret_cast<AnmVm *>(record->dynamicData1C), 37);
+            reinterpret_cast<AnmVm *>(record->dynamicData), 37);
 
     ExAttackType16Extra *extra = record->extra34;
     float angle = g_ReplayRng.GetRandomF32InRange(-3.1415927f);
@@ -72,11 +72,11 @@ int __fastcall ExAttackInitializeCallbackType16(ExAttackRecord *base)
     extra->spawn44.y = g_ReplayRng.GetRandomF32InRange(128.0f);
     extra->spawn44.z = 0.0f;
 
-    g_Supervisor.SelectSide(record->opponentSide04);
+    g_Supervisor.SelectSide(record->opponentSide);
     extra->point20.x = g_GameManager.TransformPopupX(extra->spawn44.x);
     extra->point20.y = g_GameManager.TransformPopupY(extra->spawn44.y);
     extra->point20.z = 0.0f;
-    g_Supervisor.SelectSide(record->side08);
+    g_Supervisor.SelectSide(record->side);
     return 0;
 }
 
@@ -90,7 +90,7 @@ int __fastcall ExAttackInitializeCallbackType23(ExAttackRecord *base)
 
     reinterpret_cast<ExAttackRecordSideView *>(record)
         ->GetSideState()->effectManager->effectAnm->ExecuteAnmIdx(
-            reinterpret_cast<AnmVm *>(record->dynamicData1C), 37);
+            reinterpret_cast<AnmVm *>(record->dynamicData), 37);
 
     ExAttackType16Extra *extra = record->extra34;
     record->timer10 = 90;
@@ -115,10 +115,10 @@ int __fastcall ExAttackInitializeCallbackType23(ExAttackRecord *base)
     extra->spawn44.y = record->position20.y;
     extra->spawn44.z = 0.0f;
 
-    g_Supervisor.SelectSide(record->opponentSide04);
+    g_Supervisor.SelectSide(record->opponentSide);
     extra->point20.x = g_GameManager.TransformPopupX(extra->spawn44.x);
     extra->point20.y = g_GameManager.TransformPopupY(extra->spawn44.y);
     extra->point20.z = 0.0f;
-    g_Supervisor.SelectSide(record->side08);
+    g_Supervisor.SelectSide(record->side);
     return 0;
 }

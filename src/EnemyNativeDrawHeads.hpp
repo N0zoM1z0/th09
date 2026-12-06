@@ -6,5 +6,5 @@
 // byte addressing uses one native unsigned DWORD group stride.
 #define TH09_ENEMY_NATIVE_DRAW_HEAD(type, owner, index) \
     (*reinterpret_cast<type **>( \
-        reinterpret_cast<unsigned int>(&(owner)->drawGroupHeads2AC410[0]) + \
-        static_cast<unsigned int>(index) * sizeof((owner)->drawGroupHeads2AC410[0])))
+        reinterpret_cast<unsigned int>(&(owner)->drawGroupHeads[0]) + \
+        static_cast<unsigned int>(index) * sizeof((owner)->drawGroupHeads[0])))

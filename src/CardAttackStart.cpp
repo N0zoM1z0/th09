@@ -133,7 +133,7 @@ void CardAttack::StartAttack(
         {
             EnemyView *enemy =
                 startOtherSideState08->enemyManager->FindActiveEnemyBySideCategory(3);
-            enemy->primaryFlagBits337C.forceDeath08 = 1;
+            enemy->primaryFlagBits.forceDeath08 = 1;
             // Retail increments live signed Player header counters as native
             // 32-bit words, including their modulo-2^32 overflow behavior.
             ++*reinterpret_cast<unsigned int *>(

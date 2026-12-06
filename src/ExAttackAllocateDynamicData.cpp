@@ -6,11 +6,11 @@
 void ExAttackAllocateRecordView::AllocateDynamicData(
     int vmCount, int extraBytes)
 {
-    vmCount2C = vmCount;
+    this->vmCount = vmCount;
     extraBytes += vmCount * 0x2A4;
-    dynamicData1C = g_ZunMemory.Alloc(
+    dynamicData = g_ZunMemory.Alloc(
         extraBytes, "./system\\global.h");
-    memset(dynamicData1C, 0, extraBytes);
-    extraData34 =
-        reinterpret_cast<unsigned char *>(dynamicData1C) + vmCount * 0x2A4;
+    memset(dynamicData, 0, extraBytes);
+    extraData =
+        reinterpret_cast<unsigned char *>(dynamicData) + vmCount * 0x2A4;
 }

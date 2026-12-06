@@ -46,23 +46,23 @@ typedef char Th09EclSpawnPacketPositionAt04[
 inline EnemyView *&RemoteEnemy(EnemyView *enemy, int slot)
 {
     return *reinterpret_cast<EnemyView **>(
-        reinterpret_cast<unsigned int>(&enemy->manager00->remoteSlots2AC388[0]) +
-        static_cast<unsigned int>(slot) * sizeof(enemy->manager00->remoteSlots2AC388[0]));
+        reinterpret_cast<unsigned int>(&enemy->manager->remoteSlots[0]) +
+        static_cast<unsigned int>(slot) * sizeof(enemy->manager->remoteSlots[0]));
 }
 
 inline Th09EclContextView *ActiveContext(EnemyView *enemy)
 {
-    return enemy->activeContext2CE0;
+    return enemy->activeContext;
 }
 
 inline short &PendingSubroutine(EnemyView *enemy)
 {
-    return enemy->pendingSubroutineId2D70;
+    return enemy->pendingSubroutineId;
 }
 
 inline int Life(EnemyView *enemy)
 {
-    return enemy->life2E48;
+    return enemy->life;
 }
 
 inline int *ActiveIntVariables(EnemyView *enemy)
@@ -78,15 +78,15 @@ __forceinline void ResolveSpawnPosition(
     Th09EclRawInstructionHeaderView *instruction,
     const SpawnPacket &packet)
 {
-    position->x = (instruction->parameterMask0A & (1U << 1))
+    position->x = (instruction->parameterMask & (1U << 1))
                       ? Th09EclRunControl::ResolveFloat(
                             enemy, packet.position.x)
                       : packet.position.x;
-    position->y = (instruction->parameterMask0A & (1U << 2))
+    position->y = (instruction->parameterMask & (1U << 2))
                       ? Th09EclRunControl::ResolveFloat(
                             enemy, packet.position.y)
                       : packet.position.y;
-    position->z = (instruction->parameterMask0A & (1U << 3))
+    position->z = (instruction->parameterMask & (1U << 3))
                       ? Th09EclRunControl::ResolveFloat(
                             enemy, packet.position.z)
                       : packet.position.z;
@@ -115,7 +115,7 @@ __forceinline void ResolveSpawnPosition(
     EnemyView *remoteEnemy;
 
     case TH09_ECL_OPCODE_SET_REMOTE_INT:
-        if ((instruction->parameterMask0A & (1U << 1)) != 0)
+        if ((instruction->parameterMask & (1U << 1)) != 0)
         {
             remoteIndex = Th09EclRunControl::ReadInt(enemy, instruction, 2);
             // This input pair uses the original bytecode lvalue and an
@@ -139,7 +139,7 @@ __forceinline void ResolveSpawnPosition(
              TH09_ECL_REMOTE_SLOT(enemy, remoteIndex)) != 0)
         {
             *Th09EclRunControl::WriteFloat(enemy, instruction, 0) =
-                (instruction->parameterMask0A & (1U << 1))
+                (instruction->parameterMask & (1U << 1))
                     ? (remoteIndex = Th09EclRunControl::ReadInt(enemy, instruction, 2),
                        TH09_ECL_REMOTE_SLOT(enemy, remoteIndex))
                           ->ResolveFloat(
@@ -154,7 +154,7 @@ __forceinline void ResolveSpawnPosition(
         Th09EclRunControl::CallSubroutine(
             remoteEnemy,
             Th09EclRunRemote::ActiveContext(remoteEnemy)->
-                currentInstruction004,
+                currentInstruction,
             Th09EclRunControl::RawInt(instruction, 1));
         break;
 
@@ -202,7 +202,7 @@ __forceinline void ResolveSpawnPosition(
                 Th09EclRunControl::ReadInt(enemy, instruction, 5);
             int spawnLife93 =
                 Th09EclRunControl::ReadInt(enemy, instruction, 4);
-            enemy->manager00->SpawnEnemy(
+            enemy->manager->SpawnEnemy(
                 spawnPacket93.eclSubroutineId00,
                 &spawnPosition93,
                 spawnLife93,
@@ -248,14 +248,14 @@ __forceinline void ResolveSpawnPosition(
                 &spawnPosition94, enemy, instruction, spawnPacket94);
             reinterpret_cast<Float3 *>(&spawnPosition94)->operator+=(
                 *reinterpret_cast<Float3 *>(
-                    &Th09EclRunMovement::View(enemy)->position2D74));
+                    &Th09EclRunMovement::View(enemy)->position));
             int spawnScore94 =
                 Th09EclRunControl::ReadInt(enemy, instruction, 6);
             int spawnItemDrop94 =
                 Th09EclRunControl::ReadInt(enemy, instruction, 5);
             int spawnLife94 =
                 Th09EclRunControl::ReadInt(enemy, instruction, 4);
-            enemy->manager00->SpawnEnemy(
+            enemy->manager->SpawnEnemy(
                 spawnPacket94.eclSubroutineId00,
                 &spawnPosition94,
                 spawnLife94,
@@ -268,7 +268,7 @@ __forceinline void ResolveSpawnPosition(
 
     case TH09_ECL_OPCODE_KILL_ALL_NON_BOSS_ENEMIES:
         reinterpret_cast<EnemyManagerCoreView *>(
-            enemy->manager00)->KillAllNonBossEnemies(8000, 0);
+            enemy->manager)->KillAllNonBossEnemies(8000, 0);
         break;
 
 #endif // TH09_ECL_RUN_REMOTE_SPAWN_BODY

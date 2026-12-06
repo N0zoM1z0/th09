@@ -72,8 +72,8 @@ int __fastcall ExAttackDrawCallbackType14_22(ExAttackRecord *base)
             vtx++;
             angle += 0.2026834f;
         }
-        attack->dynamicData1C->color1 = 0xffffffff;
-        g_AnmManager->DrawTriangleFan(attack->dynamicData1C, reinterpret_cast<VertexDiffuseXyzrhw *>(data->centerFan54), 0x21);
+        attack->dynamicData->color1 = 0xffffffff;
+        g_AnmManager->DrawTriangleFan(attack->dynamicData, reinterpret_cast<VertexDiffuseXyzrhw *>(data->centerFan54), 0x21);
         g_AnmManager->FlushVertexBuffer();
         g_Supervisor.d3dDevice->SetTextureStageState(0, D3DTSS_ALPHAOP, D3DTOP_SELECTARG1);
         g_Supervisor.d3dDevice->SetTextureStageState(0, D3DTSS_COLOROP, D3DTOP_SELECTARG1);

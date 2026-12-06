@@ -91,7 +91,7 @@ struct BulletSpawnDescriptor
     int spawnSound;
     int transformSound;
     int transformStartIndex;
-    unsigned char extraAttribute20C;
+    unsigned char extraAttribute;
     unsigned char unknown20D[3];
     BulletTypeSprites *templateSprites;
 
@@ -229,7 +229,7 @@ struct Bullet
     BulletTransformRecord transforms[18];
     BulletExState exStates[7];
     signed char collisionDisabled;
-    unsigned char extraAttribute10BD;
+    unsigned char extraAttribute;
     unsigned char unknown10BE;
     unsigned char unknown10BF;
     short bulletType;

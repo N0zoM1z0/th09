@@ -48,16 +48,16 @@ int __fastcall ExAttackUpdateCallbackType21(ExAttackRecord *base)
         {
             ++extra->state00;
             record->position20 = extra->spawn40;
-            record->unknown00 = record->opponentSide04;
+            record->unknown00 = record->opponentSide;
             record->timer10 = 0;
 
-            g_GameManager.sides[record->side08].playerLifecycle
+            g_GameManager.sides[record->side].playerLifecycle
                 ->header.anmFile->ExecuteAnmIdx(
-                    reinterpret_cast<AnmVm *>(record->dynamicData1C),
+                    reinterpret_cast<AnmVm *>(record->dynamicData),
                     11);
 
             reinterpret_cast<ExAttackType21UpdateVmView *>(
-                record->dynamicData1C)->flags1F8 &= ~2u;
+                record->dynamicData)->flags1F8 &= ~2u;
         }
         break;
 
@@ -101,7 +101,7 @@ int __fastcall ExAttackUpdateCallbackType21(ExAttackRecord *base)
             AddNormalizeAngle(extra->angle688, 0.052359879f);
 
         Bullet *bullet =
-            &g_GameManager.sides[record->opponentSide04]
+            &g_GameManager.sides[record->opponentSide]
                 .etama->primaryBullets[0];
         for (int i = 0; i < 175; ++i, ++bullet)
         {
@@ -132,7 +132,7 @@ int __fastcall ExAttackUpdateCallbackType21(ExAttackRecord *base)
                     descriptor->transformFlags = 0;
 
                     Bullet *spawned =
-                        g_GameManager.sides[record->opponentSide04]
+                        g_GameManager.sides[record->opponentSide]
                             .etama->SpawnBulletPatternPrimary(descriptor);
                     spawned->unknown10BE = 1;
                 }
@@ -140,7 +140,7 @@ int __fastcall ExAttackUpdateCallbackType21(ExAttackRecord *base)
         }
 
         bullet =
-            &g_GameManager.sides[record->opponentSide04]
+            &g_GameManager.sides[record->opponentSide]
                 .etama->secondaryBullets[0];
         for (int i = 0; i < 360; ++i, ++bullet)
         {
@@ -171,7 +171,7 @@ int __fastcall ExAttackUpdateCallbackType21(ExAttackRecord *base)
                     descriptor->transformFlags = 0;
 
                     Bullet *spawned =
-                        g_GameManager.sides[record->opponentSide04]
+                        g_GameManager.sides[record->opponentSide]
                             .etama->SpawnBulletPatternSecondary(descriptor);
                     spawned->unknown10BE = 1;
                 }
@@ -179,7 +179,7 @@ int __fastcall ExAttackUpdateCallbackType21(ExAttackRecord *base)
         }
 
         if ((reinterpret_cast<ExAttackType21UpdateVmView *>(
-                 record->dynamicData1C)->flags1F8 & 1u) == 0)
+                 record->dynamicData)->flags1F8 & 1u) == 0)
             return 1;
         break;
     }

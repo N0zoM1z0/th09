@@ -9,31 +9,31 @@ void EnemyView::IntegrateMotion()
     // Float3's exact original operator- takes typed vector operands; both
     // source buffers and the destination now belong to the real EnemyView.
 
-    reinterpret_cast<Float3 &>(this->displacement2DB0) =
-        reinterpret_cast<const Float3 &>(this->position2D74) -
-        reinterpret_cast<const Float3 &>(this->previousPosition2DA4);
-    this->previousPosition2DA4 = this->position2D74;
+    reinterpret_cast<Float3 &>(this->displacement) =
+        reinterpret_cast<const Float3 &>(this->position) -
+        reinterpret_cast<const Float3 &>(this->previousPosition);
+    this->previousPosition = this->position;
 
-    if (this->secondaryFlagBits3380.movement.interactionTriggered12 != 0)
+    if (this->secondaryFlagBits.movement.interactionTriggered12 != 0)
     {
-        this->position2D74.x +=
+        this->position.x +=
             g_Supervisor.framerateMultiplier *
-            this->alternateVelocity2D98.x;
-        this->position2D74.y +=
+            this->alternateVelocity.x;
+        this->position.y +=
             g_Supervisor.framerateMultiplier *
-            this->alternateVelocity2D98.y;
+            this->alternateVelocity.y;
     }
     else
     {
-        if (this->primaryFlagBits337C.mirrorMovementX15 == 0)
-            this->position2D74.x +=
+        if (this->primaryFlagBits.mirrorMovementX15 == 0)
+            this->position.x +=
                 g_Supervisor.framerateMultiplier *
-                this->velocity2D8C.x;
+                this->velocity.x;
         else
-            this->position2D74.x -=
+            this->position.x -=
                 g_Supervisor.framerateMultiplier *
-                this->velocity2D8C.x;
-        this->position2D74.y +=
-            g_Supervisor.framerateMultiplier * this->velocity2D8C.y;
+                this->velocity.x;
+        this->position.y +=
+            g_Supervisor.framerateMultiplier * this->velocity.y;
     }
 }

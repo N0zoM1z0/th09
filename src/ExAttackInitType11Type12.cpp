@@ -26,13 +26,13 @@ typedef char ExAttackType1112ExtraSizeIs5C[
 struct ExAttackType1112RecordView
 {
     int unknown00;
-    int opponentSide04;
-    int side08;
+    int opponentSide;
+    int side;
     int active0C;
     ZunTimer timer10;
-    void *dynamicData1C;
+    void *dynamicData;
     Float3 position20;
-    int vmCount2C;
+    int vmCount;
     int unknown30;
     ExAttackType1112Extra *extra34;
 };
@@ -49,7 +49,7 @@ int __fastcall ExAttackInitializeCallbackType11And12(ExAttackRecord *base)
 
     reinterpret_cast<ExAttackRecordSideView *>(record)
         ->GetSideState()->effectManager->effectAnm->ExecuteAnmIdx(
-            reinterpret_cast<AnmVm *>(record->dynamicData1C), 37);
+            reinterpret_cast<AnmVm *>(record->dynamicData), 37);
 
     ExAttackType1112Extra *extra = record->extra34;
 
@@ -75,7 +75,7 @@ int __fastcall ExAttackInitializeCallbackType11And12(ExAttackRecord *base)
     extra->point20.y = g_GameManager.TransformPopupY(record->position20.y);
     extra->point20.z = 0.0f;
 
-    g_Supervisor.SelectSide(record->opponentSide04);
+    g_Supervisor.SelectSide(record->opponentSide);
 
     extra->spawn50.x = record->position20.x;
     extra->spawn50.y = record->position20.y;
@@ -85,7 +85,7 @@ int __fastcall ExAttackInitializeCallbackType11And12(ExAttackRecord *base)
     extra->point2C.y = g_GameManager.TransformPopupY(record->position20.y);
     extra->point2C.z = 0.0f;
 
-    g_Supervisor.SelectSide(record->side08);
+    g_Supervisor.SelectSide(record->side);
 
     extra->angle0C =
         g_ReplayRng.GetRandomF32SignedInRange(3.1415927f);

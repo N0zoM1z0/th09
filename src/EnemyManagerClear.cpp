@@ -13,14 +13,14 @@ extern AsciiManager g_AsciiManager;
 typedef char EnemyClearNativeLayout[
     (sizeof(EnemyManagerView) == sizeof(EnemyManagerCoreView) &&
      sizeof(EnemyView) == 0x5430 &&
-     offsetof(EnemyManagerView, enemies5758) ==
-         offsetof(EnemyManagerCoreView, enemies5758) &&
-     offsetof(EnemyManagerView, sideIndex31C) ==
-         offsetof(EnemyManagerCoreView, sideIndex31C) &&
-     sizeof(((EnemyManagerView *)0)->enemies5758) ==
-         sizeof(((EnemyManagerCoreView *)0)->enemies5758) &&
-     offsetof(EnemyView, trailSamples33E8) == 0x33E8 &&
-     offsetof(EnemyView, deathCallbackSubId2D2E) == 0x2D2E) ? 1 : -1];
+     offsetof(EnemyManagerView, enemies) ==
+         offsetof(EnemyManagerCoreView, enemies) &&
+     offsetof(EnemyManagerView, sideIndex) ==
+         offsetof(EnemyManagerCoreView, sideIndex) &&
+     sizeof(((EnemyManagerView *)0)->enemies) ==
+         sizeof(((EnemyManagerCoreView *)0)->enemies) &&
+     offsetof(EnemyView, trailSamples) == 0x33E8 &&
+     offsetof(EnemyView, deathCallbackSubId) == 0x2D2E) ? 1 : -1];
 
 int EnemyManagerCoreView::KillAllNonBossEnemies(
     int transitionValue, int startingValue)
@@ -28,28 +28,28 @@ int EnemyManagerCoreView::KillAllNonBossEnemies(
     EnemyManagerView *manager = static_cast<EnemyManagerView *>(this);
     int totalValue = startingValue;
     int popupValue = 2000;
-    EnemyView *enemy = manager->enemies5758;
+    EnemyView *enemy = manager->enemies;
 
     for (int i = 0; i < EnemyNativePoolCapacity::ActiveSlots; ++i, ++enemy)
     {
-        if (enemy->primaryFlagBits337C.active00 == 0 ||
-            enemy->primaryFlagBits337C.boss01 != 0 ||
-            enemy->secondaryFlagBits3380.movement.noDeath03 != 0)
+        if (enemy->primaryFlagBits.active00 == 0 ||
+            enemy->primaryFlagBits.boss01 != 0 ||
+            enemy->secondaryFlagBits.movement.noDeath03 != 0)
         {
             continue;
         }
 
-        enemy->life2E48 = 0;
+        enemy->life = 0;
 
-        if (enemy->primaryFlagBits337C.specialInteraction07 != 0)
+        if (enemy->primaryFlagBits.specialInteraction07 != 0)
         {
-            reinterpret_cast<Float3 &>(enemy->worldPosition2DD4) =
-                reinterpret_cast<const Float3 &>(enemy->position2D74) +
-                reinterpret_cast<const Float3 &>(enemy->positionOffset2D80);
+            reinterpret_cast<Float3 &>(enemy->worldPosition) =
+                reinterpret_cast<const Float3 &>(enemy->position) +
+                reinterpret_cast<const Float3 &>(enemy->positionOffset);
 
             g_AsciiManager.CreateScorePopup(
-                manager->sideIndex31C,
-                reinterpret_cast<Float3 *>(&enemy->worldPosition2DD4),
+                manager->sideIndex,
+                reinterpret_cast<Float3 *>(&enemy->worldPosition),
                 popupValue,
                 popupValue >= transitionValue ? -256 : -1);
 
@@ -58,17 +58,17 @@ int EnemyManagerCoreView::KillAllNonBossEnemies(
             if (popupValue > transitionValue)
                 popupValue = transitionValue;
 
-            if (enemy->trailFlags53A0 != 0)
+            if (enemy->trailFlags != 0)
             {
                 int sampleIndex = 0;
-                if (sampleIndex < enemy->trailHistoryLength53A2)
+                if (sampleIndex < enemy->trailHistoryLength)
                 {
                     EnemyTrailSampleView *sample =
-                        enemy->trailSamples33E8;
+                        enemy->trailSamples;
                     do
                     {
                         g_AsciiManager.CreateScorePopup(
-                            manager->sideIndex31C,
+                            manager->sideIndex,
                             reinterpret_cast<Float3 *>(&sample->position00),
                             popupValue,
                             popupValue >= transitionValue ? -256 : -1);
@@ -81,17 +81,17 @@ int EnemyManagerCoreView::KillAllNonBossEnemies(
                         sampleIndex += 6;
                         sample += 6;
                     }
-                    while (sampleIndex < enemy->trailHistoryLength53A2);
+                    while (sampleIndex < enemy->trailHistoryLength);
                 }
             }
         }
 
-        if (enemy->deathCallbackSubId2D2E >= 0)
+        if (enemy->deathCallbackSubId >= 0)
         {
-            manager->primaryEclManager000.InitializeSubroutine(
-                    &enemy->mainContext07F4,
-                    enemy->deathCallbackSubId2D2E);
-            enemy->deathCallbackSubId2D2E = -1;
+            manager->primaryEclManager.InitializeSubroutine(
+                    &enemy->mainContext,
+                    enemy->deathCallbackSubId);
+            enemy->deathCallbackSubId = -1;
         }
     }
 

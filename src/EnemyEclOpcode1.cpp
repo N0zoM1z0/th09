@@ -5,10 +5,10 @@
 void __fastcall EnemyEclExInstruction1(
     EnemyView *enemy, EnemyEclExInstructionView *instruction)
 {
-    enemy->manager00->sideState320->flagBits.bit0 =
+    enemy->manager->sideState->flagBits.bit0 =
             instruction->value10;
 
-    enemy->manager00->opposingSideState324->flagBits.bit0 =
+    enemy->manager->opposingSideState->flagBits.bit0 =
             instruction->value10;
 
     if (instruction->value10 != 0)

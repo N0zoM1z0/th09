@@ -45,13 +45,13 @@ int __fastcall ExAttackUpdateCallbackType14_22(ExAttackRecord *base)
 
         if (record->timer10 > 90)
         {
-            g_GameManager.sides[static_cast<unsigned int>(record->side08)]
+            g_GameManager.sides[static_cast<unsigned int>(record->side)]
                 .playerLifecycle->header.anmFile->ExecuteAnmIdx(
-                    reinterpret_cast<AnmVm *>(record->dynamicData1C),
+                    reinterpret_cast<AnmVm *>(record->dynamicData),
                     9);
             ++extra->state00;
             record->position20 = extra->spawn40;
-            record->unknown00 = record->opponentSide04;
+            record->unknown00 = record->opponentSide;
             record->timer10 = 0;
         }
         break;
@@ -59,13 +59,13 @@ int __fastcall ExAttackUpdateCallbackType14_22(ExAttackRecord *base)
     case 1:
     {
         PlayerPositionView delta;
-        delta = g_GameManager.sides[static_cast<unsigned int>(record->opponentSide04)]
+        delta = g_GameManager.sides[static_cast<unsigned int>(record->opponentSide)]
                     .playerLifecycle->position -
                 *reinterpret_cast<PlayerPositionView *>(&record->position20);
 
         record->position20 += extra->motion04;
 
-        if (g_GameManager.sides[static_cast<unsigned int>(record->opponentSide04)]
+        if (g_GameManager.sides[static_cast<unsigned int>(record->opponentSide)]
                 .playerLifecycle->CheckBulletCollision(
                     reinterpret_cast<PlayerPositionView *>(&record->position20),
                     reinterpret_cast<PlayerPositionView *>(&collisionSize),
@@ -79,11 +79,11 @@ int __fastcall ExAttackUpdateCallbackType14_22(ExAttackRecord *base)
         {
             g_SoundPlayer.PlaySoundByIdx(
                 SOUND_LASER_0,
-                record->opponentSide04 != 0 ? 500 : -500);
+                record->opponentSide != 0 ? 500 : -500);
 
-            static_cast<AnmVm *>(record->dynamicData1C)->visible = 0;
-            static_cast<AnmVm *>(record->dynamicData1C)->currentInstruction = NULL;
-            static_cast<AnmVm *>(record->dynamicData1C)->color1 = 0xFFFFFFFFu;
+            static_cast<AnmVm *>(record->dynamicData)->visible = 0;
+            static_cast<AnmVm *>(record->dynamicData)->currentInstruction = NULL;
+            static_cast<AnmVm *>(record->dynamicData)->color1 = 0xFFFFFFFFu;
 
             ++extra->state00;
             record->timer10 = 0;
@@ -100,7 +100,7 @@ int __fastcall ExAttackUpdateCallbackType14_22(ExAttackRecord *base)
 
         if (record->timer10 > 1)
         {
-            if (g_GameManager.sides[static_cast<unsigned int>(record->opponentSide04)]
+            if (g_GameManager.sides[static_cast<unsigned int>(record->opponentSide)]
                     .playerLifecycle->CheckBulletCollision(
                         reinterpret_cast<PlayerPositionView *>(&record->position20),
                         reinterpret_cast<PlayerPositionView *>(&collisionSize),
@@ -111,7 +111,7 @@ int __fastcall ExAttackUpdateCallbackType14_22(ExAttackRecord *base)
             }
             else
             {
-                g_GameManager.sides[static_cast<unsigned int>(record->opponentSide04)]
+                g_GameManager.sides[static_cast<unsigned int>(record->opponentSide)]
                     .playerLifecycle->collisionQuery.AppendCircleRecord(
                         reinterpret_cast<PlayerPositionView *>(&record->position20),
                         extra->value50 * 0.80000001f,

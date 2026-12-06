@@ -20,13 +20,13 @@ typedef char ExAttackType2ExtraSizeIs4C[
 struct ExAttackType2RecordView
 {
     int unknown00;
-    int opponentSide04;
-    int side08;
+    int opponentSide;
+    int side;
     int active0C;
     ZunTimer timer10;
-    void *dynamicData1C;
+    void *dynamicData;
     ExAttackVec3 position20;
-    int vmCount2C;
+    int vmCount;
     int unknown30;
     ExAttackType2Extra *extra34;
 };
@@ -60,7 +60,7 @@ int __fastcall ExAttackUpdateCallbackType2(ExAttackRecord *base)
         {
             int initialVariables[30];
             initialVariables[8] = 0xBFC90FDB;
-            g_GameManager.sides[record->opponentSide04].enemyManager->
+            g_GameManager.sides[record->opponentSide].enemyManager->
                 SpawnEnemyUsingOpposingEcl(
                     8,
                     &extra->spawnPosition40,

@@ -34,13 +34,13 @@ typedef char ExAttackType1824TrailAnglesAt118[
 struct ExAttackType1824RecordView
 {
     int unknown00;
-    int opponentSide04;
-    int side08;
+    int opponentSide;
+    int side;
     int active0C;
     ZunTimer timer10;
-    PlayerAnmVmView *dynamicData1C;
+    PlayerAnmVmView *dynamicData;
     Float3 position20;
-    int vmCount2C;
+    int vmCount;
     int unknown30;
     ExAttackType1824UpdateExtra *extra34;
     int parameter38;
@@ -65,7 +65,7 @@ typedef char ExAttackType1824NativeAngleStorage[
      offsetof(PlayerAngleFloat3View, y) == offsetof(PlayerPositionView, y)) ? 1 : -1];
 
 // Both native attack variants own four contiguous 0x2A4-byte PlayerAnmVmView
-// records through dynamicData1C, not an independent byte/void allocation.
+// records through dynamicData, not an independent byte/void allocation.
 typedef char ExAttackType1824NativeVmLayout[
     (sizeof(PlayerAnmVmView) == 0x2A4 &&
      sizeof(AnmVm) == sizeof(PlayerAnmVmView) &&
@@ -105,23 +105,23 @@ int __fastcall ExAttackUpdateCallbackType18_24(ExAttackRecord *base)
 
         if (record->timer10 > 90)
         {
-            g_GameManager.sides[record->side08].playerLifecycle->header.anmFile->ExecuteAnmIdx(
-                &record->dynamicData1C[0], 9);
-            g_GameManager.sides[record->side08].playerLifecycle->header.anmFile->ExecuteAnmIdx(
-                &record->dynamicData1C[1], 10);
-            g_GameManager.sides[record->side08].playerLifecycle->header.anmFile->ExecuteAnmIdx(
-                &record->dynamicData1C[2], 10);
-            g_GameManager.sides[record->side08].playerLifecycle->header.anmFile->ExecuteAnmIdx(
-                &record->dynamicData1C[3], 10);
+            g_GameManager.sides[record->side].playerLifecycle->header.anmFile->ExecuteAnmIdx(
+                &record->dynamicData[0], 9);
+            g_GameManager.sides[record->side].playerLifecycle->header.anmFile->ExecuteAnmIdx(
+                &record->dynamicData[1], 10);
+            g_GameManager.sides[record->side].playerLifecycle->header.anmFile->ExecuteAnmIdx(
+                &record->dynamicData[2], 10);
+            g_GameManager.sides[record->side].playerLifecycle->header.anmFile->ExecuteAnmIdx(
+                &record->dynamicData[3], 10);
 
             ++extra->state00;
             record->position20 = extra->spawn40;
-            record->unknown00 = record->opponentSide04;
+            record->unknown00 = record->opponentSide;
             record->timer10 = 0;
 
             extra->angle4C =
                 reinterpret_cast<PlayerAngleView *>(
-                    g_GameManager.sides[record->opponentSide04].playerLifecycle)
+                    g_GameManager.sides[record->opponentSide].playerLifecycle)
                     ->AngleToPoint(
                         reinterpret_cast<PlayerAngleFloat3View *>(&record->position20));
             extra->speed50 = 0.2f;
@@ -155,21 +155,21 @@ int __fastcall ExAttackUpdateCallbackType18_24(ExAttackRecord *base)
     extra->trailPositions58[0] = record->position20;
     extra->trailAngles118[0] = extra->angle4C;
 
-    record->dynamicData1C[0].SetZRotation(extra->angle4C);
+    record->dynamicData[0].SetZRotation(extra->angle4C);
 
     // The original VM update pairs each trail position with its rotation.
     // Keep each consecutive publication in native script execution order.
-    record->dynamicData1C[1].pos2 =
+    record->dynamicData[1].pos2 =
         extra->trailPositions58[1] - record->position20,
-    record->dynamicData1C[1].SetZRotation(extra->trailAngles118[1]),
+    record->dynamicData[1].SetZRotation(extra->trailAngles118[1]),
 
-    record->dynamicData1C[2].pos2 =
+    record->dynamicData[2].pos2 =
         extra->trailPositions58[3] - record->position20,
-    record->dynamicData1C[2].SetZRotation(extra->trailAngles118[3]),
+    record->dynamicData[2].SetZRotation(extra->trailAngles118[3]),
 
-    record->dynamicData1C[3].pos2 =
+    record->dynamicData[3].pos2 =
         extra->trailPositions58[5] - record->position20,
-    record->dynamicData1C[3].SetZRotation(extra->trailAngles118[5]);
+    record->dynamicData[3].SetZRotation(extra->trailAngles118[5]);
 
     if (record->timer10 > 20)
     {
@@ -177,7 +177,7 @@ int __fastcall ExAttackUpdateCallbackType18_24(ExAttackRecord *base)
             extra->angle4C, extra->speed50);
         extra->speed50 += 0.1f;
 
-        if (g_GameManager.sides[record->opponentSide04]
+        if (g_GameManager.sides[record->opponentSide]
                 .playerLifecycle->CheckBulletCollision(
                     reinterpret_cast<PlayerPositionView *>(&record->position20),
                     reinterpret_cast<PlayerPositionView *>(&collisionSize),
@@ -185,10 +185,10 @@ int __fastcall ExAttackUpdateCallbackType18_24(ExAttackRecord *base)
         {
             extra->state00 = 2;
             record->timer10 = 0;
-            record->dynamicData1C[0].SetInterrupt(1);
-            record->dynamicData1C[1].SetInterrupt(1);
-            record->dynamicData1C[2].SetInterrupt(1);
-            record->dynamicData1C[3].SetInterrupt(1);
+            record->dynamicData[0].SetInterrupt(1);
+            record->dynamicData[1].SetInterrupt(1);
+            record->dynamicData[2].SetInterrupt(1);
+            record->dynamicData[3].SetInterrupt(1);
             return 0;
         }
 
@@ -216,7 +216,7 @@ int __fastcall ExAttackUpdateCallbackType18_24(ExAttackRecord *base)
         SetPolar2D(reinterpret_cast<Float2 *>(&(collisionPoint)),
             extra->angle4C, extra->speed50);
         collisionPoint += record->position20;
-        g_GameManager.sides[record->opponentSide04]
+        g_GameManager.sides[record->opponentSide]
             .playerLifecycle->collisionQuery.AppendCircleRecord(
                 reinterpret_cast<PlayerPositionView *>(&collisionPoint),
                 12.0f,

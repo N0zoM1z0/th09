@@ -121,7 +121,7 @@ __forceinline int ReadInt(
     Th09EclRawInstructionHeaderView *instruction,
     int operandIndex)
 {
-    return (instruction->parameterMask0A & (1U << operandIndex))
+    return (instruction->parameterMask & (1U << operandIndex))
                ? ResolveInt(enemy, RawInt(instruction, operandIndex))
                : RawInt(instruction, operandIndex);
 }
@@ -131,7 +131,7 @@ __forceinline float ReadFloat(
     Th09EclRawInstructionHeaderView *instruction,
     int operandIndex)
 {
-    return (instruction->parameterMask0A & (1U << operandIndex))
+    return (instruction->parameterMask & (1U << operandIndex))
                ? enemy->ResolveFloat(RawFloat(instruction, operandIndex))
                : RawFloat(instruction, operandIndex);
 }
@@ -144,7 +144,7 @@ __forceinline int *WriteInt(
     return ResolveIntLValue(
         enemy,
         &RawInt(instruction, operandIndex),
-        instruction->parameterMask0A,
+        instruction->parameterMask,
         operandIndex);
 }
 
@@ -156,7 +156,7 @@ __forceinline float *WriteFloat(
     return ResolveFloatLValue(
         enemy,
         &RawFloat(instruction, operandIndex),
-        instruction->parameterMask0A,
+        instruction->parameterMask,
         operandIndex);
 }
 
@@ -188,7 +188,7 @@ __forceinline float *WriteFloat(
         return -1;
 
     case TH09_ECL_OPCODE_SET_SECONDARY_TIME:
-        context->secondaryTime094 =
+        context->secondaryTime =
             Th09EclRunControl::ReadInt(enemy, instruction, 0);
         break;
 
@@ -200,7 +200,7 @@ __forceinline float *WriteFloat(
             break;
 
     case TH09_ECL_OPCODE_JUMP:
-        context->time008 = instruction->arguments[0].integer;
+        context->time = instruction->arguments[0].integer;
         instruction = reinterpret_cast<Th09EclRawInstructionHeaderView *>(
             reinterpret_cast<char *>(instruction) +
             instruction->arguments[1].integer);

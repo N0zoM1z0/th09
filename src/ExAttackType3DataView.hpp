@@ -13,17 +13,17 @@
 struct ExAttackType3RecordView
 {
     int unknown00;
-    int opponentSide04;
-    int side08;
+    int opponentSide;
+    int side;
     int active0C;
     ZunTimer timer10;
     union
     {
-        void *dynamicData1C;
+        void *dynamicData;
         AnmVm *vms1C;
     };
     Float3 position20;
-    int vmCount2C;
+    int vmCount;
     int unknown30;
     ExAttackType3Extra *extra34;
     int parameter38;

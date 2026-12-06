@@ -179,7 +179,7 @@ int PlayerLifecycleView::CheckBulletCollision(
             effectBase->cancel.bulletSpeed = bullet->speed;
             effectBase->cancel.side =
                 static_cast<short>(bullet->controller->sideIndex);
-            effectBase->cancel.extraAttribute = bullet->extraAttribute10BD;
+            effectBase->cancel.extraAttribute = bullet->extraAttribute;
 
             this->AddRespawnResource(0.2f);
             g_SoundPlayer.PlaySoundByIdx(

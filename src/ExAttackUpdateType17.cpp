@@ -24,13 +24,13 @@ typedef char ExAttackType17UpdateExtraSizeIs50[
 struct ExAttackType17UpdateRecord
 {
     int unknown00;
-    int opponentSide04;
-    int side08;
+    int opponentSide;
+    int side;
     int active0C;
     ZunTimer timer10;
-    void *dynamicData1C;
+    void *dynamicData;
     Float3 position20;
-    int vmCount2C;
+    int vmCount;
     int unknown30;
     ExAttackType17UpdateExtra *extra34;
 };
@@ -55,7 +55,7 @@ int __fastcall ExAttackUpdateCallbackType17(ExAttackRecord *base)
     case 1:
         if (record->timer10 > 20)
         {
-            if (g_GameManager.sides[record->opponentSide04]
+            if (g_GameManager.sides[record->opponentSide]
                     .playerLifecycle->CheckBulletCollision(
                     reinterpret_cast<PlayerPositionView *>(&record->position20),
                     reinterpret_cast<PlayerPositionView *>(&collisionSize),
@@ -64,7 +64,7 @@ int __fastcall ExAttackUpdateCallbackType17(ExAttackRecord *base)
                 extra->state00 = 2;
                 record->timer10 = 0;
                 reinterpret_cast<AnmVm *>(
-                    record->dynamicData1C)->SetInterrupt(1);
+                    record->dynamicData)->SetInterrupt(1);
                 return 0;
             }
 
@@ -72,7 +72,7 @@ int __fastcall ExAttackUpdateCallbackType17(ExAttackRecord *base)
 
             if (extra->variant4C < 2)
             {
-                g_GameManager.sides[record->opponentSide04]
+                g_GameManager.sides[record->opponentSide]
                     .playerLifecycle->collisionQuery.AppendCircleRecord(
                         reinterpret_cast<PlayerPositionView *>(&record->position20),
                         28.0f,
@@ -80,7 +80,7 @@ int __fastcall ExAttackUpdateCallbackType17(ExAttackRecord *base)
             }
             else
             {
-                g_GameManager.sides[record->opponentSide04]
+                g_GameManager.sides[record->opponentSide]
                     .playerLifecycle->collisionQuery.AppendCircleRecord(
                         reinterpret_cast<PlayerPositionView *>(&record->position20),
                         18.0f,
@@ -106,13 +106,13 @@ int __fastcall ExAttackUpdateCallbackType17(ExAttackRecord *base)
         {
             extra->variant4C =
                 static_cast<short>(g_ReplayRng.GetRandomU16InRange(4));
-            g_GameManager.sides[record->side08]
+            g_GameManager.sides[record->side]
                 .playerLifecycle->header.anmFile->ExecuteAnmIdx(
-                    reinterpret_cast<AnmVm *>(record->dynamicData1C),
+                    reinterpret_cast<AnmVm *>(record->dynamicData),
                     extra->variant4C + 9);
             ++extra->state00;
             record->position20 = extra->spawn40;
-            record->unknown00 = record->opponentSide04;
+            record->unknown00 = record->opponentSide;
             record->timer10 = 0;
         }
         break;

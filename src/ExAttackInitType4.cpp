@@ -17,13 +17,13 @@ struct ExAttackType4ParameterSource
 struct ExAttackType4RecordView
 {
     int unknown00;
-    int opponentSide04;
-    int side08;
+    int opponentSide;
+    int side;
     int active0C;
     ZunTimer timer10;
-    void *dynamicData1C;
+    void *dynamicData;
     Float3 position20;
-    int vmCount2C;
+    int vmCount;
     int unknown30;
     ExAttackType4Extra *extra34;
     ExAttackType4ParameterSource *parameter38;
@@ -43,34 +43,34 @@ int __fastcall ExAttackInitializeCallbackType4(ExAttackRecord *base)
     ExAttackType4RecordView *record =
         reinterpret_cast<ExAttackType4RecordView *>(base);
 
-    record->vmCount2C = 5;
-    record->dynamicData1C =
+    record->vmCount = 5;
+    record->dynamicData =
         g_ZunMemory.Alloc(5 * sizeof(AnmVm), "./system\\global.h");
 
-    reinterpret_cast<ExAttackType4PlayerView *>(g_GameManager.sides[record->side08].player)->anmFileBC->ExecuteAnmIdx(
-        reinterpret_cast<AnmVm *>(record->dynamicData1C) + 0, 14);
-    reinterpret_cast<ExAttackType4PlayerView *>(g_GameManager.sides[record->side08].player)->anmFileBC->ExecuteAnmIdx(
-        reinterpret_cast<AnmVm *>(record->dynamicData1C) + 1, 15);
-    reinterpret_cast<ExAttackType4PlayerView *>(g_GameManager.sides[record->side08].player)->anmFileBC->ExecuteAnmIdx(
-        reinterpret_cast<AnmVm *>(record->dynamicData1C) + 2, 16);
-    reinterpret_cast<ExAttackType4PlayerView *>(g_GameManager.sides[record->side08].player)->anmFileBC->ExecuteAnmIdx(
-        reinterpret_cast<AnmVm *>(record->dynamicData1C) + 3, 17);
-    reinterpret_cast<ExAttackType4PlayerView *>(g_GameManager.sides[record->side08].player)->anmFileBC->ExecuteAnmIdx(
-        reinterpret_cast<AnmVm *>(record->dynamicData1C) + 4, 18);
+    reinterpret_cast<ExAttackType4PlayerView *>(g_GameManager.sides[record->side].player)->anmFileBC->ExecuteAnmIdx(
+        reinterpret_cast<AnmVm *>(record->dynamicData) + 0, 14);
+    reinterpret_cast<ExAttackType4PlayerView *>(g_GameManager.sides[record->side].player)->anmFileBC->ExecuteAnmIdx(
+        reinterpret_cast<AnmVm *>(record->dynamicData) + 1, 15);
+    reinterpret_cast<ExAttackType4PlayerView *>(g_GameManager.sides[record->side].player)->anmFileBC->ExecuteAnmIdx(
+        reinterpret_cast<AnmVm *>(record->dynamicData) + 2, 16);
+    reinterpret_cast<ExAttackType4PlayerView *>(g_GameManager.sides[record->side].player)->anmFileBC->ExecuteAnmIdx(
+        reinterpret_cast<AnmVm *>(record->dynamicData) + 3, 17);
+    reinterpret_cast<ExAttackType4PlayerView *>(g_GameManager.sides[record->side].player)->anmFileBC->ExecuteAnmIdx(
+        reinterpret_cast<AnmVm *>(record->dynamicData) + 4, 18);
 
     Float3 *position;
     ExAttackType4Extra *extra = static_cast<ExAttackType4Extra *>(
         g_ZunMemory.Alloc(sizeof(ExAttackType4Extra), "./system\\global.h"));
     record->extra34 = extra;
 
-    g_Supervisor.SelectSide(record->opponentSide04);
+    g_Supervisor.SelectSide(record->opponentSide);
     position = &record->position20;
     position->x = g_GameManager.InverseTransformPopupX(position->x);
     // Preserve the observed owner-relative Y access; the position view remains
     // useful for X and the history copies below. Both refer to the same vector.
     record->position20.y = g_GameManager.InverseTransformPopupY(record->position20.y);
 
-    record->unknown00 = record->opponentSide04;
+    record->unknown00 = record->opponentSide;
     record->unknown3C = record->parameter38->value3C;
 
     Float3 *parameterVector =

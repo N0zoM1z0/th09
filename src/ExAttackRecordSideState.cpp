@@ -7,5 +7,5 @@ ExAttackGameManagerSideView *ExAttackRecordSideView::GetSideState()
     // 0x38-byte side record stride, without a C++ array-bounds check.
     return reinterpret_cast<ExAttackGameManagerSideView *>(
         reinterpret_cast<unsigned int>(&g_GameManager.sides[0]) +
-        static_cast<unsigned int>(side08) * sizeof(g_GameManager.sides[0]));
+        static_cast<unsigned int>(side) * sizeof(g_GameManager.sides[0]));
 }

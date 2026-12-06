@@ -21,24 +21,24 @@ typedef char ExAttackEffectManagerAnmAt2D4[(offsetof(EffectManager,effectAnm)==0
 struct ExAttackRecordSideView
 {
     int unknown00;
-    int opponentSide04;
-    int side08;
+    int opponentSide;
+    int side;
     ExAttackGameManagerSideView *GetSideState();
 };
-typedef char ExAttackRecordSideIndexAt08[(offsetof(ExAttackRecordSideView,side08)==8)?1:-1];
+typedef char ExAttackRecordSideIndexAt08[(offsetof(ExAttackRecordSideView,side)==8)?1:-1];
 typedef char ExAttackRecordSideViewSizeIs0C[(sizeof(ExAttackRecordSideView)==0x0C)?1:-1];
 
 struct ExAttackAllocateRecordView
 {
     unsigned char unknown00[0x1C];
-    void *dynamicData1C;
+    void *dynamicData;
     unsigned char unknown20[0x0C];
-    int vmCount2C;
+    int vmCount;
     unsigned char unknown30[4];
-    void *extraData34;
+    void *extraData;
     void AllocateDynamicData(int vmCount, int extraBytes);
 };
 typedef char ExAttackAllocateSize38[(sizeof(ExAttackAllocateRecordView)==0x38)?1:-1];
-typedef char ExAttackAllocateExtraAt34[(offsetof(ExAttackAllocateRecordView,extraData34)==0x34)?1:-1];
-typedef char ExAttackAllocateVmCountAt2C[(offsetof(ExAttackAllocateRecordView,vmCount2C)==0x2C)?1:-1];
-typedef char ExAttackAllocateDynamicAt1C[(offsetof(ExAttackAllocateRecordView,dynamicData1C)==0x1C)?1:-1];
+typedef char ExAttackAllocateExtraAt34[(offsetof(ExAttackAllocateRecordView,extraData)==0x34)?1:-1];
+typedef char ExAttackAllocateVmCountAt2C[(offsetof(ExAttackAllocateRecordView,vmCount)==0x2C)?1:-1];
+typedef char ExAttackAllocateDynamicAt1C[(offsetof(ExAttackAllocateRecordView,dynamicData)==0x1C)?1:-1];

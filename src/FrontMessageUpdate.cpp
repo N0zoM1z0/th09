@@ -149,9 +149,9 @@ int FrontMessageRuntimeView::Update()
         --ignoreWait1D68;
 
     if (skippable1D6C && g_ReplayInputStates[ReplayNativeInputGateCapacity::SharedInputStateIndex].IsHeld(0x100))
-        timer1D40 = current04->time00;
+        timer1D40 = current04->time;
 
-    while (timer1D40 >= static_cast<int>(current04->time00))
+    while (timer1D40 >= static_cast<int>(current04->time))
     {
         FrontMessageInstructionView *instruction = current04;
         switch (instruction->opcode02)

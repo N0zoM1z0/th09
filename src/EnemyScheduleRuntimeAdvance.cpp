@@ -13,8 +13,8 @@ typedef unsigned int u32;
 
 struct EnemyTimelineInstructionView
 {
-    int time00;
-    short opcode04;
+    int time;
+    short opcode;
     u8 size06;
     u8 mask07;
 };
@@ -46,12 +46,12 @@ enum EnemyTimelineOpcode
 // padded 0x2AC430-byte allocation.
 typedef char EnemyTimelineNativePoolAndEvents[
     (sizeof(EnemyView) == 0x5430 &&
-     offsetof(EnemyView, pendingSubroutineId2D70) == 0x2D70 &&
-     offsetof(EnemyView, itemDropCount3360) == 0x3360 &&
-     offsetof(EnemyView, itemDropExtraCount3364) == 0x3364 &&
-     offsetof(EnemyView, secondaryFlags3380) == 0x3380 &&
-     offsetof(EnemyManagerView, remoteSlots2AC388) == 0x2AC388 &&
-     offsetof(EnemyManagerView, timelineEventSlots2AC430) == 0x2AC430 &&
+     offsetof(EnemyView, pendingSubroutineId) == 0x2D70 &&
+     offsetof(EnemyView, itemDropCount) == 0x3360 &&
+     offsetof(EnemyView, itemDropExtraCount) == 0x3364 &&
+     offsetof(EnemyView, secondaryFlags) == 0x3380 &&
+     offsetof(EnemyManagerView, remoteSlots) == 0x2AC388 &&
+     offsetof(EnemyManagerView, timelineEventSlots) == 0x2AC430 &&
      sizeof(EnemyManagerView) == 0x2AC450) ? 1 : -1];
 
 struct EnemyTimelineSpawnManagerView
@@ -105,16 +105,16 @@ int EnemyScheduleRuntimeView::Run()
         return 0;
     }
 
-    while (runtime->instruction20->time00 >= 0)
+    while (runtime->instruction20->time >= 0)
     {
         EnemyTimelineInstructionView *instruction = runtime->instruction20;
-        int instructionTime = instruction->time00;
+        int instructionTime = instruction->time;
 
         if (runtime->timer00 == instructionTime)
         {
             if ((g_GameManager.instructionMaskLowByte & instruction->mask07) != 0)
             {
-                switch (instruction->opcode04)
+                switch (instruction->opcode)
                 {
                 case ENEMY_TIMELINE_OPCODE_MARK_MODE0_DONE:
                     g_GameManager.menuState97C8Active = 1;
@@ -155,7 +155,7 @@ int EnemyScheduleRuntimeView::Run()
                                     &position17, args17[3],
                                     args17[4], args17[5],
                                     runtime->mirrorMovementX18, 0));
-                    enemy17->secondaryFlagBits3380.movement.movementMode09_10 |= 1u;
+                    enemy17->secondaryFlagBits.movement.movementMode09_10 |= 1u;
                     break;
                 }
 
@@ -200,8 +200,8 @@ int EnemyScheduleRuntimeView::Run()
                                 locals.args[0],
                                 &position11, locals.args[3], -1,
                                 locals.args[6], runtime->mirrorMovementX18, 0));
-                    locals.enemy->itemDropCount3360 = locals.args[4];
-                    locals.enemy->itemDropExtraCount3364 = locals.args[5];
+                    locals.enemy->itemDropCount = locals.args[4];
+                    locals.enemy->itemDropExtraCount = locals.args[5];
                     break;
                 }
 
@@ -253,8 +253,8 @@ int EnemyScheduleRuntimeView::Run()
                     int *args8 = reinterpret_cast<int *>(
                         reinterpret_cast<unsigned char *>(instruction) +
                         sizeof(EnemyTimelineInstructionView));
-                    runtime->manager1C->remoteSlots2AC388[static_cast<unsigned int>(args8[0])]
-                        ->pendingSubroutineId2D70 =
+                    runtime->manager1C->remoteSlots[static_cast<unsigned int>(args8[0])]
+                        ->pendingSubroutineId =
                             static_cast<short>(args8[1]);
                     break;
                 }
@@ -264,9 +264,9 @@ int EnemyScheduleRuntimeView::Run()
                     int *args10 = reinterpret_cast<int *>(
                         reinterpret_cast<unsigned char *>(instruction) +
                         sizeof(EnemyTimelineInstructionView));
-                    if (runtime->manager1C->remoteSlots2AC388[static_cast<unsigned int>(args10[0])] != 0 &&
-                        runtime->manager1C->remoteSlots2AC388[static_cast<unsigned int>(args10[0])]->
-                            primaryFlagBits337C.active00 != 0)
+                    if (runtime->manager1C->remoteSlots[static_cast<unsigned int>(args10[0])] != 0 &&
+                        runtime->manager1C->remoteSlots[static_cast<unsigned int>(args10[0])]->
+                            primaryFlagBits.active00 != 0)
                     {
                         runtime->timer00--;
                         goto finish;
@@ -279,13 +279,13 @@ int EnemyScheduleRuntimeView::Run()
                     int matchCount = 0;
                     for (unsigned int i = 0; i < 4; ++i)
                     {
-                        if (runtime->manager1C->timelineEventSlots2AC430[i] ==
+                        if (runtime->manager1C->timelineEventSlots[i] ==
                             *reinterpret_cast<const int *>(
                                 reinterpret_cast<const unsigned char *>(runtime->instruction20) +
                                 sizeof(EnemyTimelineInstructionView)))
                         {
                             ++matchCount;
-                            runtime->manager1C->timelineEventSlots2AC430[i] = -1;
+                            runtime->manager1C->timelineEventSlots[i] = -1;
                         }
                     }
                     if (matchCount == 0)
@@ -299,9 +299,9 @@ int EnemyScheduleRuntimeView::Run()
                 case ENEMY_TIMELINE_OPCODE_SIGNAL_EVENT:
                     for (unsigned int j = 0; j < 4; ++j)
                     {
-                        if (runtime->manager1C->timelineEventSlots2AC430[j] >= 0)
+                        if (runtime->manager1C->timelineEventSlots[j] >= 0)
                             continue;
-                        runtime->manager1C->timelineEventSlots2AC430[j] =
+                        runtime->manager1C->timelineEventSlots[j] =
                             *reinterpret_cast<const int *>(
                                 reinterpret_cast<const unsigned char *>(runtime->instruction20) +
                                 sizeof(EnemyTimelineInstructionView));
@@ -326,7 +326,7 @@ int EnemyScheduleRuntimeView::Run()
     }
 
 finish:
-    if (runtime->instruction20->time00 < 0)
+    if (runtime->instruction20->time < 0)
     {
         runtime->instruction20 = 0;
         runtime->timer00 = 0;

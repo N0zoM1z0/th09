@@ -84,7 +84,7 @@ int __fastcall EffectUpdateCallbackType1Type2(Effect *effect)
                 descriptor.speed1 = maximumSpeed;
             else if (descriptor.speed1 < 0.8f)
                 descriptor.speed1 = 0.8f;
-            descriptor.extraAttribute20C = static_cast<unsigned char>(state->levelAA + 1);
+            descriptor.extraAttribute = static_cast<unsigned char>(state->levelAA + 1);
             descriptor.angleStep = 0.0f;
             descriptor.speed2 = 0.0f;
             descriptor.unknown1FA = 0;

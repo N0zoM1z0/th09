@@ -29,7 +29,7 @@ typedef char EnemyEclRawFileSubroutineTableAt08[
 
 struct EnemyEclManagerReleaseView
 {
-    void *rawFile00;
+    void *rawFile;
 
     void ReleaseRawFile();
 };

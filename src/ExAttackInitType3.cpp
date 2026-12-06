@@ -38,16 +38,16 @@ int __fastcall ExAttackInitializeCallbackType3(ExAttackRecord *base)
         ->GetSideState()->playerLifecycle->header.anmFile->ExecuteAnmIdx(
             record->vms1C + 4, 13);
 
-    g_Supervisor.SelectSide(record->opponentSide04);
+    g_Supervisor.SelectSide(record->opponentSide);
     PlayerLifecycleView *opponent =
-        g_GameManager.sides[record->opponentSide04].playerLifecycle;
+        g_GameManager.sides[record->opponentSide].playerLifecycle;
     ExAttackVec3 opponentPosition;
     opponentPosition.x =
         g_GameManager.TransformPopupX(opponent->position.x);
     opponentPosition.y =
         g_GameManager.TransformPopupY(opponent->position.y);
 
-    g_Supervisor.SelectSide(record->side08);
+    g_Supervisor.SelectSide(record->side);
     ExAttackVec3 spawnPosition;
     spawnPosition.x = g_GameManager.TransformPopupX(record->position20.x);
     spawnPosition.y = g_GameManager.TransformPopupY(record->position20.y);
@@ -68,7 +68,7 @@ int __fastcall ExAttackInitializeCallbackType3(ExAttackRecord *base)
     g_GameManager.exAttackController->Spawn(
         4,
         reinterpret_cast<const Float3 *>(&spawnPosition),
-        record->side08,
+        record->side,
         reinterpret_cast<int>(base));
 
     Float3 *history = extra->history10;

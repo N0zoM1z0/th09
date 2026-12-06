@@ -38,25 +38,25 @@ enum EnemyBulletFlag
 typedef ::EnemyView EnemyBulletView;
 
 typedef char Th09EclBulletDescriptorAt2E74[
-    (offsetof(EnemyBulletView, bulletDescriptor2E74) == 0x2E74) ? 1 : -1];
+    (offsetof(EnemyBulletView, bulletDescriptor) == 0x2E74) ? 1 : -1];
 typedef char Th09EclPendingShotAt3088[
-    (offsetof(EnemyBulletView, pendingShotInstruction3088) == 0x3088) ? 1 : -1];
+    (offsetof(EnemyBulletView, pendingShotInstruction) == 0x3088) ? 1 : -1];
 typedef char Th09EclShootIntervalAt30B4[
-    (offsetof(EnemyBulletView, shootIntervalFrames30B4) == 0x30B4) ? 1 : -1];
+    (offsetof(EnemyBulletView, shootIntervalFrames) == 0x30B4) ? 1 : -1];
 typedef char Th09EclLaserDescriptorAt30C4[
-    (offsetof(EnemyBulletView, laserDescriptor30C4) == 0x30C4) ? 1 : -1];
+    (offsetof(EnemyBulletView, laserDescriptor) == 0x30C4) ? 1 : -1];
 typedef char Th09EclLaserSlotsAt32D8[
-    (offsetof(EnemyBulletView, laserSlots32D8) == 0x32D8) ? 1 : -1];
+    (offsetof(EnemyBulletView, laserSlots) == 0x32D8) ? 1 : -1];
 typedef char Th09EclSelectedLaserAt3358[
-    (offsetof(EnemyBulletView, selectedLaserSlot3358) == 0x3358) ? 1 : -1];
+    (offsetof(EnemyBulletView, selectedLaserSlot) == 0x3358) ? 1 : -1];
 // Same original +0x3368..+0x336A three-byte ANM/death-mode window
 // initialized by the 554-byte exact EnemyManager template owner.
 typedef char Th09EclBulletNativeDeathAnmScriptsAt3368[
-    (offsetof(EnemyView, deathEffectVariant3368) == 0x3368 &&
-     offsetof(EnemyView, deathEffectVariant3369) == 0x3369 &&
-     offsetof(EnemyView, deathEffectVariant336A) == 0x336A) ? 1 : -1];
+    (offsetof(EnemyView, deathEffectVariant0) == 0x3368 &&
+     offsetof(EnemyView, deathEffectVariant1) == 0x3369 &&
+     offsetof(EnemyView, deathEffectVariant2) == 0x336A) ? 1 : -1];
 typedef char Th09EclBulletFlagsAt337C[
-    (offsetof(EnemyBulletView, primaryFlags337C) == 0x337C) ? 1 : -1];
+    (offsetof(EnemyBulletView, primaryFlags) == 0x337C) ? 1 : -1];
 
 struct LaserInstructionArgs
 {
@@ -88,19 +88,19 @@ inline EnemyBulletView *View(EnemyView *enemy)
 
 inline EtamaController *Controller(EnemyView *enemy)
 {
-    return enemy->manager00->sideState320->etama;
+    return enemy->manager->sideState->etama;
 }
 
 // Laser opcodes index the real 32-entry pointer array in the native Enemy.
 // Keep the wire-selected slot without adding a new capacity guard.
 inline Laser *&LaserSlot(EnemyView *enemy, int slot)
 {
-    return enemy->laserSlots32D8[slot];
+    return enemy->laserSlots[slot];
 }
 
 inline Th09EclContextView *ActiveContext(EnemyView *enemy)
 {
-    return enemy->activeContext2CE0;
+    return enemy->activeContext;
 }
 
 inline int &ConditionResult(EnemyView *enemy)
@@ -120,7 +120,7 @@ __forceinline float ReadLaserFloat(
     float *operand = reinterpret_cast<float *>(
         reinterpret_cast<unsigned char *>(instruction->arguments) +
         static_cast<unsigned int>(byteOffset));
-    return (instruction->parameterMask0A & (1U << flagIndex))
+    return (instruction->parameterMask & (1U << flagIndex))
         ? enemy->ResolveFloat(*operand) : *operand;
 }
 
@@ -133,7 +133,7 @@ __forceinline int ReadLaserInt(
     int *operand = reinterpret_cast<int *>(
         reinterpret_cast<unsigned char *>(instruction->arguments) +
         static_cast<unsigned int>(byteOffset));
-    return (instruction->parameterMask0A & (1U << flagIndex))
+    return (instruction->parameterMask & (1U << flagIndex))
         ? Th09EclRunControl::ResolveInt(enemy, *operand) : *operand;
 }
 
@@ -144,7 +144,7 @@ __forceinline short ReadLaserColor(
     const LaserInstructionArgs *const args =
         reinterpret_cast<const LaserInstructionArgs *>(
             instruction->arguments);
-    return (instruction->parameterMask0A & (1U << 1))
+    return (instruction->parameterMask & (1U << 1))
         ? static_cast<short>(Th09EclRunControl::ResolveInt(enemy, args->color02))
         : args->color02;
 }
@@ -192,15 +192,15 @@ static void DispatchShotInstruction(
     case TH09_ECL_OPCODE_SHOOT_RANDOM_ANGLE:
     case TH09_ECL_OPCODE_SHOOT_RANDOM_SPEED:
     case TH09_ECL_OPCODE_SHOOT_RANDOM:
-        if (Th09EclRunBullet::View(enemy)->life2E48 > 0)
+        if (Th09EclRunBullet::View(enemy)->life > 0)
         {
-            if (Th09EclRunBullet::View(enemy)->primaryFlagBits337C.deferBulletPattern14 != 0)
+            if (Th09EclRunBullet::View(enemy)->primaryFlagBits.deferBulletPattern14 != 0)
             {
                 memcpy(
-                    Th09EclRunBullet::View(enemy)->pendingShotInstruction3088,
+                    Th09EclRunBullet::View(enemy)->pendingShotInstruction,
                     instruction,
                     sizeof(Th09EclRunBullet::View(enemy)->
-                               pendingShotInstruction3088));
+                               pendingShotInstruction));
             }
             else
             {
@@ -216,10 +216,10 @@ static void DispatchShotInstruction(
             // 0x18-byte transform record array, with no clamp.
             reinterpret_cast<BulletTransformRecord *>(
                 reinterpret_cast<unsigned int>(
-                    &Th09EclRunBullet::View(enemy)->bulletDescriptor2E74.transforms[0]) +
+                    &Th09EclRunBullet::View(enemy)->bulletDescriptor.transforms[0]) +
                 static_cast<unsigned int>(bulletInt) *
                     sizeof(Th09EclRunBullet::View(enemy)->
-                           bulletDescriptor2E74.transforms[0]));
+                           bulletDescriptor.transforms[0]));
         bulletTransform->kind =
             Th09EclRunControl::ReadInt(enemy, instruction, 1);
         bulletTransform->allowWhileActive =
@@ -235,55 +235,55 @@ static void DispatchShotInstruction(
         break;
 
     case TH09_ECL_OPCODE_SET_DEATH_ANM_SCRIPTS:
-        enemy->deathEffectVariant3368 =
+        enemy->deathEffectVariant0 =
             Th09EclRunState::RawByte(instruction, 0);
-        enemy->deathEffectVariant3369 =
+        enemy->deathEffectVariant1 =
             Th09EclRunState::RawByte(instruction, 1);
-        enemy->deathEffectVariant336A =
+        enemy->deathEffectVariant2 =
             Th09EclRunState::RawByte(instruction, 2);
         break;
 
     case TH09_ECL_OPCODE_SET_SHOOT_INTERVAL:
         bulletInt = Th09EclRunControl::ReadInt(enemy, instruction, 0);
-        Th09EclRunBullet::View(enemy)->shootIntervalFrames30B4 = bulletInt;
+        Th09EclRunBullet::View(enemy)->shootIntervalFrames = bulletInt;
         if (bulletInt != 0)
         {
-            Th09EclRunBullet::View(enemy)->shootIntervalTimer30B8 = 0;
+            Th09EclRunBullet::View(enemy)->shootIntervalTimer = 0;
         }
         break;
 
     case TH09_ECL_OPCODE_SET_SHOOT_INTERVAL_DELAYED:
         bulletInt = Th09EclRunControl::ReadInt(enemy, instruction, 0);
-        Th09EclRunBullet::View(enemy)->shootIntervalFrames30B4 = bulletInt;
+        Th09EclRunBullet::View(enemy)->shootIntervalFrames = bulletInt;
         if (bulletInt != 0)
         {
-            Th09EclRunBullet::View(enemy)->shootIntervalTimer30B8 =
+            Th09EclRunBullet::View(enemy)->shootIntervalTimer =
                 Th09EclRunControl::g_ReplayRng.GetRandomU32InRange(bulletInt);
         }
         break;
 
     case TH09_ECL_OPCODE_ENABLE_DEFERRED_SHOOTING:
-        Th09EclRunBullet::View(enemy)->primaryFlagBits337C.deferBulletPattern14 = 1;
+        Th09EclRunBullet::View(enemy)->primaryFlagBits.deferBulletPattern14 = 1;
         break;
 
     case TH09_ECL_OPCODE_DISABLE_DEFERRED_SHOOTING:
-        Th09EclRunBullet::View(enemy)->primaryFlagBits337C.deferBulletPattern14 = 0;
+        Th09EclRunBullet::View(enemy)->primaryFlagBits.deferBulletPattern14 = 0;
         break;
 
     case TH09_ECL_OPCODE_SHOOT_NOW:
-        Th09EclRunBullet::View(enemy)->bulletDescriptor2E74.position =
+        Th09EclRunBullet::View(enemy)->bulletDescriptor.position =
             *position + reinterpret_cast<const Float3 &>(
-                Th09EclRunBullet::View(enemy)->shootOffset2E04);
+                Th09EclRunBullet::View(enemy)->shootOffset);
         Th09EclRunBullet::Controller(enemy)->SpawnBulletPatternSecondary(
-            &Th09EclRunBullet::View(enemy)->bulletDescriptor2E74);
+            &Th09EclRunBullet::View(enemy)->bulletDescriptor);
         break;
 
     case TH09_ECL_OPCODE_SET_SHOOT_OFFSET:
-        Th09EclRunBullet::View(enemy)->shootOffset2E04.x =
+        Th09EclRunBullet::View(enemy)->shootOffset.x =
             Th09EclRunControl::ReadFloat(enemy, instruction, 0);
-        Th09EclRunBullet::View(enemy)->shootOffset2E04.y =
+        Th09EclRunBullet::View(enemy)->shootOffset.y =
             Th09EclRunControl::ReadFloat(enemy, instruction, 1);
-        Th09EclRunBullet::View(enemy)->shootOffset2E04.z = 0.0f;
+        Th09EclRunBullet::View(enemy)->shootOffset.z = 0.0f;
         break;
 
     case TH09_ECL_OPCODE_CREATE_LASER:
@@ -292,17 +292,17 @@ static void DispatchShotInstruction(
         laserArgs = reinterpret_cast<Th09EclRunBullet::LaserInstructionArgs *>(
             instruction->arguments);
         laserDescriptor =
-            &Th09EclRunBullet::View(enemy)->laserDescriptor30C4;
+            &Th09EclRunBullet::View(enemy)->laserDescriptor;
         laserDescriptor->position =
             reinterpret_cast<const Float3 &>(
-                Th09EclRunBullet::View(enemy)->worldPosition2DD4) +
+                Th09EclRunBullet::View(enemy)->worldPosition) +
             reinterpret_cast<const Float3 &>(
-                Th09EclRunBullet::View(enemy)->shootOffset2E04);
+                Th09EclRunBullet::View(enemy)->shootOffset);
         laserDescriptor->bulletType = laserArgs->bulletType00;
         {
             // Keep both paths signed-int width; narrow only at the descriptor field.
             int resolvedColor =
-                (instruction->parameterMask0A & (1U << 1))
+                (instruction->parameterMask & (1U << 1))
                     ? Th09EclRunControl::ResolveInt(enemy, laserArgs->color02)
                     : laserArgs->color02;
             laserDescriptor->color = static_cast<short>(resolvedColor);
@@ -329,20 +329,20 @@ static void DispatchShotInstruction(
         laserDescriptor->laserHitboxEndDelay = laserArgs->hitboxEndDelay2C;
         laserDescriptor->transformFlags = laserArgs->transformFlags30;
         laserDescriptor->aimMode =
-            instruction->opcode04 != TH09_ECL_OPCODE_CREATE_LASER_AIMED;
+            instruction->opcode != TH09_ECL_OPCODE_CREATE_LASER_AIMED;
         // The retail selected-laser DWORD indexes the same real 32-slot
         // Enemy pointer table as the later laser control opcodes. Keep the
         // create call's original lexical lvalue and native 32-bit stride.
         *reinterpret_cast<Laser **>(
-            reinterpret_cast<unsigned int>(&enemy->laserSlots32D8[0]) +
-            static_cast<unsigned int>(enemy->selectedLaserSlot3358) *
-                sizeof(enemy->laserSlots32D8[0])) =
+            reinterpret_cast<unsigned int>(&enemy->laserSlots[0]) +
+            static_cast<unsigned int>(enemy->selectedLaserSlot) *
+                sizeof(enemy->laserSlots[0])) =
             Th09EclRunBullet::Controller(enemy)->SpawnLaserPattern(
                 laserDescriptor);
         break;
 
     case TH09_ECL_OPCODE_SELECT_LASER_SLOT:
-        enemy->selectedLaserSlot3358 =
+        enemy->selectedLaserSlot =
             Th09EclRunControl::ReadInt(enemy, instruction, 0);
         break;
 
@@ -374,7 +374,7 @@ static void DispatchShotInstruction(
                 Th09EclRunControl::ReadFloat(enemy, instruction, 1);
             Th09EclRunBullet::LaserSlot(enemy, laserIndex)->angle =
                 reinterpret_cast<PlayerAngleView *>(
-                    enemy->manager00->sideState320->playerLifecycle)->AngleToPoint(
+                    enemy->manager->sideState->playerLifecycle)->AngleToPoint(
                         reinterpret_cast<PlayerAngleFloat3View *>(
                             &Th09EclRunBullet::LaserSlot(enemy, laserIndex)->position)) +
                 angleOffset;
@@ -388,15 +388,15 @@ static void DispatchShotInstruction(
             Th09EclRunBullet::LaserSlot(enemy, laserIndex)->
                 position.x =
                     Th09EclRunControl::ReadFloat(enemy, instruction, 1) +
-                    Th09EclRunBullet::View(enemy)->worldPosition2DD4.x;
+                    Th09EclRunBullet::View(enemy)->worldPosition.x;
             Th09EclRunBullet::LaserSlot(enemy, laserIndex)->
                 position.y =
                     Th09EclRunControl::ReadFloat(enemy, instruction, 2) +
-                    Th09EclRunBullet::View(enemy)->worldPosition2DD4.y;
+                    Th09EclRunBullet::View(enemy)->worldPosition.y;
             Th09EclRunBullet::LaserSlot(enemy, laserIndex)->
                 position.z =
                     Th09EclRunControl::ReadFloat(enemy, instruction, 3) +
-                    Th09EclRunBullet::View(enemy)->worldPosition2DD4.z;
+                    Th09EclRunBullet::View(enemy)->worldPosition.z;
         }
         break;
 
@@ -461,7 +461,7 @@ static void DispatchShotInstruction(
         break;
 
     case TH09_ECL_OPCODE_SET_MANAGER_PROTOCOL_VALUE:
-        enemy->manager00->protocolValue2AC3DC =
+        enemy->manager->protocolValue =
             Th09EclRunControl::ReadInt(enemy, instruction, 0);
         break;
 
@@ -484,17 +484,17 @@ static void DispatchShotInstruction(
             Th09EclRunControl::ReadInt(enemy, instruction, 0);
         if (transitionBulletInt >= 0)
         {
-            Th09EclRunBullet::View(enemy)->bulletDescriptor2E74.spawnSound =
+            Th09EclRunBullet::View(enemy)->bulletDescriptor.spawnSound =
                 Th09EclRunControl::ReadInt(enemy, instruction, 0);
-            Th09EclRunBullet::View(enemy)->bulletDescriptor2E74.transformFlags |=
+            Th09EclRunBullet::View(enemy)->bulletDescriptor.transformFlags |=
                 0x200U;
         }
         else
         {
-            Th09EclRunBullet::View(enemy)->bulletDescriptor2E74.transformFlags &=
+            Th09EclRunBullet::View(enemy)->bulletDescriptor.transformFlags &=
                 ~0x200U;
         }
-        Th09EclRunBullet::View(enemy)->bulletDescriptor2E74.transformSound =
+        Th09EclRunBullet::View(enemy)->bulletDescriptor.transformSound =
             Th09EclRunControl::ReadInt(enemy, instruction, 1);
         break;
 

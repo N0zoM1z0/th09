@@ -46,9 +46,9 @@ struct ExAttackType19UpdateGameManagerView
 
 
 inline ExAttackType19UpdatePlayerView *& GetType19PlayerSlot(ExAttackType19UpdateRecord *owner)
-{ return reinterpret_cast<ExAttackType19UpdateGameManagerView &>(g_GameManager).sides[owner->opponentSide04].playerLifecycle; }
+{ return reinterpret_cast<ExAttackType19UpdateGameManagerView &>(g_GameManager).sides[owner->opponentSide].playerLifecycle; }
 inline ExAttackType19UpdatePlayerView *GetType19PlayerValue(ExAttackType19UpdateRecord *owner)
-{ return reinterpret_cast<ExAttackType19UpdateGameManagerView &>(g_GameManager).sides[owner->opponentSide04].playerLifecycle; }
+{ return reinterpret_cast<ExAttackType19UpdateGameManagerView &>(g_GameManager).sides[owner->opponentSide].playerLifecycle; }
 
 int __fastcall ExAttackUpdateCallbackType19(ExAttackRecord *base)
 {
@@ -72,16 +72,16 @@ int __fastcall ExAttackUpdateCallbackType19(ExAttackRecord *base)
         {
             ++extra->state00;
             record->position20 = extra->spawn40;
-            record->unknown00 = record->opponentSide04;
+            record->unknown00 = record->opponentSide;
             record->timer10 = 0;
 
-            reinterpret_cast<ExAttackType19UpdateGameManagerView &>(g_GameManager).sides[record->side08]
+            reinterpret_cast<ExAttackType19UpdateGameManagerView &>(g_GameManager).sides[record->side]
                 .playerLifecycle->anmFileBC->ExecuteAnmIdx(
-                    reinterpret_cast<AnmVm *>(record->dynamicData1C),
+                    reinterpret_cast<AnmVm *>(record->dynamicData),
                     9);
 
             reinterpret_cast<ExAttackType19UpdateVmView *>(
-                record->dynamicData1C)->flags1F8 &= ~2u;
+                record->dynamicData)->flags1F8 &= ~2u;
         }
         break;
 
@@ -155,14 +155,14 @@ int __fastcall ExAttackUpdateCallbackType19(ExAttackRecord *base)
             if (delta.x * delta.x + delta.y * delta.y <= 4096.0f)
             {
                 slot->multiplier1CE4 *= 0.40000001f;
-                reinterpret_cast<ExAttackType19UpdateGameManagerView &>(g_GameManager).sides[record->opponentSide04]
+                reinterpret_cast<ExAttackType19UpdateGameManagerView &>(g_GameManager).sides[record->opponentSide]
                     .playerLifecycle->multiplier1CE8 *= 0.40000001f;
             }
         }
 
         int result = 1;
         unsigned char flags =
-            reinterpret_cast<unsigned char *>(record->dynamicData1C)[0x1F8];
+            reinterpret_cast<unsigned char *>(record->dynamicData)[0x1F8];
         if ((flags & result) == 0)
             return result;
         break;

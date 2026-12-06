@@ -21,13 +21,13 @@ struct ExAttackType01Extra
 struct ExAttackType01Record
 {
     int unknown00;
-    int opponentSide04;
-    int side08;
+    int opponentSide;
+    int side;
     int active0C;
     ZunTimer timer10;
-    void *dynamicData1C;
+    void *dynamicData;
     Float3 position20;
-    int vmCount2C;
+    int vmCount;
     int unknown30;
     ExAttackType01Extra *extra34;
 };
@@ -52,7 +52,7 @@ int __fastcall ExAttackUpdateCallbackType01(ExAttackRecord *base)
     {
         if (record->timer10 > 20)
         {
-            if (g_GameManager.sides[record->opponentSide04]
+            if (g_GameManager.sides[record->opponentSide]
                     .playerLifecycle->CheckBulletCollision(
                     reinterpret_cast<PlayerPositionView *>(&record->position20),
                     reinterpret_cast<PlayerPositionView *>(&collisionSize),
@@ -61,7 +61,7 @@ int __fastcall ExAttackUpdateCallbackType01(ExAttackRecord *base)
                 extra->state00 = 2;
                 record->timer10 = 0;
                 reinterpret_cast<AnmVm *>(
-                    record->dynamicData1C)->SetInterrupt(1);
+                    record->dynamicData)->SetInterrupt(1);
                 return 0;
             }
 
@@ -79,7 +79,7 @@ int __fastcall ExAttackUpdateCallbackType01(ExAttackRecord *base)
             if (extra->motion04.y > 3.0f)
                 extra->motion04.y = 3.0f;
 
-            g_GameManager.sides[record->opponentSide04]
+            g_GameManager.sides[record->opponentSide]
                 .playerLifecycle->collisionQuery.AppendCircleRecord(
                     reinterpret_cast<PlayerPositionView *>(&record->position20),
                     18.0f,
@@ -103,12 +103,12 @@ int __fastcall ExAttackUpdateCallbackType01(ExAttackRecord *base)
 
         if (record->timer10 > 90)
         {
-            g_GameManager.sides[record->side08]
+            g_GameManager.sides[record->side]
                 .playerLifecycle->header.anmFile->ExecuteAnmIdx(
-                    reinterpret_cast<AnmVm *>(record->dynamicData1C), 9);
+                    reinterpret_cast<AnmVm *>(record->dynamicData), 9);
             ++extra->state00;
             record->position20 = extra->spawnPosition40;
-            record->unknown00 = record->opponentSide04;
+            record->unknown00 = record->opponentSide;
             record->timer10 = 0;
         }
         break;

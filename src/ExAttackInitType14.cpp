@@ -25,7 +25,7 @@ int __fastcall ExAttackInitializeCallbackType14(ExAttackRecord *base)
         ->effectManager
         ->effectAnm
         ->ExecuteAnmIdx(
-            reinterpret_cast<AnmVm *>(record->dynamicData1C), 37);
+            reinterpret_cast<AnmVm *>(record->dynamicData), 37);
 
     ExAttackType14Extra *extra = record->extra34;
 
@@ -55,13 +55,13 @@ int __fastcall ExAttackInitializeCallbackType14(ExAttackRecord *base)
         g_ReplayRng.GetRandomF32InRange(128.0f);
     extra->spawn40.z = 0.0f;
 
-    g_Supervisor.SelectSide(record->opponentSide04);
+    g_Supervisor.SelectSide(record->opponentSide);
     extra->point1C.x =
         g_GameManager.TransformPopupX(extra->spawn40.x);
     extra->point1C.y =
         g_GameManager.TransformPopupY(extra->spawn40.y);
     extra->point1C.z = 0.0f;
-    g_Supervisor.SelectSide(record->side08);
+    g_Supervisor.SelectSide(record->side);
     extra->value50 = 4.0f;
 
     return 0;

@@ -73,19 +73,19 @@ typedef ExAttackType19Extra ExAttackType19UpdateExtra;
 struct ExAttackType19RecordView
 {
     union { int state00; int unknown00; };
-    int opponentSide04;
-    int side08;
+    int opponentSide;
+    int side;
     int active0C;
     ZunTimer timer10;
-    void *dynamicData1C;
+    void *dynamicData;
     Float3 position20;
-    int vmCount2C;
+    int vmCount;
     int unknown30;
     ExAttackType19Extra *extra34;
 };
 
 typedef char ExAttackType19RecordDynamicAt1C[
-    (offsetof(ExAttackType19RecordView, dynamicData1C) == 0x1C) ? 1 : -1];
+    (offsetof(ExAttackType19RecordView, dynamicData) == 0x1C) ? 1 : -1];
 typedef char ExAttackType19RecordPositionAt20[
     (offsetof(ExAttackType19RecordView, position20) == 0x20) ? 1 : -1];
 typedef char ExAttackType19RecordExtraAt34[

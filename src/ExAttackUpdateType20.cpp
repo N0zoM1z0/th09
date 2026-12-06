@@ -25,13 +25,13 @@ typedef char ExAttackType20ExtraSizeIs5C[
 struct ExAttackType20Record
 {
     int unknown00;
-    int opponentSide04;
-    int side08;
+    int opponentSide;
+    int side;
     int active0C;
     ZunTimer timer10;
     AnmVm *vm1C;
     Float3 position20;
-    int vmCount2C;
+    int vmCount;
     int unknown30;
     ExAttackType20Extra *extra34;
 };
@@ -74,7 +74,7 @@ int __fastcall ExAttackUpdateCallbackType20(ExAttackRecord *base)
             descriptor->unknown1FA = 0;
             descriptor->transformFlags = 0;
 
-            g_GameManager.sides[record->opponentSide04]
+            g_GameManager.sides[record->opponentSide]
                 .etama->SpawnBulletPatternSecondary(descriptor);
 
             extra->angle50 += extra->angleStep54;
@@ -98,7 +98,7 @@ int __fastcall ExAttackUpdateCallbackType20(ExAttackRecord *base)
         {
             ++extra->state00;
             record->position20 = extra->spawn40;
-            record->unknown00 = record->opponentSide04;
+            record->unknown00 = record->opponentSide;
             record->timer10 = 0;
             record->vm1C->flagsWord &= ~2U;
         }

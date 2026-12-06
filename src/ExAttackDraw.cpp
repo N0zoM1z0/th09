@@ -11,13 +11,13 @@ typedef int (__fastcall *ExAttackDrawRecordCallback)(void *record);
 struct ExAttackDrawRecordView
 {
     int unknown00;
-    int opponentSide04;
-    int side08;
+    int opponentSide;
+    int side;
     int active0C;
     ZunTimer timer10;
     AnmVm *vms1C;
     ExAttackVec3 position20;
-    int vmCount2C;
+    int vmCount;
     ExAttackDrawRecordView *next30;
     int unknown34;
     int parameter38;
@@ -29,7 +29,7 @@ struct ExAttackDrawRecordView
 
 typedef char ExAttackDrawRecordSizeIs4C[
     (sizeof(ExAttackDrawRecordView) == 0x4C) ? 1 : -1];
-// ExAttack's draw callbacks iterate actual AnmVm[vmCount2C] records.
+// ExAttack's draw callbacks iterate actual AnmVm[vmCount] records.
 // The former raw +0x1FC probe is AnmVmBase::type in this same 0x2A4 VM.
 typedef char ExAttackNativeVmTypeAndStride[
     (offsetof(ExAttackDrawRecordView, vms1C) == 0x1C &&
@@ -65,7 +65,7 @@ int ExAttackController::OnDraw0(ExAttackController *controller)
         while (record != 0)
         {
             int vmIndex = 0;
-            if (record->vmCount2C > 0)
+            if (record->vmCount > 0)
             {
                 do
                 {
@@ -88,7 +88,7 @@ int ExAttackController::OnDraw0(ExAttackController *controller)
 
                     ++vmIndex;
                 }
-                while (vmIndex < record->vmCount2C);
+                while (vmIndex < record->vmCount);
             }
 
             if (record->drawCallback44 != 0)
@@ -115,7 +115,7 @@ int ExAttackController::OnDraw1(ExAttackController *controller)
     while (record != 0)
     {
         int vmIndex = 0;
-        if (record->vmCount2C > 0)
+        if (record->vmCount > 0)
         {
             do
             {
@@ -136,7 +136,7 @@ int ExAttackController::OnDraw1(ExAttackController *controller)
 
                 ++vmIndex;
             }
-            while (vmIndex < record->vmCount2C);
+            while (vmIndex < record->vmCount);
         }
 
         if (record->drawCallback44 != 0)

@@ -23,13 +23,13 @@ typedef char ExAttackType13UpdateExtraSizeIs4C[
 struct ExAttackType13UpdateRecord
 {
     int unknown00;
-    int opponentSide04;
-    int side08;
+    int opponentSide;
+    int side;
     int active0C;
     ZunTimer timer10;
-    void *dynamicData1C;
+    void *dynamicData;
     Float3 position20;
-    int vmCount2C;
+    int vmCount;
     int unknown30;
     ExAttackType13UpdateExtra *extra34;
 };
@@ -53,7 +53,7 @@ int __fastcall ExAttackUpdateCallbackType13(ExAttackRecord *base)
     case 1:
         if (record->timer10.HasTickedEvery(2))
         {
-            g_GameManager.sides[record->opponentSide04]
+            g_GameManager.sides[record->opponentSide]
                 .effectManager->SpawnEffect(
                     TH09_EFFECT_SPECIAL_ATTACK_TRAIL,
                     reinterpret_cast<EffectFloat3 *>(&record->position20),
@@ -63,7 +63,7 @@ int __fastcall ExAttackUpdateCallbackType13(ExAttackRecord *base)
 
         if (record->timer10 > 20)
         {
-            if (g_GameManager.sides[record->opponentSide04]
+            if (g_GameManager.sides[record->opponentSide]
                     .playerLifecycle->CheckBulletCollision(
                     reinterpret_cast<PlayerPositionView *>(&record->position20),
                     reinterpret_cast<PlayerPositionView *>(&collisionSize),
@@ -72,11 +72,11 @@ int __fastcall ExAttackUpdateCallbackType13(ExAttackRecord *base)
                 extra->state00 = 2;
                 record->timer10 = 0;
                 reinterpret_cast<AnmVm *>(
-                    record->dynamicData1C)->SetInterrupt(1);
+                    record->dynamicData)->SetInterrupt(1);
             }
             else
             {
-                g_GameManager.sides[record->opponentSide04]
+                g_GameManager.sides[record->opponentSide]
                     .playerLifecycle->collisionQuery.AppendCircleRecord(
                         reinterpret_cast<PlayerPositionView *>(&record->position20),
                         14.0f,
@@ -88,7 +88,7 @@ int __fastcall ExAttackUpdateCallbackType13(ExAttackRecord *base)
                 extra->state00 = 2;
                 record->timer10 = 0;
                 reinterpret_cast<AnmVm *>(
-                    record->dynamicData1C)->SetInterrupt(1);
+                    record->dynamicData)->SetInterrupt(1);
                 return 0;
             }
         }
@@ -106,13 +106,13 @@ int __fastcall ExAttackUpdateCallbackType13(ExAttackRecord *base)
 
         if (record->timer10 > 180)
         {
-            g_GameManager.sides[record->side08]
+            g_GameManager.sides[record->side]
                 .playerLifecycle->header.anmFile->ExecuteAnmIdx(
-                    reinterpret_cast<AnmVm *>(record->dynamicData1C),
+                    reinterpret_cast<AnmVm *>(record->dynamicData),
                     9);
             ++extra->state00;
             record->position20 = extra->spawn40;
-            record->unknown00 = record->opponentSide04;
+            record->unknown00 = record->opponentSide;
             record->timer10 = 0;
         }
         break;

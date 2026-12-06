@@ -23,4 +23,4 @@ typedef char EnemyCorePlayerHomingAt3037C[
 typedef char EnemyCorePlayerSideTableAt303F4[
     (offsetof(EnemyCorePlayerView, tableValue303F4) == 0x303F4) ? 1 : -1];
 typedef char EnemyCorePlayerStateTimerAt303C8[
-    (offsetof(EnemyCorePlayerView, stateTimer303C8) == 0x303C8) ? 1 : -1];
+    (offsetof(EnemyCorePlayerView, stateTimer) == 0x303C8) ? 1 : -1];

@@ -19,13 +19,13 @@ typedef char ExAttackNativeTrailAlphaAt1F3[
 struct ExAttackTrailRecordView
 {
     int unknown00;
-    int opponentSide04;
-    int side08;
+    int opponentSide;
+    int side;
     int active0C;
     ZunTimer timer10;
     AnmVm *vms1C;
     Float3 position20;
-    int vmCount2C;
+    int vmCount;
     void *next30;
     ExAttackTrailExtra *extra34;
 };
