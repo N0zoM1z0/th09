@@ -7,9 +7,22 @@
 #include "AsciiGameManagerView.hpp"
 #include "Supervisor.hpp"
 #include "ZunMemory.hpp"
-
 #include <new>
 #include <string.h>
+#include "PlayerLifecycleView.hpp"
+#include "RuntimePolarMath.hpp"
+#include "EffectRandomAxesRuntimeView.hpp"
+#include "RngRuntimeLeaves.hpp"
+#include "EnemyManager.hpp"
+#include "EnemyManagerCardAttackSpawn.hpp"
+#include "PlayerAngleView.hpp"
+#include "FrontFactoryConstructView.hpp"
+#include "BulletSpawnDescriptorCtorView.hpp"
+#include "BulletManager.hpp"
+#include "SoundPlayer.hpp"
+#include <stddef.h>
+
+// --- Merged from src/EffectManager.cpp ---
 
 struct AnmVm;
 // The shared view has two typed sides; other context addresses remain opaque.
@@ -568,4 +581,316 @@ EffectManager *EffectManager::Create(int sideIndex, int primaryCount, int second
         g_Chain.AddToDrawChain(effectManager->drawChain, 30);
     }
     return effectManager;
+}
+
+// --- Merged from src/EffectBulletLayerDraw.cpp ---
+
+typedef char EffectBulletLayerNativeVmCoordinates[
+    (sizeof(AnmVm) == 0x2A4 &&
+     offsetof(AnmVm, pos) == 0x208 &&
+     offsetof(AnmVm, pos2) == 0x288) ? 1 : -1];
+
+int EffectManager::DrawBulletLayerEffects()
+{
+    EffectManager *manager = this;
+    Effect *effect = manager->drawSentinel1.nextInDrawGroup;
+
+    while (effect != NULL)
+    {
+        if (effect->drawCallback != NULL)
+        {
+            effect->drawCallback(effect);
+        }
+        else
+        {
+            int vmCount = effect->vmCount;
+            AnmVm *vm = reinterpret_cast<AnmVm *>(effect->vms);
+            if (vmCount > 0)
+            {
+                int remaining = vmCount;
+                do
+                {
+                    vm->pos.x =
+                        g_GameManager.TransformPopupX(effect->position.x);
+                    vm->pos.y =
+                        g_GameManager.TransformPopupY(effect->position.y);
+                    vm->pos.z = 0.08f;
+                    vm->pos += vm->pos2;
+                    g_AnmManager->Draw2D(vm);
+                    ++vm;
+                }
+                while (--remaining != 0);
+            }
+        }
+
+        effect = effect->nextInDrawGroup;
+    }
+
+    return 1;
+}
+
+// --- Merged from src/EffectFollowPlayer.cpp ---
+
+typedef char EffectFollowPlayerPositionOffset[
+    (offsetof(Player, position) == 0x1B88 &&
+     sizeof(PlayerPosition) == sizeof(EffectFloat3)) ? 1 : -1];
+
+typedef char EffectFollowPlayerSideOwnerOffset[
+    (offsetof(GameManagerSide, playerLifecycle) == 0x04) ? 1 : -1];
+
+int __fastcall EffectFollowPlayerUpdate(Effect *effect)
+{
+    GameManagerSide *side =
+        reinterpret_cast<GameManagerSide *>(effect->manager->sideState);
+    Player *player = side->playerLifecycle;
+    effect->position = reinterpret_cast<const EffectFloat3 &>(
+        player->position);
+    return 1;
+}
+
+// --- Merged from src/EffectInitializeEnemyTrail.cpp ---
+
+extern RngRuntimeView g_ReplayRng;
+
+// Original Effect template IDs 3 and 4 share this initializer. Their +0x98
+// payload is not initialized here; the separate 1/2 family clears that word.
+int __fastcall EffectInitializeCallbackType3Type4(Effect *effect)
+{
+    EffectRandomAxesRuntimeView *state =
+        reinterpret_cast<EffectRandomAxesRuntimeView *>(effect);
+    state->base54 = state->position0C;
+    state->transformed60.x = g_GameManager.TransformPopupX(state->velocity18.x);
+    state->transformed60.y = g_GameManager.TransformPopupY(state->velocity18.y);
+    state->transformed60.z = state->velocity18.z;
+    SetPolar2D(reinterpret_cast<Float2 *>(&(state->axis3C)), g_ReplayRng.GetRandomF32SignedInRange(3.1415927f),
+                                  g_ReplayRng.GetRandomF32InRange(256.0f) + 64.0f);
+    SetPolar2D(reinterpret_cast<Float2 *>(&(state->axis48)), g_ReplayRng.GetRandomF32SignedInRange(3.1415927f),
+                                  g_ReplayRng.GetRandomF32InRange(256.0f) + 64.0f);
+    state->duration9C = g_ReplayRng.GetRandomF32InRange(100.0f) + 60.0f;
+    return 0;
+}
+
+// --- Merged from src/EffectInitializeRandomAxes.cpp ---
+
+extern RngRuntimeView g_ReplayRng;
+extern GameManager g_GameManager;
+
+int __fastcall EffectInitializeCallbackType1Type2(Effect *effect)
+{
+    EffectRandomAxesRuntimeView *state =
+        reinterpret_cast<EffectRandomAxesRuntimeView *>(effect);
+    state->base54 = state->position0C;
+    state->transformed60.x = g_GameManager.TransformPopupX(state->velocity18.x);
+    state->transformed60.y = g_GameManager.TransformPopupY(state->velocity18.y);
+    state->transformed60.z = state->velocity18.z;
+    SetPolar2D(reinterpret_cast<Float2 *>(&(state->axis3C)), g_ReplayRng.GetRandomF32SignedInRange(3.1415927f),
+                                  g_ReplayRng.GetRandomF32InRange(256.0f) + 64.0f);
+    SetPolar2D(reinterpret_cast<Float2 *>(&(state->axis48)), g_ReplayRng.GetRandomF32SignedInRange(3.1415927f),
+                                  g_ReplayRng.GetRandomF32InRange(256.0f) + 64.0f);
+    state->duration9C = g_ReplayRng.GetRandomF32InRange(100.0f) + 60.0f;
+    state->delay98 = 0.0f;
+    return 0;
+}
+
+// --- Merged from src/EffectType35.cpp ---
+
+// The native animation VM shares the exact 0x2A4-byte Effect VM stride;
+// Type35 mutates real +0x1F8 flags and +0x288..+0x290 secondary position.
+typedef char EffectType35NativeVmSlots[
+    (sizeof(AnmVm) == 0x2A4 &&
+     offsetof(AnmVmBase, flagsWord) == 0x1F8 &&
+     offsetof(AnmVm, pos2) == 0x288) ? 1 : -1];
+
+// EffectManager::Create publishes the genuine 0x38-byte GameManager side
+// allocation for playable sides. Type35 borrows its real Player pointer,
+// instead of defining a second four-byte-prefix/Player side class.
+typedef char EffectType35NativeSidePlayer[
+    (sizeof(GameManagerSide) == 0x38 &&
+     offsetof(GameManagerSide, playerLifecycle) == 0x04 &&
+     offsetof(Player, header) +
+         offsetof(PlayerHeaderState, anmFile) == 0xBC) ? 1 : -1];
+
+int __fastcall EffectInitializeCallbackType35(Effect *effect)
+{
+    reinterpret_cast<GameManagerSide *>(effect->manager->sideState)->playerLifecycle
+        ->header.anmFile->SetAndExecuteScriptIdx(reinterpret_cast<AnmVm *>(effect->vms), 7);
+    reinterpret_cast<AnmVm *>(effect->vms)->flagsWord |= 0x2000;
+    reinterpret_cast<AnmVm *>(effect->vms)->pos2.x = 0.0f;
+    reinterpret_cast<AnmVm *>(effect->vms)->pos2.y = 0.0f;
+    reinterpret_cast<AnmVm *>(effect->vms)->pos2.z = 0.0f;
+    return 0;
+}
+
+int __fastcall EffectUpdateCallbackType35(Effect *effect)
+{
+    reinterpret_cast<GameManagerSide *>(effect->manager->sideState)->playerLifecycle
+        ->SpawnShots(effect->timer, 2);
+    return 1;
+}
+
+// --- Merged from src/EffectUpdateEnemyTrail.cpp ---
+
+struct PlayerSharedRuntimeView;
+extern PlayerSharedRuntimeView *g_PlayerSharedRuntime;
+extern RngRuntimeView g_ReplayRng;
+
+// The target callback operates on the actual 0x5430-byte Enemy pool.
+// Its old private +0x2DF8 field called "speed" is the native acceleration
+// member. The original bitfield at +0x3380 bits 6..8 shares the native
+// secondary flag allocation without changing the other protocol bits.
+typedef char EffectTrailNativeEnemyStorage[
+    (sizeof(Enemy) == 0x5430 &&
+     offsetof(Enemy, worldPosition) == 0x2DD4 &&
+     offsetof(Enemy, movementAngle) == 0x2DE0 &&
+     offsetof(Enemy, acceleration) == 0x2DF8 &&
+     offsetof(Enemy, secondaryFlags) == 0x3380 &&
+     sizeof(Th09EclEnemySecondaryFlagBits) == 4 &&
+     sizeof(PlayerAngleFloat3View) == sizeof(EnemyFloat3)) ? 1 : -1];
+
+static inline GameManagerSide *EffectTrailOpponent(
+    EffectRandomAxesRuntimeView *state)
+{
+    return &g_GameManager.sides[1 - state->sideIndexA8];
+}
+
+int __fastcall EffectUpdateCallbackType3Type4(Effect *effect)
+{
+    EffectRandomAxesRuntimeView *state =
+        reinterpret_cast<EffectRandomAxesRuntimeView *>(effect);
+    ZunTimer &timer = effect->timer;
+    if (static_cast<float>(timer) < state->duration9C)
+    {
+        float t = static_cast<float>(timer) / state->duration9C;
+        float twiceT = t + t;
+        float minusOne = t - 1.0f;
+        float a = (twiceT + 1.0f) * minusOne * minusOne;
+        float b = (3.0f - twiceT) * t * t;
+        float c = (1.0f - t) * (1.0f - t) * t;
+        float d = minusOne * t * t;
+        state->position0C.x = d * state->axis48.x + b * state->transformed60.x +
+                              c * state->axis3C.x + a * state->base54.x;
+        state->position0C.y = d * state->axis48.y + b * state->transformed60.y +
+                              c * state->axis3C.y + a * state->base54.y;
+        return 1;
+    }
+
+    if (g_GameManager.frontFactory->GetTransitionBlockFlag() == 0 &&
+        EffectTrailOpponent(state)->enemyManager->rewardEnemyCount < 10)
+    {
+        Enemy *enemy = reinterpret_cast<Enemy *>(
+            static_cast<EnemyManagerCardAttackSpawnView *>(
+                EffectTrailOpponent(state)->enemyManager)->SpawnEnemyRecord(
+                    state->subroutineA4,
+                    reinterpret_cast<CardAttackSpawnPosition *>(&state->velocity18),
+                    20, -2, 1000, 0, 0));
+        enemy->secondaryFlagBits.movement.effectCategory06_08 = state->colorA6;
+        enemy->acceleration += state->speedA0;
+        int range = EffectTrailOpponent(state)->characterId != 7 ? 5 : 4;
+        if (g_ReplayRng.GetRandomU32InRange(range) != 0)
+        {
+            enemy->movementAngle =
+                g_ReplayRng.GetRandomF32SignedInRange(0.015707964f) + 1.5707964f;
+        }
+        else
+        {
+            float angle = reinterpret_cast<PlayerAngleView *>(
+                EffectTrailOpponent(state)->playerLifecycle)->AngleToPoint(
+                    reinterpret_cast<PlayerAngleFloat3View *>(&enemy->worldPosition));
+            enemy->movementAngle =
+                angle + g_ReplayRng.GetRandomF32SignedInRange(0.3926991f);
+        }
+    }
+    return 0;
+}
+
+// --- Merged from src/EffectUpdateRandomAxes.cpp ---
+
+struct PlayerSharedRuntimeView;
+extern PlayerSharedRuntimeView *g_PlayerSharedRuntime;
+extern RngRuntimeView g_ReplayRng;
+
+int __fastcall EffectUpdateCallbackType1Type2(Effect *effect)
+{
+    EffectRandomAxesRuntimeView *state =
+        reinterpret_cast<EffectRandomAxesRuntimeView *>(effect);
+    ZunTimer &timer = effect->timer;
+    if (state->delay98 != 0.0f)
+    {
+        effect->suppressDraw = 1;
+        if (static_cast<float>(timer) >= state->delay98)
+        {
+            g_SoundPlayer.PlaySoundByIdx(SOUND_BULLET_ERASE, effect->manager->sideIndex != 0 ? 500 : -500);
+            state->delay98 = 0.0f;
+            timer = 0;
+            effect->suppressDraw = 0;
+        }
+    }
+
+    else if (static_cast<float>(timer) < state->duration9C)
+    {
+        float t = static_cast<float>(timer) / state->duration9C;
+        float twiceT = t + t;
+        float minusOne = t - 1.0f;
+        float a = (twiceT + 1.0f) * minusOne * minusOne;
+        float b = (3.0f - twiceT) * t * t;
+        float c = (1.0f - t) * (1.0f - t) * t;
+        float d = minusOne * t * t;
+        state->position0C.x = d * state->axis48.x + b * state->transformed60.x +
+                              c * state->axis3C.x + a * state->base54.x;
+        state->position0C.y = d * state->axis48.y + b * state->transformed60.y +
+                              c * state->axis3C.y + a * state->base54.y;
+    }
+
+    else
+    {
+        if (g_GameManager.frontFactory->GetTransitionBlockFlag() == 0)
+        {
+            BulletSpawnDescriptorCtorView storage;
+            BulletSpawnDescriptor &descriptor =
+                *reinterpret_cast<BulletSpawnDescriptor *>(&storage);
+            descriptor.position = *reinterpret_cast<Float3 *>(&state->velocity18);
+            if (state->levelAA >= 2 && g_ReplayRng.GetRandomU32InRange(5) == 0)
+                descriptor.bulletType = 3;
+            else
+                descriptor.bulletType = state->bulletTypeA4;
+            descriptor.color = state->colorA6;
+            descriptor.aimMode = 1;
+            descriptor.count1 = 1;
+            descriptor.count2 = 1;
+            if (descriptor.bulletType == 3)
+            {
+                descriptor.angle = g_ReplayRng.GetRandomF32SignedInRange(0.1308997f) + 1.5707964f;
+            }
+            else if (g_ReplayRng.GetRandomU32InRange(3) != 0)
+            {
+                descriptor.color = 5;
+                descriptor.aimMode = 0;
+                descriptor.angle = g_ReplayRng.GetRandomF32SignedInRange(0.22439948f);
+            }
+            else
+            {
+                descriptor.color = 3;
+                descriptor.angle = g_ReplayRng.GetRandomF32SignedInRange(0.2617994f) + 1.5707964f;
+            }
+            descriptor.speed1 = g_ReplayRng.GetRandomF32SignedInRange(0.4f) + state->speedA0;
+            if (g_GameManager.sides[1 - state->sideIndexA8].characterId == 10)
+                descriptor.speed1 *= 0.93f;
+            if (descriptor.bulletType == 3)
+                descriptor.speed1 += 0.3f;
+            float maximumSpeed = static_cast<float>(g_GameManager.rankLevel) * 0.1f + 3.0f;
+            if (descriptor.speed1 >= maximumSpeed)
+                descriptor.speed1 = maximumSpeed;
+            else if (descriptor.speed1 < 0.8f)
+                descriptor.speed1 = 0.8f;
+            descriptor.extraAttribute = static_cast<unsigned char>(state->levelAA + 1);
+            descriptor.angleStep = 0.0f;
+            descriptor.speed2 = 0.0f;
+            descriptor.unknown1FA = 0;
+            descriptor.transformFlags = 4;
+            g_GameManager.sides[1 - state->sideIndexA8].etama
+                ->SpawnBulletPatternPrimary(&descriptor);
+        }
+        return 0;
+    }
+    return 1;
 }
