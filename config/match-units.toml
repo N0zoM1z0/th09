@@ -24040,7 +24040,7 @@ relocations = [
 [units.effect-update-callback-type34]
 source = "src/EffectCallbacks.cpp"
 object = "build/matching/EffectCallbacks.obj"
-profile = ["/MT", "/Gs", "/DNDEBUG", "/Zi", "/Gy", "/GF", "/Oi", "/Gr", "/O2", "/Ob1", "/Oy-", "/I", "src"]
+profile = ["/MT", "/EHsc", "/Gs", "/DNDEBUG", "/Zi", "/Gy", "/GF", "/Oi", "/Gr", "/O2", "/Ob1", "/Oy-", "/I", "src"]
 functions = ["EffectUpdateCallbackType34"]
 symbol = "?EffectUpdateCallbackType34@@YIHPAUEffect@@@Z"
 target_address = 0x00444A20
@@ -24352,7 +24352,7 @@ relocations = [
 [units.effect-initialize-type35]
 source = "src/EffectManager.cpp"
 object = "build/matching/EffectManager.obj"
-profile = ["/MT", "/EHsc", "/Gs", "/DNDEBUG", "/Zi", "/Gy", "/GF", "/Oi", "/Gr", "/O2", "/Ob1", "/Oy-", "/I", "src"]
+profile = ["/MT", "/Gs", "/DNDEBUG", "/Zi", "/Gy", "/GF", "/Oi", "/Gr", "/O2", "/Ob1", "/Oy-", "/I", "src"]
 functions = ["EffectInitializeCallbackType35"]
 symbol = "?EffectInitializeCallbackType35@@YIHPAUEffect@@@Z"
 target_address = 0x00445C30
@@ -24364,7 +24364,7 @@ relocations = [
 [units.effect-update-type35]
 source = "src/EffectManager.cpp"
 object = "build/matching/EffectManager.obj"
-profile = ["/MT", "/EHsc", "/Gs", "/DNDEBUG", "/Zi", "/Gy", "/GF", "/Oi", "/Gr", "/O2", "/Ob1", "/Oy-", "/I", "src"]
+profile = ["/MT", "/Gs", "/DNDEBUG", "/Zi", "/Gy", "/GF", "/Oi", "/Gr", "/O2", "/Ob1", "/Oy-", "/I", "src"]
 functions = ["EffectUpdateCallbackType35"]
 symbol = "?EffectUpdateCallbackType35@@YIHPAUEffect@@@Z"
 target_address = 0x00445C80

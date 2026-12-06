@@ -12,16 +12,17 @@ playthrough.
 Measured before Batch 1 via `scripts/report-semantic-debt.py` and workspace
 inspection:
 
-| Metric | Baseline | Final (Phases 1–5) | Notes |
-| --- | ---: | ---: | --- |
-| Source files in `src/` | 550 | 559 | Added 7 protocol headers + 4 shared headers (`AsciiInputView`, `SupervisorDrawMainViews`, `PlayerPositionCallbackView`, `PlayerPatternConfig`), retired `PlayerState4OpsView.hpp` |
-| Numeric `switch` cases | 717 | 110 | `-607` (`-84.7%`); 20 core protocol & state-machine files closed & CI-guarded |
-| Numeric `PlaySound*` / `PlayMenuSound` literals | 147 (89 + 58) | 0 | Closed & CI-guarded (`SoundIdx` 0..53) |
-| Numeric `SpawnEffect*` literals | 10 | 0 | Closed & CI-guarded (`Th09EffectId`) |
-| `*View` struct/class definitions | 362 | 253 | `-109` (`-30.1%`) duplicate view definitions eliminated across Phases 3–5 |
-| Link `/ALTERNATENAME` aliases | 139 | 45 | `-94` (`-67.6%`) aliases retired (8 remaining are same-address `+0x000` C++ global views resolved natively to C++ storage) |
-| `ProductData.asm` generated blocks | 479 | **0** | **`-479` (`-100%`)** — all retail `.rdata`/`.data`/`.bss` migrated to natural C++ definitions |
-| `ProductData.asm` generated labels | 628 | **0** | **`-628` (`-100%`)** — `585/585` C++ data globals independently verified & moved in reversed layout |
+| Metric | Baseline | After Phases 1–5 | Final (Phases 1–6) | Notes |
+| --- | ---: | ---: | ---: | --- |
+| Source files in `src/` | 550 | 559 (383 `.cpp`) | **309 (133 `.cpp`)** | `-250` fragmented `.cpp` files (`-65.3%`) consolidated into clean subsystem carriers |
+| Numeric `switch` cases | 717 | 110 | **110** | `-607` (`-84.7%`); 20 core protocol & state-machine files closed & CI-guarded |
+| Numeric `PlaySound*` / `PlayMenuSound` literals | 147 (89 + 58) | 0 | **0** | Closed & CI-guarded (`SoundIdx` 0..53) |
+| Numeric `SpawnEffect*` literals | 10 | 0 | **0** | Closed & CI-guarded (`Th09EffectId`) |
+| Hex-offset-suffixed fields (`hex-offset-field`) | 7,354 | 7,354 | **2,605** | **`-4,749` (`-64.6%`)** across `Supervisor`, `GameManager`, `GameManagerSide`, `Player`, `FrontSide`, `Effect`, `Enemy`, `EnemyManager`, `EclManager`/`EclContext`, `Bullet`, and `ExAttack` |
+| `*View` struct/class definitions | 362 | 253 | **192** | **`-170` (`-47.0%`)**; core domain classes canonicalized (`Player`, `GameManager`, `GameManagerSide`, `TitleScreen`, `ReplayManager`, `Enemy`, `EnemyManager`, `EclManager`) and `ExAttackRecord`/`Supervisor`/`GameManager` overlays retired |
+| Link `/ALTERNATENAME` aliases | 139 | 45 | **37** | **`-102` (`-73.4%`)** aliases retired |
+| `ProductData.asm` generated blocks | 479 | **0** | **0** | **`-479` (`-100%`)** — all retail `.rdata`/`.data`/`.bss` owned in natural C++ |
+| `ProductData.asm` generated labels | 628 | **0** | **0** | **`-628` (`-100%`)** — `585/585` C++ data globals independently verified & moved in reversed layout |
 
 ## Phased execution plan
 
@@ -205,3 +206,55 @@ verification green.
   `034da159b7bc1001124e50124f2c869b8131854e49282ae294544c03bcb38ac8`,
   `diagnosticComplete: true`, `errors: []`), `player-movement` frontier unchanged
   (`4` recorded bytes), and `scripts/ci.py --full` (`101/101` unit tests OK).
+
+### Phase 6: Core struct de-offsetting, `*View` canonicalization, and `.cpp` consolidation
+
+Completed on `semantic/readability` to bring TH09's domain types, field
+readability, and translation-unit structure into alignment with TH08's semantic
+standard while preserving `1,036 / 1,037` exact authored functions, unchanged
+`player-movement` frontier, `0`-block `ProductData.asm`, full PI layouts, and
+Wine replay parity:
+
+- [x] **6.1 `Supervisor` and `GameManager` field de-offsetting (`5c772a2c`):**
+  removed hex-offset suffixes and collapsed redundant same-type union aliases
+  across `Supervisor.hpp`, `GameManagerSideState.hpp`,
+  `GameManagerRuntimeView.hpp`, `GameManagerResetView.hpp`, and
+  `GameManagerSetupView.hpp` (194 files, `-1,538` hex-offset usages; `1,084/1,084`
+  units exact).
+- [x] **6.2 `Player`, `FrontSide`, and `Effect` field de-offsetting (`9ec68685`):**
+  de-offsetted `PlayerLifecycleView.hpp`, `FrontSide.hpp`, and `EffectManager.hpp`
+  (104 files, `-1,194` hex-offset usages; `399/399` affected units exact and
+  `player-movement` frontier unchanged).
+- [x] **6.3 `Enemy`, `EnemyManager`, `EclManager`/`EclOpcodes`, `Bullet`, and `ExAttack` field de-offsetting (`c978a507`):**
+  de-offsetted `EnemyManager.hpp`, `EnemyAttachedEffectStateView.hpp`,
+  `EnemyEclRawFileView.hpp`, `EclOpcodes.hpp`, `BulletManager.hpp`, and
+  `ExAttackRecordRuntimeView.hpp` (108 files, `-1,996` hex-offset usages;
+  `313/313` affected units exact).
+- [x] **6.4 Core `*View` class canonicalization & overlay retirement (`45d1b80a`, `b8353b01`, `081f0b5f`):**
+  renamed 39 core `*View` types to canonical names (`Player`, `GameManager`,
+  `GameManagerSide`, `TitleScreen`, `ReplayManager`, `Enemy`, `EnemyManager`,
+  `EclManager`, `PlayerShot`, `PlayerOption`, `EclContext`, etc.), retired
+  `Supervisor`/`GameManager`/`TitleScreen` link-alias overlays, and unified
+  `ExAttackRecord` and `ExAttackController` (`*View` defs `253 -> 192`,
+  `/ALTERNATENAME` aliases `45 -> 37`).
+- [x] **6.5 Subsystem `.cpp` consolidation (`49fe6880`, `2a5964e7`, `a164efa0`, `1ba86c08`, `c99eec82`):**
+  consolidated fragmented same-profile `.cpp` carriers across `ExAttack`
+  (`43 -> 3`), `Player` (`59 -> 13`), `Supervisor` (`51 -> 11`), `Front`
+  (`24 -> 6`), `Enemy` (`23 -> 4`), `Anm` (`24 -> 11`), `Ascii` (`14 -> 5`),
+  `Effect` (`13 -> 3`), `Title` (`12 -> 8`), `Bullet`/`Etama` (`15 -> 4`),
+  `GameWindow` (`8 -> 1`), `Pbg` (`8 -> 4`), `Background` (`7 -> 3`), `Replay`
+  (`7 -> 2`), `CardAttack` (`6 -> 2`), `Chain` (`6 -> 4`), `Controller`
+  (`4 -> 1`), `Score` (`4 -> 2`), `ZunTimer` (`4 -> 2`), `TextHelper` (`3 -> 2`),
+  `ZunMemory` (`2 -> 1`), and `Ecl` (`4 -> 3`), reducing `src/*.cpp` from **`383`
+  to `133`** (`-250` files, `-65.3%`) and eliminating the remaining `Effect`
+  profile deviations (`135` unified carriers).
+- [x] **6.6 Full whole-image PI, Wine replay parity, and CI verification:**
+  verified all `1,084/1,084` exact units (`0` failures), all `8` PI/playable
+  links (`trial.exe`, `trial-reversed.exe`, `0x400000`, `0x600000`,
+  `trial-playable.exe`, `trial-reversed-playable.exe`, `37` link aliases, `0`
+  `ProductData.asm` blocks/labels, `14,274` `HIGHLOW` relocations, `6,616`
+  disjoint-base operands), `player-movement` frontier (`1900/1900`, `4` recorded
+  diffs), 300-frame Wine replay parity (`78165.rpy`, `trace.csv` SHA-256
+  `715e8f33915d684a8f21e077bcb45173b0e01e1caa48e8c3381a2708f42fdcd6` bit-for-bit
+  identical across `retail`, `trial-playable.exe`, and
+  `trial-reversed-playable.exe`), and `scripts/ci.py --full`.

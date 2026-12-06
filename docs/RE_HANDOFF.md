@@ -116,7 +116,7 @@ What the product still borrows or approximates:
   D3DX8 routine at `0x00433040`). All six layouts pass checks of the `19`
   `.CRT$XCU` initializers, `9` `atexit()` teardowns, and zero-fill storage.
   [Startup and exit evidence](KNOWLEDGE_BASE.md#2026-11-23-linked-product-startup-and-exit-callbacks)
-- `45` references resolve through `/ALTERNATENAME` to the definition bound to
+- `37` references resolve through `/ALTERNATENAME` to the definition bound to
   the same original address (down from `139` before semantic consolidation).
   They are folded identical bodies or same-address `+0x000` layout views bound
   natively to C++ storage.
