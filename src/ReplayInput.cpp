@@ -126,7 +126,6 @@ typedef char ReplayNativeRestoredStateOffsets[
 extern Chain g_Chain;
 // The seed methods and the shared generator project the same eight-byte state.
 extern RngRuntimeView g_ReplayRng;
-extern SupervisorReplayView g_Supervisor;
 
 #include "TitleScoreRecordView.hpp"
 

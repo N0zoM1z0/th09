@@ -239,7 +239,6 @@ typedef char TitleScreenSizeIs1B388[(sizeof(TitleScreen) == 0x1B388) ? 1 : -1];
 // This is not an independent data-owner or original-layout claim.
 
 extern char *g_TitleAlphabet;
-extern TitleSupervisorView g_TitleSupervisor;
 extern AsciiManager g_AsciiManager;
 extern Chain g_Chain;
 extern const char *g_DemoReplayPaths[3];
@@ -269,7 +268,7 @@ extern i32 g_TitleResultUnlockStep;
 extern ScreenEffect *g_TitleFadeReleaseEffect;
 extern RngRuntimeView g_ReplayRng;
 extern void __fastcall PrepareTitleMode4Network(void *optionState);
-extern void __fastcall ResetTitleMode4Supervisor(TitleSupervisorView *supervisor);
+extern void __fastcall ResetTitleMode4Supervisor(Supervisor *supervisor);
 extern int SaveTitleScoreData();
 
 
@@ -300,17 +299,17 @@ void __cdecl TitleScreen::TitleSetupThread(void *unused)
         return;
     }
 
-    if (g_TitleSupervisor.subthreadCloseRequestActive)
+    if (g_Supervisor.subthreadCloseRequestActive)
         return;
 
     for (i32 i = 0; i < 14; ++i)
     {
-        reinterpret_cast<AnmLoaded *>(g_TitleSupervisor.textAnm)->SetAndExecuteScriptIdx(
+        reinterpret_cast<AnmLoaded *>(g_Supervisor.textAnm)->SetAndExecuteScriptIdx(
             reinterpret_cast<AnmVm *>(&title->embeddedVms[i]), 5);
-        reinterpret_cast<AnmLoaded *>(g_TitleSupervisor.textAnm)->SetSprite(
+        reinterpret_cast<AnmLoaded *>(g_Supervisor.textAnm)->SetSprite(
             reinterpret_cast<AnmVm *>(&g_TitleScreen->embeddedVms[i]),
             g_TitleScreen->embeddedVms[i].activeSpriteIndex + i);
-        reinterpret_cast<AnmLoaded *>(g_TitleSupervisor.textAnm)->SetSprite(
+        reinterpret_cast<AnmLoaded *>(g_Supervisor.textAnm)->SetSprite(
             reinterpret_cast<AnmVm *>(&g_TitleScreen->embeddedVms[i + 35]), i + 21);
 
         title = g_TitleScreen;
@@ -326,7 +325,7 @@ void __cdecl TitleScreen::TitleSetupThread(void *unused)
         title->embeddedVms[i + 35].fontHeight = 15;
     }
 
-    if (g_TitleSupervisor.subthreadCloseRequestActive)
+    if (g_Supervisor.subthreadCloseRequestActive)
         return;
 
     if (title->currentScreen == 1)
@@ -348,9 +347,9 @@ void __cdecl TitleScreen::TitleSetupThread(void *unused)
 
     if ((g_GameManager.flags & 2) == 0)
     {
-        if (g_TitleSupervisor.wantedState2 != 5)
-            g_TitleSupervisor.LoadMusic(0);
-        if (g_TitleSupervisor.totalPlayTime == 0)
+        if (g_Supervisor.wantedState2 != 5)
+            g_Supervisor.LoadMusic(0);
+        if (g_Supervisor.totalPlayTime == 0)
             ScreenEffect::RegisterChain(SCREEN_EFFECT_FULL_FADE_IN, 70, 0xFFFFFF, 0, 0, 35, 2);
         else
             ScreenEffect::RegisterChain(SCREEN_EFFECT_FULL_FADE_IN, 70, 0xFFFFFF, 0, 0, 35, 2);
@@ -362,10 +361,10 @@ void __cdecl TitleScreen::TitleSetupThread(void *unused)
     if (g_TitleFadeReleaseEffect != 0)
         g_TitleFadeReleaseEffect->BeginFadeRelease();
     g_TitleFadeReleaseEffect = 0;
-    g_TitleSupervisor.HideLoadingVms();
-    g_TitleSupervisor.runningSubthreadHandle = 0;
-    g_TitleSupervisor.subthreadCloseRequestActive = 0;
-    g_TitleSupervisor.subthreadActive = 0;
+    g_Supervisor.HideLoadingVms();
+    g_Supervisor.runningSubthreadHandle = 0;
+    g_Supervisor.subthreadCloseRequestActive = 0;
+    g_Supervisor.subthreadActive = 0;
 }
 
 int TitleScreen::ActualAddedCallback()
@@ -373,7 +372,7 @@ int TitleScreen::ActualAddedCallback()
     g_ScreenEffectCounter = 0;
     g_AsciiManager.Reset();
     reinterpret_cast<TitleAsciiManagerView *>(&g_AsciiManager)->InitializeVms();
-    g_TitleSupervisor.framerateMultiplier = 1.0f;
+    g_Supervisor.framerateMultiplier = 1.0f;
 
     if (g_GameManager.flags & 8)
     {
@@ -384,7 +383,7 @@ int TitleScreen::ActualAddedCallback()
         g_GameManager.flags &= ~8u;
 
     ChangeCurrentScreen(1);
-    g_TitleSupervisor.ClearRecordingFpsWarningState();
+    g_Supervisor.ClearRecordingFpsWarningState();
 
     if (g_SupervisorNetworkState->active != 0 && g_GameManager.gameMode != 2)
     {
@@ -418,19 +417,19 @@ int TitleScreen::ActualAddedCallback()
     g_GameManager.flags &= ~1u;
 
     TitleFloat3View loadingPosition(500.0f, 440.0f, 0.0f);
-    if (g_TitleSupervisor.wantedState2 == 2)
+    if (g_Supervisor.wantedState2 == 2)
     {
-        g_TitleSupervisor.SetupLoadingVmsAndInitCapture(reinterpret_cast<SetupLoadingPosition *>(&loadingPosition));
-        g_TitleSupervisor.StartEffect(0);
+        static_cast<SupervisorSetupLayout *>(&g_Supervisor)->SetupLoadingVmsAndInitCapture(reinterpret_cast<SetupLoadingPosition *>(&loadingPosition));
+        static_cast<SupervisorSetupLayout *>(&g_Supervisor)->StartEffect(0);
     }
-    else if (g_TitleSupervisor.wantedState2 != 0)
+    else if (g_Supervisor.wantedState2 != 0)
     {
-        g_TitleSupervisor.SetupLoadingVms(reinterpret_cast<Float3 *>(&loadingPosition));
+        static_cast<SupervisorSetupLayout *>(&g_Supervisor)->SetupLoadingVms(reinterpret_cast<Float3 *>(&loadingPosition));
     }
 
     g_GameManager.flags &= ~2u;
     chainState = 1;
-    g_TitleSupervisor.ThreadStart(
+    static_cast<SupervisorSetupLayout *>(&g_Supervisor)->ThreadStart(
         reinterpret_cast<LPTHREAD_START_ROUTINE>(TitleScreen::TitleSetupThread), 0);
     return 0;
 }
@@ -465,7 +464,7 @@ int TitleScreen::Release()
 
 int TitleScreen::DeletedCallback(TitleScreen *titleScreen)
 {
-    g_TitleSupervisor.d3dDevice->ResourceManagerDiscardBytes(0);
+    g_Supervisor.d3dDevice->ResourceManagerDiscardBytes(0);
     g_AnmManager->ReleaseAnm(15);
     g_AnmManager->ReleaseAnm(17);
     g_AnmManager->ReleaseSurface(0);
@@ -1277,7 +1276,7 @@ int TitleScreen::OnUpdateCharacterSelect()
 
         if (side0CharacterConfirmed && side1CharacterConfirmed)
         {
-            g_TitleSupervisor.StopAudio();
+            g_Supervisor.StopAudio();
             g_GameManager.sides[0].characterId = characters[0];
             g_GameManager.sides[1].characterId = 0;
             g_GameManager.sides[1].auxPathIndex = (g_TitleInput.currentInput >> 14) & 1;
@@ -2016,7 +2015,7 @@ int TitleScreen::UpdateScreen16()
         if (static_cast<u16>(g_ReplayInputStates[2].flags06) & 0x1001)
         {
             PlayMenuSound(SOUND_SELECT, 0);
-            g_TitleSupervisor.StopAudio();
+            g_Supervisor.StopAudio();
             g_GameManager.stageNumber = 0;
 
             if (currentScreen == 3)
@@ -2127,7 +2126,7 @@ int TitleScreen::OnUpdateResultNameEntry()
     case TITLE_SUBSCREEN_STATE_INIT:
         if (stateTimer2 == 0)
         {
-            g_TitleSupervisor.StopAudio();
+            g_Supervisor.StopAudio();
             if (g_AnmManager->LoadSurface(0, "title/result00.png"))
                 return 0;
 
@@ -3010,7 +3009,7 @@ int TitleScreen::OnUpdateStartMenu()
         if (stateTimer2 == 0)
         {
             if (previousScreen == 0 || previousScreen == 14 || previousScreen == 12 || previousScreen == 15)
-                g_TitleSupervisor.PlayMusic(0, 0);
+                g_Supervisor.PlayMusic(0, 0);
 
             if (previousScreen == 0 || previousScreen == 13 || previousScreen == 14 ||
                 previousScreen == 11 || previousScreen == 15 || previousScreen == 12 ||
@@ -3460,7 +3459,7 @@ int TitleScreen::OnUpdateModeSelect()
                 if (g_GameManager.replayMode == 4)
                 {
                     PrepareTitleMode4Network(g_SupervisorNetworkState);
-                    ResetTitleMode4Supervisor(&g_TitleSupervisor);
+                    ResetTitleMode4Supervisor(&g_Supervisor);
                     g_Supervisor.cfg.difficulty = 1;
                     g_GameManager.sides[0].characterId = 0;
                     g_GameManager.sides[1].characterId = 1;
@@ -3500,7 +3499,7 @@ int TitleScreen::OnUpdateModeSelect()
     return 1;
 }
 
-int TitleSupervisorView::ClearRecordingFpsWarningState()
+int Supervisor::ClearRecordingFpsWarningState()
 {
     this->recordingFpsWarning = 0;
     this->recordingFpsState0 = 0;

@@ -524,7 +524,7 @@ AnmManager::ResetForSupervisorFrame,0x0042F770,function
 RngRuntimeView::GetSeed,0x0041A89E,function
 RngRuntimeView::SetSeed,0x00420160,function
 RngRuntimeView::ResetGenerationCount,0x00420170,function
-SupervisorReplayView::IsSpeedhackDetected,0x00420180,function
+Supervisor::IsSpeedhackDetected,0x00420180,function
 ReleaseScoreFileBuffer,0x00421E90,function
 InitializeScoreDataStartup,0x00421EA0,function
 SupervisorNetworkState::GetRemotePeerId,0x0042E980,function
@@ -543,7 +543,7 @@ SupervisorDrawMainAsciiManagerView::SetAlpha,0x004302A0,function
 SupervisorDrawMainAnmManagerView::ResetDrawState,0x00439680,function
 FrontFactoryConstructView::IsBlocked,0x00404980,function
 Player::InitializeType,0x0041BDE0,function
-TitleSupervisorView::ClearRecordingFpsWarningState,0x00423382,function
+Supervisor::ClearRecordingFpsWarningState,0x00423382,function
 MidiOutput::PlayFile,0x00423361,function
 MidiPlaybackPathView::PlayPath,0x0042EC00,function
 AnmManager::ReleaseVertexBuffer,0x0042F3D0,function
@@ -553,7 +553,7 @@ SupervisorStartEffectView::StartEffect,0x00430500,function
 SoundPlayerLoadFmtView::LoadFmt,0x0043E2C0,function
 GameManagerResetView::InitializeCoordinateBounds,0x0041A9B8,function
 GameManagerResetView::ResetForSupervisorAdded,0x0041BA4F,function
-TitleChangeScreenView::ChangeCurrentScreen,0x00422F39,function
+TitleScreen::ChangeCurrentScreen,0x00422F39,function
 SupervisorThreadStartView::ThreadStart,0x00431AE0,function
 ResetExAttackRecords,0x004156F0,function
 ExAttackController::AddedCallback,0x00415750,function
@@ -724,7 +724,7 @@ EnemyEclExInstruction9,0x0040C860,function
 EffectManager::DrawBulletLayerEffects,0x0040D110,function
 AnmCaptureRequestView::QueueCaptureRequest,0x0042F420,function
 SupervisorSetupLayout::SetupLoadingVmsAndInitCapture,0x004303C0,function
-TitleSupervisorView::HideLoadingVms,0x00430360,function
+Supervisor::HideLoadingVms,0x00430360,function
 FinishLoading,0x004304A0,function
 Supervisor::InitializeCriticalSections,0x00430530,function
 Supervisor::DeleteCriticalSections,0x00430560,function

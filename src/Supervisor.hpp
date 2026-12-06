@@ -125,6 +125,9 @@ class Supervisor
     void InsertPredictedFrame(int side, int frame, short seed);
     unsigned short PopFrame(int side, unsigned short *seed, unsigned int *predicted);
     int AreFrameQueuesSynchronized(int side);
+    int IsSpeedhackDetected();
+    int ClearRecordingFpsWarningState();
+    void HideLoadingVms();
 
     // The real process instance handle published by WinMain at +0x00.
     union { HINSTANCE hInstance; unsigned char unknown000[0x04]; };
@@ -188,7 +191,9 @@ class Supervisor
     int lastFrameTime;
     union { float framerateMultiplier; float gameSpeed; };
     MidiOutput *midiOutput;
-    unsigned char unknown5C0[0x5CC - 0x5C0];
+    unsigned char unknown5C0[8];
+    short recordedFps;
+    unsigned char unknown5CA[2];
     AnmLoaded *textAnm;
     AnmLoaded *loadingAnm;
     union { volatile unsigned int volatileFlags; unsigned int flags; signed char flagsLowByte; };

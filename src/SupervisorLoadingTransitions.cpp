@@ -14,7 +14,7 @@ typedef char SupervisorLoadingTransitionNativeVms[
 extern AnmVm g_SupervisorLoadingVms[3];
 extern ScreenEffect *g_SupervisorScreenEffect;
 
-void TitleSupervisorView::HideLoadingVms()
+void Supervisor::HideLoadingVms()
 {
     if (loadingVmsHaveBeenSetup == 1)
     {

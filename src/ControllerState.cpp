@@ -4,14 +4,8 @@
 #include <dinput.h>
 #include <string.h>
 #include "Controller.hpp"
+#include "Supervisor.hpp"
 
-struct ControllerStateSupervisorView
-{
-    unsigned char unknown000[0x14];
-    IDirectInputDevice8A *controllers[2];
-};
-
-extern ControllerStateSupervisorView g_Supervisor;
 unsigned char g_ControllerRawButtons[128];
 
 unsigned char *__fastcall Controller::GetControllerState(int deviceIndex)

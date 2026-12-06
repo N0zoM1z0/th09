@@ -7,24 +7,18 @@
 #include <string.h>
 #include <stddef.h>
 
-// Keep the existing target-bound function argument and global symbol name,
-// but share the real Supervisor's 0x7B0 storage.  No alternate 0x584-byte
-// network/queue object is allocated in TH09.
-struct TitleSupervisorView : Supervisor {};
 typedef char TitleResetNativeSupervisorState[
-    (sizeof(TitleSupervisorView) == sizeof(Supervisor) &&
-     offsetof(TitleSupervisorView, networkTiming) == 0x458 &&
-     offsetof(TitleSupervisorView, networkBusy) == 0x478 &&
-     offsetof(TitleSupervisorView, frameEntries) == 0x47C &&
-     sizeof(((TitleSupervisorView *)0)->frameEntries) == 0xF0 &&
-     offsetof(TitleSupervisorView, lastReceivedFrames) == 0x56C &&
-     sizeof(((TitleSupervisorView *)0)->lastReceivedFrames) == 0x18) ? 1 : -1];
+    (offsetof(Supervisor, networkTiming) == 0x458 &&
+     offsetof(Supervisor, networkBusy) == 0x478 &&
+     offsetof(Supervisor, frameEntries) == 0x47C &&
+     sizeof(((Supervisor *)0)->frameEntries) == 0xF0 &&
+     offsetof(Supervisor, lastReceivedFrames) == 0x56C &&
+     sizeof(((Supervisor *)0)->lastReceivedFrames) == 0x18) ? 1 : -1];
 
-extern TitleSupervisorView g_TitleSupervisor;
 extern RngRuntimeView g_ReplayRng;
 extern void __fastcall SupervisorNetworkMarkActive(void *state);
 
-void __fastcall ResetTitleMode4Supervisor(TitleSupervisorView *supervisor)
+void __fastcall ResetTitleMode4Supervisor(Supervisor *supervisor)
 {
     supervisor->networkTiming.frameCounter = 0;
     supervisor->networkTiming.confirmedFrame = 0;
@@ -39,10 +33,10 @@ void __fastcall ResetTitleMode4Supervisor(TitleSupervisorView *supervisor)
     memset(supervisor->frameEntries, 0, sizeof(supervisor->frameEntries));
     memset(supervisor->lastReceivedFrames, 0, sizeof(supervisor->lastReceivedFrames));
 
-    // The native title Supervisor owns this queue and these two sentinels.
-    g_TitleSupervisor.InsertReceivedFrame(
+    // The native Supervisor owns this queue and these two sentinels.
+    g_Supervisor.InsertReceivedFrame(
         0, -9999, 0, (short)g_ReplayRng.GetSeed());
-    g_TitleSupervisor.InsertReceivedFrame(
+    g_Supervisor.InsertReceivedFrame(
         1, -9999, 0, (short)g_ReplayRng.GetSeed());
 
     SupervisorNetworkMarkActive(g_SupervisorNetworkState);

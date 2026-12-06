@@ -1,29 +1,11 @@
 #pragma once
 
-#include <stddef.h>
-
 #include "RngRuntimeLeaves.hpp"
+#include "Supervisor.hpp"
 
-struct SupervisorReplayView
-{
-    int IsSpeedhackDetected();
-
-    unsigned char unknown000[0x5C8];
-    short recordedFps;
-    unsigned char unknown5CA[0x0A];
-    unsigned int volatileFlags;
-    unsigned char unknown5D8[0x780 - 0x5D8];
-    int playbackFpsWarning;
-    unsigned char unknown784[0x7A0 - 0x784];
-    unsigned int exeChecksum;
-    unsigned int exeSize;
-};
-
-typedef char SupervisorReplayFlagsAt5D4[
-    (offsetof(SupervisorReplayView, volatileFlags) == 0x5D4) ? 1 : -1];
 typedef char SupervisorReplayFpsAt5C8[
-    (offsetof(SupervisorReplayView, recordedFps) == 0x5C8) ? 1 : -1];
-typedef char SupervisorPlaybackWarningAt780[
-    (offsetof(SupervisorReplayView, playbackFpsWarning) == 0x780 &&
-     offsetof(SupervisorReplayView, exeChecksum) == 0x7A0 &&
-     offsetof(SupervisorReplayView, exeSize) == 0x7A4) ? 1 : -1];
+    (offsetof(Supervisor, recordedFps) == 0x5C8 &&
+     offsetof(Supervisor, volatileFlags) == 0x5D4 &&
+     offsetof(Supervisor, playbackFpsWarning) == 0x780 &&
+     offsetof(Supervisor, exeChecksum) == 0x7A0 &&
+     offsetof(Supervisor, exeSize) == 0x7A4) ? 1 : -1];

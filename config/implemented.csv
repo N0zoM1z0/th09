@@ -523,7 +523,7 @@ AnmManager::ResetForSupervisorFrame
 RngRuntimeView::GetSeed
 RngRuntimeView::SetSeed
 RngRuntimeView::ResetGenerationCount
-SupervisorReplayView::IsSpeedhackDetected
+Supervisor::IsSpeedhackDetected
 ReleaseScoreFileBuffer
 InitializeScoreDataStartup
 SupervisorNetworkState::GetRemotePeerId
@@ -542,7 +542,7 @@ SupervisorDrawMainAsciiManagerView::SetAlpha
 SupervisorDrawMainAnmManagerView::ResetDrawState
 FrontFactoryConstructView::IsBlocked
 Player::InitializeType
-TitleSupervisorView::ClearRecordingFpsWarningState
+Supervisor::ClearRecordingFpsWarningState
 MidiOutput::PlayFile
 MidiPlaybackPathView::PlayPath
 AnmManager::ReleaseVertexBuffer
@@ -552,7 +552,7 @@ SupervisorStartEffectView::StartEffect
 SoundPlayerLoadFmtView::LoadFmt
 GameManagerResetView::InitializeCoordinateBounds
 GameManagerResetView::ResetForSupervisorAdded
-TitleChangeScreenView::ChangeCurrentScreen
+TitleScreen::ChangeCurrentScreen
 SupervisorThreadStartView::ThreadStart
 ResetExAttackRecords
 ExAttackController::AddedCallback
@@ -723,7 +723,7 @@ EnemyEclExInstruction9
 EffectManager::DrawBulletLayerEffects
 AnmCaptureRequestView::QueueCaptureRequest
 SupervisorSetupLayout::SetupLoadingVmsAndInitCapture
-TitleSupervisorView::HideLoadingVms
+Supervisor::HideLoadingVms
 FinishLoading
 Supervisor::InitializeCriticalSections
 Supervisor::DeleteCriticalSections
