@@ -44,10 +44,10 @@ int __fastcall ExAttackInitializeCallbackType20(ExAttackRecord *base)
     ExAttackType20InitRecord *record =
         reinterpret_cast<ExAttackType20InitRecord *>(base);
 
-    reinterpret_cast<ExAttackAllocateRecordView *>(record)
+    reinterpret_cast<ExAttackRecord *>(record)
         ->AllocateDynamicData(1, sizeof(ExAttackType20InitExtra));
 
-    reinterpret_cast<ExAttackRecordSideView *>(record)
+    reinterpret_cast<ExAttackRecord *>(record)
         ->GetSideState()
         ->effectManager
         ->effectAnm

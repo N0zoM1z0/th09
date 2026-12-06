@@ -1,9 +1,9 @@
 #include "ZunMemory.hpp"
-#include "ExAttackRecordRuntimeView.hpp"
+#include "ExAttackController.hpp"
 
 #include <string.h>
 
-void ExAttackAllocateRecordView::AllocateDynamicData(
+void ExAttackRecord::AllocateDynamicData(
     int vmCount, int extraBytes)
 {
     this->vmCount = vmCount;

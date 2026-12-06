@@ -69,10 +69,10 @@ int __fastcall ExAttackInitializeCallbackType8(ExAttackRecord *base)
     ExAttackType8RecordView *record =
         reinterpret_cast<ExAttackType8RecordView *>(base);
 
-    reinterpret_cast<ExAttackAllocateRecordView *>(record)
+    reinterpret_cast<ExAttackRecord *>(record)
         ->AllocateDynamicData(1, sizeof(ExAttackType8Extra));
 
-    reinterpret_cast<ExAttackRecordSideView *>(record)
+    reinterpret_cast<ExAttackRecord *>(record)
         ->GetSideState()->effectManager->effectAnm->ExecuteAnmIdx(
             reinterpret_cast<AnmVm *>(record->dynamicData), 37);
 
@@ -119,10 +119,10 @@ int __fastcall ExAttackInitializeCallbackType7(ExAttackRecord *base)
     ExAttackType8RecordView *record =
         reinterpret_cast<ExAttackType8RecordView *>(base);
 
-    reinterpret_cast<ExAttackAllocateRecordView *>(record)
+    reinterpret_cast<ExAttackRecord *>(record)
         ->AllocateDynamicData(1, sizeof(ExAttackType8Extra));
 
-    reinterpret_cast<ExAttackRecordSideView *>(record)
+    reinterpret_cast<ExAttackRecord *>(record)
         ->GetSideState()->effectManager->effectAnm->ExecuteAnmIdx(
             reinterpret_cast<AnmVm *>(record->dynamicData), 37);
 
@@ -178,10 +178,10 @@ int __fastcall ExAttackInitializeCallbackType6(ExAttackRecord *base)
     ExAttackType8RecordView *record =
         reinterpret_cast<ExAttackType8RecordView *>(base);
 
-    reinterpret_cast<ExAttackAllocateRecordView *>(record)
+    reinterpret_cast<ExAttackRecord *>(record)
         ->AllocateDynamicData(1, sizeof(ExAttackType8Extra));
 
-    reinterpret_cast<ExAttackRecordSideView *>(record)
+    reinterpret_cast<ExAttackRecord *>(record)
         ->GetSideState()->effectManager->effectAnm->ExecuteAnmIdx(
             reinterpret_cast<AnmVm *>(record->dynamicData), 37);
 
@@ -239,10 +239,10 @@ int __fastcall ExAttackInitializeCallbackType9(ExAttackRecord *base)
     ExAttackType8RecordView *record =
         reinterpret_cast<ExAttackType8RecordView *>(base);
 
-    reinterpret_cast<ExAttackAllocateRecordView *>(record)
+    reinterpret_cast<ExAttackRecord *>(record)
         ->AllocateDynamicData(1, sizeof(ExAttackType8Extra));
 
-    reinterpret_cast<ExAttackRecordSideView *>(record)
+    reinterpret_cast<ExAttackRecord *>(record)
         ->GetSideState()->effectManager->effectAnm->ExecuteAnmIdx(
             reinterpret_cast<AnmVm *>(record->dynamicData), 37);
 

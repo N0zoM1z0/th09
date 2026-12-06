@@ -17,24 +17,24 @@ int __fastcall ExAttackInitializeCallbackType3(ExAttackRecord *base)
     ExAttackType3RecordView *record =
         reinterpret_cast<ExAttackType3RecordView *>(base);
 
-    reinterpret_cast<ExAttackAllocateRecordView *>(record)
+    reinterpret_cast<ExAttackRecord *>(record)
         ->AllocateDynamicData(5, sizeof(ExAttackType3Extra));
 
     ExAttackType3Extra *extra = record->extra34;
 
-    reinterpret_cast<ExAttackRecordSideView *>(record)
+    reinterpret_cast<ExAttackRecord *>(record)
         ->GetSideState()->playerLifecycle->header.anmFile->ExecuteAnmIdx(
             record->vms1C + 0, 9);
-    reinterpret_cast<ExAttackRecordSideView *>(record)
+    reinterpret_cast<ExAttackRecord *>(record)
         ->GetSideState()->playerLifecycle->header.anmFile->ExecuteAnmIdx(
             record->vms1C + 1, 10);
-    reinterpret_cast<ExAttackRecordSideView *>(record)
+    reinterpret_cast<ExAttackRecord *>(record)
         ->GetSideState()->playerLifecycle->header.anmFile->ExecuteAnmIdx(
             record->vms1C + 2, 11);
-    reinterpret_cast<ExAttackRecordSideView *>(record)
+    reinterpret_cast<ExAttackRecord *>(record)
         ->GetSideState()->playerLifecycle->header.anmFile->ExecuteAnmIdx(
             record->vms1C + 3, 12);
-    reinterpret_cast<ExAttackRecordSideView *>(record)
+    reinterpret_cast<ExAttackRecord *>(record)
         ->GetSideState()->playerLifecycle->header.anmFile->ExecuteAnmIdx(
             record->vms1C + 4, 13);
 

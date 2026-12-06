@@ -8,7 +8,6 @@
 extern Chain g_Chain;
 extern ZunMemory g_ZunMemory;
 
-struct ExAttackReleaseType4RecordView;
 extern int __fastcall PlayerCheckState2();
 extern int __fastcall ExAttackInitializeCallbackType0(ExAttackRecord *record);
 extern int __fastcall ExAttackInitializeCallbackType1(ExAttackRecord *record);
@@ -59,7 +58,7 @@ extern int __fastcall ExAttackUpdateCallbackType25(ExAttackRecord *record);
 extern int __fastcall ExAttackUpdateCallbackType26(ExAttackRecord *record);
 extern int __fastcall ExAttackDrawCallbackType14_22(ExAttackRecord *record);
 extern int __fastcall ExAttackDrawCallbackType19_21(ExAttackRecord *record);
-extern int __fastcall ExAttackReleaseCallbackType4(ExAttackReleaseType4RecordView *record);
+extern int __fastcall ExAttackReleaseCallbackType4(ExAttackRecord *record);
 
 ExAttackTemplate g_ExAttackTemplates[27] = {
     { ExAttackInitializeCallbackType0, ExAttackUpdateCallbackType01,
@@ -76,7 +75,7 @@ ExAttackTemplate g_ExAttackTemplates[27] = {
       reinterpret_cast<ExAttackRecordCallback>(PlayerCheckState2) },
     { ExAttackInitializeCallbackType4, ExAttackUpdateCallbackType4,
       reinterpret_cast<ExAttackRecordCallback>(PlayerCheckState2),
-      reinterpret_cast<ExAttackRecordCallback>(ExAttackReleaseCallbackType4) },
+      ExAttackReleaseCallbackType4 },
     { ExAttackInitializeCallbackType5, ExAttackUpdateCallbackType5,
       reinterpret_cast<ExAttackRecordCallback>(PlayerCheckState2),
       reinterpret_cast<ExAttackRecordCallback>(PlayerCheckState2) },
@@ -229,7 +228,7 @@ found_slot:
     record->side = side;
     record->opponentSide = static_cast<int>(
         1u - static_cast<unsigned int>(side));
-    record->parameter38 = parameter;
+    record->parameter = parameter;
     record->updateCallback = NativeExAttackTemplate(type).updateCallback;
     record->drawCallback = NativeExAttackTemplate(type).drawCallback;
     record->releaseCallback = NativeExAttackTemplate(type).releaseCallback;

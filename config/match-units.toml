@@ -13227,8 +13227,8 @@ relocations = [
 source = "src/ExAttackRecordSideState.cpp"
 object = "build/matching/ExAttackRecordSideState.obj"
 profile = ["/MT", "/EHsc", "/Gs", "/DNDEBUG", "/Zi", "/Gy", "/GF", "/Oi", "/Gr", "/O2", "/Ob1", "/Oy-", "/I", "src"]
-functions = ["ExAttackRecordSideView::GetSideState"]
-symbol = "?GetSideState@ExAttackRecordSideView@@QAEPAUExAttackGameManagerSideView@@XZ"
+functions = ["ExAttackRecord::GetSideState"]
+symbol = "?GetSideState@ExAttackRecord@@QAEPAUGameManagerSide@@XZ"
 target_address = 0x00440CB0
 size = 0x0C
 relocations = [
@@ -13240,7 +13240,7 @@ source = "src/ExAttackReleaseType4.cpp"
 object = "build/matching/ExAttackReleaseType4.obj"
 profile = ["/MT", "/EHsc", "/Gs", "/DNDEBUG", "/Zi", "/Gy", "/GF", "/Oi", "/Gr", "/O2", "/Ob1", "/Oy-", "/I", "src"]
 functions = ["ExAttackReleaseCallbackType4"]
-symbol = "?ExAttackReleaseCallbackType4@@YIHPAUExAttackReleaseType4RecordView@@@Z"
+symbol = "?ExAttackReleaseCallbackType4@@YIHPAUExAttackRecord@@@Z"
 target_address = 0x00442EC0
 size = 0x20
 relocations = [
@@ -14826,8 +14826,8 @@ symbol = "?ExAttackInitializeCallbackType2@@YIHPAUExAttackRecord@@@Z"
 target_address = 0x00441910
 size = 0x158
 relocations = [
-  { offset = 0xE, type = "REL32", symbol = "?AllocateDynamicData@ExAttackAllocateRecordView@@QAEXHH@Z", target = 0x00440D90 },
-  { offset = 0x1B, type = "REL32", symbol = "?GetSideState@ExAttackRecordSideView@@QAEPAUExAttackGameManagerSideView@@XZ", target = 0x00440CB0 },
+  { offset = 0xE, type = "REL32", symbol = "?AllocateDynamicData@ExAttackRecord@@QAEXHH@Z", target = 0x00440D90 },
+  { offset = 0x1B, type = "REL32", symbol = "?GetSideState@ExAttackRecord@@QAEPAUGameManagerSide@@XZ", target = 0x00440CB0 },
   { offset = 0x29, type = "REL32", symbol = "?ExecuteAnmIdx@AnmLoaded@@QAEXPAUAnmVm@@H@Z", target = 0x00401560 },
   { offset = 0x36, type = "DIR32", symbol = "?g_ReplayRng@@3URngRuntimeView@@A", target = 0x004ACE0C },
   { offset = 0x3B, type = "REL32", symbol = "?GetRandomF32InRange@RngRuntimeView@@QAEMM@Z", target = 0x00404910 },
@@ -14870,8 +14870,8 @@ symbol = "?ExAttackInitializeCallbackType0@@YIHPAUExAttackRecord@@@Z"
 target_address = 0x00440E40
 size = 0x163
 relocations = [
-  { offset = 0xE, type = "REL32", symbol = "?AllocateDynamicData@ExAttackAllocateRecordView@@QAEXHH@Z", target = 0x00440D90 },
-  { offset = 0x1B, type = "REL32", symbol = "?GetSideState@ExAttackRecordSideView@@QAEPAUExAttackGameManagerSideView@@XZ", target = 0x00440CB0 },
+  { offset = 0xE, type = "REL32", symbol = "?AllocateDynamicData@ExAttackRecord@@QAEXHH@Z", target = 0x00440D90 },
+  { offset = 0x1B, type = "REL32", symbol = "?GetSideState@ExAttackRecord@@QAEPAUGameManagerSide@@XZ", target = 0x00440CB0 },
   { offset = 0x29, type = "REL32", symbol = "?ExecuteAnmIdx@AnmLoaded@@QAEXPAUAnmVm@@H@Z", target = 0x00401560 },
   { offset = 0x36, type = "DIR32", symbol = "?g_ReplayRng@@3URngRuntimeView@@A", target = 0x004ACE0C },
   { offset = 0x3B, type = "REL32", symbol = "?GetRandomF32InRange@RngRuntimeView@@QAEMM@Z", target = 0x00404910 },
@@ -14917,8 +14917,8 @@ symbol = "?ExAttackInitializeCallbackType1@@YIHPAUExAttackRecord@@@Z"
 target_address = 0x00440FB0
 size = 0x146
 relocations = [
-  { offset = 0xE, type = "REL32", symbol = "?AllocateDynamicData@ExAttackAllocateRecordView@@QAEXHH@Z", target = 0x00440D90 },
-  { offset = 0x1B, type = "REL32", symbol = "?GetSideState@ExAttackRecordSideView@@QAEPAUExAttackGameManagerSideView@@XZ", target = 0x00440CB0 },
+  { offset = 0xE, type = "REL32", symbol = "?AllocateDynamicData@ExAttackRecord@@QAEXHH@Z", target = 0x00440D90 },
+  { offset = 0x1B, type = "REL32", symbol = "?GetSideState@ExAttackRecord@@QAEPAUGameManagerSide@@XZ", target = 0x00440CB0 },
   { offset = 0x29, type = "REL32", symbol = "?ExecuteAnmIdx@AnmLoaded@@QAEXPAUAnmVm@@H@Z", target = 0x00401560 },
   { offset = 0x36, type = "DIR32", symbol = "?g_ReplayRng@@3URngRuntimeView@@A", target = 0x004ACE0C },
   { offset = 0x3B, type = "REL32", symbol = "?GetRandomF32InRange@RngRuntimeView@@QAEMM@Z", target = 0x00404910 },
@@ -14958,8 +14958,8 @@ symbol = "?ExAttackInitializeCallbackType5@@YIHPAUExAttackRecord@@@Z"
 target_address = 0x00444F00
 size = 0x142
 relocations = [
-  { offset = 0xA, type = "REL32", symbol = "?AllocateDynamicData@ExAttackAllocateRecordView@@QAEXHH@Z", target = 0x00440D90 },
-  { offset = 0x17, type = "REL32", symbol = "?GetSideState@ExAttackRecordSideView@@QAEPAUExAttackGameManagerSideView@@XZ", target = 0x00440CB0 },
+  { offset = 0xA, type = "REL32", symbol = "?AllocateDynamicData@ExAttackRecord@@QAEXHH@Z", target = 0x00440D90 },
+  { offset = 0x17, type = "REL32", symbol = "?GetSideState@ExAttackRecord@@QAEPAUGameManagerSide@@XZ", target = 0x00440CB0 },
   { offset = 0x25, type = "REL32", symbol = "?ExecuteAnmIdx@AnmLoaded@@QAEXPAUAnmVm@@H@Z", target = 0x00401560 },
   { offset = 0x4C, type = "DIR32", symbol = "?g_ReplayRng@@3URngRuntimeView@@A", target = 0x004ACE0C },
   { offset = 0x57, type = "REL32", symbol = "?GetRandomF32InRange@RngRuntimeView@@QAEMM@Z", target = 0x00404910 },
@@ -14998,8 +14998,8 @@ symbol = "?ExAttackInitializeCallbackType8@@YIHPAUExAttackRecord@@@Z"
 target_address = 0x00446C10
 size = 0x164
 relocations = [
-  { offset = 0xE, type = "REL32", symbol = "?AllocateDynamicData@ExAttackAllocateRecordView@@QAEXHH@Z", target = 0x00440D90 },
-  { offset = 0x1B, type = "REL32", symbol = "?GetSideState@ExAttackRecordSideView@@QAEPAUExAttackGameManagerSideView@@XZ", target = 0x00440CB0 },
+  { offset = 0xE, type = "REL32", symbol = "?AllocateDynamicData@ExAttackRecord@@QAEXHH@Z", target = 0x00440D90 },
+  { offset = 0x1B, type = "REL32", symbol = "?GetSideState@ExAttackRecord@@QAEPAUGameManagerSide@@XZ", target = 0x00440CB0 },
   { offset = 0x29, type = "REL32", symbol = "?ExecuteAnmIdx@AnmLoaded@@QAEXPAUAnmVm@@H@Z", target = 0x00401560 },
   { offset = 0x36, type = "DIR32", symbol = "?g_ReplayRng@@3URngRuntimeView@@A", target = 0x004ACE0C },
   { offset = 0x3B, type = "REL32", symbol = "?GetRandomF32InRange@RngRuntimeView@@QAEMM@Z", target = 0x00404910 },
@@ -15041,8 +15041,8 @@ symbol = "?ExAttackInitializeCallbackType7@@YIHPAUExAttackRecord@@@Z"
 target_address = 0x00446320
 size = 0x17B
 relocations = [
-  { offset = 0xE, type = "REL32", symbol = "?AllocateDynamicData@ExAttackAllocateRecordView@@QAEXHH@Z", target = 0x00440D90 },
-  { offset = 0x1B, type = "REL32", symbol = "?GetSideState@ExAttackRecordSideView@@QAEPAUExAttackGameManagerSideView@@XZ", target = 0x00440CB0 },
+  { offset = 0xE, type = "REL32", symbol = "?AllocateDynamicData@ExAttackRecord@@QAEXHH@Z", target = 0x00440D90 },
+  { offset = 0x1B, type = "REL32", symbol = "?GetSideState@ExAttackRecord@@QAEPAUGameManagerSide@@XZ", target = 0x00440CB0 },
   { offset = 0x29, type = "REL32", symbol = "?ExecuteAnmIdx@AnmLoaded@@QAEXPAUAnmVm@@H@Z", target = 0x00401560 },
   { offset = 0x36, type = "DIR32", symbol = "?g_ReplayRng@@3URngRuntimeView@@A", target = 0x004ACE0C },
   { offset = 0x3B, type = "REL32", symbol = "?GetRandomF32InRange@RngRuntimeView@@QAEMM@Z", target = 0x00404910 },
@@ -15169,8 +15169,8 @@ symbol = "?ExAttackInitializeCallbackType22@@YIHPAUExAttackRecord@@@Z"
 target_address = 0x00444560
 size = 0x134
 relocations = [
-  { offset = 0x13, type = "REL32", symbol = "?AllocateDynamicData@ExAttackAllocateRecordView@@QAEXHH@Z", target = 0x00440D90 },
-  { offset = 0x20, type = "REL32", symbol = "?GetSideState@ExAttackRecordSideView@@QAEPAUExAttackGameManagerSideView@@XZ", target = 0x00440CB0 },
+  { offset = 0x13, type = "REL32", symbol = "?AllocateDynamicData@ExAttackRecord@@QAEXHH@Z", target = 0x00440D90 },
+  { offset = 0x20, type = "REL32", symbol = "?GetSideState@ExAttackRecord@@QAEPAUGameManagerSide@@XZ", target = 0x00440CB0 },
   { offset = 0x2E, type = "REL32", symbol = "?ExecuteAnmIdx@AnmLoaded@@QAEXPAUAnmVm@@H@Z", target = 0x00401560 },
   { offset = 0x55, type = "REL32", symbol = "?SetPolar2D@@YIXPAUFloat2@@MM@Z", target = 0x00441890 },
   { offset = 0x61, type = "DIR32", symbol = "?g_ReplayRng@@3URngRuntimeView@@A", target = 0x004ACE0C },
@@ -15204,8 +15204,8 @@ symbol = "?ExAttackInitializeCallbackType10@@YIHPAUExAttackRecord@@@Z"
 target_address = 0x00445050
 size = 0x13C
 relocations = [
-  { offset = 0xA, type = "REL32", symbol = "?AllocateDynamicData@ExAttackAllocateRecordView@@QAEXHH@Z", target = 0x00440D90 },
-  { offset = 0x17, type = "REL32", symbol = "?GetSideState@ExAttackRecordSideView@@QAEPAUExAttackGameManagerSideView@@XZ", target = 0x00440CB0 },
+  { offset = 0xA, type = "REL32", symbol = "?AllocateDynamicData@ExAttackRecord@@QAEXHH@Z", target = 0x00440D90 },
+  { offset = 0x17, type = "REL32", symbol = "?GetSideState@ExAttackRecord@@QAEPAUGameManagerSide@@XZ", target = 0x00440CB0 },
   { offset = 0x25, type = "REL32", symbol = "?ExecuteAnmIdx@AnmLoaded@@QAEXPAUAnmVm@@H@Z", target = 0x00401560 },
   { offset = 0x34, type = "DIR32", symbol = "?g_ReplayRng@@3URngRuntimeView@@A", target = 0x004ACE0C },
   { offset = 0x42, type = "REL32", symbol = "?GetRandomF32SignedInRange@RngRuntimeView@@QAEMM@Z", target = 0x00406200 },
@@ -15243,8 +15243,8 @@ symbol = "?ExAttackInitializeCallbackType9@@YIHPAUExAttackRecord@@@Z"
 target_address = 0x004467C0
 size = 0x160
 relocations = [
-  { offset = 0xE, type = "REL32", symbol = "?AllocateDynamicData@ExAttackAllocateRecordView@@QAEXHH@Z", target = 0x00440D90 },
-  { offset = 0x1B, type = "REL32", symbol = "?GetSideState@ExAttackRecordSideView@@QAEPAUExAttackGameManagerSideView@@XZ", target = 0x00440CB0 },
+  { offset = 0xE, type = "REL32", symbol = "?AllocateDynamicData@ExAttackRecord@@QAEXHH@Z", target = 0x00440D90 },
+  { offset = 0x1B, type = "REL32", symbol = "?GetSideState@ExAttackRecord@@QAEPAUGameManagerSide@@XZ", target = 0x00440CB0 },
   { offset = 0x29, type = "REL32", symbol = "?ExecuteAnmIdx@AnmLoaded@@QAEXPAUAnmVm@@H@Z", target = 0x00401560 },
   { offset = 0x36, type = "DIR32", symbol = "?g_ReplayRng@@3URngRuntimeView@@A", target = 0x004ACE0C },
   { offset = 0x3B, type = "REL32", symbol = "?GetRandomF32InRange@RngRuntimeView@@QAEMM@Z", target = 0x00404910 },
@@ -15285,8 +15285,8 @@ symbol = "?ExAttackInitializeCallbackType16@@YIHPAUExAttackRecord@@@Z"
 target_address = 0x00447720
 size = 0x163
 relocations = [
-  { offset = 0xE, type = "REL32", symbol = "?AllocateDynamicData@ExAttackAllocateRecordView@@QAEXHH@Z", target = 0x00440D90 },
-  { offset = 0x1B, type = "REL32", symbol = "?GetSideState@ExAttackRecordSideView@@QAEPAUExAttackGameManagerSideView@@XZ", target = 0x00440CB0 },
+  { offset = 0xE, type = "REL32", symbol = "?AllocateDynamicData@ExAttackRecord@@QAEXHH@Z", target = 0x00440D90 },
+  { offset = 0x1B, type = "REL32", symbol = "?GetSideState@ExAttackRecord@@QAEPAUGameManagerSide@@XZ", target = 0x00440CB0 },
   { offset = 0x29, type = "REL32", symbol = "?ExecuteAnmIdx@AnmLoaded@@QAEXPAUAnmVm@@H@Z", target = 0x00401560 },
   { offset = 0x36, type = "DIR32", symbol = "?g_ReplayRng@@3URngRuntimeView@@A", target = 0x004ACE0C },
   { offset = 0x3B, type = "REL32", symbol = "?GetRandomF32InRange@RngRuntimeView@@QAEMM@Z", target = 0x00404910 },
@@ -15331,8 +15331,8 @@ symbol = "?ExAttackInitializeCallbackType23@@YIHPAUExAttackRecord@@@Z"
 target_address = 0x00447AF0
 size = 0x144
 relocations = [
-  { offset = 0xE, type = "REL32", symbol = "?AllocateDynamicData@ExAttackAllocateRecordView@@QAEXHH@Z", target = 0x00440D90 },
-  { offset = 0x1B, type = "REL32", symbol = "?GetSideState@ExAttackRecordSideView@@QAEPAUExAttackGameManagerSideView@@XZ", target = 0x00440CB0 },
+  { offset = 0xE, type = "REL32", symbol = "?AllocateDynamicData@ExAttackRecord@@QAEXHH@Z", target = 0x00440D90 },
+  { offset = 0x1B, type = "REL32", symbol = "?GetSideState@ExAttackRecord@@QAEPAUGameManagerSide@@XZ", target = 0x00440CB0 },
   { offset = 0x29, type = "REL32", symbol = "?ExecuteAnmIdx@AnmLoaded@@QAEXPAUAnmVm@@H@Z", target = 0x00401560 },
   { offset = 0x36, type = "REL32", symbol = "??4ZunTimer@@QAEXH@Z", target = 0x00401500 },
   { offset = 0x40, type = "DIR32", symbol = "?g_ReplayRng@@3URngRuntimeView@@A", target = 0x004ACE0C },
@@ -15371,8 +15371,8 @@ symbol = "?ExAttackInitializeCallbackType11And12@@YIHPAUExAttackRecord@@@Z"
 target_address = 0x00446D80
 size = 0x157
 relocations = [
-  { offset = 0xA, type = "REL32", symbol = "?AllocateDynamicData@ExAttackAllocateRecordView@@QAEXHH@Z", target = 0x00440D90 },
-  { offset = 0x17, type = "REL32", symbol = "?GetSideState@ExAttackRecordSideView@@QAEPAUExAttackGameManagerSideView@@XZ", target = 0x00440CB0 },
+  { offset = 0xA, type = "REL32", symbol = "?AllocateDynamicData@ExAttackRecord@@QAEXHH@Z", target = 0x00440D90 },
+  { offset = 0x17, type = "REL32", symbol = "?GetSideState@ExAttackRecord@@QAEPAUGameManagerSide@@XZ", target = 0x00440CB0 },
   { offset = 0x25, type = "REL32", symbol = "?ExecuteAnmIdx@AnmLoaded@@QAEXPAUAnmVm@@H@Z", target = 0x00401560 },
   { offset = 0x32, type = "DIR32", symbol = "?g_ReplayRng@@3URngRuntimeView@@A", target = 0x004ACE0C },
   { offset = 0x37, type = "REL32", symbol = "?GetRandomF32InRange@RngRuntimeView@@QAEMM@Z", target = 0x00404910 },
@@ -15413,8 +15413,8 @@ symbol = "?ExAttackInitializeCallbackType17@@YIHPAUExAttackRecord@@@Z"
 target_address = 0x00448320
 size = 0x165
 relocations = [
-  { offset = 0xA, type = "REL32", symbol = "?AllocateDynamicData@ExAttackAllocateRecordView@@QAEXHH@Z", target = 0x00440D90 },
-  { offset = 0x17, type = "REL32", symbol = "?GetSideState@ExAttackRecordSideView@@QAEPAUExAttackGameManagerSideView@@XZ", target = 0x00440CB0 },
+  { offset = 0xA, type = "REL32", symbol = "?AllocateDynamicData@ExAttackRecord@@QAEXHH@Z", target = 0x00440D90 },
+  { offset = 0x17, type = "REL32", symbol = "?GetSideState@ExAttackRecord@@QAEPAUGameManagerSide@@XZ", target = 0x00440CB0 },
   { offset = 0x25, type = "REL32", symbol = "?ExecuteAnmIdx@AnmLoaded@@QAEXPAUAnmVm@@H@Z", target = 0x00401560 },
   { offset = 0x32, type = "DIR32", symbol = "?g_ReplayRng@@3URngRuntimeView@@A", target = 0x004ACE0C },
   { offset = 0x37, type = "REL32", symbol = "?GetRandomF32InRange@RngRuntimeView@@QAEMM@Z", target = 0x00404910 },
@@ -15461,8 +15461,8 @@ symbol = "?ExAttackInitializeCallbackType18@@YIHPAUExAttackRecord@@@Z"
 target_address = 0x00449070
 size = 0x166
 relocations = [
-  { offset = 0x11, type = "REL32", symbol = "?AllocateDynamicData@ExAttackAllocateRecordView@@QAEXHH@Z", target = 0x00440D90 },
-  { offset = 0x1E, type = "REL32", symbol = "?GetSideState@ExAttackRecordSideView@@QAEPAUExAttackGameManagerSideView@@XZ", target = 0x00440CB0 },
+  { offset = 0x11, type = "REL32", symbol = "?AllocateDynamicData@ExAttackRecord@@QAEXHH@Z", target = 0x00440D90 },
+  { offset = 0x1E, type = "REL32", symbol = "?GetSideState@ExAttackRecord@@QAEPAUGameManagerSide@@XZ", target = 0x00440CB0 },
   { offset = 0x2C, type = "REL32", symbol = "?ExecuteAnmIdx@AnmLoaded@@QAEXPAUAnmVm@@H@Z", target = 0x00401560 },
   { offset = 0x39, type = "DIR32", symbol = "?g_ReplayRng@@3URngRuntimeView@@A", target = 0x004ACE0C },
   { offset = 0x3E, type = "REL32", symbol = "?GetRandomF32InRange@RngRuntimeView@@QAEMM@Z", target = 0x00404910 },
@@ -15507,8 +15507,8 @@ symbol = "?ExAttackInitializeCallbackType24@@YIHPAUExAttackRecord@@@Z"
 target_address = 0x004497F0
 size = 0x147
 relocations = [
-  { offset = 0x11, type = "REL32", symbol = "?AllocateDynamicData@ExAttackAllocateRecordView@@QAEXHH@Z", target = 0x00440D90 },
-  { offset = 0x1E, type = "REL32", symbol = "?GetSideState@ExAttackRecordSideView@@QAEPAUExAttackGameManagerSideView@@XZ", target = 0x00440CB0 },
+  { offset = 0x11, type = "REL32", symbol = "?AllocateDynamicData@ExAttackRecord@@QAEXHH@Z", target = 0x00440D90 },
+  { offset = 0x1E, type = "REL32", symbol = "?GetSideState@ExAttackRecord@@QAEPAUGameManagerSide@@XZ", target = 0x00440CB0 },
   { offset = 0x2C, type = "REL32", symbol = "?ExecuteAnmIdx@AnmLoaded@@QAEXPAUAnmVm@@H@Z", target = 0x00401560 },
   { offset = 0x39, type = "DIR32", symbol = "?g_ReplayRng@@3URngRuntimeView@@A", target = 0x004ACE0C },
   { offset = 0x3E, type = "REL32", symbol = "?GetRandomF32InRange@RngRuntimeView@@QAEMM@Z", target = 0x00404910 },
@@ -15547,8 +15547,8 @@ symbol = "?ExAttackInitializeCallbackType15@@YIHPAUExAttackRecord@@@Z"
 target_address = 0x004455D0
 size = 0x169
 relocations = [
-  { offset = 0xE, type = "REL32", symbol = "?AllocateDynamicData@ExAttackAllocateRecordView@@QAEXHH@Z", target = 0x00440D90 },
-  { offset = 0x1B, type = "REL32", symbol = "?GetSideState@ExAttackRecordSideView@@QAEPAUExAttackGameManagerSideView@@XZ", target = 0x00440CB0 },
+  { offset = 0xE, type = "REL32", symbol = "?AllocateDynamicData@ExAttackRecord@@QAEXHH@Z", target = 0x00440D90 },
+  { offset = 0x1B, type = "REL32", symbol = "?GetSideState@ExAttackRecord@@QAEPAUGameManagerSide@@XZ", target = 0x00440CB0 },
   { offset = 0x29, type = "REL32", symbol = "?ExecuteAnmIdx@AnmLoaded@@QAEXPAUAnmVm@@H@Z", target = 0x00401560 },
   { offset = 0x36, type = "DIR32", symbol = "?g_ReplayRng@@3URngRuntimeView@@A", target = 0x004ACE0C },
   { offset = 0x3B, type = "REL32", symbol = "?GetRandomF32InRange@RngRuntimeView@@QAEMM@Z", target = 0x00404910 },
@@ -15594,8 +15594,8 @@ symbol = "?ExAttackInitializeCallbackType25@@YIHPAUExAttackRecord@@@Z"
 target_address = 0x0044BCD0
 size = 0x169
 relocations = [
-  { offset = 0xE, type = "REL32", symbol = "?AllocateDynamicData@ExAttackAllocateRecordView@@QAEXHH@Z", target = 0x00440D90 },
-  { offset = 0x1B, type = "REL32", symbol = "?GetSideState@ExAttackRecordSideView@@QAEPAUExAttackGameManagerSideView@@XZ", target = 0x00440CB0 },
+  { offset = 0xE, type = "REL32", symbol = "?AllocateDynamicData@ExAttackRecord@@QAEXHH@Z", target = 0x00440D90 },
+  { offset = 0x1B, type = "REL32", symbol = "?GetSideState@ExAttackRecord@@QAEPAUGameManagerSide@@XZ", target = 0x00440CB0 },
   { offset = 0x29, type = "REL32", symbol = "?ExecuteAnmIdx@AnmLoaded@@QAEXPAUAnmVm@@H@Z", target = 0x00401560 },
   { offset = 0x36, type = "DIR32", symbol = "?g_ReplayRng@@3URngRuntimeView@@A", target = 0x004ACE0C },
   { offset = 0x3B, type = "REL32", symbol = "?GetRandomF32InRange@RngRuntimeView@@QAEMM@Z", target = 0x00404910 },
@@ -15641,8 +15641,8 @@ symbol = "?ExAttackInitializeCallbackType26@@YIHPAUExAttackRecord@@@Z"
 target_address = 0x0044C350
 size = 0x169
 relocations = [
-  { offset = 0xE, type = "REL32", symbol = "?AllocateDynamicData@ExAttackAllocateRecordView@@QAEXHH@Z", target = 0x00440D90 },
-  { offset = 0x1B, type = "REL32", symbol = "?GetSideState@ExAttackRecordSideView@@QAEPAUExAttackGameManagerSideView@@XZ", target = 0x00440CB0 },
+  { offset = 0xE, type = "REL32", symbol = "?AllocateDynamicData@ExAttackRecord@@QAEXHH@Z", target = 0x00440D90 },
+  { offset = 0x1B, type = "REL32", symbol = "?GetSideState@ExAttackRecord@@QAEPAUGameManagerSide@@XZ", target = 0x00440CB0 },
   { offset = 0x29, type = "REL32", symbol = "?ExecuteAnmIdx@AnmLoaded@@QAEXPAUAnmVm@@H@Z", target = 0x00401560 },
   { offset = 0x36, type = "DIR32", symbol = "?g_ReplayRng@@3URngRuntimeView@@A", target = 0x004ACE0C },
   { offset = 0x3B, type = "REL32", symbol = "?GetRandomF32InRange@RngRuntimeView@@QAEMM@Z", target = 0x00404910 },
@@ -15688,8 +15688,8 @@ symbol = "?ExAttackInitializeCallbackType14@@YIHPAUExAttackRecord@@@Z"
 target_address = 0x00443C70
 size = 0x173
 relocations = [
-  { offset = 0x11, type = "REL32", symbol = "?AllocateDynamicData@ExAttackAllocateRecordView@@QAEXHH@Z", target = 0x00440D90 },
-  { offset = 0x1E, type = "REL32", symbol = "?GetSideState@ExAttackRecordSideView@@QAEPAUExAttackGameManagerSideView@@XZ", target = 0x00440CB0 },
+  { offset = 0x11, type = "REL32", symbol = "?AllocateDynamicData@ExAttackRecord@@QAEXHH@Z", target = 0x00440D90 },
+  { offset = 0x1E, type = "REL32", symbol = "?GetSideState@ExAttackRecord@@QAEPAUGameManagerSide@@XZ", target = 0x00440CB0 },
   { offset = 0x2C, type = "REL32", symbol = "?ExecuteAnmIdx@AnmLoaded@@QAEXPAUAnmVm@@H@Z", target = 0x00401560 },
   { offset = 0x39, type = "DIR32", symbol = "?g_ReplayRng@@3URngRuntimeView@@A", target = 0x004ACE0C },
   { offset = 0x3E, type = "REL32", symbol = "?GetRandomF32InRange@RngRuntimeView@@QAEMM@Z", target = 0x00404910 },
@@ -15877,8 +15877,8 @@ symbol = "?ExAttackInitializeCallbackType13@@YIHPAUExAttackRecord@@@Z"
 target_address = 0x00443440
 size = 0x193
 relocations = [
-  { offset = 0x9, type = "REL32", symbol = "?AllocateDynamicData@ExAttackAllocateRecordView@@QAEXHH@Z", target = 0x00440D90 },
-  { offset = 0x16, type = "REL32", symbol = "?GetSideState@ExAttackRecordSideView@@QAEPAUExAttackGameManagerSideView@@XZ", target = 0x00440CB0 },
+  { offset = 0x9, type = "REL32", symbol = "?AllocateDynamicData@ExAttackRecord@@QAEXHH@Z", target = 0x00440D90 },
+  { offset = 0x16, type = "REL32", symbol = "?GetSideState@ExAttackRecord@@QAEPAUGameManagerSide@@XZ", target = 0x00440CB0 },
   { offset = 0x24, type = "REL32", symbol = "?ExecuteAnmIdx@AnmLoaded@@QAEXPAUAnmVm@@H@Z", target = 0x00401560 },
   { offset = 0x31, type = "DIR32", symbol = "?g_ReplayRng@@3URngRuntimeView@@A", target = 0x004ACE0C },
   { offset = 0x3C, type = "REL32", symbol = "?GetRandomF32InRange@RngRuntimeView@@QAEMM@Z", target = 0x00404910 },
@@ -16099,8 +16099,8 @@ symbol = "?ExAttackInitializeCallbackType20@@YIHPAUExAttackRecord@@@Z"
 target_address = 0x0044AC20
 size = 0x1B4
 relocations = [
-  { offset = 0xE, type = "REL32", symbol = "?AllocateDynamicData@ExAttackAllocateRecordView@@QAEXHH@Z", target = 0x00440D90 },
-  { offset = 0x1B, type = "REL32", symbol = "?GetSideState@ExAttackRecordSideView@@QAEPAUExAttackGameManagerSideView@@XZ", target = 0x00440CB0 },
+  { offset = 0xE, type = "REL32", symbol = "?AllocateDynamicData@ExAttackRecord@@QAEXHH@Z", target = 0x00440D90 },
+  { offset = 0x1B, type = "REL32", symbol = "?GetSideState@ExAttackRecord@@QAEPAUGameManagerSide@@XZ", target = 0x00440CB0 },
   { offset = 0x29, type = "REL32", symbol = "?ExecuteAnmIdx@AnmLoaded@@QAEXPAUAnmVm@@H@Z", target = 0x00401560 },
   { offset = 0x36, type = "DIR32", symbol = "?g_ReplayRng@@3URngRuntimeView@@A", target = 0x004ACE0C },
   { offset = 0x3B, type = "REL32", symbol = "?GetRandomF32InRange@RngRuntimeView@@QAEMM@Z", target = 0x00404910 },
@@ -18300,8 +18300,8 @@ relocations = [
 source = "src/ExAttackAllocateDynamicData.cpp"
 object = "build/matching/ExAttackAllocateDynamicData.obj"
 profile = ["/MT", "/EHsc", "/Gs", "/DNDEBUG", "/Zi", "/Gy", "/GF", "/Oi", "/Gr", "/O2", "/Ob1", "/Oy-", "/I", "src"]
-functions = ["ExAttackAllocateRecordView::AllocateDynamicData"]
-symbol = "?AllocateDynamicData@ExAttackAllocateRecordView@@QAEXHH@Z"
+functions = ["ExAttackRecord::AllocateDynamicData"]
+symbol = "?AllocateDynamicData@ExAttackRecord@@QAEXHH@Z"
 target_address = 0x00440D90
 size = 0x51
 relocations = [
@@ -18469,16 +18469,16 @@ symbol = "?ExAttackInitializeCallbackType3@@YIHPAUExAttackRecord@@@Z"
 target_address = 0x00442580
 size = 0x1C6
 relocations = [
-  { offset = 0x13, type = "REL32", symbol = "?AllocateDynamicData@ExAttackAllocateRecordView@@QAEXHH@Z", target = 0x00440D90 },
-  { offset = 0x23, type = "REL32", symbol = "?GetSideState@ExAttackRecordSideView@@QAEPAUExAttackGameManagerSideView@@XZ", target = 0x00440CB0 },
+  { offset = 0x13, type = "REL32", symbol = "?AllocateDynamicData@ExAttackRecord@@QAEXHH@Z", target = 0x00440D90 },
+  { offset = 0x23, type = "REL32", symbol = "?GetSideState@ExAttackRecord@@QAEPAUGameManagerSide@@XZ", target = 0x00440CB0 },
   { offset = 0x31, type = "REL32", symbol = "?ExecuteAnmIdx@AnmLoaded@@QAEXPAUAnmVm@@H@Z", target = 0x00401560 },
-  { offset = 0x44, type = "REL32", symbol = "?GetSideState@ExAttackRecordSideView@@QAEPAUExAttackGameManagerSideView@@XZ", target = 0x00440CB0 },
+  { offset = 0x44, type = "REL32", symbol = "?GetSideState@ExAttackRecord@@QAEPAUGameManagerSide@@XZ", target = 0x00440CB0 },
   { offset = 0x52, type = "REL32", symbol = "?ExecuteAnmIdx@AnmLoaded@@QAEXPAUAnmVm@@H@Z", target = 0x00401560 },
-  { offset = 0x65, type = "REL32", symbol = "?GetSideState@ExAttackRecordSideView@@QAEPAUExAttackGameManagerSideView@@XZ", target = 0x00440CB0 },
+  { offset = 0x65, type = "REL32", symbol = "?GetSideState@ExAttackRecord@@QAEPAUGameManagerSide@@XZ", target = 0x00440CB0 },
   { offset = 0x73, type = "REL32", symbol = "?ExecuteAnmIdx@AnmLoaded@@QAEXPAUAnmVm@@H@Z", target = 0x00401560 },
-  { offset = 0x85, type = "REL32", symbol = "?GetSideState@ExAttackRecordSideView@@QAEPAUExAttackGameManagerSideView@@XZ", target = 0x00440CB0 },
+  { offset = 0x85, type = "REL32", symbol = "?GetSideState@ExAttackRecord@@QAEPAUGameManagerSide@@XZ", target = 0x00440CB0 },
   { offset = 0x93, type = "REL32", symbol = "?ExecuteAnmIdx@AnmLoaded@@QAEXPAUAnmVm@@H@Z", target = 0x00401560 },
-  { offset = 0xA6, type = "REL32", symbol = "?GetSideState@ExAttackRecordSideView@@QAEPAUExAttackGameManagerSideView@@XZ", target = 0x00440CB0 },
+  { offset = 0xA6, type = "REL32", symbol = "?GetSideState@ExAttackRecord@@QAEPAUGameManagerSide@@XZ", target = 0x00440CB0 },
   { offset = 0xB4, type = "REL32", symbol = "?ExecuteAnmIdx@AnmLoaded@@QAEXPAUAnmVm@@H@Z", target = 0x00401560 },
   { offset = 0xBD, type = "DIR32", symbol = "?g_Supervisor@@3VSupervisor@@A", target = 0x004B3100 },
   { offset = 0xC2, type = "REL32", symbol = "?SelectSide@Supervisor@@QAEXH@Z", target = 0x00401440 },
@@ -23157,8 +23157,8 @@ symbol = "?ExAttackInitializeCallbackType6@@YIHPAUExAttackRecord@@@Z"
 target_address = 0x00445EC0
 size = 407
 relocations = [
-  { offset = 0xE, type = "REL32", symbol = "?AllocateDynamicData@ExAttackAllocateRecordView@@QAEXHH@Z", target = 0x00440D90 },
-  { offset = 0x1B, type = "REL32", symbol = "?GetSideState@ExAttackRecordSideView@@QAEPAUExAttackGameManagerSideView@@XZ", target = 0x00440CB0 },
+  { offset = 0xE, type = "REL32", symbol = "?AllocateDynamicData@ExAttackRecord@@QAEXHH@Z", target = 0x00440D90 },
+  { offset = 0x1B, type = "REL32", symbol = "?GetSideState@ExAttackRecord@@QAEPAUGameManagerSide@@XZ", target = 0x00440CB0 },
   { offset = 0x29, type = "REL32", symbol = "?ExecuteAnmIdx@AnmLoaded@@QAEXPAUAnmVm@@H@Z", target = 0x00401560 },
   { offset = 0x36, type = "DIR32", symbol = "?g_ReplayRng@@3URngRuntimeView@@A", target = 0x004ACE0C },
   { offset = 0x3B, type = "REL32", symbol = "?GetRandomF32InRange@RngRuntimeView@@QAEMM@Z", target = 0x00404910 },
@@ -23704,8 +23704,8 @@ symbol = "?ExAttackInitializeCallbackType19@@YIHPAUExAttackRecord@@@Z"
 target_address = 0x0044A030
 size = 763
 relocations = [
-  { offset = 0x13, type = "REL32", symbol = "?AllocateDynamicData@ExAttackAllocateRecordView@@QAEXHH@Z", target = 0x00440D90 },
-  { offset = 0x20, type = "REL32", symbol = "?GetSideState@ExAttackRecordSideView@@QAEPAUExAttackGameManagerSideView@@XZ", target = 0x00440CB0 },
+  { offset = 0x13, type = "REL32", symbol = "?AllocateDynamicData@ExAttackRecord@@QAEXHH@Z", target = 0x00440D90 },
+  { offset = 0x20, type = "REL32", symbol = "?GetSideState@ExAttackRecord@@QAEPAUGameManagerSide@@XZ", target = 0x00440CB0 },
   { offset = 0x2E, type = "REL32", symbol = "?ExecuteAnmIdx@AnmLoaded@@QAEXPAUAnmVm@@H@Z", target = 0x00401560 },
   { offset = 0x3B, type = "DIR32", symbol = "?g_ReplayRng@@3URngRuntimeView@@A", target = 0x004ACE0C },
   { offset = 0x40, type = "REL32", symbol = "?GetRandomF32InRange@RngRuntimeView@@QAEMM@Z", target = 0x00404910 },
@@ -23772,8 +23772,8 @@ symbol = "?ExAttackInitializeCallbackType21@@YIHPAUExAttackRecord@@@Z"
 target_address = 0x0044B220
 size = 727
 relocations = [
-  { offset = 0x13, type = "REL32", symbol = "?AllocateDynamicData@ExAttackAllocateRecordView@@QAEXHH@Z", target = 0x00440D90 },
-  { offset = 0x20, type = "REL32", symbol = "?GetSideState@ExAttackRecordSideView@@QAEPAUExAttackGameManagerSideView@@XZ", target = 0x00440CB0 },
+  { offset = 0x13, type = "REL32", symbol = "?AllocateDynamicData@ExAttackRecord@@QAEXHH@Z", target = 0x00440D90 },
+  { offset = 0x20, type = "REL32", symbol = "?GetSideState@ExAttackRecord@@QAEPAUGameManagerSide@@XZ", target = 0x00440CB0 },
   { offset = 0x2E, type = "REL32", symbol = "?ExecuteAnmIdx@AnmLoaded@@QAEXPAUAnmVm@@H@Z", target = 0x00401560 },
   { offset = 0x3B, type = "DIR32", symbol = "?g_ReplayRng@@3URngRuntimeView@@A", target = 0x004ACE0C },
   { offset = 0x40, type = "REL32", symbol = "?GetRandomF32InRange@RngRuntimeView@@QAEMM@Z", target = 0x00404910 },

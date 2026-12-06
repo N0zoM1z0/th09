@@ -771,7 +771,7 @@ PlayerShotUpdateCallbackType4,0x00443930,function
 PlayerShotUpdateCallbackType1,0x004415E0,function
 PlayerShotUpdateCallbackType2,0x00441F90,function
 PlayerShotDrawCallbackType1,0x00442220,function
-ExAttackRecordSideView::GetSideState,0x00440CB0,function
+ExAttackRecord::GetSideState,0x00440CB0,function
 ExAttackReleaseCallbackType4,0x00442EC0,function
 CardAttackUpdateNoCategory3,0x00440CC0,function
 CardAttackUpdateAfter192,0x00441BC0,function
@@ -784,7 +784,7 @@ CardAttackBeginPl00Type2,0x00441420,function
 CardAttackBeginPl01Type0,0x00441B70,function
 CardAttackBeginPl01Type1,0x00441BE0,function
 CardAttackBeginPl01Type2,0x00441C30,function
-ExAttackAllocateRecordView::AllocateDynamicData,0x00440D90,function
+ExAttackRecord::AllocateDynamicData,0x00440D90,function
 PlayerCollisionQueryState::AppendCircleRecord,0x00440D30,function
 PlayerPositionCallbackWithinRange,0x00440DF0,function
 PlayerEnemyCallback30408Default,0x004418B0,function

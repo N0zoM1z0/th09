@@ -770,7 +770,7 @@ PlayerShotUpdateCallbackType4
 PlayerShotUpdateCallbackType1
 PlayerShotUpdateCallbackType2
 PlayerShotDrawCallbackType1
-ExAttackRecordSideView::GetSideState
+ExAttackRecord::GetSideState
 ExAttackReleaseCallbackType4
 CardAttackUpdateNoCategory3
 CardAttackUpdateAfter192
@@ -783,7 +783,7 @@ CardAttackBeginPl00Type2
 CardAttackBeginPl01Type0
 CardAttackBeginPl01Type1
 CardAttackBeginPl01Type2
-ExAttackAllocateRecordView::AllocateDynamicData
+ExAttackRecord::AllocateDynamicData
 PlayerCollisionQueryState::AppendCircleRecord
 PlayerPositionCallbackWithinRange
 PlayerEnemyCallback30408Default

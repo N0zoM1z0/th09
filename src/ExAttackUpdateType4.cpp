@@ -9,7 +9,7 @@
 // Source attacks use the real ExAttackRecord and its shared +0x34
 // type-specific extra pointer, not a padded pseudo source record.
 typedef char ExAttackType4SourceExtraAt34[
-    (offsetof(ExAttackRecord, unknown2C) + 8 == 0x34) ? 1 : -1];
+    (offsetof(ExAttackRecord, extraData) == 0x34) ? 1 : -1];
 
 // Both the +0x288 position and the actual interrupt method belong to
 // the already reconstructed native 0x2A4-byte AnmVm, not a local VM shadow.

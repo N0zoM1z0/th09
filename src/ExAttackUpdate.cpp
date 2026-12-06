@@ -6,79 +6,40 @@
 
 #include <stddef.h>
 
-typedef int (__fastcall *ExAttackUpdateCallback)(void *record);
-
-struct ExAttackUpdateRecordView
-{
-    int drawListIndex00;
-    int opponentSide;
-    int side;
-    int active0C;
-    ZunTimer timer10;
-    void *dynamicData;
-    ExAttackVec3 position20;
-    int vmCount;
-    ExAttackUpdateRecordView *next30;
-    int unknown34;
-    int parameter38;
-    float rotation3C;
-    ExAttackUpdateCallback updateCallback40;
-    ExAttackUpdateCallback drawCallback44;
-    ExAttackUpdateCallback releaseCallback48;
-};
-
-typedef char ExAttackUpdateRecordSizeIs4C[
-    (sizeof(ExAttackUpdateRecordView) == 0x4C) ? 1 : -1];
-
-struct ExAttackUpdateControllerView
-{
-    unsigned char unknown0000[0x0C];
-    int activeCounts0C[2];
-    unsigned char unknown0014[0x08];
-    ExAttackUpdateRecordView records1C[257];
-    ExAttackUpdateRecordView *heads4C68[3];
-    ExAttackUpdateRecordView *tails4C74[3];
-};
-
-typedef char ExAttackUpdateControllerSizeIs4C80[
-    (sizeof(ExAttackUpdateControllerView) == 0x4C80) ? 1 : -1];
-
 extern ZunMemory g_ZunMemory;
 
 int ExAttackController::OnUpdate(ExAttackController *controller)
 {
-    ExAttackUpdateControllerView *view =
-        reinterpret_cast<ExAttackUpdateControllerView *>(controller);
-    ExAttackUpdateRecordView *record = view->records1C;
+    ExAttackRecord *record = controller->records;
 
     if ((g_GameManager.flags & 0x1800u) == 0 &&
         (g_GameManager.sides[0].flags & 1u) == 0)
     {
-        view->tails4C74[0] = 0;
-        view->tails4C74[1] = 0;
-        view->tails4C74[2] = 0;
-        view->heads4C68[0] = 0;
-        view->heads4C68[1] = 0;
-        view->heads4C68[2] = 0;
-        view->activeCounts0C[1] = 0;
-        view->activeCounts0C[0] = 0;
+        controller->drawTails[0] = 0;
+        controller->drawTails[1] = 0;
+        controller->drawTails[2] = 0;
+        controller->drawHeads[0] = 0;
+        controller->drawHeads[1] = 0;
+        controller->drawHeads[2] = 0;
+        controller->activeCounts[1] = 0;
+        controller->activeCounts[0] = 0;
 
         int remaining = 256;
         do
         {
-            if (record->active0C)
+            if (record->active)
             {
-                if (record->updateCallback40(record))
+                if (record->updateCallback(record))
                 {
-                    if (record->releaseCallback48 != 0)
-                        record->releaseCallback48(record);
+                    if (record->releaseCallback != 0)
+                        record->releaseCallback(record);
 
                     if (record->dynamicData != 0)
                     {
                         g_ZunMemory.Free(record->dynamicData);
                         record->dynamicData = 0;
                     }
-                    record->active0C = 0;
+                    record->active = 0;
                 }
                 else
                 {
@@ -98,20 +59,20 @@ int ExAttackController::OnUpdate(ExAttackController *controller)
                         while (vmIndex < record->vmCount);
                     }
 
-                    if (view->tails4C74[record->drawListIndex00] != 0)
+                    if (controller->drawTails[record->drawListIndex] != 0)
                     {
-                        view->tails4C74[record->drawListIndex00]->next30 =
+                        controller->drawTails[record->drawListIndex]->next =
                             record;
                     }
                     else
                     {
-                        view->heads4C68[record->drawListIndex00] = record;
+                        controller->drawHeads[record->drawListIndex] = record;
                     }
 
-                    ++view->activeCounts0C[record->side];
-                    view->tails4C74[record->drawListIndex00] = record;
-                    record->next30 = 0;
-                    record->timer10++;
+                    ++controller->activeCounts[record->side];
+                    controller->drawTails[record->drawListIndex] = record;
+                    record->next = 0;
+                    record->timer++;
                 }
             }
 

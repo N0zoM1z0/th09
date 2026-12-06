@@ -41,10 +41,10 @@ int __fastcall ExAttackInitializeCallbackType16(ExAttackRecord *base)
     ExAttackType16RecordView *record =
         reinterpret_cast<ExAttackType16RecordView *>(base);
 
-    reinterpret_cast<ExAttackAllocateRecordView *>(record)
+    reinterpret_cast<ExAttackRecord *>(record)
         ->AllocateDynamicData(1, sizeof(ExAttackType16Extra));
 
-    reinterpret_cast<ExAttackRecordSideView *>(record)
+    reinterpret_cast<ExAttackRecord *>(record)
         ->GetSideState()->effectManager->effectAnm->ExecuteAnmIdx(
             reinterpret_cast<AnmVm *>(record->dynamicData), 37);
 
@@ -85,10 +85,10 @@ int __fastcall ExAttackInitializeCallbackType23(ExAttackRecord *base)
     ExAttackType16RecordView *record =
         reinterpret_cast<ExAttackType16RecordView *>(base);
 
-    reinterpret_cast<ExAttackAllocateRecordView *>(record)
+    reinterpret_cast<ExAttackRecord *>(record)
         ->AllocateDynamicData(1, sizeof(ExAttackType16Extra));
 
-    reinterpret_cast<ExAttackRecordSideView *>(record)
+    reinterpret_cast<ExAttackRecord *>(record)
         ->GetSideState()->effectManager->effectAnm->ExecuteAnmIdx(
             reinterpret_cast<AnmVm *>(record->dynamicData), 37);
 
