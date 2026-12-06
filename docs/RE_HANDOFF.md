@@ -261,8 +261,15 @@ python3 -B .analysis/movement-focus/trace-run.py flag-liveness focus-current foc
 
 The completed paired-reference and array variants kept the load-order
 differences or also changed later x87 instructions. Making the ReplayInput
-definitions co-visible kept the eight-byte residual.
+definitions co-visible kept the eight-byte residual. Later `c2.dll`
+analysis showed that a virtual configuration load ahead of a global-EAX
+side load triggers a single-step `FUN_10775acc` cursor jump from EAX to
+EDX—reproduced across `+0x006..+0x19F` under a diagnostic `/Oa` build via
+`0x107258A0` rematerialization, while `/Oa` itself is ruled out by the
+switch-case and post-spawn schedules; no natural non-`/Oa` source shape
+reaching that state is currently known.
 [Slot and carrier controls](KNOWLEDGE_BASE.md#configuration-slot-access-and-carrier-boundary)
+· [Cursor jump and rematerialization](KNOWLEDGE_BASE.md#2026-12-06-local-cursor-jump-and-rematerialization-mechanism)
 
 ## Recent exact checkpoints
 
