@@ -1,6 +1,3 @@
-// Target-bound replay/input reconstruction views. Original C++ type names,
-// source ownership, and translation-unit partition remain unresolved.
-
 #include <stddef.h>
 #include <string.h>
 #include <new>
@@ -12,25 +9,35 @@
 #include "ZunMemory.hpp"
 #include "Lzss.hpp"
 #include "ReplayRuntimeLeaves.hpp"
+#include "RngRuntimeLeaves.hpp"
+#include "ReplayInputState.hpp"
+#include "GameManagerRuntimeView.hpp"
+#include "GameConfiguration.hpp"
+#include "ReplayManagerRuntimeView.hpp"
+#include "ReplayNativeStageRoots.hpp"
+#include "ReplayNativeInputGateCapacity.hpp"
+#include "TitleScoreRecordView.hpp"
+#include "ReplayDataOriginalView.hpp"
+#include "AsciiGameManagerView.hpp"
+#include "FrontFactoryConstructView.hpp"
+
+// --- Merged from src/ReplayInput.cpp ---
+
+// Target-bound replay/input reconstruction views. Original C++ type names,
+// source ownership, and translation-unit partition remain unresolved.
+
 
 struct SupervisorVersionView
 {
     int CheckVersion(const char *version, int exeSize, int exeChecksum);
 };
-#include "RngRuntimeLeaves.hpp"
-#include "ReplayInputState.hpp"
-#include "GameManagerRuntimeView.hpp"
-#include "GameConfiguration.hpp"
 
 typedef unsigned char u8;
 typedef unsigned short u16;
 typedef unsigned int u32;
 typedef int i32;
 
-#include "ReplayManagerRuntimeView.hpp"
-#include "ReplayNativeStageRoots.hpp"
 
-#include "ReplayNativeInputGateCapacity.hpp"
 
 // Replay side pointers at 0x4A7DAC/0x4A7DE4 alias the true
 // GameManager.sides[0/1].runtime fields (+0x1C per 0x38-byte side).
@@ -127,7 +134,6 @@ extern Chain g_Chain;
 // The seed methods and the shared generator project the same eight-byte state.
 extern RngRuntimeView g_ReplayRng;
 
-#include "TitleScoreRecordView.hpp"
 
 // Names written to the Shift-JIS replay USER section.
 const char *g_ReplayCharacterNames[16] =
@@ -1060,4 +1066,39 @@ ReplayInputState::ReplayInputState()
     keyCodes58[24] = 0xCB;
     keyCodes58[25] = 0xCD;
     keyCodes58[26] = 0x1D;
+}
+
+// --- Merged from src/ReplayDataConstructors.cpp ---
+
+// The native payload constructor initializes its configuration subobject at
+// payload +0x1C through the ordinary GameConfiguration constructor. Spell the
+// member initialization explicitly so the maintained object relationship is
+// visible here; this does not claim that retail authored either constructor.
+ReplayPayloadView::ReplayPayloadView()
+    : configSnapshot()
+{
+}
+
+// ReplayDataView's second native subobject begins at +0xC0. Its constructor
+// delegates to the payload constructor with that exact base receiver; the
+// header subobject remains the ordinary implicit trivial initialization.
+ReplayDataView::ReplayDataView()
+{
+}
+
+// --- Merged from src/ReplayPlaybackFrameAdvance.cpp ---
+
+// Original replay Chain control callback. Return 6 restarts the calc chain.
+
+
+int __fastcall ReplayManager::ControlPlaybackFrameAdvance(ReplayManager *replayManager)
+{
+    if ((g_GameManager.flags & 4) != 0 &&
+        (g_GameManager.flags & 0x200) == 0 &&
+        g_GameManager.frontFactory->IsBlocked())
+    {
+        if (replayManager->frameCounter % 3 != 2)
+            return 6;
+    }
+    return 1;
 }

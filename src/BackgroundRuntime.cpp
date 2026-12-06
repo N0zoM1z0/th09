@@ -1,7 +1,63 @@
 #include "Background.hpp"
+#include "Chain.hpp"
+#include <new>
+#include <stdlib.h>
 #include "AnmManager.hpp"
-
 #include <stddef.h>
+
+// --- Merged from src/BackgroundPendingStageLabel.cpp ---
+
+void Background::ApplyPendingStageLabel()
+{
+    int pending = this->pendingStageLabel18;
+    if (pending != 0)
+    {
+        RawStageInstr *instruction = this->stageScript;
+        int index = 0;
+        this->stageScriptInstructionIndex = 0;
+
+        while (instruction->opcode != BACKGROUND_OPCODE_LABEL || pending != instruction->args[0])
+        {
+            if (instruction->frame == -1)
+                return;
+            ++instruction;
+            ++index;
+        }
+
+        if (instruction->frame != -1)
+        {
+            this->stageScriptInstructionIndex = index + 1;
+            this->stageScriptTimer = instruction->frame;
+            this->pendingStageLabel18 = 0;
+        }
+    }
+}
+
+// --- Merged from src/BackgroundRelease.cpp ---
+
+extern Chain g_Chain;
+
+void __fastcall ReleaseSubsystem0(void *object)
+{
+    Background *background = static_cast<Background *>(object);
+    if (background != NULL)
+    {
+        g_Chain.Cut(background->calcChain);
+        g_Chain.Cut(background->drawHighChain);
+        g_Chain.Cut(background->drawLowChain);
+        operator delete(background);
+    }
+}
+
+// --- Merged from src/BackgroundSpellStart.cpp ---
+
+void Background::BeginSpellBackground()
+{
+    spellBackgroundState = 1;
+    spellBackgroundFrame = 0;
+}
+
+// --- Merged from src/BackgroundUpdateStageObjectVms.cpp ---
 
 struct BackgroundAnmVmActivityView
 {

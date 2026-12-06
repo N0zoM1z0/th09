@@ -563,8 +563,8 @@ relocations = [
 ]
 
 [units.controller-get-joystick-caps]
-source = "src/ControllerJoystick.cpp"
-object = "build/matching/ControllerJoystick.obj"
+source = "src/ControllerInput.cpp"
+object = "build/matching/ControllerInput.obj"
 profile = ["/MT", "/EHsc", "/Gs", "/DNDEBUG", "/Zi", "/Gy", "/GF", "/Oi", "/Gr", "/O2", "/Ob1", "/Oy-", "/I", "src"]
 functions = ["Controller::GetJoystickCaps"]
 symbol = "?GetJoystickCaps@Controller@@YIGXZ"
@@ -671,8 +671,8 @@ relocations = [
 ]
 
 [units.zun-memory-alloc]
-source = "src/ZunMemoryRelease.cpp"
-object = "build/matching/ZunMemoryRelease.obj"
+source = "src/ZunMemory.cpp"
+object = "build/matching/ZunMemory.obj"
 profile = ["/MT", "/EHsc", "/Gs", "/DNDEBUG", "/Zi", "/Gy", "/GF", "/Oi", "/Gr", "/O2", "/Ob1", "/Oy-", "/I", "src"]
 functions = ["ZunMemory::Alloc"]
 symbol = "?Alloc@ZunMemory@@QAEPAXIPBD@Z"
@@ -683,8 +683,8 @@ relocations = [
 ]
 
 [units.zun-memory-free]
-source = "src/ZunMemoryRelease.cpp"
-object = "build/matching/ZunMemoryRelease.obj"
+source = "src/ZunMemory.cpp"
+object = "build/matching/ZunMemory.obj"
 profile = ["/MT", "/EHsc", "/Gs", "/DNDEBUG", "/Zi", "/Gy", "/GF", "/Oi", "/Gr", "/O2", "/Ob1", "/Oy-", "/I", "src"]
 functions = ["ZunMemory::Free"]
 symbol = "?Free@ZunMemory@@QAEXPAX@Z"
@@ -695,8 +695,8 @@ relocations = [
 ]
 
 [units.zun-memory-add-to-registry]
-source = "src/ZunMemoryRelease.cpp"
-object = "build/matching/ZunMemoryRelease.obj"
+source = "src/ZunMemory.cpp"
+object = "build/matching/ZunMemory.obj"
 profile = ["/MT", "/EHsc", "/Gs", "/DNDEBUG", "/Zi", "/Gy", "/GF", "/Oi", "/Gr", "/O2", "/Ob1", "/Oy-", "/I", "src"]
 functions = ["ZunMemory::AddToRegistry"]
 symbol = "?AddToRegistry@ZunMemory@@QAEPAXPAXIPAD@Z"
@@ -705,8 +705,8 @@ size = 0x0A
 relocations = []
 
 [units.zun-memory-destructor]
-source = "src/ZunMemoryRelease.cpp"
-object = "build/matching/ZunMemoryRelease.obj"
+source = "src/ZunMemory.cpp"
+object = "build/matching/ZunMemory.obj"
 profile = ["/MT", "/EHsc", "/Gs", "/DNDEBUG", "/Zi", "/Gy", "/GF", "/Oi", "/Gr", "/O2", "/Ob1", "/Oy-", "/I", "src"]
 functions = ["ZunMemory::~ZunMemory"]
 symbol = "??1ZunMemory@@QAE@XZ"
@@ -717,8 +717,8 @@ relocations = [
 ]
 
 [units.pbg-archive-find-entry]
-source = "src/PbgArchiveQuery.cpp"
-object = "build/matching/PbgArchiveQuery.obj"
+source = "src/PbgArchive.cpp"
+object = "build/matching/PbgArchive.obj"
 profile = ["/MT", "/EHsc", "/Gs", "/DNDEBUG", "/Zi", "/Gy", "/GF", "/Oi", "/Gr", "/O2", "/Ob1", "/Oy-", "/I", "src"]
 functions = ["PbgArchive::FindEntry"]
 symbol = "?FindEntry@PbgArchive@@QAEPAUPbgArchiveEntry@@PBD@Z"
@@ -729,8 +729,8 @@ relocations = [
 ]
 
 [units.pbg-archive-get-entry-size]
-source = "src/PbgArchiveQuery.cpp"
-object = "build/matching/PbgArchiveQuery.obj"
+source = "src/PbgArchive.cpp"
+object = "build/matching/PbgArchive.obj"
 profile = ["/MT", "/EHsc", "/Gs", "/DNDEBUG", "/Zi", "/Gy", "/GF", "/Oi", "/Gr", "/O2", "/Ob1", "/Oy-", "/I", "src"]
 functions = ["PbgArchive::GetEntryDecompressedSize"]
 symbol = "?GetEntryDecompressedSize@PbgArchive@@QAEKPBD@Z"
@@ -741,8 +741,8 @@ relocations = [
 ]
 
 [units.pbg-archive-read-decompress-entry]
-source = "src/PbgArchiveRead.cpp"
-object = "build/matching/PbgArchiveRead.obj"
+source = "src/PbgArchive.cpp"
+object = "build/matching/PbgArchive.obj"
 profile = ["/MT", "/EHsc", "/Gs", "/DNDEBUG", "/Zi", "/Gy", "/GF", "/Oi", "/Gr", "/O2", "/Ob1", "/Oy-", "/I", "src"]
 functions = ["PbgArchive::ReadDecompressEntry"]
 symbol = "?ReadDecompressEntry@PbgArchive@@QAEPAEPBDPAE@Z"
@@ -2073,7 +2073,7 @@ relocations = [
 
 [units.replay-input-update]
 source = "src/ReplayInput.cpp"
-object = "build/matching/ReplayInputNoEh.obj"
+object = "build/matching/ReplayInput.obj"
 profile = ["/MT", "/Gs", "/DNDEBUG", "/Zi", "/Gy", "/GF", "/Oi", "/Gr", "/O2", "/Ob1", "/Oy-", "/I", "src"]
 functions = ["ReplayInputState::Update"]
 symbol = "?Update@ReplayInputState@@QAEXXZ"
@@ -2083,7 +2083,7 @@ relocations = []
 
 [units.replay-manager-capture-frame-sync-state]
 source = "src/ReplayInput.cpp"
-object = "build/matching/ReplayInputNoEh.obj"
+object = "build/matching/ReplayInput.obj"
 profile = ["/MT", "/Gs", "/DNDEBUG", "/Zi", "/Gy", "/GF", "/Oi", "/Gr", "/O2", "/Ob1", "/Oy-", "/I", "src"]
 functions = ["ReplayManager::CaptureFrameSyncState"]
 symbol = "?CaptureFrameSyncState@ReplayManager@@SIHPAU1@@Z"
@@ -2122,7 +2122,7 @@ relocations = [
 
 [units.replay-manager-record-input]
 source = "src/ReplayInput.cpp"
-object = "build/matching/ReplayInputNoEh.obj"
+object = "build/matching/ReplayInput.obj"
 profile = ["/MT", "/Gs", "/DNDEBUG", "/Zi", "/Gy", "/GF", "/Oi", "/Gr", "/O2", "/Ob1", "/Oy-", "/I", "src"]
 functions = ["ReplayManager::RecordInputAndFps"]
 symbol = "?RecordInputAndFps@ReplayManager@@SIHPAU1@@Z"
@@ -2158,7 +2158,7 @@ relocations = [
 
 [units.replay-manager-playback-input]
 source = "src/ReplayInput.cpp"
-object = "build/matching/ReplayInputNoEh.obj"
+object = "build/matching/ReplayInput.obj"
 profile = ["/MT", "/Gs", "/DNDEBUG", "/Zi", "/Gy", "/GF", "/Oi", "/Gr", "/O2", "/Ob1", "/Oy-", "/I", "src"]
 functions = ["ReplayManager::PlaybackInputAndFps"]
 symbol = "?PlaybackInputAndFps@ReplayManager@@SIHPAU1@@Z"
@@ -2191,7 +2191,7 @@ relocations = [
 
 [units.replay-manager-load-replay-data]
 source = "src/ReplayInput.cpp"
-object = "build/matching/ReplayInputNoEh.obj"
+object = "build/matching/ReplayInput.obj"
 profile = ["/MT", "/Gs", "/DNDEBUG", "/Zi", "/Gy", "/GF", "/Oi", "/Gr", "/O2", "/Ob1", "/Oy-", "/I", "src"]
 functions = ["ReplayManager::LoadReplayData"]
 symbol = "?LoadReplayData@ReplayManager@@SIPAUReplayDataView@@PAU2@H@Z"
@@ -2216,7 +2216,7 @@ relocations = [
 
 [units.replay-manager-begin-playback-stage]
 source = "src/ReplayInput.cpp"
-object = "build/matching/ReplayInputNoEh.obj"
+object = "build/matching/ReplayInput.obj"
 profile = ["/MT", "/Gs", "/DNDEBUG", "/Zi", "/Gy", "/GF", "/Oi", "/Gr", "/O2", "/Ob1", "/Oy-", "/I", "src"]
 functions = ["ReplayManager::BeginPlaybackStage"]
 symbol = "?BeginPlaybackStage@ReplayManager@@SIHPAU1@@Z"
@@ -2259,7 +2259,7 @@ relocations = [
 
 [units.replay-manager-begin-recording-stage]
 source = "src/ReplayInput.cpp"
-object = "build/matching/ReplayInputNoEh.obj"
+object = "build/matching/ReplayInput.obj"
 profile = ["/MT", "/Gs", "/DNDEBUG", "/Zi", "/Gy", "/GF", "/Oi", "/Gr", "/O2", "/Ob1", "/Oy-", "/I", "src"]
 functions = ["ReplayManager::BeginRecordingStage"]
 symbol = "?BeginRecordingStage@ReplayManager@@SIHPAU1@@Z"
@@ -2352,7 +2352,7 @@ relocations = [
 
 [units.replay-manager-create]
 source = "src/ReplayInput.cpp"
-object = "build/matching/ReplayInputNoEh.obj"
+object = "build/matching/ReplayInput.obj"
 profile = ["/MT", "/Gs", "/DNDEBUG", "/Zi", "/Gy", "/GF", "/Oi", "/Gr", "/O2", "/Ob1", "/Oy-", "/I", "src"]
 functions = ["ReplayManager::Create"]
 symbol = "?Create@ReplayManager@@SIPAU1@HPBD@Z"
@@ -2391,7 +2391,7 @@ relocations = [
 
 [units.replay-manager-release-core]
 source = "src/ReplayInput.cpp"
-object = "build/matching/ReplayInputNoEh.obj"
+object = "build/matching/ReplayInput.obj"
 profile = ["/MT", "/Gs", "/DNDEBUG", "/Zi", "/Gy", "/GF", "/Oi", "/Gr", "/O2", "/Ob1", "/Oy-", "/I", "src"]
 functions = ["ReleaseReplayManagerCore"]
 symbol = "?ReleaseReplayManagerCore@@YIHPAUReplayManager@@@Z"
@@ -2410,7 +2410,7 @@ relocations = [
 
 [units.replay-manager-release]
 source = "src/ReplayInput.cpp"
-object = "build/matching/ReplayInputNoEh.obj"
+object = "build/matching/ReplayInput.obj"
 profile = ["/MT", "/Gs", "/DNDEBUG", "/Zi", "/Gy", "/GF", "/Oi", "/Gr", "/O2", "/Ob1", "/Oy-", "/I", "src"]
 functions = ["ReplayManager::Release"]
 symbol = "?Release@ReplayManager@@QAEXXZ"
@@ -2441,7 +2441,7 @@ relocations = [
 
 [units.replay-append-format]
 source = "src/ReplayInput.cpp"
-object = "build/matching/ReplayInputNoEh.obj"
+object = "build/matching/ReplayInput.obj"
 profile = ["/MT", "/Gs", "/DNDEBUG", "/Zi", "/Gy", "/GF", "/Oi", "/Gr", "/O2", "/Ob1", "/Oy-", "/I", "src"]
 functions = ["AppendReplayFormat"]
 symbol = "?AppendReplayFormat@@YAPADPADPBDZZ"
@@ -2453,7 +2453,7 @@ relocations = [
 
 [units.replay-save]
 source = "src/ReplayInput.cpp"
-object = "build/matching/ReplayInputNoEh.obj"
+object = "build/matching/ReplayInput.obj"
 profile = ["/MT", "/Gs", "/DNDEBUG", "/Zi", "/Gy", "/GF", "/Oi", "/Gr", "/O2", "/Ob1", "/Oy-", "/I", "src"]
 functions = ["ReplayManager::SaveReplay"]
 symbol = "?SaveReplay@ReplayManager@@SIHPAU1@PBD1@Z"
@@ -2831,7 +2831,7 @@ relocations = [
 
 [units.score-record-insert]
 source = "src/ScoreData.cpp"
-object = "build/matching/ScoreDataScoreRecords.obj"
+object = "build/matching/ScoreData.obj"
 profile = ["/MT", "/EHsc", "/Gs", "/DNDEBUG", "/Zi", "/Gy", "/GF", "/Gr", "/O2", "/Ob1", "/Oy-", "/I", "src"]
 functions = ["TitleScoreRecordView::InsertIntoTable"]
 symbol = "?InsertIntoTable@TitleScoreRecordView@@QAEHXZ"
@@ -2847,7 +2847,7 @@ relocations = [
 
 [units.score-file-load-play-stats]
 source = "src/ScoreData.cpp"
-object = "build/matching/ScoreDataPlayStats.obj"
+object = "build/matching/ScoreData.obj"
 profile = ["/MT", "/EHsc", "/Gs", "/DNDEBUG", "/Zi", "/Gy", "/GF", "/Gr", "/O2", "/Ob1", "/Oy-", "/I", "src"]
 functions = ["ScoreFileView::LoadPlayStats"]
 symbol = "?LoadPlayStats@ScoreFileView@@QAEHXZ"
@@ -2876,7 +2876,7 @@ relocations = [
 
 [units.supervisor-update-play-time]
 source = "src/ScoreData.cpp"
-object = "build/matching/ScoreDataTimekeeping.obj"
+object = "build/matching/ScoreData.obj"
 profile = ["/MT", "/EHsc", "/Gs", "/DNDEBUG", "/Zi", "/Gy", "/GF", "/Gr", "/O2", "/Ob1", "/Oy-", "/I", "src"]
 functions = ["Supervisor::UpdatePlayTime"]
 symbol = "?UpdatePlayTime@Supervisor@@QAEXXZ"
@@ -2902,7 +2902,7 @@ relocations = [
 
 [units.supervisor-update-game-time]
 source = "src/ScoreData.cpp"
-object = "build/matching/ScoreDataTimekeeping.obj"
+object = "build/matching/ScoreData.obj"
 profile = ["/MT", "/EHsc", "/Gs", "/DNDEBUG", "/Zi", "/Gy", "/GF", "/Gr", "/O2", "/Ob1", "/Oy-", "/I", "src"]
 functions = ["Supervisor::UpdateGameTime"]
 symbol = "?UpdateGameTime@Supervisor@@QAEXXZ"
@@ -3037,8 +3037,8 @@ relocations = [
 ]
 
 [units.pbg-file-read-int]
-source = "src/PbgFileBackendReadInt.cpp"
-object = "build/matching/PbgFileBackendReadInt.obj"
+source = "src/PbgArchiveHelpers.cpp"
+object = "build/matching/PbgArchiveHelpers.obj"
 profile = ["/MT", "/EHsc", "/Gs", "/DNDEBUG", "/Zi", "/Gy", "/GF", "/Oi", "/Gr", "/O2", "/Ob0", "/Oy-", "/I", "src"]
 functions = ["PbgFileBackend::ReadInt"]
 symbol = "?ReadInt@PbgFileBackend@@QAEKPAH@Z"
@@ -3127,8 +3127,8 @@ relocations = [
 ]
 
 [units.pbg-file-backend-constructor]
-source = "src/PbgFileBackend.cpp"
-object = "build/matching/PbgFileBackend.obj"
+source = "src/PbgArchive.cpp"
+object = "build/matching/PbgArchive.obj"
 profile = ["/MT", "/EHsc", "/Gs", "/DNDEBUG", "/Zi", "/Gy", "/GF", "/Oi", "/Gr", "/O2", "/Ob1", "/Oy-", "/I", "src"]
 functions = ["PbgFileBackend::PbgFileBackend"]
 symbol = "??0PbgFileBackend@@QAE@XZ"
@@ -3139,8 +3139,8 @@ relocations = [
 ]
 
 [units.pbg-file-backend-destructor]
-source = "src/PbgFileBackend.cpp"
-object = "build/matching/PbgFileBackend.obj"
+source = "src/PbgArchive.cpp"
+object = "build/matching/PbgArchive.obj"
 profile = ["/MT", "/EHsc", "/Gs", "/DNDEBUG", "/Zi", "/Gy", "/GF", "/Oi", "/Gr", "/O2", "/Ob1", "/Oy-", "/I", "src"]
 functions = ["PbgFileBackend::~PbgFileBackend"]
 symbol = "??1PbgFileBackend@@UAE@XZ"
@@ -8179,7 +8179,7 @@ relocations = [
 
 [units.background-constructor]
 source = "src/Background.cpp"
-object = "build/matching/BackgroundConstructor.obj"
+object = "build/matching/Background.obj"
 profile = ["/MT", "/EHsc", "/Gs", "/DNDEBUG", "/Zi", "/Gy", "/GF", "/Oi", "/Gr", "/O2", "/Ob0", "/Oy-", "/I", "src"]
 functions = ["Background::Background"]
 symbol = "??0Background@@QAE@XZ"
@@ -8203,7 +8203,7 @@ relocations = [
 
 [units.background-create]
 source = "src/Background.cpp"
-object = "build/matching/BackgroundConstructor.obj"
+object = "build/matching/Background.obj"
 profile = ["/MT", "/EHsc", "/Gs", "/DNDEBUG", "/Zi", "/Gy", "/GF", "/Oi", "/Gr", "/O2", "/Ob0", "/Oy-", "/I", "src"]
 functions = ["Background::Create"]
 symbol = "?Create@Background@@SIPAU1@H@Z"
@@ -8243,7 +8243,7 @@ relocations = [
 
 [units.background-load-stage-data]
 source = "src/Background.cpp"
-object = "build/matching/BackgroundConstructor.obj"
+object = "build/matching/Background.obj"
 profile = ["/MT", "/EHsc", "/Gs", "/DNDEBUG", "/Zi", "/Gy", "/GF", "/Oi", "/Gr", "/O2", "/Ob0", "/Oy-", "/I", "src"]
 functions = ["Background::LoadStageData"]
 symbol = "?LoadStageData@Background@@QAEHPBD@Z"
@@ -8262,7 +8262,7 @@ relocations = [
 
 [units.background-deleted-callback]
 source = "src/Background.cpp"
-object = "build/matching/BackgroundConstructor.obj"
+object = "build/matching/Background.obj"
 profile = ["/MT", "/EHsc", "/Gs", "/DNDEBUG", "/Zi", "/Gy", "/GF", "/Oi", "/Gr", "/O2", "/Ob0", "/Oy-", "/I", "src"]
 functions = ["Background::DeletedCallback"]
 symbol = "?DeletedCallback@Background@@SIHPAU1@@Z"
@@ -8280,7 +8280,7 @@ relocations = [
 
 [units.background-clear-spell-state]
 source = "src/Background.cpp"
-object = "build/matching/BackgroundConstructor.obj"
+object = "build/matching/Background.obj"
 profile = ["/MT", "/EHsc", "/Gs", "/DNDEBUG", "/Zi", "/Gy", "/GF", "/Oi", "/Gr", "/O2", "/Ob0", "/Oy-", "/I", "src"]
 functions = ["Background::ClearSpellBackgroundState"]
 symbol = "?ClearSpellBackgroundState@Background@@QAEXXZ"
@@ -8314,8 +8314,8 @@ relocations = [
 ]
 
 [units.etama-controller-clear-draw-buckets]
-source = "src/EtamaDrawBuckets.cpp"
-object = "build/matching/EtamaDrawBuckets.obj"
+source = "src/EtamaController.cpp"
+object = "build/matching/EtamaController.obj"
 profile = ["/MT", "/EHsc", "/Gs", "/DNDEBUG", "/Zi", "/Gy", "/GF", "/Oi", "/Gr", "/O2", "/Ob1", "/Oy-", "/I", "src"]
 functions = ["EtamaController::ClearDrawBuckets"]
 symbol = "?ClearDrawBuckets@EtamaController@@QAEHXZ"
@@ -10448,8 +10448,8 @@ size = 0x24
 relocations = []
 
 [units.preload-etama-startup]
-source = "src/BulletEtamaLifecycle.cpp"
-object = "build/matching/BulletEtamaLifecycle.obj"
+source = "src/BulletManager.cpp"
+object = "build/matching/BulletManager.obj"
 profile = ["/MT", "/EHsc", "/Gs", "/DNDEBUG", "/Zi", "/Gy", "/GF", "/Oi", "/Gr", "/O2", "/Ob1", "/Oy-", "/I", "src"]
 functions = ["PreloadEtamaStartup"]
 symbol = "?PreloadEtamaStartup@@YIHXZ"
@@ -10462,8 +10462,8 @@ relocations = [
 ]
 
 [units.release-etama-anm]
-source = "src/BulletEtamaLifecycle.cpp"
-object = "build/matching/BulletEtamaLifecycle.obj"
+source = "src/BulletManager.cpp"
+object = "build/matching/BulletManager.obj"
 profile = ["/MT", "/EHsc", "/Gs", "/DNDEBUG", "/Zi", "/Gy", "/GF", "/Oi", "/Gr", "/O2", "/Ob1", "/Oy-", "/I", "src"]
 functions = ["ReleaseEtamaAnm"]
 symbol = "?ReleaseEtamaAnm@@YIXXZ"
@@ -10475,8 +10475,8 @@ relocations = [
 ]
 
 [units.bullet-transform-install-record]
-source = "src/BulletTransformCore.cpp"
-object = "build/matching/BulletTransformCore.obj"
+source = "src/BulletManager.cpp"
+object = "build/matching/BulletManager.obj"
 profile = ["/MT", "/EHsc", "/Gs", "/DNDEBUG", "/Zi", "/Gy", "/GF", "/Oi", "/Gr", "/O2", "/Ob1", "/Oy-", "/I", "src"]
 functions = ["Bullet::InstallTransformRecord"]
 symbol = "?InstallTransformRecord@Bullet@@QAEPAUBulletTransformRecord@@HHI@Z"
@@ -10485,8 +10485,8 @@ size = 0x36
 relocations = []
 
 [units.bullet-spawn-transform-install-record]
-source = "src/BulletTransformCore.cpp"
-object = "build/matching/BulletTransformCore.obj"
+source = "src/BulletManager.cpp"
+object = "build/matching/BulletManager.obj"
 profile = ["/MT", "/EHsc", "/Gs", "/DNDEBUG", "/Zi", "/Gy", "/GF", "/Oi", "/Gr", "/O2", "/Ob1", "/Oy-", "/I", "src"]
 functions = ["BulletSpawnDescriptor::InstallTransformRecord"]
 symbol = "?InstallTransformRecord@BulletSpawnDescriptor@@QAEPAUBulletTransformRecord@@HHI@Z"
@@ -10495,8 +10495,8 @@ size = 0x25
 relocations = []
 
 [units.bullet-transform-install-vector-acceleration]
-source = "src/BulletTransformBuilders.cpp"
-object = "build/matching/BulletTransformBuilders.obj"
+source = "src/BulletManager.cpp"
+object = "build/matching/BulletManager.obj"
 profile = ["/MT", "/EHsc", "/Gs", "/DNDEBUG", "/Zi", "/Gy", "/GF", "/Oi", "/Gr", "/O2", "/Ob1", "/Oy-", "/I", "src"]
 functions = ["Bullet::InstallVectorAccelerationTransform"]
 symbol = "?InstallVectorAccelerationTransform@Bullet@@QAEXHHHMM@Z"
@@ -10507,8 +10507,8 @@ relocations = [
 ]
 
 [units.bullet-transform-install-wait]
-source = "src/BulletTransformBuilders.cpp"
-object = "build/matching/BulletTransformBuilders.obj"
+source = "src/BulletManager.cpp"
+object = "build/matching/BulletManager.obj"
 profile = ["/MT", "/EHsc", "/Gs", "/DNDEBUG", "/Zi", "/Gy", "/GF", "/Oi", "/Gr", "/O2", "/Ob1", "/Oy-", "/I", "src"]
 functions = ["Bullet::InstallWaitTransform"]
 symbol = "?InstallWaitTransform@Bullet@@QAEXHHH@Z"
@@ -10519,8 +10519,8 @@ relocations = [
 ]
 
 [units.bullet-transform-install-sprite]
-source = "src/BulletTransformBuilders.cpp"
-object = "build/matching/BulletTransformBuilders.obj"
+source = "src/BulletManager.cpp"
+object = "build/matching/BulletManager.obj"
 profile = ["/MT", "/EHsc", "/Gs", "/DNDEBUG", "/Zi", "/Gy", "/GF", "/Oi", "/Gr", "/O2", "/Ob1", "/Oy-", "/I", "src"]
 functions = ["Bullet::InstallSpriteTransform"]
 symbol = "?InstallSpriteTransform@Bullet@@QAEXHHHH@Z"
@@ -10531,8 +10531,8 @@ relocations = [
 ]
 
 [units.bullet-spawn-transform-install-polar-acceleration]
-source = "src/BulletTransformBuilders.cpp"
-object = "build/matching/BulletTransformBuilders.obj"
+source = "src/BulletManager.cpp"
+object = "build/matching/BulletManager.obj"
 profile = ["/MT", "/EHsc", "/Gs", "/DNDEBUG", "/Zi", "/Gy", "/GF", "/Oi", "/Gr", "/O2", "/Ob1", "/Oy-", "/I", "src"]
 functions = ["BulletSpawnDescriptor::InstallPolarAccelerationTransform"]
 symbol = "?InstallPolarAccelerationTransform@BulletSpawnDescriptor@@QAEXHHHMM@Z"
@@ -10543,8 +10543,8 @@ relocations = [
 ]
 
 [units.bullet-spawn-transform-install-vector-acceleration]
-source = "src/BulletTransformBuilders.cpp"
-object = "build/matching/BulletTransformBuilders.obj"
+source = "src/BulletManager.cpp"
+object = "build/matching/BulletManager.obj"
 profile = ["/MT", "/EHsc", "/Gs", "/DNDEBUG", "/Zi", "/Gy", "/GF", "/Oi", "/Gr", "/O2", "/Ob1", "/Oy-", "/I", "src"]
 functions = ["BulletSpawnDescriptor::InstallVectorAccelerationTransform"]
 symbol = "?InstallVectorAccelerationTransform@BulletSpawnDescriptor@@QAEXHHHMM@Z"
@@ -10555,8 +10555,8 @@ relocations = [
 ]
 
 [units.bullet-spawn-transform-install-wait]
-source = "src/BulletTransformBuilders.cpp"
-object = "build/matching/BulletTransformBuilders.obj"
+source = "src/BulletManager.cpp"
+object = "build/matching/BulletManager.obj"
 profile = ["/MT", "/EHsc", "/Gs", "/DNDEBUG", "/Zi", "/Gy", "/GF", "/Oi", "/Gr", "/O2", "/Ob1", "/Oy-", "/I", "src"]
 functions = ["BulletSpawnDescriptor::InstallWaitTransform"]
 symbol = "?InstallWaitTransform@BulletSpawnDescriptor@@QAEXHHH@Z"
@@ -10567,8 +10567,8 @@ relocations = [
 ]
 
 [units.etama-controller-initialize]
-source = "src/EtamaControllerInit.cpp"
-object = "build/matching/EtamaControllerInit.obj"
+source = "src/EtamaController.cpp"
+object = "build/matching/EtamaController.obj"
 profile = ["/MT", "/EHsc", "/Gs", "/DNDEBUG", "/Zi", "/Gy", "/GF", "/Oi", "/Gr", "/O2", "/Ob1", "/Oy-", "/I", "src"]
 functions = ["EtamaController::Initialize"]
 symbol = "?Initialize@EtamaController@@QAEXXZ"
@@ -10577,8 +10577,8 @@ size = 0xAD
 relocations = []
 
 [units.etama-controller-reset-projectiles]
-source = "src/EtamaControllerInit.cpp"
-object = "build/matching/EtamaControllerInit.obj"
+source = "src/EtamaController.cpp"
+object = "build/matching/EtamaController.obj"
 profile = ["/MT", "/EHsc", "/Gs", "/DNDEBUG", "/Zi", "/Gy", "/GF", "/Oi", "/Gr", "/O2", "/Ob1", "/Oy-", "/I", "src"]
 functions = ["EtamaController::ResetProjectiles"]
 symbol = "?ResetProjectiles@EtamaController@@QAEXXZ"
@@ -10600,8 +10600,8 @@ relocations = [
 ]
 
 [units.etama-controller-constructor]
-source = "src/EtamaControllerCtor.cpp"
-object = "build/matching/EtamaControllerCtor.obj"
+source = "src/EtamaControllerDraw.cpp"
+object = "build/matching/EtamaControllerDraw.obj"
 profile = ["/MT", "/EHsc", "/Gs", "/DNDEBUG", "/Zi", "/Gy", "/GF", "/Oi", "/Gr", "/O2", "/Ob0", "/Oy-", "/I", "src"]
 functions = ["EtamaController::EtamaController"]
 symbol = "??0EtamaController@@QAE@XZ"
@@ -10621,8 +10621,8 @@ relocations = [
 ]
 
 [units.etama-controller-remove-all-bullets]
-source = "src/EtamaRemoval.cpp"
-object = "build/matching/EtamaRemoval.obj"
+source = "src/EtamaController.cpp"
+object = "build/matching/EtamaController.obj"
 profile = ["/MT", "/EHsc", "/Gs", "/DNDEBUG", "/Zi", "/Gy", "/GF", "/Oi", "/Gr", "/O2", "/Ob1", "/Oy-", "/I", "src"]
 functions = ["EtamaController::RemoveAllBullets"]
 symbol = "?RemoveAllBullets@EtamaController@@QAEXH@Z"
@@ -10631,8 +10631,8 @@ size = 0x3
 relocations = []
 
 [units.etama-controller-remove-bullets-in-radius]
-source = "src/EtamaRemoval.cpp"
-object = "build/matching/EtamaRemoval.obj"
+source = "src/EtamaController.cpp"
+object = "build/matching/EtamaController.obj"
 profile = ["/MT", "/EHsc", "/Gs", "/DNDEBUG", "/Zi", "/Gy", "/GF", "/Oi", "/Gr", "/O2", "/Ob1", "/Oy-", "/I", "src"]
 functions = ["EtamaController::RemoveBulletsInRadius"]
 symbol = "?RemoveBulletsInRadius@EtamaController@@QAEXPBUFloat3@@M@Z"
@@ -10808,7 +10808,7 @@ relocations = []
 
 [units.replay-rng-set-seed]
 source = "src/ReplayInput.cpp"
-object = "build/matching/ReplayInputNoEh.obj"
+object = "build/matching/ReplayInput.obj"
 profile = ["/MT", "/Gs", "/DNDEBUG", "/Zi", "/Gy", "/GF", "/Oi", "/Gr", "/O2", "/Ob1", "/Oy-", "/I", "src"]
 functions = ["RngRuntimeView::SetSeed"]
 symbol = "?SetSeed@RngRuntimeView@@QAEXG@Z"
@@ -10837,8 +10837,8 @@ size = 0x0D
 relocations = []
 
 [units.release-score-file-buffer]
-source = "src/ScoreDataRelease.cpp"
-object = "build/matching/ScoreDataRelease.obj"
+source = "src/ScoreData.cpp"
+object = "build/matching/ScoreData.obj"
 profile = ["/MT", "/EHsc", "/Gs", "/DNDEBUG", "/Zi", "/Gy", "/GF", "/Gr", "/O2", "/Ob1", "/Oy-", "/I", "src"]
 functions = ["ReleaseScoreFileBuffer"]
 symbol = "?ReleaseScoreFileBuffer@@YIXPAX@Z"
@@ -10850,8 +10850,8 @@ relocations = [
 ]
 
 [units.initialize-score-data-startup]
-source = "src/ScoreDataStartup.cpp"
-object = "build/matching/ScoreDataStartup.obj"
+source = "src/ScoreData.cpp"
+object = "build/matching/ScoreData.obj"
 profile = ["/MT", "/EHsc", "/Gs", "/DNDEBUG", "/Zi", "/Gy", "/GF", "/Gr", "/O2", "/Ob1", "/Oy-", "/I", "src"]
 functions = ["InitializeScoreDataStartup"]
 symbol = "?InitializeScoreDataStartup@@YIHXZ"
@@ -11187,8 +11187,8 @@ relocations = [
 ]
 
 [units.title-change-current-screen-leaf]
-source = "src/TitleScreenChangeLeaf.cpp"
-object = "build/matching/TitleScreenChangeLeaf.obj"
+source = "src/TitleScreenScreens.cpp"
+object = "build/matching/TitleScreenScreens.obj"
 profile = ["/MT", "/EHsc", "/Gs", "/DNDEBUG", "/Zi", "/Gy", "/GF", "/Gr", "/O1", "/Ob1", "/Oy-", "/I", "src"]
 functions = ["TitleScreen::ChangeCurrentScreen"]
 symbol = "?ChangeCurrentScreen@TitleScreen@@QAEHH@Z"
@@ -11242,8 +11242,8 @@ relocations = [
 ]
 
 [units.background-release-subsystem0]
-source = "src/BackgroundRelease.cpp"
-object = "build/matching/BackgroundRelease.obj"
+source = "src/BackgroundRuntime.cpp"
+object = "build/matching/BackgroundRuntime.obj"
 profile = ["/MT", "/EHsc", "/Gs", "/DNDEBUG", "/Zi", "/Gy", "/GF", "/Oi", "/Gr", "/O2", "/Ob1", "/Oy-", "/I", "src"]
 functions = ["ReleaseSubsystem0"]
 symbol = "?ReleaseSubsystem0@@YIXPAX@Z"
@@ -11293,7 +11293,7 @@ relocations = [
 
 [units.replay-release-stage-object]
 source = "src/ReplayInput.cpp"
-object = "build/matching/ReplayInputNoEh.obj"
+object = "build/matching/ReplayInput.obj"
 profile = ["/MT", "/Gs", "/DNDEBUG", "/Zi", "/Gy", "/GF", "/Oi", "/Gr", "/O2", "/Ob1", "/Oy-", "/I", "src"]
 functions = ["ReleaseStageObject"]
 symbol = "?ReleaseStageObject@@YIXPAX@Z"
@@ -11620,8 +11620,8 @@ relocations = [
 ]
 
 [units.title-screen-draw-music-room]
-source = "src/TitleScreenMusicRoom.cpp"
-object = "build/matching/TitleScreenMusicRoom.obj"
+source = "src/TitleScreenScreens.cpp"
+object = "build/matching/TitleScreenScreens.obj"
 profile = ["/MT", "/EHsc", "/Gs", "/DNDEBUG", "/Zi", "/Gy", "/GF", "/Gr", "/O1", "/Ob1", "/Oy-", "/I", "src"]
 functions = ["TitleScreen::DrawMusicRoom"]
 symbol = "?DrawMusicRoom@TitleScreen@@QAEHXZ"
@@ -12012,8 +12012,8 @@ relocations = [
 ]
 
 [units.zun-timer-has-ticked]
-source = "src/ZunTimerHasTicked.cpp"
-object = "build/matching/ZunTimerHasTicked.obj"
+source = "src/ZunTimer.cpp"
+object = "build/matching/ZunTimer.obj"
 profile = ["/MT", "/EHsc", "/Gs", "/DNDEBUG", "/Zi", "/Gy", "/GF", "/Oi", "/Gr", "/O2", "/Ob1", "/Oy-", "/I", "src"]
 functions = ["ZunTimer::HasTicked"]
 symbol = "?HasTicked@ZunTimer@@QAEHXZ"
@@ -12062,8 +12062,8 @@ size = 0x33
 relocations = []
 
 [units.zun-timer-subtract-int]
-source = "src/ZunTimerSubtractInt.cpp"
-object = "build/matching/ZunTimerSubtractInt.obj"
+source = "src/ZunTimer.cpp"
+object = "build/matching/ZunTimer.obj"
 profile = ["/MT", "/EHsc", "/Gs", "/DNDEBUG", "/Zi", "/Gy", "/GF", "/Oi", "/Gr", "/O2", "/Ob1", "/Oy-", "/I", "src"]
 functions = ["ZunTimer::operator-=(int)"]
 symbol = "??ZZunTimer@@QAEXH@Z"
@@ -12289,8 +12289,8 @@ relocations = [
 ]
 
 [units.zun-memory-constructor]
-source = "src/ZunMemoryCtor.cpp"
-object = "build/matching/ZunMemoryCtor.obj"
+source = "src/ZunMemory.cpp"
+object = "build/matching/ZunMemory.obj"
 profile = ["/MT", "/EHsc", "/Gs", "/DNDEBUG", "/Zi", "/Gy", "/GF", "/Oi", "/Gr", "/O2", "/Ob1", "/Oy-", "/I", "src"]
 functions = ["ZunMemory::ZunMemory"]
 symbol = "??0ZunMemory@@QAE@XZ"
@@ -12310,7 +12310,7 @@ relocations = []
 
 [units.replay-input-state-constructor]
 source = "src/ReplayInput.cpp"
-object = "build/matching/ReplayInputNoEh.obj"
+object = "build/matching/ReplayInput.obj"
 profile = ["/MT", "/Gs", "/DNDEBUG", "/Zi", "/Gy", "/GF", "/Oi", "/Gr", "/O2", "/Ob1", "/Oy-", "/I", "src"]
 functions = ["ReplayInputState::ReplayInputState"]
 symbol = "??0ReplayInputState@@QAE@XZ"
@@ -12319,8 +12319,8 @@ size = 0xB6
 relocations = []
 
 [units.game-window-constructor]
-source = "src/GameWindowCtor.cpp"
-object = "build/matching/GameWindowCtor.obj"
+source = "src/GameWindow.cpp"
+object = "build/matching/GameWindow.obj"
 profile = ["/MT", "/EHsc", "/Gs", "/DNDEBUG", "/Zi", "/Gy", "/GF", "/Oi", "/Gr", "/O2", "/Ob1", "/Oy-", "/I", "src"]
 functions = ["GameWindow::GameWindow"]
 symbol = "??0GameWindow@@QAE@XZ"
@@ -12359,8 +12359,8 @@ size = 0x12
 relocations = []
 
 [units.pbg-archive-destructor]
-source = "src/PbgArchiveDtor.cpp"
-object = "build/matching/PbgArchiveDtor.obj"
+source = "src/PbgArchive.cpp"
+object = "build/matching/PbgArchive.obj"
 profile = ["/MT", "/EHsc", "/Gs", "/DNDEBUG", "/Zi", "/Gy", "/GF", "/Oi", "/Gr", "/O2", "/Ob1", "/Oy-", "/I", "src"]
 functions = ["PbgArchive::~PbgArchive"]
 symbol = "??1PbgArchive@@QAE@XZ"
@@ -12381,8 +12381,8 @@ size = 0x31
 relocations = []
 
 [units.bullet-spawn-descriptor-constructor]
-source = "src/BulletSpawnDescriptorCtor.cpp"
-object = "build/matching/BulletSpawnDescriptorCtor.obj"
+source = "src/BulletManager.cpp"
+object = "build/matching/BulletManager.obj"
 profile = ["/MT", "/EHsc", "/Gs", "/DNDEBUG", "/Zi", "/Gy", "/GF", "/Oi", "/Gr", "/O2", "/Ob1", "/Oy-", "/I", "src"]
 functions = ["BulletSpawnDescriptorCtorView::BulletSpawnDescriptorCtorView"]
 symbol = "??0BulletSpawnDescriptorCtorView@@QAE@XZ"
@@ -12546,8 +12546,8 @@ relocations = [
 ]
 
 [units.bullet-reset-transform-runtime]
-source = "src/BulletTransformRuntimeReset.cpp"
-object = "build/matching/BulletTransformRuntimeReset.obj"
+source = "src/BulletManager.cpp"
+object = "build/matching/BulletManager.obj"
 profile = ["/MT", "/EHsc", "/Gs", "/DNDEBUG", "/Zi", "/Gy", "/GF", "/Oi", "/Gr", "/O2", "/Ob1", "/Oy-", "/I", "src"]
 functions = ["BulletTransformResetView::ResetTransformRuntime"]
 symbol = "?ResetTransformRuntime@BulletTransformResetView@@QAEXXZ"
@@ -12891,8 +12891,8 @@ relocations = [
 ]
 
 [units.ecl-initialize-subroutine]
-source = "src/EclInitializeSubroutine.cpp"
-object = "build/matching/EclInitializeSubroutine.obj"
+source = "src/EclManager.cpp"
+object = "build/matching/EclManager.obj"
 profile = ["/MT", "/EHsc", "/Gs", "/DNDEBUG", "/Zi", "/Gy", "/GF", "/Oi", "/Gr", "/O2", "/Ob1", "/Oy-", "/I", "src"]
 functions = ["EclManager::InitializeSubroutine"]
 symbol = "?InitializeSubroutine@EclManager@@QAEHPAUEclContext@@F@Z"
@@ -12926,8 +12926,8 @@ size = 0x2A
 relocations = []
 
 [units.background-begin-spell]
-source = "src/BackgroundSpellStart.cpp"
-object = "build/matching/BackgroundSpellStart.obj"
+source = "src/BackgroundRuntime.cpp"
+object = "build/matching/BackgroundRuntime.obj"
 profile = ["/MT", "/EHsc", "/Gs", "/DNDEBUG", "/Zi", "/Gy", "/GF", "/Oi", "/Gr", "/O2", "/Ob1", "/Oy-", "/I", "src"]
 functions = ["Background::BeginSpellBackground"]
 symbol = "?BeginSpellBackground@Background@@QAEXXZ"
@@ -13002,8 +13002,8 @@ size = 0x2F
 relocations = []
 
 [units.replay-stage-dispatch]
-source = "src/ReplayStageDispatch.cpp"
-object = "build/matching/ReplayStageDispatch.obj"
+source = "src/ReplayRuntimeLeaves.cpp"
+object = "build/matching/ReplayRuntimeLeaves.obj"
 profile = ["/MT", "/EHsc", "/Gs", "/DNDEBUG", "/Zi", "/Gy", "/GF", "/Oi", "/Gr", "/O2", "/Ob1", "/Oy-", "/I", "src"]
 functions = ["DispatchReplayStage"]
 symbol = "?DispatchReplayStage@@YIXPAUReplayManager@@H@Z"
@@ -13249,8 +13249,8 @@ relocations = [
 ]
 
 [units.card-attack-update-no-category3]
-source = "src/CardAttackUpdateNoCategory3.cpp"
-object = "build/matching/CardAttackUpdateNoCategory3.obj"
+source = "src/CardAttackCallbacks.cpp"
+object = "build/matching/CardAttackCallbacks.obj"
 profile = ["/MT", "/EHsc", "/Gs", "/DNDEBUG", "/Zi", "/Gy", "/GF", "/Oi", "/Gr", "/O2", "/Ob1", "/Oy-", "/I", "src"]
 functions = ["CardAttackUpdateNoCategory3"]
 symbol = "?CardAttackUpdateNoCategory3@@YIHPAUCardAttack@@@Z"
@@ -13262,8 +13262,8 @@ relocations = [
 ]
 
 [units.card-attack-update-after192]
-source = "src/CardAttackUpdateAfter192.cpp"
-object = "build/matching/CardAttackUpdateAfter192.obj"
+source = "src/CardAttackCallbacks.cpp"
+object = "build/matching/CardAttackCallbacks.obj"
 profile = ["/MT", "/EHsc", "/Gs", "/DNDEBUG", "/Zi", "/Gy", "/GF", "/Oi", "/Gr", "/O2", "/Ob1", "/Oy-", "/I", "src"]
 functions = ["CardAttackUpdateAfter192"]
 symbol = "?CardAttackUpdateAfter192@@YIHPAUCardAttack@@@Z"
@@ -13274,8 +13274,8 @@ relocations = [
 ]
 
 [units.card-attack-end-free1360]
-source = "src/CardAttackEndCallbacks.cpp"
-object = "build/matching/CardAttackEndCallbacks.obj"
+source = "src/CardAttackCallbacks.cpp"
+object = "build/matching/CardAttackCallbacks.obj"
 profile = ["/MT", "/EHsc", "/Gs", "/DNDEBUG", "/Zi", "/Gy", "/GF", "/Oi", "/Gr", "/O2", "/Ob1", "/Oy-", "/I", "src"]
 functions = ["CardAttackEndFree1360"]
 symbol = "?CardAttackEndFree1360@@YIHPAUCardAttack@@@Z"
@@ -13287,8 +13287,8 @@ relocations = [
 ]
 
 [units.card-attack-end-free1364]
-source = "src/CardAttackEndCallbacks.cpp"
-object = "build/matching/CardAttackEndCallbacks.obj"
+source = "src/CardAttackCallbacks.cpp"
+object = "build/matching/CardAttackCallbacks.obj"
 profile = ["/MT", "/EHsc", "/Gs", "/DNDEBUG", "/Zi", "/Gy", "/GF", "/Oi", "/Gr", "/O2", "/Ob1", "/Oy-", "/I", "src"]
 functions = ["CardAttackEndFree1364"]
 symbol = "?CardAttackEndFree1364@@YIHPAUCardAttack@@@Z"
@@ -13312,8 +13312,8 @@ relocations = [
 ]
 
 [units.card-attack-begin-pl00-type0]
-source = "src/CardAttackBeginCallbacks.cpp"
-object = "build/matching/CardAttackBeginCallbacks.obj"
+source = "src/CardAttackCallbacks.cpp"
+object = "build/matching/CardAttackCallbacks.obj"
 profile = ["/MT", "/EHsc", "/Gs", "/DNDEBUG", "/Zi", "/Gy", "/GF", "/Oi", "/Gr", "/O2", "/Ob1", "/Oy-", "/I", "src"]
 functions = ["CardAttackBeginPl00Type0"]
 symbol = "?CardAttackBeginPl00Type0@@YIHPAUCardAttack@@@Z"
@@ -13328,8 +13328,8 @@ relocations = [
 ]
 
 [units.card-attack-begin-pl00-type1]
-source = "src/CardAttackBeginCallbacks.cpp"
-object = "build/matching/CardAttackBeginCallbacks.obj"
+source = "src/CardAttackCallbacks.cpp"
+object = "build/matching/CardAttackCallbacks.obj"
 profile = ["/MT", "/EHsc", "/Gs", "/DNDEBUG", "/Zi", "/Gy", "/GF", "/Oi", "/Gr", "/O2", "/Ob1", "/Oy-", "/I", "src"]
 functions = ["CardAttackBeginPl00Type1"]
 symbol = "?CardAttackBeginPl00Type1@@YIHPAUCardAttack@@@Z"
@@ -13344,8 +13344,8 @@ relocations = [
 ]
 
 [units.card-attack-begin-pl00-type2]
-source = "src/CardAttackBeginCallbacks.cpp"
-object = "build/matching/CardAttackBeginCallbacks.obj"
+source = "src/CardAttackCallbacks.cpp"
+object = "build/matching/CardAttackCallbacks.obj"
 profile = ["/MT", "/EHsc", "/Gs", "/DNDEBUG", "/Zi", "/Gy", "/GF", "/Oi", "/Gr", "/O2", "/Ob1", "/Oy-", "/I", "src"]
 functions = ["CardAttackBeginPl00Type2"]
 symbol = "?CardAttackBeginPl00Type2@@YIHPAUCardAttack@@@Z"
@@ -13360,8 +13360,8 @@ relocations = [
 ]
 
 [units.card-attack-begin-pl01-type0]
-source = "src/CardAttackBeginCallbacks.cpp"
-object = "build/matching/CardAttackBeginCallbacks.obj"
+source = "src/CardAttackCallbacks.cpp"
+object = "build/matching/CardAttackCallbacks.obj"
 profile = ["/MT", "/EHsc", "/Gs", "/DNDEBUG", "/Zi", "/Gy", "/GF", "/Oi", "/Gr", "/O2", "/Ob1", "/Oy-", "/I", "src"]
 functions = ["CardAttackBeginPl01Type0"]
 symbol = "?CardAttackBeginPl01Type0@@YIHPAUCardAttack@@@Z"
@@ -13376,8 +13376,8 @@ relocations = [
 ]
 
 [units.card-attack-begin-pl01-type1]
-source = "src/CardAttackBeginCallbacks.cpp"
-object = "build/matching/CardAttackBeginCallbacks.obj"
+source = "src/CardAttackCallbacks.cpp"
+object = "build/matching/CardAttackCallbacks.obj"
 profile = ["/MT", "/EHsc", "/Gs", "/DNDEBUG", "/Zi", "/Gy", "/GF", "/Oi", "/Gr", "/O2", "/Ob1", "/Oy-", "/I", "src"]
 functions = ["CardAttackBeginPl01Type1"]
 symbol = "?CardAttackBeginPl01Type1@@YIHPAUCardAttack@@@Z"
@@ -13392,8 +13392,8 @@ relocations = [
 ]
 
 [units.card-attack-begin-pl01-type2]
-source = "src/CardAttackBeginCallbacks.cpp"
-object = "build/matching/CardAttackBeginCallbacks.obj"
+source = "src/CardAttackCallbacks.cpp"
+object = "build/matching/CardAttackCallbacks.obj"
 profile = ["/MT", "/EHsc", "/Gs", "/DNDEBUG", "/Zi", "/Gy", "/GF", "/Oi", "/Gr", "/O2", "/Ob1", "/Oy-", "/I", "src"]
 functions = ["CardAttackBeginPl01Type2"]
 symbol = "?CardAttackBeginPl01Type2@@YIHPAUCardAttack@@@Z"
@@ -14102,8 +14102,8 @@ relocations = [
 ]
 
 [units.background-pending-stage-label]
-source = "src/BackgroundPendingStageLabel.cpp"
-object = "build/matching/BackgroundPendingStageLabel.obj"
+source = "src/BackgroundRuntime.cpp"
+object = "build/matching/BackgroundRuntime.obj"
 profile = ["/MT", "/EHsc", "/Gs", "/DNDEBUG", "/Zi", "/Gy", "/GF", "/Oi", "/Gr", "/O2", "/Ob1", "/Oy-", "/I", "src"]
 functions = ["Background::ApplyPendingStageLabel"]
 symbol = "?ApplyPendingStageLabel@Background@@QAEXXZ"
@@ -14415,8 +14415,8 @@ relocations = [
 ]
 
 [units.game-window-proc]
-source = "src/GameWindowProc.cpp"
-object = "build/matching/GameWindowProc.obj"
+source = "src/GameWindow.cpp"
+object = "build/matching/GameWindow.obj"
 profile = ["/MT", "/EHsc", "/Gs", "/DNDEBUG", "/Zi", "/Gy", "/GF", "/Oi", "/Gr", "/O2", "/Ob1", "/Oy-", "/I", "src"]
 functions = ["GameWindowProc"]
 symbol = "?GameWindowProc@@YGJPAUHWND__@@IIJ@Z"
@@ -14461,8 +14461,8 @@ relocations = [
 ]
 
 [units.background-update-stage-object-vms]
-source = "src/BackgroundUpdateStageObjectVms.cpp"
-object = "build/matching/BackgroundUpdateStageObjectVms.obj"
+source = "src/BackgroundRuntime.cpp"
+object = "build/matching/BackgroundRuntime.obj"
 profile = ["/MT", "/EHsc", "/Gs", "/DNDEBUG", "/Zi", "/Gy", "/GF", "/Oi", "/Gr", "/O2", "/Ob1", "/Oy-", "/I", "src"]
 functions = ["Background::UpdateStageObjectVms"]
 symbol = "?UpdateStageObjectVms@Background@@QAEHXZ"
@@ -14535,8 +14535,8 @@ relocations = [
 ]
 
 [units.title-music-entry-constructor]
-source = "src/TitleScreenConstructor.cpp"
-object = "build/matching/TitleScreenConstructor.obj"
+source = "src/TitleScreenScreens.cpp"
+object = "build/matching/TitleScreenScreens.obj"
 profile = ["/MT", "/EHsc", "/Gs", "/DNDEBUG", "/Zi", "/Gy", "/GF", "/Gr", "/O1", "/Ob1", "/Oy-", "/I", "src"]
 functions = ["TitleMusicConstructView::TitleMusicConstructView"]
 symbol = "??0TitleMusicConstructView@@QAE@XZ"
@@ -14547,8 +14547,8 @@ relocations = [
 ]
 
 [units.title-screen-constructor]
-source = "src/TitleScreenConstructor.cpp"
-object = "build/matching/TitleScreenConstructor.obj"
+source = "src/TitleScreenScreens.cpp"
+object = "build/matching/TitleScreenScreens.obj"
 profile = ["/MT", "/EHsc", "/Gs", "/DNDEBUG", "/Zi", "/Gy", "/GF", "/Gr", "/O1", "/Ob1", "/Oy-", "/I", "src"]
 functions = ["TitleFactoryConstructView::TitleFactoryConstructView"]
 symbol = "??0TitleFactoryConstructView@@QAE@XZ"
@@ -14589,8 +14589,8 @@ size = 0xC7
 relocations = []
 
 [units.game-window-present]
-source = "src/GameWindowPresent.cpp"
-object = "build/matching/GameWindowPresent.obj"
+source = "src/GameWindow.cpp"
+object = "build/matching/GameWindow.obj"
 profile = ["/MT", "/EHsc", "/Gs", "/DNDEBUG", "/Zi", "/Gy", "/GF", "/Oi", "/Gr", "/O2", "/Ob1", "/Oy-", "/I", "src"]
 functions = ["GameWindow::Present"]
 symbol = "?Present@GameWindow@@SIXXZ"
@@ -14622,8 +14622,8 @@ relocations = [
 ]
 
 [units.game-window-render]
-source = "src/GameWindowRender.cpp"
-object = "build/matching/GameWindowRender.obj"
+source = "src/GameWindow.cpp"
+object = "build/matching/GameWindow.obj"
 profile = ["/MT", "/EHsc", "/Gs", "/DNDEBUG", "/Zi", "/Gy", "/GF", "/Oi", "/Gr", "/O2", "/Ob1", "/Oy-", "/I", "src"]
 functions = ["GameWindow::Render"]
 symbol = "?Render@GameWindow@@QAEHXZ"
@@ -14663,8 +14663,8 @@ relocations = [
 ]
 
 [units.game-window-resolve-shortcut]
-source = "src/GameWindowShortcut.cpp"
-object = "build/matching/GameWindowShortcut.obj"
+source = "src/GameWindow.cpp"
+object = "build/matching/GameWindow.obj"
 profile = ["/MT", "/EHsc", "/Gs", "/DNDEBUG", "/Zi", "/Gy", "/GF", "/Oi", "/Gr", "/O2", "/Ob1", "/Oy-", "/I", "src"]
 functions = ["ResolveShortcut"]
 symbol = "?ResolveShortcut@@YIHPAD0H@Z"
@@ -14683,8 +14683,8 @@ relocations = [
 ]
 
 [units.game-window-single-instance]
-source = "src/GameWindowStartup.cpp"
-object = "build/matching/GameWindowStartup.obj"
+source = "src/GameWindow.cpp"
+object = "build/matching/GameWindow.obj"
 profile = ["/MT", "/EHsc", "/Gs", "/DNDEBUG", "/Zi", "/Gy", "/GF", "/Oi", "/Gr", "/O2", "/Ob1", "/Oy-", "/I", "src"]
 functions = ["CheckForRunningGameInstance"]
 symbol = "?CheckForRunningGameInstance@@YIHXZ"
@@ -14717,8 +14717,8 @@ relocations = [
 ]
 
 [units.game-window-reset-render-state]
-source = "src/GameWindowResetRenderState.cpp"
-object = "build/matching/GameWindowResetRenderState.obj"
+source = "src/GameWindow.cpp"
+object = "build/matching/GameWindow.obj"
 profile = ["/MT", "/EHsc", "/Gs", "/DNDEBUG", "/Zi", "/Gy", "/GF", "/Oi", "/Gr", "/O2", "/Ob1", "/Oy-", "/I", "src"]
 functions = ["ResetRenderState"]
 symbol = "?ResetRenderState@@YIXXZ"
@@ -14775,8 +14775,8 @@ relocations = [
 ]
 
 [units.controller-get-state]
-source = "src/ControllerState.cpp"
-object = "build/matching/ControllerState.obj"
+source = "src/ControllerInput.cpp"
+object = "build/matching/ControllerInput.obj"
 profile = ["/MT", "/EHsc", "/Gs", "/DNDEBUG", "/Zi", "/Gy", "/GF", "/Oi", "/Gr", "/O2", "/Ob1", "/Oy-", "/I", "src"]
 functions = ["Controller::GetControllerState"]
 symbol = "?GetControllerState@Controller@@YIPAEH@Z"
@@ -16569,8 +16569,8 @@ relocations = [
 ]
 
 [units.card-attack-start]
-source = "src/CardAttackStart.cpp"
-object = "build/matching/CardAttackStart.obj"
+source = "src/CardAttackCallbacks.cpp"
+object = "build/matching/CardAttackCallbacks.obj"
 profile = ["/MT", "/EHsc", "/Gs", "/DNDEBUG", "/Zi", "/Gy", "/GF", "/Oi", "/Gr", "/O2", "/Ob1", "/Oy-", "/I", "src"]
 functions = ["CardAttack::StartAttack"]
 symbol = "?StartAttack@CardAttack@@QAEXHHHPBD@Z"
@@ -16609,8 +16609,8 @@ relocations = [
 ]
 
 [units.replay-input-is-held]
-source = "src/ReplayInputIsHeld.cpp"
-object = "build/matching/ReplayInputIsHeld.obj"
+source = "src/ReplayRuntimeLeaves.cpp"
+object = "build/matching/ReplayRuntimeLeaves.obj"
 profile = ["/MT", "/EHsc", "/Gs", "/DNDEBUG", "/Zi", "/Gy", "/GF", "/Oi", "/Gr", "/O2", "/Ob1", "/Oy-", "/I", "src"]
 functions = ["ReplayInputState::IsHeld"]
 symbol = "?IsHeld@ReplayInputState@@QAEGG@Z"
@@ -16619,8 +16619,8 @@ size = 0x12
 relocations = []
 
 [units.replay-input-was-pressed]
-source = "src/ReplayInputWasPressed.cpp"
-object = "build/matching/ReplayInputWasPressed.obj"
+source = "src/ReplayRuntimeLeaves.cpp"
+object = "build/matching/ReplayRuntimeLeaves.obj"
 profile = ["/MT", "/EHsc", "/Gs", "/DNDEBUG", "/Zi", "/Gy", "/GF", "/Oi", "/Gr", "/O2", "/Ob1", "/Oy-", "/I", "src"]
 functions = ["ReplayInputState::WasPressed"]
 symbol = "?WasPressed@ReplayInputState@@QAEGG@Z"
@@ -16629,8 +16629,8 @@ size = 0x12
 relocations = []
 
 [units.bullet-advance-transform-program]
-source = "src/BulletAdvanceTransformProgram.cpp"
-object = "build/matching/BulletAdvanceTransformProgram.obj"
+source = "src/BulletManager.cpp"
+object = "build/matching/BulletManager.obj"
 profile = ["/MT", "/EHsc", "/Gs", "/DNDEBUG", "/Zi", "/Gy", "/GF", "/Oi", "/Gr", "/O2", "/Ob1", "/Oy-", "/I", "src"]
 functions = ["Bullet::AdvanceTransformProgram"]
 symbol = "?AdvanceTransformProgram@Bullet@@QAEXXZ"
@@ -16691,8 +16691,8 @@ relocations = [
 ]
 
 [units.append-d3d-capability-support-line]
-source = "src/GameWindowInitD3D.cpp"
-object = "build/matching/GameWindowD3DHelper.obj"
+source = "src/GameWindow.cpp"
+object = "build/matching/GameWindow.obj"
 profile = ["/MT", "/EHsc", "/Gs", "/DNDEBUG", "/Zi", "/Gy", "/GF", "/Oi", "/Gr", "/O2", "/Ob1", "/Oy-", "/I", "src"]
 functions = ["AppendD3DCapabilitySupportLine"]
 symbol = "?AppendD3DCapabilitySupportLine@@YIPADPADII0@Z"
@@ -16707,8 +16707,8 @@ relocations = [
 ]
 
 [units.format-d3d-capabilities]
-source = "src/GameWindowInitD3D.cpp"
-object = "build/matching/GameWindowD3DFormatter.obj"
+source = "src/GameWindow.cpp"
+object = "build/matching/GameWindow.obj"
 profile = ["/MT", "/EHsc", "/Gs", "/DNDEBUG", "/Zi", "/Gy", "/GF", "/Oi", "/Gr", "/O2", "/Ob1", "/Oy-", "/I", "src"]
 functions = ["FormatD3DCapabilities"]
 symbol = "?FormatD3DCapabilities@@YIXPAU_D3DCAPS8@@PAD@Z"
@@ -16800,8 +16800,8 @@ relocations = [
 ]
 
 [units.initialize-d3d-rendering]
-source = "src/GameWindowInitD3D.cpp"
-object = "build/matching/GameWindowInitD3D.obj"
+source = "src/GameWindow.cpp"
+object = "build/matching/GameWindow.obj"
 profile = ["/MT", "/EHsc", "/Gs", "/DNDEBUG", "/Zi", "/Gy", "/GF", "/Oi", "/Gr", "/O2", "/Ob1", "/Oy-", "/I", "src"]
 functions = ["InitializeD3DRendering"]
 symbol = "?InitializeD3DRendering@@YIHXZ"
@@ -17161,8 +17161,8 @@ relocations = [
   { offset = 0x538, type = "REL32", symbol = "_WINNLSEnableIME@8", target = 0x0047B04E },
 ]
 [units.background-render-objects]
-source = "src/BackgroundRender.cpp"
-object = "build/matching/BackgroundRender.obj"
+source = "src/Background.cpp"
+object = "build/matching/Background.obj"
 profile = ["/MT", "/EHsc", "/Gs", "/DNDEBUG", "/Zi", "/Gy", "/GF", "/Oi", "/Gr", "/O2", "/Ob0", "/Oy-", "/I", "src"]
 functions = ["Background::RenderObjects"]
 symbol = "?RenderObjects@Background@@QAEHH@Z"
@@ -18203,8 +18203,8 @@ relocations = [
 ]
 
 [units.text-helper-copy-text-to-surface]
-source = "src/TextHelperCopyTextToSurface.cpp"
-object = "build/matching/TextHelperCopyTextToSurface.obj"
+source = "src/TextHelperSurface.cpp"
+object = "build/matching/TextHelperSurface.obj"
 profile = ["/MT", "/EHsc", "/Gs", "/DNDEBUG", "/Zi", "/Gy", "/GF", "/Oi", "/Gr", "/O2", "/Ob1", "/Oy-", "/I", "src"]
 functions = ["TextHelper::CopyTextToSurface"]
 symbol = "?CopyTextToSurface@TextHelper@@QAE_NPAUIDirect3DSurface8@@@Z"
@@ -18223,7 +18223,7 @@ relocations = [
 
 [units.score-file-load-last-name]
 source = "src/ScoreData.cpp"
-object = "build/matching/ScoreDataLastName.obj"
+object = "build/matching/ScoreData.obj"
 profile = ["/MT", "/EHsc", "/Gs", "/DNDEBUG", "/Zi", "/Gy", "/GF", "/Gr", "/O2", "/Ob1", "/Oy-", "/I", "src"]
 functions = ["ScoreFileView::LoadLastName"]
 symbol = "?LoadLastName@ScoreFileView@@QAEHXZ"
@@ -18312,7 +18312,7 @@ relocations = [
 
 [units.etama-controller-select-bullet-sprite]
 source = "src/BulletManager.cpp"
-object = "build/matching/BulletManagerSelectSprite.obj"
+object = "build/matching/BulletManager.obj"
 profile = ["/MT", "/EHsc", "/Gs", "/DNDEBUG", "/Zi", "/Gy", "/GF", "/Oi", "/Gr", "/O2", "/Ob1", "/Oy-", "/I", "src"]
 functions = ["EtamaController::SelectBulletSprite"]
 symbol = "?SelectBulletSprite@EtamaController@@QAEXPAUAnmVm@@PBU2@1H@Z"
@@ -18601,8 +18601,8 @@ relocations = [
 ]
 
 [units.text-helper-invert-alpha]
-source = "src/TextHelperInvertAlpha.cpp"
-object = "build/matching/TextHelperInvertAlpha.obj"
+source = "src/TextHelperSurface.cpp"
+object = "build/matching/TextHelperSurface.obj"
 profile = ["/MT", "/EHsc", "/Gs", "/DNDEBUG", "/Zi", "/Gy", "/GF", "/Oi", "/Gr", "/O2", "/Ob1", "/Oy-", "/I", "src"]
 functions = ["TextHelper::InvertAlpha"]
 symbol = "?InvertAlpha@TextHelper@@QAE_NHHHHH@Z"
@@ -18965,7 +18965,7 @@ relocations = [
 
 [units.bullet-pattern-primary]
 source = "src/BulletManager.cpp"
-object = "build/matching/BulletManagerPatterns.obj"
+object = "build/matching/BulletManager.obj"
 profile = ["/MT", "/EHsc", "/Gs", "/DNDEBUG", "/Zi", "/Gy", "/GF", "/Oi", "/Gr", "/O2", "/Ob1", "/Oy-", "/I", "src"]
 functions = ["EtamaController::SpawnBulletPatternPrimary"]
 symbol = "?SpawnBulletPatternPrimary@EtamaController@@QAEPAUBullet@@PAUBulletSpawnDescriptor@@@Z"
@@ -18980,7 +18980,7 @@ relocations = [
 
 [units.bullet-pattern-secondary]
 source = "src/BulletManager.cpp"
-object = "build/matching/BulletManagerPatterns.obj"
+object = "build/matching/BulletManager.obj"
 profile = ["/MT", "/EHsc", "/Gs", "/DNDEBUG", "/Zi", "/Gy", "/GF", "/Oi", "/Gr", "/O2", "/Ob1", "/Oy-", "/I", "src"]
 functions = ["EtamaController::SpawnBulletPatternSecondary"]
 symbol = "?SpawnBulletPatternSecondary@EtamaController@@QAEPAUBullet@@PAUBulletSpawnDescriptor@@@Z"
@@ -19172,7 +19172,7 @@ relocations = [
 
 [units.background-on-update]
 source = "src/Background.cpp"
-object = "build/matching/BackgroundConstructor.obj"
+object = "build/matching/Background.obj"
 profile = ["/MT", "/EHsc", "/Gs", "/DNDEBUG", "/Zi", "/Gy", "/GF", "/Oi", "/Gr", "/O2", "/Ob0", "/Oy-", "/I", "src"]
 functions = ["Background::OnUpdate"]
 symbol = "?OnUpdate@Background@@SIHPAU1@@Z"
@@ -19198,7 +19198,7 @@ relocations = [
 
 [units.background-on-draw-high-prio]
 source = "src/Background.cpp"
-object = "build/matching/BackgroundConstructor.obj"
+object = "build/matching/Background.obj"
 profile = ["/MT", "/EHsc", "/Gs", "/DNDEBUG", "/Zi", "/Gy", "/GF", "/Oi", "/Gr", "/O2", "/Ob0", "/Oy-", "/I", "src"]
 functions = ["Background::OnDrawHighPrio"]
 symbol = "?OnDrawHighPrio@Background@@SIHPAU1@@Z"
@@ -19255,7 +19255,7 @@ relocations = [
 
 [units.background-on-draw-low-prio]
 source = "src/Background.cpp"
-object = "build/matching/BackgroundConstructor.obj"
+object = "build/matching/Background.obj"
 profile = ["/MT", "/EHsc", "/Gs", "/DNDEBUG", "/Zi", "/Gy", "/GF", "/Oi", "/Gr", "/O2", "/Ob0", "/Oy-", "/I", "src"]
 functions = ["Background::OnDrawLowPrio"]
 symbol = "?OnDrawLowPrio@Background@@SIHPAU1@@Z"
@@ -19385,8 +19385,8 @@ relocations = [
   { offset = 0x1DC, type = "DIR32", symbol = "$L60865", target = 0x00422E5C },
 ]
 [units.etama-spawn-laser-pattern]
-source = "src/BulletLaserSpawn.cpp"
-object = "build/matching/BulletLaserSpawn.obj"
+source = "src/BulletManager.cpp"
+object = "build/matching/BulletManager.obj"
 profile = ["/MT", "/EHsc", "/Gs", "/DNDEBUG", "/Zi", "/Gy", "/GF", "/Oi", "/Gr", "/O2", "/Ob1", "/Oy-", "/I", "src"]
 functions = ["EtamaController::SpawnLaserPattern"]
 symbol = "?SpawnLaserPattern@EtamaController@@QAEPAULaser@@PAUBulletSpawnDescriptor@@@Z"
@@ -19804,7 +19804,7 @@ relocations = [
 
 [units.save-title-score-data]
 source = "src/ScoreData.cpp"
-object = "build/matching/ScoreDataSaveTitle.obj"
+object = "build/matching/ScoreData.obj"
 profile = ["/MT", "/EHsc", "/Gs", "/DNDEBUG", "/Zi", "/Gy", "/GF", "/Gr", "/O2", "/Ob1", "/Oy-", "/I", "src"]
 functions = ["SaveTitleScoreData"]
 symbol = "?SaveTitleScoreData@@YIHXZ"
@@ -21740,7 +21740,7 @@ relocations = [
 
 [units.score-file-load-score-records]
 source = "src/ScoreData.cpp"
-object = "build/matching/ScoreDataScoreRecords.obj"
+object = "build/matching/ScoreData.obj"
 profile = ["/MT", "/EHsc", "/Gs", "/DNDEBUG", "/Zi", "/Gy", "/GF", "/Gr", "/O2", "/Ob1", "/Oy-", "/I", "src"]
 functions = ["ScoreFileView::LoadScoreRecords"]
 symbol = "?LoadScoreRecords@ScoreFileView@@QAEHXZ"
@@ -21777,7 +21777,7 @@ relocations = [
 
 [units.score-file-open-score]
 source = "src/ScoreData.cpp"
-object = "build/matching/ScoreDataOpenScore.obj"
+object = "build/matching/ScoreData.obj"
 profile = ["/MT", "/EHsc", "/Gs", "/DNDEBUG", "/Zi", "/Gy", "/GF", "/Gr", "/O2", "/Ob1", "/Oy-", "/I", "src"]
 functions = ["ScoreFileView::OpenScore"]
 symbol = "?OpenScore@ScoreFileView@@SIPAU1@PBD@Z"
@@ -22170,8 +22170,8 @@ relocations = [
 ]
 
 [units.title-screen-music-room]
-source = "src/TitleScreenMusicRoom.cpp"
-object = "build/matching/TitleScreenMusicRoom.obj"
+source = "src/TitleScreenScreens.cpp"
+object = "build/matching/TitleScreenScreens.obj"
 profile = ["/MT", "/EHsc", "/Gs", "/DNDEBUG", "/Zi", "/Gy", "/GF", "/Gr", "/O1", "/Ob1", "/Oy-", "/I", "src"]
 functions = ["TitleScreen::OnUpdateMusicRoom"]
 symbol = "?OnUpdateMusicRoom@TitleScreen@@QAEHXZ"
@@ -22921,8 +22921,8 @@ relocations = [
 ]
 
 [units.controller-get-input]
-source = "src/ControllerGetInput.cpp"
-object = "build/matching/ControllerGetInput.obj"
+source = "src/ControllerInput.cpp"
+object = "build/matching/ControllerInput.obj"
 profile = ["/MT", "/EHsc", "/Gs", "/DNDEBUG", "/Zi", "/Gy", "/GF", "/Oi", "/Gr", "/O2", "/Ob1", "/Oy-", "/I", "src"]
 functions = ["Controller::GetInput"]
 symbol = "?GetInput@Controller@@YIGH@Z"
@@ -23120,7 +23120,7 @@ relocations = [
 
 [units.background-added-callback]
 source = "src/Background.cpp"
-object = "build/matching/BackgroundAddedCallback.obj"
+object = "build/matching/Background.obj"
 profile = ["/MT", "/EHsc", "/Gs", "/DNDEBUG", "/Zi", "/Gy", "/GF", "/Oi", "/Gr", "/O2", "/Ob0", "/Oy-", "/I", "src"]
 functions = ["Background::AddedCallback"]
 symbol = "?AddedCallback@Background@@SIHPAU1@@Z"
@@ -25318,8 +25318,8 @@ relocations = [
 ]
 
 [units.replay-control-frame-advance]
-source = "src/ReplayPlaybackFrameAdvance.cpp"
-object = "build/matching/ReplayPlaybackFrameAdvance.obj"
+source = "src/ReplayInput.cpp"
+object = "build/matching/ReplayInput.obj"
 profile = ["/MT", "/Gs", "/DNDEBUG", "/Zi", "/Gy", "/GF", "/Oi", "/Gr", "/O2", "/Ob1", "/Oy-", "/I", "src"]
 functions = ["ReplayManager::ControlPlaybackFrameAdvance"]
 symbol = "?ControlPlaybackFrameAdvance@ReplayManager@@SIHPAU1@@Z"
@@ -25371,8 +25371,8 @@ relocations = [
 # Complete constructor-byte replays only. Both original owners retain unknown
 # authored/compiler origin and carry no config/matches.csv exact credit.
 [units.replay-payload-constructor]
-source = "src/ReplayDataConstructors.cpp"
-object = "build/matching/ReplayDataConstructors.obj"
+source = "src/ReplayInput.cpp"
+object = "build/matching/ReplayInput.obj"
 profile = ["/MT", "/Gs", "/DNDEBUG", "/Zi", "/Gy", "/GF", "/Oi", "/Gr", "/O2", "/Ob1", "/Oy-", "/I", "src"]
 functions = ["ReplayPayloadView::ReplayPayloadView"]
 symbol = "??0ReplayPayloadView@@QAE@XZ"
@@ -25383,8 +25383,8 @@ relocations = [
 ]
 
 [units.replay-data-constructor]
-source = "src/ReplayDataConstructors.cpp"
-object = "build/matching/ReplayDataConstructors.obj"
+source = "src/ReplayInput.cpp"
+object = "build/matching/ReplayInput.obj"
 profile = ["/MT", "/Gs", "/DNDEBUG", "/Zi", "/Gy", "/GF", "/Oi", "/Gr", "/O2", "/Ob1", "/Oy-", "/I", "src"]
 functions = ["ReplayDataView::ReplayDataView"]
 symbol = "??0ReplayDataView@@QAE@XZ"
@@ -25743,8 +25743,8 @@ size = 213
 relocations = []
 
 [units.title-screen-draw-result]
-source = "src/TitleScreenResultDraw.cpp"
-object = "build/matching/TitleResultDraw.obj"
+source = "src/TitleScreenScreens.cpp"
+object = "build/matching/TitleScreenScreens.obj"
 profile = ["/MT", "/EHsc", "/Gs", "/DNDEBUG", "/Zi", "/Gy", "/GF", "/Gr", "/O1", "/Ob1", "/Oy-", "/I", "src"]
 functions = ["TitleScreen::DrawResult"]
 symbol = "?DrawResult@TitleScreen@@QAEHXZ"
@@ -26438,8 +26438,8 @@ relocations = [
 ]
 
 [units.title-screen-draw-replay-save]
-source = "src/TitleScreenReplaySaveDraw.cpp"
-object = "build/matching/TitleReplaySave.obj"
+source = "src/TitleScreenScreens.cpp"
+object = "build/matching/TitleScreenScreens.obj"
 profile = ["/MT", "/EHsc", "/Gs", "/DNDEBUG", "/Zi", "/Gy", "/GF", "/Gr", "/O1", "/Ob1", "/Oy-", "/I", "src"]
 functions = ["TitleScreen::DrawReplaySave"]
 symbol = "?DrawReplaySave@TitleScreen@@QAEHXZ"
@@ -26805,8 +26805,8 @@ relocations = [
 ]
 
 [units.bullet-type-sprites-constructor]
-source = "src/BulletNativeConstructors.cpp"
-object = "build/matching/BulletNativeConstructors.obj"
+source = "src/EtamaControllerDraw.cpp"
+object = "build/matching/EtamaControllerDraw.obj"
 profile = ["/MT", "/EHsc", "/Gs", "/DNDEBUG", "/Zi", "/Gy", "/GF", "/Oi", "/Gr", "/O2", "/Ob0", "/Oy-", "/I", "src"]
 functions = ["BulletTypeSprites::BulletTypeSprites"]
 symbol = "??0BulletTypeSprites@@QAE@XZ"
@@ -26821,8 +26821,8 @@ relocations = [
 ]
 
 [units.bullet-constructor]
-source = "src/BulletNativeConstructors.cpp"
-object = "build/matching/BulletNativeConstructors.obj"
+source = "src/EtamaControllerDraw.cpp"
+object = "build/matching/EtamaControllerDraw.obj"
 profile = ["/MT", "/EHsc", "/Gs", "/DNDEBUG", "/Zi", "/Gy", "/GF", "/Oi", "/Gr", "/O2", "/Ob0", "/Oy-", "/I", "src"]
 functions = ["Bullet::Bullet"]
 symbol = "??0Bullet@@QAE@XZ"
@@ -26839,8 +26839,8 @@ relocations = [
 ]
 
 [units.laser-constructor]
-source = "src/BulletNativeConstructors.cpp"
-object = "build/matching/BulletNativeConstructors.obj"
+source = "src/EtamaControllerDraw.cpp"
+object = "build/matching/EtamaControllerDraw.obj"
 profile = ["/MT", "/EHsc", "/Gs", "/DNDEBUG", "/Zi", "/Gy", "/GF", "/Oi", "/Gr", "/O2", "/Ob0", "/Oy-", "/I", "src"]
 functions = ["Laser::Laser"]
 symbol = "??0Laser@@QAE@XZ"

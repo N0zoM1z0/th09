@@ -1,6 +1,14 @@
 #include "ZunMemory.hpp"
-
 #include <stdlib.h>
+
+// --- Merged from src/ZunMemoryCtor.cpp ---
+
+ZunMemory::ZunMemory()
+{
+    bRegistryInUse = 0;
+}
+
+// --- Merged from src/ZunMemoryRelease.cpp ---
 
 void *ZunMemory::Alloc(size_t size, const char *debugText)
 {

@@ -1,13 +1,121 @@
-#include "AnmManager.hpp"
 #include "CardAttack.hpp"
+#include "ZunMemory.hpp"
+#include "EnemyManagerCardAttackSpawn.hpp"
+#include "AnmManager.hpp"
 #include "SoundPlayer.hpp"
 #include "EnemyManager.hpp"
 #include "FrontSide.hpp"
 #include "Background.hpp"
 #include "GameManagerValueCC.hpp"
-
 #include <stddef.h>
 #include <string.h>
+
+// --- Merged from src/CardAttackBeginCallbacks.cpp ---
+
+// The original +0x10 per-side Enemy manager is the same native 0x38-byte
+// GameManager side slot shared by setup, ECL, and exact Enemy spawn owners.
+typedef char CardAttackBeginNativeEnemySideOwner[
+    (offsetof(GameManagerSide, enemyManager) == 0x10 &&
+     sizeof(GameManagerSide) == 0x38 &&
+     offsetof(GameManager, sides) == 0) ? 1 : -1];
+
+extern ZunMemory g_ZunMemory;
+
+// The attack source uses the actual GameManager 0x38-byte side records.
+static __forceinline GameManagerSide &NativeCardAttackSide(int index)
+{
+    return *reinterpret_cast<GameManagerSide *>(
+        reinterpret_cast<unsigned char *>(&g_GameManager.sides[0]) +
+        static_cast<unsigned int>(index) * sizeof(g_GameManager.sides[0]));
+}
+
+int CardAttackBeginPl00Type0(CardAttack *cardAttack)
+{
+    CardAttackSpawnPosition position;
+    cardAttack->extra1360 =
+        g_ZunMemory.Alloc(0x2B8, ".\\pl\\pl00.cpp");
+    static_cast<EnemyManagerCardAttackSpawnView *>(
+        NativeCardAttackSide(cardAttack->sideIndex00).enemyManager)
+        ->SpawnFromCardAttack(0, &position, 30, -2, 1000, 0);
+    return 0;
+}
+
+int CardAttackBeginPl00Type1(CardAttack *cardAttack)
+{
+    CardAttackSpawnPosition position;
+    cardAttack->extra1360 =
+        g_ZunMemory.Alloc(0x2B8, ".\\pl\\pl00.cpp");
+    static_cast<EnemyManagerCardAttackSpawnView *>(
+        NativeCardAttackSide(cardAttack->sideIndex00).enemyManager)
+        ->SpawnFromCardAttack(1, &position, 30, -2, 10000, 0);
+    return 0;
+}
+
+int CardAttackBeginPl00Type2(CardAttack *cardAttack)
+{
+    CardAttackSpawnPosition position;
+    cardAttack->extra1364 =
+        g_ZunMemory.Alloc(0x2B8, ".\\pl\\pl00.cpp");
+    static_cast<EnemyManagerCardAttackSpawnView *>(
+        NativeCardAttackSide(cardAttack->sideIndex00).enemyManager)
+        ->SpawnFromCardAttack(2, &position, 1400, -2, 1000, 0);
+    return 0;
+}
+
+int CardAttackBeginPl01Type0(CardAttack *cardAttack)
+{
+    CardAttackSpawnPosition position;
+    cardAttack->extra1360 =
+        g_ZunMemory.Alloc(0x2B8, ".\\pl\\pl01.cpp");
+    static_cast<EnemyManagerCardAttackSpawnView *>(
+        NativeCardAttackSide(cardAttack->sideIndex00).enemyManager)
+        ->SpawnFromCardAttack(0, &position, 30, -2, 1000, 0);
+    return 0;
+}
+
+int CardAttackBeginPl01Type1(CardAttack *cardAttack)
+{
+    CardAttackSpawnPosition position;
+    cardAttack->extra1360 =
+        g_ZunMemory.Alloc(0x2B8, ".\\pl\\pl01.cpp");
+    static_cast<EnemyManagerCardAttackSpawnView *>(
+        NativeCardAttackSide(cardAttack->sideIndex00).enemyManager)
+        ->SpawnFromCardAttack(1, &position, 30, -2, 10000, 0);
+    return 0;
+}
+
+int CardAttackBeginPl01Type2(CardAttack *cardAttack)
+{
+    CardAttackSpawnPosition position;
+    cardAttack->extra1364 =
+        g_ZunMemory.Alloc(0x2B8, ".\\pl\\pl01.cpp");
+    static_cast<EnemyManagerCardAttackSpawnView *>(
+        NativeCardAttackSide(cardAttack->sideIndex00).enemyManager)
+        ->SpawnFromCardAttack(2, &position, 1400, -2, 1000, 0);
+    return 0;
+}
+
+// --- Merged from src/CardAttackEndCallbacks.cpp ---
+
+extern ZunMemory g_ZunMemory;
+
+int CardAttackEndFree1360(CardAttack *cardAttack)
+{
+    if (cardAttack->extra1360 != 0)
+        g_ZunMemory.Free(cardAttack->extra1360);
+    cardAttack->extra1360 = 0;
+    return 0;
+}
+
+int CardAttackEndFree1364(CardAttack *cardAttack)
+{
+    if (cardAttack->extra1364 != 0)
+        g_ZunMemory.Free(cardAttack->extra1364);
+    cardAttack->extra1364 = 0;
+    return 0;
+}
+
+// --- Merged from src/CardAttackStart.cpp ---
 
 // The Player header starts at +0x24. Its native state7C/state80 and
 // state8C/state90/state94 are exactly the HUD/attack values at
@@ -248,4 +356,22 @@ void CardAttack::StartAttack(
             &startOtherSideState08->frontSide->aux.vms[1],
             static_cast<int>(static_cast<unsigned int>(startOtherSideState08->playerLifecycle->tableValue303F0) + 3u));
     }
+}
+
+// --- Merged from src/CardAttackUpdateAfter192.cpp ---
+
+int CardAttackUpdateAfter192(CardAttack *cardAttack)
+{
+    return (cardAttack->timer98 > 192) != 0;
+}
+
+// --- Merged from src/CardAttackUpdateNoCategory3.cpp ---
+
+extern GameManager g_GameManager;
+
+int CardAttackUpdateNoCategory3(CardAttack *cardAttack)
+{
+    return g_GameManager.sides[cardAttack->sideIndex00]
+                   .enemyManager
+                   ->FindActiveEnemyBySideCategory(3) == NULL;
 }

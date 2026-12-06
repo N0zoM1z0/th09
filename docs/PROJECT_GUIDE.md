@@ -56,7 +56,7 @@ for P2/CPU), plus a third shared viewport and shared `EffectManager`:
 | --- | --- | --- |
 | Runtime control & netplay | Shared (`g_Supervisor`) | [Supervisor.hpp](../src/Supervisor.hpp), [SupervisorUpdate.cpp](../src/SupervisorUpdate.cpp), [SupervisorNetworkService.hpp](../src/SupervisorNetworkService.hpp) |
 | Match & side state | Shared manager + 2 playable `0x38`-byte side records | [GameManagerSideState.hpp](../src/GameManagerSideState.hpp), [GameManagerSetup.cpp](../src/GameManagerSetup.cpp) |
-| Playfields & backgrounds | One `Background` per side (`viewportIndex` 0 / 1) | [Background.hpp](../src/Background.hpp), [BackgroundStageScript.cpp](../src/BackgroundStageScript.cpp), [BackgroundRender.cpp](../src/BackgroundRender.cpp) |
+| Playfields & backgrounds | One `Background` per side (`viewportIndex` 0 / 1) | [Background.hpp](../src/Background.hpp), [BackgroundStageScript.cpp](../src/BackgroundStageScript.cpp), [BackgroundRender.cpp](../src/Background.cpp) |
 | Players, shots, charge attacks | One `0x30F70`-byte `PlayerLifecycleView` per side | [PlayerLifecycleView.hpp](../src/PlayerLifecycleView.hpp), [PlayerRuntime.cpp](../src/PlayerRuntime.cpp), [PlayerMovement.cpp](../src/PlayerMovement.cpp) |
 | Enemies & ECL scripts | One `0x2AC450`-byte `EnemyManager` per side | [EnemyManager.hpp](../src/EnemyManager.hpp), [EclManager.cpp](../src/EclManager.cpp), [EclOperands.cpp](../src/EclOperands.cpp) |
 | Bullets & lasers | One `EtamaController` per side | [BulletManager.hpp](../src/BulletManager.hpp), [EtamaControllerDraw.cpp](../src/EtamaControllerDraw.cpp) |

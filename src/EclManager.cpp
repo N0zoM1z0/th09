@@ -1,14 +1,17 @@
+#include "EclManager.hpp"
+#include "SoundIds.hpp"
+#include "ExAttackType8GameManagerView.hpp"
+#include "GameManagerRuntimeView.hpp"
+#include <string.h>
+#include <d3dx8math.h>
+
+// --- Merged from src/EclManager.cpp ---
+
 // SPDX-License-Identifier: GPL-3.0-only
 // Includes the Cirno-Labs/th09 d7653152-adapted Type14/22 draw owner;
 // original MIT portions retain their grant in LICENSE. See THIRD_PARTY_NOTICES.md.
-#include "EclManager.hpp"
-#include "SoundIds.hpp"
 #include "EclRunLate.inl"
-#include "ExAttackType8GameManagerView.hpp"
-#include "GameManagerRuntimeView.hpp"
 
-#include <string.h>
-#include <d3dx8math.h>
 
 // The SDK coordinate conversion and native Enemy position share one storage ABI.
 typedef char EclSdkPositionStorageMatchesNative[
@@ -832,3 +835,27 @@ th09_ecl_select_next_context:
 #include "EffectDrawType29.inl"
 
 #include "ExAttackDrawType14Type22.inl"
+
+// --- Merged from src/EclInitializeSubroutine.cpp ---
+
+#include "EclRunState.inl"
+
+// The relocated runtime subroutine table uses native 32-bit pointer
+// addresses even when a script supplies an extreme signed short index.
+int EclManager::InitializeSubroutine(
+    EclContext *context, short subroutineId)
+{
+    if (subroutineId >= 0)
+    {
+        context->currentInstruction =
+            *reinterpret_cast<EclInstruction *const *>(
+                reinterpret_cast<unsigned int>(subroutineTable) +
+                static_cast<unsigned int>(static_cast<int>(subroutineId)) *
+                sizeof(subroutineTable[0]));
+        context->time = 0;
+        context->secondaryTime = 0;
+        context->subroutineId = subroutineId;
+        context->selectedManager = this;
+    }
+    return 0;
+}

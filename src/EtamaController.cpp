@@ -1,7 +1,8 @@
 #include "BulletManager.hpp"
 #include "EtamaNativePoolLimits.hpp"
-
 #include <string.h>
+
+// --- Merged from src/EtamaControllerInit.cpp ---
 
 static const unsigned short kBulletStateSentinel = 6;
 
@@ -48,4 +49,31 @@ void EtamaController::ResetProjectiles()
     this->primaryBullets[EtamaNativePoolLimits::PrimaryUsableCount].state = kBulletStateSentinel;
     this->secondaryBullets[EtamaNativePoolLimits::SecondaryUsableCount].state = kBulletStateSentinel;
     this->cancelItemType = 5;
+}
+
+// --- Merged from src/EtamaDrawBuckets.cpp ---
+
+// Keep the real bucket reset out of the update compile carrier. VC7.1
+// otherwise uses knowledge of its register clobbers and changes OnUpdate.
+// This separation is codegen evidence, not unique original TU ownership.
+int EtamaController::ClearDrawBuckets()
+{
+    this->drawBuckets[5] = NULL;
+    this->drawBuckets[4] = NULL;
+    this->drawBuckets[3] = NULL;
+    this->drawBuckets[2] = NULL;
+    this->drawBuckets[1] = NULL;
+    this->drawBuckets[0] = NULL;
+    return 0;
+}
+
+// --- Merged from src/EtamaRemoval.cpp ---
+
+void EtamaController::RemoveAllBullets(int mode)
+{
+}
+
+void EtamaController::RemoveBulletsInRadius(
+    const Float3 *position, float radius)
+{
 }

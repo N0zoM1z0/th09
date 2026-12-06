@@ -1,6 +1,3 @@
-// Target-bound TH09 score.dat reconstruction views. These names describe
-// observed behavior; original identifier spelling and TU partition remain unknown.
-
 #include "FileSystem.hpp"
 #include "GameErrorContext.hpp"
 #include "Lzss.hpp"
@@ -10,10 +7,16 @@
 #include "ZunMemory.hpp"
 #include "RngRuntimeLeaves.hpp"
 #include "Supervisor.hpp"
-
 #include <windows.h>
-
 #include <stddef.h>
+
+// --- Merged from src/ScoreData.cpp ---
+
+// Target-bound TH09 score.dat reconstruction views. These names describe
+// observed behavior; original identifier spelling and TU partition remain unknown.
+
+
+
 
 // Keep these local while score-data ownership is still being reconciled.
 typedef unsigned char u8;
@@ -531,5 +534,27 @@ int ScoreFileView::LoadPlayStats()
             reinterpret_cast<u8 *>(record) + static_cast<u32>(record->chapterSize));
     }
 
+    return 0;
+}
+
+// --- Merged from src/ScoreDataRelease.cpp ---
+
+void __fastcall ReleaseScoreFileBuffer(void *scoreFile)
+{
+    g_ZunMemory.Free(scoreFile);
+}
+
+// --- Merged from src/ScoreDataStartup.cpp ---
+
+void __fastcall ReleaseScoreFileBuffer(void *scoreFile);
+
+int InitializeScoreDataStartup()
+{
+    ScoreFileView *scoreFile = ScoreFileView::OpenScore("score.dat");
+    g_ScoreFileHeader = *scoreFile;
+    scoreFile->LoadScoreRecords();
+    scoreFile->LoadLastName();
+    scoreFile->LoadPlayStats();
+    ReleaseScoreFileBuffer(scoreFile);
     return 0;
 }

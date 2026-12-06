@@ -1,5 +1,36 @@
+#include "GameWindow.hpp"
+#include <string.h>
 #include <d3d8.h>
 #include <stdio.h>
+#include "AsciiManager.hpp"
+#include "GameErrorContext.hpp"
+#include "ScreenEffect.hpp"
+#include "Supervisor.hpp"
+#include <stddef.h>
+#include "AnmManager.hpp"
+#include "AsciiInputView.hpp"
+#include "FileSystem.hpp"
+#include <direct.h>
+#include "GameManagerRuntimeView.hpp"
+#include "Midi.hpp"
+#include <windows.h>
+#include <mmsystem.h>
+#include "SoundPlayer.hpp"
+#include "Chain.hpp"
+#include "SupervisorDrawMainViews.hpp"
+#include "SupervisorThreadStartView.hpp"
+#include "Background.hpp"
+#include <shlobj.h>
+
+// --- Merged from src/GameWindowCtor.cpp ---
+
+// The process startup zeroes its actual native 0x44-byte GameWindow object.
+GameWindow::GameWindow()
+{
+    memset(this, 0, sizeof(*this));
+}
+
+// --- Merged from src/GameWindowInitD3D.cpp ---
 
 typedef unsigned int u32;
 
@@ -113,14 +144,7 @@ static void FormatD3DCapabilities(D3DCAPS8 *caps, char *buf)
     strPos += sprintf(strPos, sEnd);
 }
 
-#include "AsciiManager.hpp"
-#include "GameErrorContext.hpp"
-#include "GameWindow.hpp"
-#include "ScreenEffect.hpp"
-#include "Supervisor.hpp"
 
-#include <stddef.h>
-#include <string.h>
 
 extern GameErrorContext g_GameErrorContext;
 
@@ -430,5 +454,391 @@ int InitializeD3DRendering()
     ScreenEffect::SetViewport(0xff000000);
     g_GameWindow.windowIsClosing04 = 0;
     g_Supervisor.lastFrameTime = 0;
+    return 0;
+}
+
+// --- Merged from src/GameWindowPresent.cpp ---
+
+void ResetRenderState();
+
+void GameWindow::Present()
+{
+    Supervisor *supervisor = &g_Supervisor;
+
+    char snapshotPath[256];
+
+    if (supervisor->d3dDevice->Present(NULL, NULL, NULL, NULL) < 0)
+    {
+        g_AnmManager->ReleaseSurfaces();
+        supervisor->d3dDevice->Reset(&supervisor->presentParameters);
+        ResetRenderState();
+        supervisor->screenTransitionCountdown = 2;
+    }
+
+    g_AnmManager->ServiceCaptureRequests();
+
+    if (g_AsciiInput.WasPressed(0x800) != 0 &&
+        (supervisor->volatileFlags & 0x400) == 0)
+    {
+        _mkdir("snapshot");
+
+        int i;
+        for (i = 0; i < 1000; ++i)
+        {
+            sprintf(snapshotPath, "snapshot/th%.3d.bmp", i);
+            if (!FileSystem::CheckIfFileAlreadyExists(snapshotPath))
+                break;
+        }
+
+        if (i < 1000)
+            g_Supervisor.TakeSnapshot(snapshotPath);
+    }
+
+    if (supervisor->screenTransitionCountdown != 0 &&
+        g_GameManager.inGameMenu == 0)
+    {
+        // The original D3D reset/transition countdown is a native
+        // i386 DWORD. Keep its wrap without a C++ signed-overflow rule.
+        --*reinterpret_cast<unsigned int *>(&supervisor->screenTransitionCountdown);
+    }
+}
+
+// --- Merged from src/GameWindowProc.cpp ---
+
+extern Supervisor g_Supervisor;
+
+LRESULT CALLBACK GameWindowProc(
+    HWND hWnd, UINT message, WPARAM wParam, LPARAM lParam)
+{
+    switch (message)
+    {
+    case WM_ERASEBKGND:
+        return 1;
+
+    case 969:
+        if (g_Supervisor.midiOutput != NULL)
+            g_Supervisor.midiOutput->UnprepareHeader(
+                reinterpret_cast<LPMIDIHDR>(lParam));
+        break;
+
+    case WM_ACTIVATEAPP:
+        g_GameWindow.isActive08 = static_cast<int>(wParam);
+        if (g_GameWindow.isActive08)
+            g_GameWindow.isInactive0C = 0;
+        else
+            g_GameWindow.isInactive0C = 1;
+        break;
+
+    case WM_SETCURSOR:
+        if (!g_Supervisor.IsWindowed())
+        {
+            if (g_GameWindow.isInactive0C)
+            {
+                SetCursor(LoadCursorA(NULL, IDC_ARROW));
+                ShowCursor(TRUE);
+            }
+            else
+            {
+                ShowCursor(FALSE);
+                SetCursor(NULL);
+            }
+        }
+        else
+        {
+            SetCursor(LoadCursorA(NULL, IDC_ARROW));
+            ShowCursor(TRUE);
+        }
+        return 1;
+
+    case WM_CLOSE:
+        g_Supervisor.flags |= 0x80;
+        return 1;
+    }
+
+    return DefWindowProcA(hWnd, message, wParam, lParam);
+}
+
+// --- Merged from src/GameWindowRender.cpp ---
+
+struct GameWindowRenderSupervisorView
+{
+    unsigned char unknown000[0x08];
+    IDirect3DDevice8 *d3dDevice;
+    unsigned char unknown00C[0x43A - 0x0C];
+    unsigned char frameskipConfig43A;
+    unsigned char unknown43B[0x794 - 0x43B];
+    int fogState794;
+};
+
+typedef char GameWindowRenderFrameskipAt43A[
+    (offsetof(GameWindowRenderSupervisorView, frameskipConfig43A) == 0x43A) ? 1 : -1];
+typedef char GameWindowRenderFogStateAt794[
+    (offsetof(GameWindowRenderSupervisorView, fogState794) == 0x794) ? 1 : -1];
+
+extern Chain g_Chain;
+
+int GameWindow::Render()
+{
+    GameWindowRenderSupervisorView *supervisor =
+        reinterpret_cast<GameWindowRenderSupervisorView *>(&g_Supervisor);
+
+    this->currentTimestamp2C = this->GetTimestamp();
+    if (this->lastTimestamp34 > this->currentTimestamp2C)
+        this->lastFrameTime3C = this->currentTimestamp2C;
+    this->lastTimestamp34 = this->currentTimestamp2C;
+
+    if (this->lastFrameTime3C < this->currentTimestamp2C)
+    {
+        while (this->lastFrameTime3C < this->currentTimestamp2C)
+            this->lastFrameTime3C += 1.0 / 60.0;
+
+        g_AnmManager->FlushVertexBuffer();
+        g_Supervisor.ConfigureScreenViewport(2);
+
+        int calcResult = g_Chain.RunCalcChain();
+        g_SoundPlayer.ProcessQueues();
+
+        if (calcResult == 0)
+        {
+            reinterpret_cast<SupervisorThreadStartView *>(
+                &g_Supervisor)->ThreadClose();
+            return 1;
+        }
+        if (calcResult == -1)
+        {
+            reinterpret_cast<SupervisorThreadStartView *>(
+                &g_Supervisor)->ThreadClose();
+            return 2;
+        }
+
+        // The retail frame-skip counter is a live signed BYTE at +0x10.
+        // Increment its native bits, preserving i386 8-bit wrap.
+        ++*reinterpret_cast<unsigned char *>(&this->framesSinceRedraw10);
+        if (supervisor->frameskipConfig43A < this->framesSinceRedraw10)
+        {
+            supervisor->d3dDevice->BeginScene();
+            reinterpret_cast<SupervisorDrawMainAnmManagerView *>(
+                g_AnmManager)->ResetDrawState();
+            supervisor->fogState794 = 255;
+            g_Supervisor.DisableFog();
+            g_Chain.RunDrawChain();
+            g_AnmManager->FlushVertexBuffer();
+            supervisor->d3dDevice->SetTexture(0, NULL);
+            supervisor->d3dDevice->EndScene();
+            this->framesSinceRedraw10 = 0;
+        }
+
+        this->currentTimestamp2C = this->GetTimestamp();
+        GameWindow::Present();
+    }
+    else
+    {
+        Sleep(0);
+    }
+
+    return 0;
+}
+
+// --- Merged from src/GameWindowResetRenderState.cpp ---
+
+void ResetRenderState()
+{
+    float fogValue;
+
+    g_Supervisor.d3dDevice->SetRenderState(D3DRS_ZENABLE, TRUE);
+    g_Supervisor.d3dDevice->SetRenderState(D3DRS_LIGHTING, FALSE);
+    g_Supervisor.d3dDevice->SetRenderState(D3DRS_CULLMODE, D3DCULL_NONE);
+    g_Supervisor.d3dDevice->SetRenderState(D3DRS_ALPHABLENDENABLE, TRUE);
+    g_Supervisor.d3dDevice->SetRenderState(D3DRS_SHADEMODE, D3DSHADE_GOURAUD);
+    g_Supervisor.d3dDevice->SetRenderState(D3DRS_SRCBLEND, D3DBLEND_SRCALPHA);
+    g_Supervisor.d3dDevice->SetRenderState(D3DRS_DESTBLEND, D3DBLEND_INVSRCALPHA);
+    g_Supervisor.d3dDevice->SetRenderState(D3DRS_ZFUNC, D3DCMP_ALWAYS);
+    g_Supervisor.d3dDevice->SetRenderState(D3DRS_ALPHATESTENABLE, TRUE);
+    g_Supervisor.d3dDevice->SetRenderState(D3DRS_ALPHAREF, 4);
+    g_Supervisor.d3dDevice->SetRenderState(D3DRS_ALPHAFUNC, D3DCMP_GREATEREQUAL);
+
+    if (!g_Supervisor.IsFogDisabled())
+        g_Supervisor.d3dDevice->SetRenderState(D3DRS_FOGENABLE, TRUE);
+    else
+        g_Supervisor.d3dDevice->SetRenderState(D3DRS_FOGENABLE, FALSE);
+
+    fogValue = 1.0f;
+    g_Supervisor.d3dDevice->SetRenderState(
+        D3DRS_FOGDENSITY, *reinterpret_cast<DWORD *>(&fogValue));
+    g_Supervisor.d3dDevice->SetRenderState(D3DRS_FOGTABLEMODE, D3DFOG_NONE);
+    g_Supervisor.d3dDevice->SetRenderState(D3DRS_FOGVERTEXMODE, D3DFOG_LINEAR);
+    g_Supervisor.d3dDevice->SetRenderState(D3DRS_FOGCOLOR, 0xffa0a0a0);
+
+    fogValue = 1000.0f;
+    g_Supervisor.d3dDevice->SetRenderState(
+        D3DRS_FOGSTART, *reinterpret_cast<DWORD *>(&fogValue));
+    fogValue = 5000.0f;
+    g_Supervisor.d3dDevice->SetRenderState(
+        D3DRS_FOGEND, *reinterpret_cast<DWORD *>(&fogValue));
+
+    if (g_Supervisor.d3dCaps.RasterCaps | D3DPRASTERCAPS_ANTIALIASEDGES)
+    {
+        g_Supervisor.d3dDevice->SetRenderState(D3DRS_EDGEANTIALIAS, FALSE);
+    }
+
+    g_Supervisor.d3dDevice->SetRenderState(D3DRS_MULTISAMPLEANTIALIAS, FALSE);
+
+    g_Supervisor.d3dDevice->SetTextureStageState(
+        0, D3DTSS_ALPHAOP, D3DTOP_MODULATE);
+    g_Supervisor.d3dDevice->SetTextureStageState(
+        0, D3DTSS_ALPHAARG1, D3DTA_TEXTURE);
+    g_Supervisor.d3dDevice->SetTextureStageState(
+        0, D3DTSS_ALPHAARG2, D3DTA_TFACTOR);
+    g_Supervisor.d3dDevice->SetTextureStageState(
+        0, D3DTSS_COLOROP, D3DTOP_MODULATE);
+    g_Supervisor.d3dDevice->SetTextureStageState(
+        0, D3DTSS_COLORARG1, D3DTA_TEXTURE);
+    g_Supervisor.d3dDevice->SetTextureStageState(
+        0, D3DTSS_COLORARG2, D3DTA_DIFFUSE);
+    g_Supervisor.d3dDevice->SetTextureStageState(
+        0, D3DTSS_MIPFILTER, D3DTEXF_NONE);
+    g_Supervisor.d3dDevice->SetTextureStageState(
+        0, D3DTSS_MAGFILTER, D3DTEXF_LINEAR);
+    g_Supervisor.d3dDevice->SetTextureStageState(
+        0, D3DTSS_MINFILTER, D3DTEXF_LINEAR);
+    g_Supervisor.d3dDevice->SetTextureStageState(
+        0, D3DTSS_TEXTURETRANSFORMFLAGS, D3DTTFF_COUNT2);
+    g_Supervisor.d3dDevice->SetTextureStageState(
+        0, D3DTSS_ADDRESSW, D3DTADDRESS_CLAMP);
+    g_Supervisor.d3dDevice->SetTextureStageState(
+        0, D3DTSS_ADDRESSU, D3DTADDRESS_WRAP);
+    g_Supervisor.d3dDevice->SetTextureStageState(
+        0, D3DTSS_ADDRESSV, D3DTADDRESS_WRAP);
+
+    if (g_AnmManager != NULL)
+    {
+        g_AnmManager->ClearBlendMode();
+        g_AnmManager->ClearColorOp();
+        g_AnmManager->ClearVertexShader();
+        g_AnmManager->ClearTexture();
+        g_AnmManager->ClearCameraSettings();
+    }
+
+    if (g_GameManager.sides[0].background != NULL)
+        g_GameManager.sides[0].background->skyFogNeedsSetup = 1;
+}
+
+// --- Merged from src/GameWindowShortcut.cpp ---
+
+int __fastcall ResolveShortcut(
+    char *shortcutPath,
+    char *destination,
+    int destinationSize)
+{
+    HRESULT result;
+    IPersistFile *persistFile;
+    IShellLinkA *shellLink;
+    int returnValue;
+    WIN32_FIND_DATAA findData;
+    LPWSTR widePath;
+
+    if (destination == NULL)
+        return FALSE;
+
+    returnValue = FALSE;
+    CoInitialize(NULL);
+    result = CoCreateInstance(
+        CLSID_ShellLink,
+        NULL,
+        CLSCTX_INPROC_SERVER,
+        IID_IShellLinkA,
+        reinterpret_cast<void **>(&shellLink));
+    if (SUCCEEDED(result))
+    {
+        result = shellLink->QueryInterface(
+            IID_IPersistFile,
+            reinterpret_cast<void **>(&persistFile));
+        if (SUCCEEDED(result))
+        {
+            widePath = new WCHAR[destinationSize];
+            MultiByteToWideChar(
+                CP_ACP, 0, shortcutPath, -1, widePath, destinationSize);
+            result = persistFile->Load(widePath, STGM_READ);
+            if (SUCCEEDED(result))
+            {
+                result = shellLink->GetPath(
+                    destination, destinationSize, &findData, 0);
+                if (SUCCEEDED(result))
+                    returnValue = TRUE;
+            }
+
+            delete widePath;
+            persistFile->Release();
+        }
+        shellLink->Release();
+    }
+    CoUninitialize();
+    return returnValue;
+}
+
+// --- Merged from src/GameWindowStartup.cpp ---
+
+HANDLE g_ExclusiveMutex;
+extern GameErrorContext g_GameErrorContext;
+
+int __fastcall ResolveShortcut(
+    char *shortcutPath, char *destination, int destinationSize);
+
+int CheckForRunningGameInstance()
+{
+    char consoleTitleBuffer[MAX_PATH + 1];
+    char *fileExtension;
+    char moduleFilenameBuffer[MAX_PATH + 1];
+    STARTUPINFOA startupInfo;
+
+    g_ExclusiveMutex = CreateMutexA(NULL, TRUE, "Touhou 08 App");
+    if (GetLastError() == ERROR_ALREADY_EXISTS)
+    {
+        g_GameErrorContext.Fatal(
+            "\x93\xf1\x82\xc2\x82\xcd\x8b\x4e\x93\xae\x82\xc5\x82\xab\x82\xdc\x82\xb9\x82\xf1\r\n");
+        return -1;
+    }
+
+    startupInfo.cb = sizeof(startupInfo);
+    memset(
+        &startupInfo.lpReserved,
+        0,
+        sizeof(startupInfo) - sizeof(startupInfo.cb));
+    GetModuleFileNameA(NULL, moduleFilenameBuffer, sizeof(moduleFilenameBuffer));
+    GetConsoleTitleA(consoleTitleBuffer, sizeof(consoleTitleBuffer));
+    GetStartupInfoA(&startupInfo);
+
+    if (startupInfo.lpTitle != NULL)
+    {
+        fileExtension = strrchr(startupInfo.lpTitle, '.');
+        if (FileSystem::CheckIfFileAlreadyExists(startupInfo.lpTitle) &&
+            fileExtension != NULL)
+        {
+            if (_stricmp(fileExtension, ".lnk") == 0)
+            {
+                do
+                {
+                    ResolveShortcut(
+                        startupInfo.lpTitle, consoleTitleBuffer, MAX_PATH);
+                    fileExtension = strrchr(consoleTitleBuffer, '.');
+                } while (_stricmp(fileExtension, ".lnk") == 0);
+            }
+            else
+            {
+                strcpy(consoleTitleBuffer, startupInfo.lpTitle);
+            }
+
+            if (strcmp(moduleFilenameBuffer, consoleTitleBuffer) != 0)
+                g_GameWindow.startupPathDiffers1C = 1;
+        }
+        g_Supervisor.flags &= ~0x40u;
+    }
+    else
+    {
+        g_Supervisor.flags |= 0x40u;
+    }
+
+    if (g_ExclusiveMutex == NULL)
+        return -1;
     return 0;
 }

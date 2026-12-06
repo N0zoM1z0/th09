@@ -10,10 +10,14 @@
 #include "PlayerAngleView.hpp"
 #include "RngRuntimeLeaves.hpp"
 #include "Supervisor.hpp"
-
 #include <math.h>
 #include <new>
 #include <string.h>
+#include "BulletSpawnDescriptorCtorView.hpp"
+#include "EtamaAnmResourceSlot.hpp"
+#include <stddef.h>
+
+// --- Merged from src/BulletManager.cpp ---
 
 extern Chain g_Chain;
 extern long double __stdcall AnmProjectionAbs(float value);
@@ -999,4 +1003,481 @@ EtamaController *EtamaController::Register(int sideIndex)
     controller->drawChain->arg = controller;
     g_Chain.AddToDrawChain(controller->drawChain, static_cast<int>(static_cast<unsigned int>(sideIndex) + 21u));
     return controller;
+}
+
+// --- Merged from src/BulletAdvanceTransformProgram.cpp ---
+
+enum BulletAdvanceTransformKind
+{
+    ADVANCE_TRANSFORM_NONE = 0,
+    ADVANCE_TRANSFORM_DECELERATE = 0x00000001,
+    ADVANCE_TRANSFORM_ACCELERATE_VECTOR = 0x00000010,
+    ADVANCE_TRANSFORM_ACCELERATE_POLAR = 0x00000020,
+    ADVANCE_TRANSFORM_CHANGE_DIRECTION_RELATIVE = 0x00000040,
+    ADVANCE_TRANSFORM_CHANGE_DIRECTION_AIMED = 0x00000080,
+    ADVANCE_TRANSFORM_CHANGE_DIRECTION_ABSOLUTE = 0x00000100,
+    ADVANCE_TRANSFORM_BOUNCE_ALL_EDGES = 0x00000400,
+    ADVANCE_TRANSFORM_BOUNCE_EXCEPT_BOTTOM = 0x00000800,
+    ADVANCE_TRANSFORM_SET_CULL_DELAY = 0x00002000,
+    ADVANCE_TRANSFORM_SET_SPRITE = 0x00004000,
+    ADVANCE_TRANSFORM_WAIT = 0x00020000,
+    ADVANCE_TRANSFORM_DESPAWN = 0x00040000,
+    ADVANCE_TRANSFORM_PLAY_SOUND = 0x00080000,
+    ADVANCE_TRANSFORM_WRAP_X = 0x00400000,
+    ADVANCE_TRANSFORM_WRAP_Y = 0x00800000,
+    ADVANCE_TRANSFORM_SPAWN_CHILD_PATTERN = 0x01000000,
+};
+
+enum BulletAdvanceState
+{
+    ADVANCE_BULLET_STATE_DESPAWNING = 5,
+};
+
+// The global Supervisor owns the +0x5B8 frame multiplier.
+
+// Child-spawn opcode 0x01000000 packs type/color bytes inside one real
+// 32-bit transform payload word. Read those exact original Win32 byte
+// lanes without imposing an independent u8[] lifetime on the DWORD.
+// The spawn payload's type/color lanes are bytes of its real DWORD,
+// accessed through the C++ unsigned-char aliasing type.
+
+// The transform interpreter owns 18 genuine 0x18-byte instructions and
+// selects the controller's native BulletTypeSprites records. Retain each
+// original transform index and sprite sum, with no new bounds checks.
+void Bullet::AdvanceTransformProgram()
+{
+    BulletTransformRecord *record;
+    int index;
+
+nextRecord:
+    if (this->transformIndex >= 18)
+        return;
+
+    index = this->transformIndex;
+    // The original transform index selects the physical record directly.
+    record = &this->transforms[static_cast<unsigned int>(index)];
+    if (record->kind == ADVANCE_TRANSFORM_NONE)
+        return;
+
+    if (record->allowWhileActive == 0 &&
+        this->activeTransformFlags != 0)
+    {
+        return;
+    }
+
+    if ((this->transformFlags & record->kind) == 0)
+    {
+        this->transformIndex = static_cast<int>(
+            static_cast<unsigned int>(index) + 1u);
+        goto nextRecord;
+    }
+
+    switch (record->kind)
+    {
+    case ADVANCE_TRANSFORM_DECELERATE:
+        this->activeTransformFlags |= ADVANCE_TRANSFORM_DECELERATE;
+        this->exStates[0].timer = 0;
+        this->exStates[0].vector.z = 0.0f;
+        break;
+
+    case ADVANCE_TRANSFORM_ACCELERATE_VECTOR:
+        this->activeTransformFlags |= ADVANCE_TRANSFORM_ACCELERATE_VECTOR;
+        this->exStates[1].accelerationMagnitude =
+            record->payload.vectorAcceleration.magnitude;
+        this->exStates[1].accelerationAngle =
+            record->payload.vectorAcceleration.angle > -990.0f
+                ? record->payload.vectorAcceleration.angle
+                : this->angle;
+        this->exStates[1].timer = 0;
+        this->exStates[1].durationFrames =
+            record->payload.vectorAcceleration.durationFrames;
+        SetPolar2D(reinterpret_cast<Float2 *>(&(this->exStates[1].vector)),
+            this->exStates[1].accelerationAngle,
+            g_Supervisor.framerateMultiplier *
+                this->exStates[1].accelerationMagnitude);
+
+        if (this->transformIndex != 0 &&
+            this->transformSound >= 0)
+        {
+            g_SoundPlayer.PlaySoundByIdx(this->transformSound, 0);
+        }
+        break;
+
+    case ADVANCE_TRANSFORM_ACCELERATE_POLAR:
+        this->activeTransformFlags |= ADVANCE_TRANSFORM_ACCELERATE_POLAR;
+        this->exStates[2].speedDelta =
+            record->payload.polarAcceleration.speedDelta;
+        this->exStates[2].angleDelta =
+            record->payload.polarAcceleration.angleDelta;
+        this->exStates[2].timer = 0;
+        this->exStates[2].durationFrames =
+            record->payload.polarAcceleration.durationFrames;
+
+        if (this->transformIndex != 0 &&
+            this->transformSound >= 0)
+        {
+            g_SoundPlayer.PlaySoundByIdx(this->transformSound, 0);
+        }
+        break;
+
+    case ADVANCE_TRANSFORM_CHANGE_DIRECTION_RELATIVE:
+    case ADVANCE_TRANSFORM_CHANGE_DIRECTION_AIMED:
+    case ADVANCE_TRANSFORM_CHANGE_DIRECTION_ABSOLUTE:
+        this->activeTransformFlags |= record->kind;
+        this->exStates[3].directionChangeAngle =
+            record->payload.directionChange.angle;
+        this->exStates[3].directionChangeSpeed =
+            record->payload.directionChange.speed > -999.0f
+                ? record->payload.directionChange.speed
+                : this->speed;
+        this->exStates[3].timer = 0;
+        this->exStates[3].directionChangeIntervalFrames =
+            record->payload.directionChange.intervalFrames;
+        this->exStates[3].directionChangeRepeatCount =
+            record->payload.directionChange.repeatCount;
+        this->exStates[3].directionChangesCompleted = 0;
+        break;
+
+    case ADVANCE_TRANSFORM_BOUNCE_ALL_EDGES:
+    case ADVANCE_TRANSFORM_BOUNCE_EXCEPT_BOTTOM:
+        this->activeTransformFlags |= record->kind;
+        if (record->payload.boundaryBounce.speed >= 0.0f)
+            this->exStates[4].bounceSpeed =
+                record->payload.boundaryBounce.speed;
+        else
+            this->exStates[4].bounceSpeed = this->speed;
+        this->exStates[4].bounceLimit =
+            record->payload.boundaryBounce.bounceLimit;
+        this->exStates[4].bouncesCompleted = 0;
+        break;
+
+    case ADVANCE_TRANSFORM_SET_CULL_DELAY:
+        this->offscreenCullDelayFrames =
+            record->payload.raw.int0;
+        ++this->transformIndex;
+        goto nextRecord;
+
+    case ADVANCE_TRANSFORM_SET_SPRITE:
+        this->sprites =
+            this->controller->bulletTypeSprites[static_cast<unsigned int>(record->payload.raw.int0)];
+        this->controller->bulletAnm->SetSprite(
+                &this->sprites.bulletVm,
+                static_cast<int>(
+                    static_cast<unsigned int>(this->sprites.bulletVm.activeSpriteIndex) +
+                    static_cast<unsigned int>(record->payload.raw.int1)));
+        ++this->transformIndex;
+        goto nextRecord;
+
+    case ADVANCE_TRANSFORM_WAIT:
+        this->activeTransformFlags |= record->kind;
+        this->exStates[5].timer = record->payload.raw.int0;
+        break;
+
+    case ADVANCE_TRANSFORM_DESPAWN:
+        this->state = ADVANCE_BULLET_STATE_DESPAWNING;
+        break;
+
+    case ADVANCE_TRANSFORM_PLAY_SOUND:
+        g_SoundPlayer.PlaySoundPositionedByIdx(
+            record->payload.raw.int0, this->position.x);
+        ++this->transformIndex;
+        goto nextRecord;
+
+    case ADVANCE_TRANSFORM_WRAP_X:
+        this->activeTransformFlags |= record->kind;
+        this->exStates[6].timer = record->payload.raw.int0;
+        break;
+
+    case ADVANCE_TRANSFORM_WRAP_Y:
+        this->activeTransformFlags |= record->kind;
+        this->exStates[6].timer = record->payload.raw.int0;
+        break;
+
+    case ADVANCE_TRANSFORM_SPAWN_CHILD_PATTERN:
+        {
+            BulletSpawnDescriptorCtorView storage;
+            BulletSpawnDescriptor &pattern = storage.descriptor;
+            pattern.position = this->position;
+            unsigned int fadeParent =
+                static_cast<unsigned int>(record->payload.raw.int0) &
+                0x80000000u;
+            pattern.aimMode = static_cast<unsigned short>(
+                (static_cast<unsigned int>(record->payload.raw.int0) &
+                 0x7F000000u) >> 24);
+            pattern.bulletType = static_cast<short>(
+                reinterpret_cast<const unsigned char *>(&record->payload.raw.int0)[2]);
+            pattern.color = static_cast<short>(
+                reinterpret_cast<const unsigned char *>(&record->payload.raw.int0)[1]);
+            pattern.transformStartIndex =
+                static_cast<unsigned int>(record->payload.raw.int0) & 0xFF;
+            pattern.count1 =
+                static_cast<short>(record->payload.raw.int1);
+            pattern.speed1 = record->payload.raw.float0;
+            pattern.speed2 = record->payload.raw.float1;
+
+            ++record;
+            ++index;
+            this->transformIndex = index;
+            pattern.count2 =
+                static_cast<short>(record->payload.raw.int0);
+            pattern.transformFlags =
+                record->payload.raw.int1;
+            pattern.angle = record->payload.raw.float0;
+            pattern.angleStep = record->payload.raw.float1;
+
+            memcpy(
+                pattern.transforms,
+                this->transforms,
+                sizeof(pattern.transforms));
+
+            this->controller->SpawnBulletPatternPrimary(&pattern);
+            ++this->transformIndex;
+
+            if (fadeParent != 0)
+            {
+                this->state = ADVANCE_BULLET_STATE_DESPAWNING;
+                break;
+            }
+
+            goto nextRecord;
+        }
+
+    default:
+        break;
+    }
+
+    ++this->transformIndex;
+}
+
+// --- Merged from src/BulletEtamaLifecycle.cpp ---
+
+int PreloadEtamaStartup()
+{
+    return g_AnmManager->PreloadAnm(ANM_FILE_SLOT_ETAMA, "etama.anm") == 0;
+}
+
+void ReleaseEtamaAnm()
+{
+    g_AnmManager->ReleaseAnm(ANM_FILE_SLOT_ETAMA);
+}
+
+// --- Merged from src/BulletLaserSpawn.cpp ---
+
+extern int g_BulletSpriteOffsetSmall[];
+
+// The original sprite offset table contains 32-bit native words selected
+// by the descriptor color. Retail has no C++ array-bounds condition.
+static __forceinline int NativeLaserColorOffset(int color)
+{
+    return g_BulletSpriteOffsetSmall[color];
+}
+
+Laser *EtamaController::SpawnLaserPattern(BulletSpawnDescriptor *descriptor)
+{
+    Laser *laser = &this->lasers[0];
+
+    if (this->spawnSuppressionFrames == 0 ||
+        (descriptor->transformFlags & 4u) != 0)
+    {
+        int index = 0;
+        do
+        {
+            if (laser->inUse == 0)
+                goto found_laser;
+            // Scan the original 48-element native Laser allocation.
+            ++index;
+            ++laser;
+        }
+        while (index < 48);
+        return laser;
+
+    found_laser:
+        this->bulletAnm->
+            SetAndExecuteScriptIdx(
+                &laser->bodyVm, static_cast<int>(
+                    static_cast<unsigned int>(descriptor->bulletType) + 10u));
+        this->bulletAnm->SetSprite(
+            &laser->bodyVm,
+            static_cast<int>(
+                    static_cast<unsigned int>(laser->bodyVm.activeSpriteIndex) +
+                    static_cast<unsigned int>(descriptor->color)));
+        this->bulletAnm->
+            InitializeAndSetSprite(
+                &laser->startCapVm,
+                static_cast<int>(
+                    static_cast<unsigned int>(NativeLaserColorOffset(descriptor->color)) +
+                    146u));
+
+        laser->startCapVm.flagsWord =
+            (laser->startCapVm.flagsWord & ~0x20u) | 0x10u;
+
+        laser->position = descriptor->position;
+        laser->color = descriptor->color;
+        laser->inUse = 1;
+        laser->angle = descriptor->angle;
+
+        if (descriptor->aimMode == 0)
+        {
+            laser->angle +=
+                reinterpret_cast<PlayerAngleView *>(this->sideState->playerLifecycle)->AngleToPoint(
+                    reinterpret_cast<PlayerAngleFloat3View *>(&descriptor->position));
+        }
+
+        laser->flags =
+            static_cast<unsigned short>(descriptor->transformFlags);
+        laser->timer = 0;
+
+        laser->startOffset = descriptor->laserStartOffset;
+        laser->endOffset = descriptor->laserEndOffset;
+        laser->startLength = descriptor->laserStartLength;
+        laser->width = descriptor->laserWidth;
+        laser->speed = descriptor->speed1;
+        laser->startTime = descriptor->laserStartTime;
+        laser->duration = descriptor->laserDuration;
+        laser->despawnDuration = descriptor->laserDespawnDuration;
+        laser->hitboxStartTime = descriptor->laserHitboxStartTime;
+        laser->hitboxEndDelay = descriptor->laserHitboxEndDelay;
+
+        laser->hideCapDuringStartup = 0;
+        laser->state = laser->startTime == 0;
+    }
+
+    return laser;
+}
+
+// --- Merged from src/BulletSpawnDescriptorCtor.cpp ---
+
+BulletSpawnDescriptorCtorView::BulletSpawnDescriptorCtorView()
+{
+    memset(this, 0, sizeof(*this));
+    descriptor.transformSound = -1;
+}
+
+// --- Merged from src/BulletTransformBuilders.cpp ---
+
+enum BulletTransformBuilderKind
+{
+    TRANSFORM_ACCELERATE_VECTOR = 0x10,
+    TRANSFORM_ACCELERATE_POLAR = 0x20,
+    TRANSFORM_SET_SPRITE = 0x4000,
+    TRANSFORM_WAIT = 0x20000,
+};
+
+void Bullet::InstallVectorAccelerationTransform(
+    int index, int allowWhileActive, int durationFrames,
+    float magnitude, float angle)
+{
+    BulletTransformRecord *record =
+        this->InstallTransformRecord(index, allowWhileActive, TRANSFORM_ACCELERATE_VECTOR);
+    record->payload.vectorAcceleration.durationFrames = durationFrames;
+    record->payload.vectorAcceleration.magnitude = magnitude;
+    record->payload.vectorAcceleration.angle = angle;
+}
+
+void Bullet::InstallWaitTransform(
+    int index, int allowWhileActive, int durationFrames)
+{
+    BulletTransformRecord *record =
+        this->InstallTransformRecord(index, allowWhileActive, TRANSFORM_WAIT);
+    record->payload.raw.int0 = durationFrames;
+}
+
+void Bullet::InstallSpriteTransform(
+    int index, int allowWhileActive, int spriteIndex, int color)
+{
+    BulletTransformRecord *record =
+        this->InstallTransformRecord(index, allowWhileActive, TRANSFORM_SET_SPRITE);
+    record->payload.raw.int0 = spriteIndex;
+    record->payload.raw.int1 = color;
+}
+
+void BulletSpawnDescriptor::InstallPolarAccelerationTransform(
+    int index, int allowWhileActive, int durationFrames,
+    float angleDelta, float speedDelta)
+{
+    BulletTransformRecord *record =
+        this->InstallTransformRecord(index, allowWhileActive, TRANSFORM_ACCELERATE_POLAR);
+    record->payload.polarAcceleration.durationFrames = durationFrames;
+    record->payload.polarAcceleration.speedDelta = speedDelta;
+    record->payload.polarAcceleration.angleDelta = angleDelta;
+}
+
+void BulletSpawnDescriptor::InstallVectorAccelerationTransform(
+    int index, int allowWhileActive, int durationFrames,
+    float magnitude, float angle)
+{
+    BulletTransformRecord *record =
+        this->InstallTransformRecord(index, allowWhileActive, TRANSFORM_ACCELERATE_VECTOR);
+    record->payload.vectorAcceleration.durationFrames = durationFrames;
+    record->payload.vectorAcceleration.magnitude = magnitude;
+    record->payload.vectorAcceleration.angle = angle;
+}
+
+void BulletSpawnDescriptor::InstallWaitTransform(
+    int index, int allowWhileActive, int durationFrames)
+{
+    BulletTransformRecord *record =
+        this->InstallTransformRecord(index, allowWhileActive, TRANSFORM_WAIT);
+    record->payload.raw.int0 = durationFrames;
+}
+
+// --- Merged from src/BulletTransformCore.cpp ---
+
+// Original i386 treats the signed transform index as a native DWORD
+// 0x18-byte record stride; there is no hidden C++ bounds check.
+BulletTransformRecord *Bullet::InstallTransformRecord(
+    int index, int allowWhileActive, unsigned int kind)
+{
+    BulletTransformRecord *record = reinterpret_cast<BulletTransformRecord *>(
+        reinterpret_cast<unsigned int>(&this->transforms[0]) +
+        static_cast<unsigned int>(index) * sizeof(this->transforms[0]));
+    record->kind = kind;
+    record->allowWhileActive = allowWhileActive;
+    this->transformFlags |= kind;
+    this->transformIndex = 0;
+    return record;
+}
+
+BulletTransformRecord *BulletSpawnDescriptor::InstallTransformRecord(
+    int index, int allowWhileActive, unsigned int kind)
+{
+    BulletTransformRecord *record = reinterpret_cast<BulletTransformRecord *>(
+        reinterpret_cast<unsigned int>(&this->transforms[0]) +
+        static_cast<unsigned int>(index) * sizeof(this->transforms[0]));
+    record->kind = kind;
+    record->allowWhileActive = allowWhileActive;
+    this->transformFlags |= kind;
+    return record;
+}
+
+// --- Merged from src/BulletTransformRuntimeReset.cpp ---
+
+struct BulletTransformResetView
+{
+    unsigned char unknown000[0xDB4];
+    unsigned int activeTransformFlagsDB4;
+    unsigned int transformFlagsDB8;
+    unsigned char unknownDBC[0x18];
+    int transformIndexDD4;
+    BulletTransformRecord transformsDD8[18];
+
+    void ResetTransformRuntime();
+};
+
+typedef char BulletTransformResetActiveAtDB4[
+    (offsetof(BulletTransformResetView, activeTransformFlagsDB4) == 0xDB4) ? 1 : -1];
+typedef char BulletTransformResetFlagsAtDB8[
+    (offsetof(BulletTransformResetView, transformFlagsDB8) == 0xDB8) ? 1 : -1];
+typedef char BulletTransformResetIndexAtDD4[
+    (offsetof(BulletTransformResetView, transformIndexDD4) == 0xDD4) ? 1 : -1];
+typedef char BulletTransformResetRecordsAtDD8[
+    (offsetof(BulletTransformResetView, transformsDD8) == 0xDD8) ? 1 : -1];
+
+void BulletTransformResetView::ResetTransformRuntime()
+{
+    transformIndexDD4 = 0;
+    transformFlagsDB8 = 0;
+    activeTransformFlagsDB4 = 0;
+    for (int i = 0; i < 18; ++i)
+        transformsDD8[i].kind = 0;
 }

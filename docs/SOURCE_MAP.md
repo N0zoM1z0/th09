@@ -36,11 +36,11 @@ protocols and declarations, see [SEMANTIC_INDEX.md](SEMANTIC_INDEX.md).
 | Title screen | 12 | [TitleScreenReplayView.hpp](../src/TitleScreenReplayView.hpp), [TitleScreen.cpp](../src/TitleScreen.cpp), [TitleCalcCallback.cpp](../src/TitleCalcCallback.cpp), [TitleDrawCallback.cpp](../src/TitleDrawCallback.cpp) | Includes Options, KeyConfig, MusicRoom, ReplayMenu/Save, and ResultDraw. |
 | Bullets & Etama | 15 | [BulletManager.hpp](../src/BulletManager.hpp), [BulletManager.cpp](../src/BulletManager.cpp), [EtamaControllerDraw.cpp](../src/EtamaControllerDraw.cpp) | Bullet transform programs, laser updates, and 6-bucket rendering. |
 | PBG archives & FileSystem | 10+ | [PbgArchive.hpp](../src/PbgArchive.hpp), [PbgArchiveLoad.cpp](../src/PbgArchiveLoad.cpp), [FileSystem.hpp](../src/FileSystem.hpp) | `product/PbgArchiveCtor.cpp` supplies the folded D3DX8-matching constructor glue. |
-| Background | 7 | [Background.hpp](../src/Background.hpp), [Background.cpp](../src/Background.cpp), [BackgroundStageScript.cpp](../src/BackgroundStageScript.cpp), [BackgroundRender.cpp](../src/BackgroundRender.cpp) | Stage `.std` camera/fog script and 3D quad rendering. |
-| Replay | 7 | [ReplayInput.cpp](../src/ReplayInput.cpp), [ReplayDataConstructors.cpp](../src/ReplayDataConstructors.cpp) | Input recording/playback, sync state, and `.rpy` serialization. |
-| CardAttack | 6 | [CardAttack.cpp](../src/CardAttack.cpp), [CardAttackStart.cpp](../src/CardAttackStart.cpp) | Boss/spell card attack dispatch and presentation callbacks. |
+| Background | 7 | [Background.hpp](../src/Background.hpp), [Background.cpp](../src/Background.cpp), [BackgroundStageScript.cpp](../src/BackgroundStageScript.cpp), [BackgroundRender.cpp](../src/Background.cpp) | Stage `.std` camera/fog script and 3D quad rendering. |
+| Replay | 7 | [ReplayInput.cpp](../src/ReplayInput.cpp), [ReplayDataConstructors.cpp](../src/ReplayInput.cpp) | Input recording/playback, sync state, and `.rpy` serialization. |
+| CardAttack | 6 | [CardAttack.cpp](../src/CardAttack.cpp), [CardAttackStart.cpp](../src/CardAttackCallbacks.cpp) | Boss/spell card attack dispatch and presentation callbacks. |
 | Chain, Score, Sound, Ending, MIDI, WinMain | 22 | [Chain.hpp](../src/Chain.hpp), [SoundPlayerProcessQueues.cpp](../src/SoundPlayerProcessQueues.cpp), [ScoreData.cpp](../src/ScoreData.cpp), [Ending.cpp](../src/Ending.cpp), [Midi.cpp](../src/Midi.cpp), [WinMain.cpp](../src/WinMain.cpp) | Core scheduler, DirectSound/MIDI audio, persistence, ending script, and entry point. |
-| ECL core | 4 | [EclManager.cpp](../src/EclManager.cpp), [EclOperands.cpp](../src/EclOperands.cpp), [EclHelpers.cpp](../src/EclHelpers.cpp), [EclInitializeSubroutine.cpp](../src/EclInitializeSubroutine.cpp) | See below for `EclManager.cpp`'s lexical include protocol. |
+| ECL core | 4 | [EclManager.cpp](../src/EclManager.cpp), [EclOperands.cpp](../src/EclOperands.cpp), [EclHelpers.cpp](../src/EclHelpers.cpp), [EclInitializeSubroutine.cpp](../src/EclManager.cpp) | See below for `EclManager.cpp`'s lexical include protocol. |
 
 ## Reading `EclManager.cpp` and `.inl` fragments
 

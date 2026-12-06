@@ -1,7 +1,8 @@
 #include "ZunTimer.hpp"
 #include "Supervisor.hpp"
-
 #include <stddef.h>
+
+// --- Merged from src/ZunTimer.cpp ---
 
 typedef char ZunTimerCurrentAt08[
     (offsetof(ZunTimer, current) == 0x08) ? 1 : -1];
@@ -110,4 +111,18 @@ void ZunTimer::operator--(int)
 int ZunTimer::operator%(int value)
 {
     return this->current % value;
+}
+
+// --- Merged from src/ZunTimerHasTicked.cpp ---
+
+int ZunTimer::HasTicked()
+{
+    return current != previous;
+}
+
+// --- Merged from src/ZunTimerSubtractInt.cpp ---
+
+void ZunTimer::operator-=(int value)
+{
+    this->Decrement(value);
 }
